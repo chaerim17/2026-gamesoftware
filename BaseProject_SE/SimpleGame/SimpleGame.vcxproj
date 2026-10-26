@@ -182,6 +182,7 @@
     <ClCompile Include="TutorialSimulation.cpp" />
     <ClCompile Include="Tutorial.cpp" />
     <ClCompile Include="TutorialWorld.cpp" />
+    <ClCompile Include="RendererResources.cpp" />
     <ClCompile Include="RendererAssets.cpp" />
     <ClCompile Include="SimpleGame.cpp" />
     <ClCompile Include="stdafx.cpp">
@@ -202,6 +203,13 @@
     </ItemGroup>
     <MakeDir Directories="$(TargetDir)Monitor" />
     <Copy SourceFiles="@(MonitorFiles)" DestinationFolder="$(TargetDir)Monitor" SkipUnchangedFiles="true" />
+  </Target>
+  <Target Name="CopyResourceAssets" AfterTargets="Build">
+    <ItemGroup>
+      <ResourceFiles Include="$(ProjectDir)..\Resource\Baked\world-atlas.bin;$(ProjectDir)..\Resource\Baked\terrain.rgba;$(ProjectDir)..\Resource\Baked\manifest.json" />
+    </ItemGroup>
+    <MakeDir Directories="$(TargetDir)Resource\Baked" />
+    <Copy SourceFiles="@(ResourceFiles)" DestinationFolder="$(TargetDir)Resource\Baked" SkipUnchangedFiles="true" />
   </Target>
   <ImportGroup Label="ExtensionTargets">
   </ImportGroup>

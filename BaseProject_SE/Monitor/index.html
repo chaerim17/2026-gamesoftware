@@ -1,4 +1,4 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>재와 갈대 · 월드 모니터</title>
 <style>
@@ -11,6 +11,7 @@
 <div class="scroll"><table><thead><tr><th>이름 / ID</th><th>마을</th><th>상태 · 이유</th><th>위치</th><th>직업 · 성격</th><th>목표 · 욕구</th><th>체력 · 물자</th><th>기억 · 출처</th></tr></thead><tbody id="npcs"></tbody></table></div>
 <h2>몹 · 야생동물 상태</h2><div class="scroll"><table><thead><tr><th>이름 / ID</th><th>분류</th><th>상태</th><th>체력</th><th>위치</th><th>부활 대기(초)</th></tr></thead><tbody id="creatures"></tbody></table></div>
 <p class="muted">현재 로드된 장면만 집계합니다. 인구는 생존 주민 수이며 산적·플레이어·몹은 제외합니다. NPC 수는 사망자를 포함한 등록 수입니다. 미구현 값은 추정하지 않습니다.</p>
+<h2>실제 소문 전달</h2><div id="rumor-transfers"></div>
 <h2>최근 실제 사건</h2><div id="events"></div>
 <details><summary>수신 JSON</summary><pre id="raw"></pre></details>
 <script>
@@ -40,6 +41,12 @@ function render(s) {
   const card=node('article','',el('villages'),'card');node('h3',v.name,card);
   node('p',`소속 생존 인구 ${v.population}명 · 현재 인원 ${v.present_npcs ?? v.population}명 · 분위기: ${value(v.mood)}`,card);
   if (v.purpose) node('p',v.purpose,card);
+  if (v.mood_statistics) {
+   const m=v.mood_statistics;
+   node('p',`안전 점수 ${m.safety_score}/100 · 사망 주민 ${m.dead_residents} · 현장 부상 ${m.injured_present} · 도주 ${m.fleeing_present}`,card);
+   node('p',`최근 ${m.event_window_seconds}초: 공격 ${m.attacks} · 사망 ${m.deaths} · 약탈 ${m.robberies} · 거래 ${m.trades} · 치료 ${m.heals}`,card);
+   node('p',`전언 보유 ${m.rumor_holders}명 · 위협 소문 보유 ${m.violent_rumor_holders}명`,card);
+  }
   if (v.x != null) node('p',`위치 ${v.x.toFixed(1)}, ${v.y.toFixed(1)}`,card);
   node('p',`소문: ${value(v.rumors)} · 성향: ${value(v.alignment)}`,card);
   node('option',v.name,el('village')).value=v.id;
@@ -52,6 +59,8 @@ function render(s) {
   for (const text of [c.name+' / '+c.id,c.category==='mob'?'몹':'야생동물',c.state==='dead'?'사망':'생존',c.health ?? '해당 없음',`${c.x.toFixed(2)}, ${c.y.toFixed(2)}`,c.state==='dead' ? c.respawn_seconds?.toFixed(1) ?? '—' : '—']) node('td',String(text),row);
  }
  if (!el('creatures').children.length) node('td','등록된 몹·야생동물이 없습니다.',node('tr','',el('creatures'))).colSpan=6;
+ el('rumor-transfers').replaceChildren();
+ for(const transfer of [...(s.rumor_transfers || [])].reverse()) node('p',`${transfer.time_seconds.toFixed(1)}초 · ${transfer.carrier_id} → ${transfer.receiver_id} · 사건 ${transfer.event_id} · 습득 후 이동 ${transfer.carried_distance.toFixed(1)} · ${transfer.source_village_id || '야생'} → ${transfer.destination_village_id || '야생'}`,el('rumor-transfers'));
  el('events').replaceChildren(); for(const event of [...(s.events || [])].reverse()) node('p', `${event.time_seconds.toFixed(1)}초 · ${event.text}`, el('events'));
  el('raw').textContent=JSON.stringify(s,null,2);renderNpcs();
 }

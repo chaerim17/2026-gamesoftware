@@ -6,6 +6,7 @@
 #include <string>
 #include <vector>
 #include <map>
+#include <deque>
 
 class LevelOne
 {
@@ -25,7 +26,7 @@ class LevelOne
     struct Npc
     {
         Point home = {}, position = {}, target = {};
-        const char* name;
+        std::string name;
         const char* role;
         const char* personality;
         const char* goal;
@@ -33,9 +34,15 @@ class LevelOne
         std::string action = "대기";
         std::string reason;
         std::string memory;
+        std::string memoryType;
         std::string knowledgeSource;
         int knownEvent = 0;
+        std::deque<int> knownEvents;
         float knowledgeTime = 0;
+        float knowledgeTravel = 0;
+        int knowledgeVillage = -1;
+        int rumorsDelivered = 0;
+        float courierStay = 0;
         int health = 100, supplies = 5, coins = 20;
         float cooldown = 0, hunger = 0;
         int targetNpc = -2, targetEnemy = -1;
@@ -45,7 +52,8 @@ class LevelOne
         int travelVillage = -1, journeyStep = 0;
         float gait = 0, timer = 0;
         bool walking = false;
-        std::vector<int> route;
+        std::vector<Point> route;
+        size_t routeIndex = 0;
     };
 
     struct WorldEvent
@@ -56,11 +64,31 @@ class LevelOne
         Point position;
     };
 
+    struct MoodEvent
+    {
+        float time;
+        int village;
+        std::string type;
+    };
+
+    std::deque<MoodEvent> moodEvents;
     std::vector<WorldEvent> worldEvents;
     int nextWorldEvent = 1;
     void NpcEvent(const char* type, int actor, int target, Point position, const std::string& text);
     void HurtNpc(int target, int actor, int damage);
     void SetNpcTarget(Npc& npc, Point target);
+    struct Enemy;
+
+    struct RumorDelivery
+    {
+        int eventId, carrier, receiver, sourceVillage, destinationVillage;
+        float time, distance;
+    };
+
+    std::vector<RumorDelivery> rumorDeliveries;
+    void ShareRumor(int carrier, int receiver);
+    std::vector<Point> monsterSpawns;
+    bool RespawnEnemy(Enemy& enemy);
     void PlaceNpcs();
     void UpdateNpcs(float dt);
     int NearestNpc() const;

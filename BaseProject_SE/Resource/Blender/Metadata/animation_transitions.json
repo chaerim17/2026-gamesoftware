@@ -1,0 +1,218 @@
+{
+  "schema_version": 1,
+  "fps": 30,
+  "status": "initial blend settings; tune in-engine",
+  "pose_interpolation": {
+    "translation": "linear",
+    "rotation": "normalized quaternion SLERP, shortest arc unless explicitly authored turn direction",
+    "reference": "Turn_Base",
+    "turn_45_poses": "absolute skeletal poses, not precomputed additive deltas",
+    "turn_180": "preserve authored left/right; do not replace with unconstrained shortest-arc yaw"
+  },
+  "root_motion_policy": {
+    "Walk": "in-place; game translates entity",
+    "Run": "in-place; game translates entity",
+    "Turn_90_180": "root yaw present; either extract it or remove it and rotate entity externally, never both",
+    "Jump": "full clip includes vertical root trajectory; visual preview / root motion mode",
+    "Jump_Start_Loop_Land": "in-place; game physics owns trajectory; actual grounded state determines switching"
+  },
+  "blend_weight": {
+    "expression": "clamp((speed-walk_speed)/(run_speed-walk_speed),0,1)",
+    "speed_source": "animation_manifest.json clips[].speed_mps",
+    "play_rate": "adjust to gameplay speed; nominal speed derived from backward stance foot travel"
+  },
+  "phase_sync": {
+    "reference_foot_biped": "L",
+    "reference_foot_quadruped": "FL",
+    "local_phase": "u=(normalized_time+foot_phase_offset)%1",
+    "stance_map": "target_u=(u/source_duty)*target_duty if u<source_duty",
+    "swing_map": "target_u=target_duty+((u-source_duty)/(1-source_duty))*(1-target_duty)",
+    "destination_time": "(target_u-target_foot_phase_offset)%1",
+    "quad_caveat": "a change of gait cannot align all four contacts at once; anchor a loaded foot, allow transition near contact, use foot-lock IK if required",
+    "duplicate_endpoint": "loops include equal first/last poses; last frame is cycle endpoint, not an extra held frame"
+  },
+  "transitions": [
+    {
+      "from": "Idle",
+      "to": "Walk",
+      "blend_seconds": 0.16,
+      "condition": "desired speed > locomotion threshold",
+      "sync": "first planted reference foot"
+    },
+    {
+      "from": "Walk",
+      "to": "Idle",
+      "blend_seconds": 0.2,
+      "condition": "desired speed near zero",
+      "sync": "finish planted step, decelerate"
+    },
+    {
+      "from": "Walk",
+      "to": "Run",
+      "blend_seconds": 0.18,
+      "condition": "speed rises above walk nominal",
+      "sync": "reference-foot stance/swing remap"
+    },
+    {
+      "from": "Run",
+      "to": "Walk",
+      "blend_seconds": 0.18,
+      "condition": "speed decreases toward walk nominal",
+      "sync": "reference-foot stance/swing remap"
+    },
+    {
+      "from": "Idle",
+      "to": "Turn_L90|Turn_R90|Turn_L180|Turn_R180",
+      "blend_seconds": 0.12,
+      "sync": "Turn_Base",
+      "condition": "low translation speed, requested yaw"
+    },
+    {
+      "from": "Turn_L90|Turn_R90|Turn_L180|Turn_R180",
+      "to": "Idle",
+      "blend_seconds": 0.12,
+      "condition": "Turn_End event",
+      "sync": "accumulate final root yaw, rebase local pose"
+    },
+    {
+      "from": "Idle|Walk|Run",
+      "to": "Attack",
+      "blend_seconds": 0.1,
+      "condition": "attack accepted",
+      "sync": "Windup; authoring markers are not server hit logic"
+    },
+    {
+      "from": "Attack",
+      "to": "Idle|Walk|Run",
+      "blend_seconds": 0.16,
+      "condition": "Recover_End or explicitly authorized cancel",
+      "sync": "destination contact phase"
+    },
+    {
+      "from": "Idle|Walk|Run",
+      "to": "Jump_Start",
+      "blend_seconds": 0.1,
+      "condition": "grounded and jump accepted"
+    },
+    {
+      "from": "Jump_Start",
+      "to": "Jump_Loop",
+      "blend_seconds": 0.08,
+      "condition": "takeoff confirmed, ready at frame 13"
+    },
+    {
+      "from": "Jump_Loop",
+      "to": "Jump_Land",
+      "blend_seconds": 0.06,
+      "condition": "actual ground contact, not fixed clip time"
+    },
+    {
+      "from": "Jump_Land",
+      "to": "Idle|Walk|Run",
+      "blend_seconds": 0.12,
+      "condition": "Recover_End and movement intent"
+    }
+  ],
+  "skeletons": [
+    {
+      "skeleton_id": "Humanoid_TribalWarrior_v1",
+      "asset": "Humanoid_TribalWarrior",
+      "foot_phase_offsets": {
+        "Walk": {
+          "L": 0,
+          "R": 0.5
+        },
+        "Run": {
+          "L": 0,
+          "R": 0.5
+        }
+      },
+      "contact_duty": {
+        "Walk": 0.62,
+        "Run": 0.4
+      },
+      "nominal_speeds_mps": {
+        "Walk": 0.9355,
+        "Run": 2.925
+      }
+    },
+    {
+      "skeleton_id": "Feline_Wildcat_v1",
+      "asset": "Feline_Wildcat",
+      "foot_phase_offsets": {
+        "Walk": {
+          "FL": 0.25,
+          "FR": 0.75,
+          "HL": 0,
+          "HR": 0.5
+        },
+        "Run": {
+          "HL": 0,
+          "HR": 0.1,
+          "FL": 0.46,
+          "FR": 0.56
+        }
+      },
+      "contact_duty": {
+        "Walk": 0.65,
+        "Run": 0.4
+      },
+      "nominal_speeds_mps": {
+        "Walk": 0.7949,
+        "Run": 2.8125
+      }
+    },
+    {
+      "skeleton_id": "Canine_WildDog_v1",
+      "asset": "Canine_WildDog",
+      "foot_phase_offsets": {
+        "Walk": {
+          "FL": 0.25,
+          "FR": 0.75,
+          "HL": 0,
+          "HR": 0.5
+        },
+        "Run": {
+          "FL": 0,
+          "HR": 0,
+          "FR": 0.5,
+          "HL": 0.5
+        }
+      },
+      "contact_duty": {
+        "Walk": 0.65,
+        "Run": 0.4
+      },
+      "nominal_speeds_mps": {
+        "Walk": 0.6836,
+        "Run": 2.4187
+      }
+    },
+    {
+      "skeleton_id": "Cervid_ForestDeer_v1",
+      "asset": "Cervid_ForestDeer",
+      "foot_phase_offsets": {
+        "Walk": {
+          "FL": 0.25,
+          "FR": 0.75,
+          "HL": 0,
+          "HR": 0.5
+        },
+        "Run": {
+          "FL": 0,
+          "FR": 0.06,
+          "HL": 0.48,
+          "HR": 0.54
+        }
+      },
+      "contact_duty": {
+        "Walk": 0.65,
+        "Run": 0.4
+      },
+      "nominal_speeds_mps": {
+        "Walk": 0.8585,
+        "Run": 3.0375
+      }
+    }
+  ]
+}

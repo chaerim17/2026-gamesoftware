@@ -32,6 +32,8 @@ flat in int kind;
 uniform float clock;
 uniform sampler2D spriteAtlas;
 uniform sampler2D fontAtlas;
+uniform sampler2D resourceAtlas;
+uniform sampler2D terrainAtlas;
 out vec4 pixel;
 
 float hash(vec2 p)
@@ -45,6 +47,12 @@ float noise(vec2 p)
     f = f * f * (3. - 2. * f);
 
     return mix(mix(hash(i), hash(i + vec2(1, 0)), f.x), mix(hash(i + vec2(0, 1)), hash(i + 1.), f.x), f.y);
+}
+
+vec3 surfaceTexture(int tile, vec2 p)
+{
+    vec2 f = (vec2(.5) + fract(p) * 127.) / 128.;
+    return texture(terrainAtlas,vec2((float(tile)+f.x)/8.,f.y)).rgb;
 }
 
 void main()
@@ -107,10 +115,21 @@ void main()
         vec4 s = texture(spriteAtlas, uv);
         c *= s;
     }
+    else if (kind == 11 || kind == 12)
+    {
+        vec4 s = texture(resourceAtlas,uv);
+        c = kind == 12 ? vec4(mix(s.rgb,vec3(1),tint.r),s.a*tint.a) : s*tint;
+    }
     else if (kind == 9)
     {
         c.a *= texture(fontAtlas, uv).r;
     }
+
+    if (kind == 1) c.rgb = surfaceTexture(0,uv) * (.88 + noise(uv*2.)*.2);
+    else if (kind == 2) c.rgb = surfaceTexture(1,uv) * (.85+noise(uv*4.)*.2);
+    else if (kind == 3) c.rgb = surfaceTexture(2,uv) * .95;
+    else if (kind == 6) c.rgb = surfaceTexture(3,uv);
+    else if (kind == 7) c.rgb = surfaceTexture(4,uv);
 
     if (kind == 10)
     {
@@ -329,6 +348,8 @@ Renderer::Renderer(int w, int h)
     glUseProgram(program);
     glUniform1i(glGetUniformLocation(program, "spriteAtlas"), 1);
     glUniform1i(glGetUniformLocation(program, "fontAtlas"), 2);
+    glUniform1i(glGetUniformLocation(program, "resourceAtlas"), 3);
+    glUniform1i(glGetUniformLocation(program, "terrainAtlas"), 4);
     glUseProgram(post);
     glUniform1i(glGetUniformLocation(post, "source"), 0);
     glUniform1i(glGetUniformLocation(post, "extra"), 1);
@@ -433,6 +454,10 @@ void Renderer::Flush()
     glBindTexture(GL_TEXTURE_2D, sprites);
     glActiveTexture(GL_TEXTURE2);
     glBindTexture(GL_TEXTURE_2D, fontTex);
+    glActiveTexture(GL_TEXTURE3);
+    glBindTexture(GL_TEXTURE_2D, resourceAtlas);
+    glActiveTexture(GL_TEXTURE4);
+    glBindTexture(GL_TEXTURE_2D, terrainAtlas);
     glActiveTexture(GL_TEXTURE0);
     glBindVertexArray(vao);
     glBindBuffer(GL_ARRAY_BUFFER, vbo);

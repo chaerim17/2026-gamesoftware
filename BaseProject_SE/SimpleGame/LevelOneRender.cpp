@@ -57,6 +57,8 @@ void LevelOne::DrawWorld(Renderer& r)
                                                          : Color(.27f, .33f, .20f);
             r.SurfaceQuad(Project(a), Project(b), Project(c), Project(d), a, b, c, d, material, color);
 
+            if (tile == LevelMap::Tile::Grass && i % 37 == 0)
+                items.push_back({center.x + center.y, 8, i});
             if (tile == LevelMap::Tile::Tree || tile == LevelMap::Tile::Rock)
             {
                 bool foundation = false;
@@ -66,6 +68,8 @@ void LevelOne::DrawWorld(Renderer& r)
                     foundation = foundation || i == cell || i == cell + 1 || i == cell + LevelMap::Width ||
                                  i == cell + LevelMap::Width + 1;
                 }
+                for (const auto& prop : map.Props())
+                    foundation = foundation || i == map.Index(prop.position);
                 if (!foundation)
                     items.push_back({center.x + center.y, tile == LevelMap::Tile::Tree ? 0 : 1, i});
             }
@@ -75,6 +79,8 @@ void LevelOne::DrawWorld(Renderer& r)
 
     for (const DrawItem& item : items)
     {
+        if (item.type == 8)
+            continue;
         Point p = Project(map.Center(item.index));
         r.SoftShadow(p, item.type == 0 ? 18.f : 13.f, 7, item.type == 0 ? 45.f : 16.f, .65f);
     }
@@ -97,6 +103,9 @@ void LevelOne::DrawWorld(Renderer& r)
         if (Visible(building.position, 180))
             r.SoftShadow(Project(building.position), 45, 18, 55, .8f);
     }
+    for (const auto& prop : map.Props())
+        if (Visible(prop.position))
+            r.SoftShadow(Project(prop.position), 14, 6, 20, .7f);
     r.SoftShadow(Project(player), 11, 5, 28, .95f);
     r.EndShadows();
 
@@ -128,6 +137,12 @@ void LevelOne::DrawWorld(Renderer& r)
         const auto& building = map.Buildings()[i];
         if (Visible(building.position, 180))
             items.push_back({building.position.x + building.position.y, 7, static_cast<int>(i)});
+    }
+    for (size_t i = 0; i < map.Props().size(); ++i)
+    {
+        const auto& prop = map.Props()[i];
+        if (Visible(prop.position))
+            items.push_back({prop.position.x + prop.position.y, 9, static_cast<int>(i)});
     }
     items.push_back({player.x + player.y, 4, 0});
     items.push_back({map.Camp().x + map.Camp().y, 5, 0});
@@ -162,7 +177,10 @@ void LevelOne::DrawWorld(Renderer& r)
                 1,
                 enemy.gait,
                 enemy.facing,
-                enemy.flash > 0 ? .65f : 0);
+                enemy.flash > 0 ? .65f : 0,
+                enemy.cooldown > .75f && Distance(player, enemy.position) < 2 ? 2
+                : Distance(player, enemy.position) < 10                       ? 1
+                                                                              : 0);
 
             if (Distance(player, enemy.position) < 7 || enemy.flash > 0)
             {
@@ -185,12 +203,27 @@ void LevelOne::DrawWorld(Renderer& r)
                 5,
                 loot[item.index].kind == 0 ? Color(.40f, .80f, .40f, .35f) : Color(.92f, .68f, .29f, .35f));
         }
+        else if (item.type == 8)
+        {
+            r.Model(ModelKind::GrassClump, Project(map.Center(item.index)), .85f);
+        }
+        else if (item.type == 9)
+        {
+            const auto& prop = map.Props()[item.index];
+            r.Model(prop.kind, Project(prop.position), prop.scale);
+        }
         else if (item.type == 7)
         {
             const auto& building = map.Buildings()[item.index];
             r.Model(map.Villages()[building.village].ruined ? ModelKind::Rock : ModelKind::Cabin,
                 Project(building.position),
-                1.2f);
+                1.f,
+                1,
+                0,
+                1,
+                0,
+                0,
+                building.village % 4);
         }
         else if (item.type == 6)
         {
@@ -203,8 +236,11 @@ void LevelOne::DrawWorld(Renderer& r)
                 r.Text(p.x - 30, p.y - 30, std::string(npc.name) + " 사망", {.75f, .55f, .45f}, .8f);
                 continue;
             }
-            r.Character(
-                p, 1 + item.index % 5, npc.direction, npc.walking ? static_cast<int>(npc.gait) % 8 : 0);
+            r.Character(p,
+                1 + item.index % 5,
+                npc.direction,
+                npc.walking ? static_cast<int>(npc.gait) % 8 : 0,
+                npc.walking ? 1 : 0);
             r.Text(p.x - 35, p.y - 80, npc.name, {.9f, .85f, .67f}, 1.f);
             if (npc.health < 100)
                 Bar(r, p.x - 20, p.y - 56, 40, 4, npc.health / 100.f, {.85f, .3f, .2f});
@@ -213,7 +249,13 @@ void LevelOne::DrawWorld(Renderer& r)
         {
             if (immunity == 0 || static_cast<int>(clock * 18) % 2 == 0 || health == 0)
             {
-                r.Character(Project(player), 0, facing, moving ? static_cast<int>(steps) % 8 : 0);
+                r.Character(Project(player),
+                    0,
+                    facing,
+                    attackAge < .32f ? static_cast<int>(attackAge / .08f) : static_cast<int>(steps),
+                    attackAge < .32f ? 2
+                    : moving         ? 3
+                                     : 0);
             }
         }
         else

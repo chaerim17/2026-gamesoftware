@@ -1,0 +1,202 @@
+{
+  "source_spec": "Docs/통합_게임_기획서.md",
+  "spec_version": "0.2 (2026-10-12)",
+  "source_sha256": "4738a5ca583506538c8795f00ea3521c5599c9ad272e7bdb0790dfb19314d803",
+  "resource_version": "0.2.0",
+  "interpretation_status": "art interpretations; specific cultural forms and architecture remain proposals",
+  "requirements": [
+    {
+      "sections": [
+        "1",
+        "3.2",
+        "7.1"
+      ],
+      "requirement": "ordinary tribal warrior; sword and bow; no guns or modern powered equipment",
+      "assets": [
+        "Humanoid_TribalWarrior",
+        "Props_Hearth_Travel"
+      ]
+    },
+    {
+      "sections": [
+        "3.1",
+        "4"
+      ],
+      "requirement": "timber, daub, thatch, stone, coarse cloth, leather, worn iron",
+      "assets": [
+        "Dwelling_Timber_Thatch",
+        "Camp_Tent_Cloth",
+        "Props_Hearth_Travel"
+      ]
+    },
+    {
+      "sections": [
+        "3.3"
+      ],
+      "requirement": "carry ordinary embers from previous home; not magical eternal fire",
+      "assets": [
+        "Props_Hearth_Travel"
+      ]
+    },
+    {
+      "sections": [
+        "3.1",
+        "4"
+      ],
+      "requirement": "wild animals, trees, grass, earth and rock",
+      "assets": [
+        "Feline_Wildcat",
+        "Canine_WildDog",
+        "Cervid_ForestDeer",
+        "Nature_Wilderness_Kit"
+      ]
+    }
+  ],
+  "replacements": [
+    {
+      "removed": "Humanoid_Scavenger",
+      "replacement": "Humanoid_TribalWarrior",
+      "change": "removed cylinder, manufactured pack, armor panels and pads; woven tunic, leather jerkin, cloak, waterskin, sword and wooden shield"
+    },
+    {
+      "removed": "Shelter_Modular_Salvage",
+      "replacement": "Dwelling_Timber_Thatch",
+      "change": "removed metal walls, metal roof and warning sign; timber/daub/thatch/stone modular dwelling"
+    },
+    {
+      "removed": "Props_Survival_Kit",
+      "replacement": "Props_Hearth_Travel",
+      "change": "removed pressure bottle, valve, label, fuel can and scrap parts; handmade travel tools, pottery, hearth and ember carrier"
+    },
+    {
+      "removed": "Nature_Ashland_Kit",
+      "replacement": "Nature_Wilderness_Kit",
+      "change": "removed unrelated biome naming; retained compatible natural geometry and wind"
+    },
+    {
+      "removed": [
+        "Feline_Ashstalker",
+        "Canine_Scraprunner",
+        "Cervid_Dustgrazer"
+      ],
+      "replacement": [
+        "Feline_Wildcat",
+        "Canine_WildDog",
+        "Cervid_ForestDeer"
+      ],
+      "change": "generic natural wildlife identifiers; removed collar from wild canine; skeletal clips retained"
+    }
+  ],
+  "added": [
+    "Camp_Tent_Cloth"
+  ],
+  "removed_files": [
+    "Characters\\Humanoid_Scavenger.blend",
+    "Characters\\Humanoid_Scavenger.glb",
+    "Creatures\\Canine_Scraprunner.blend",
+    "Creatures\\Canine_Scraprunner.glb",
+    "Creatures\\Cervid_Dustgrazer.blend",
+    "Creatures\\Cervid_Dustgrazer.glb",
+    "Creatures\\Feline_Ashstalker.blend",
+    "Creatures\\Feline_Ashstalker.glb",
+    "Environment\\Nature_Ashland_Kit.blend",
+    "Environment\\Nature_Ashland_Kit.glb",
+    "Environment\\Props_Survival_Kit.blend",
+    "Environment\\Props_Survival_Kit.glb",
+    "Environment\\Shelter_Modular_Salvage.blend",
+    "Environment\\Shelter_Modular_Salvage.glb",
+    "Previews\\Canine_Scraprunner_MotionSheet.png",
+    "Previews\\Canine_Scraprunner.png",
+    "Previews\\Cervid_Dustgrazer_MotionSheet.png",
+    "Previews\\Cervid_Dustgrazer.png",
+    "Previews\\Feline_Ashstalker_MotionSheet.png",
+    "Previews\\Feline_Ashstalker.png",
+    "Previews\\Humanoid_Scavenger_MotionSheet.png",
+    "Previews\\Humanoid_Scavenger.png",
+    "Previews\\Nature_Ashland_Kit.png",
+    "Previews\\Props_Survival_Kit.png",
+    "Previews\\Shelter_Modular_Salvage.png",
+    "Previews\\Motion_Frames\\Canine_Scraprunner_Attack_0.png",
+    "Previews\\Motion_Frames\\Canine_Scraprunner_Attack_1.png",
+    "Previews\\Motion_Frames\\Canine_Scraprunner_Attack_2.png",
+    "Previews\\Motion_Frames\\Canine_Scraprunner_Attack_3.png",
+    "Previews\\Motion_Frames\\Canine_Scraprunner_Jump_0.png",
+    "Previews\\Motion_Frames\\Canine_Scraprunner_Jump_1.png",
+    "Previews\\Motion_Frames\\Canine_Scraprunner_Jump_2.png",
+    "Previews\\Motion_Frames\\Canine_Scraprunner_Jump_3.png",
+    "Previews\\Motion_Frames\\Canine_Scraprunner_Run_0.png",
+    "Previews\\Motion_Frames\\Canine_Scraprunner_Run_1.png",
+    "Previews\\Motion_Frames\\Canine_Scraprunner_Run_2.png",
+    "Previews\\Motion_Frames\\Canine_Scraprunner_Run_3.png",
+    "Previews\\Motion_Frames\\Canine_Scraprunner_Walk_0.png",
+    "Previews\\Motion_Frames\\Canine_Scraprunner_Walk_1.png",
+    "Previews\\Motion_Frames\\Canine_Scraprunner_Walk_2.png",
+    "Previews\\Motion_Frames\\Canine_Scraprunner_Walk_3.png",
+    "Previews\\Motion_Frames\\Cervid_Dustgrazer_Attack_0.png",
+    "Previews\\Motion_Frames\\Cervid_Dustgrazer_Attack_1.png",
+    "Previews\\Motion_Frames\\Cervid_Dustgrazer_Attack_2.png",
+    "Previews\\Motion_Frames\\Cervid_Dustgrazer_Attack_3.png",
+    "Previews\\Motion_Frames\\Cervid_Dustgrazer_Jump_0.png",
+    "Previews\\Motion_Frames\\Cervid_Dustgrazer_Jump_1.png",
+    "Previews\\Motion_Frames\\Cervid_Dustgrazer_Jump_2.png",
+    "Previews\\Motion_Frames\\Cervid_Dustgrazer_Jump_3.png",
+    "Previews\\Motion_Frames\\Cervid_Dustgrazer_Run_0.png",
+    "Previews\\Motion_Frames\\Cervid_Dustgrazer_Run_1.png",
+    "Previews\\Motion_Frames\\Cervid_Dustgrazer_Run_2.png",
+    "Previews\\Motion_Frames\\Cervid_Dustgrazer_Run_3.png",
+    "Previews\\Motion_Frames\\Cervid_Dustgrazer_Walk_0.png",
+    "Previews\\Motion_Frames\\Cervid_Dustgrazer_Walk_1.png",
+    "Previews\\Motion_Frames\\Cervid_Dustgrazer_Walk_2.png",
+    "Previews\\Motion_Frames\\Cervid_Dustgrazer_Walk_3.png",
+    "Previews\\Motion_Frames\\Feline_Ashstalker_Attack_0.png",
+    "Previews\\Motion_Frames\\Feline_Ashstalker_Attack_1.png",
+    "Previews\\Motion_Frames\\Feline_Ashstalker_Attack_2.png",
+    "Previews\\Motion_Frames\\Feline_Ashstalker_Attack_3.png",
+    "Previews\\Motion_Frames\\Feline_Ashstalker_Jump_0.png",
+    "Previews\\Motion_Frames\\Feline_Ashstalker_Jump_1.png",
+    "Previews\\Motion_Frames\\Feline_Ashstalker_Jump_2.png",
+    "Previews\\Motion_Frames\\Feline_Ashstalker_Jump_3.png",
+    "Previews\\Motion_Frames\\Feline_Ashstalker_Run_0.png",
+    "Previews\\Motion_Frames\\Feline_Ashstalker_Run_1.png",
+    "Previews\\Motion_Frames\\Feline_Ashstalker_Run_2.png",
+    "Previews\\Motion_Frames\\Feline_Ashstalker_Run_3.png",
+    "Previews\\Motion_Frames\\Feline_Ashstalker_Walk_0.png",
+    "Previews\\Motion_Frames\\Feline_Ashstalker_Walk_1.png",
+    "Previews\\Motion_Frames\\Feline_Ashstalker_Walk_2.png",
+    "Previews\\Motion_Frames\\Feline_Ashstalker_Walk_3.png",
+    "Previews\\Motion_Frames\\Humanoid_Scavenger_Attack_0.png",
+    "Previews\\Motion_Frames\\Humanoid_Scavenger_Attack_1.png",
+    "Previews\\Motion_Frames\\Humanoid_Scavenger_Attack_2.png",
+    "Previews\\Motion_Frames\\Humanoid_Scavenger_Attack_3.png",
+    "Previews\\Motion_Frames\\Humanoid_Scavenger_Jump_0.png",
+    "Previews\\Motion_Frames\\Humanoid_Scavenger_Jump_1.png",
+    "Previews\\Motion_Frames\\Humanoid_Scavenger_Jump_2.png",
+    "Previews\\Motion_Frames\\Humanoid_Scavenger_Jump_3.png",
+    "Previews\\Motion_Frames\\Humanoid_Scavenger_Run_0.png",
+    "Previews\\Motion_Frames\\Humanoid_Scavenger_Run_1.png",
+    "Previews\\Motion_Frames\\Humanoid_Scavenger_Run_2.png",
+    "Previews\\Motion_Frames\\Humanoid_Scavenger_Run_3.png",
+    "Previews\\Motion_Frames\\Humanoid_Scavenger_Walk_0.png",
+    "Previews\\Motion_Frames\\Humanoid_Scavenger_Walk_1.png",
+    "Previews\\Motion_Frames\\Humanoid_Scavenger_Walk_2.png",
+    "Previews\\Motion_Frames\\Humanoid_Scavenger_Walk_3.png"
+  ],
+  "assets": [
+    "Humanoid_TribalWarrior",
+    "Feline_Wildcat",
+    "Canine_WildDog",
+    "Cervid_ForestDeer",
+    "Camp_Tent_Cloth",
+    "Nature_Wilderness_Kit",
+    "Dwelling_Timber_Thatch",
+    "Props_Hearth_Travel"
+  ],
+  "game_code_modified": false,
+  "spec_modified": false,
+  "game_build_or_run_performed": false,
+  "limitations": [
+    "No bow shooting clip; bow and arrows are detachable meshes.",
+    "Engine import and quarter-view gameplay not tested.",
+    "New model shapes do not establish canonical tribe names, rituals, historical cultures or NPC identities."
+  ]
+}

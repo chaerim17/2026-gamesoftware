@@ -29,7 +29,9 @@ enum class Material
     Thatch = 7,
     Sprite = 8,
     Font = 9,
-    Flame = 10
+    Flame = 10,
+    Resource = 11,
+    ResourceFlash = 12
 };
 
 enum class ModelKind
@@ -42,6 +44,9 @@ enum class ModelKind
     Supply,
     Cabin,
     Camp,
+    Table,
+    Stool,
+    GrassClump,
     Count
 };
 
@@ -88,10 +93,12 @@ class Renderer
         float opacity = 1,
         float gait = 0,
         int facing = 1,
-        float flash = 0);
+        float flash = 0,
+        int motion = -1,
+        int variant = 0);
     void Flame(Point base, float scale = 1);
     bool ToCanvas(int x, int y, Point& output) const;
-    void Character(Point feet, int appearance, int direction, int frame);
+    void Character(Point feet, int appearance, int direction, int frame, int motion = 1);
     void Text(
         float x, float y, const std::string& utf8, Color color, float scale = 2.f, float maxWidth = 0.f);
     float TextWidth(const std::string& utf8, float scale = 2.f);
@@ -103,6 +110,17 @@ class Renderer
     {
         float x, y, r, g, b, a, u, v, kind;
     };
+
+    struct ResourceSprite
+    {
+        unsigned x, y, w, h;
+        float left, top, width, height;
+    };
+
+    std::vector<ResourceSprite> resourceSprites;
+    GLuint resourceAtlas = 0, terrainAtlas = 0;
+    bool LoadResourceAssets();
+    void ResourceQuad(unsigned index, Point base, float scale, Color tint, bool flash = false);
     struct FontCache;
     void Push(Point p, Color c, Point uv = {0, 0}, Material m = Material::Solid);
     void Flush();
@@ -111,9 +129,6 @@ class Renderer
     void ScreenPass(GLuint target, int w, int h, int pass, GLuint texture, GLuint extra = 0);
     bool CreateAssets();
     void ReleaseAssets();
-    void BakeCharacters();
-    bool CreateModels();
-    void BuildModel(ModelKind kind);
     GLuint program = 0, post = 0, vao = 0, vbo = 0;
     GLuint sceneFbo = 0, sceneTex = 0, shadowFbo = 0, shadowTex = 0;
     GLuint bloomFbo[2] = {}, bloomTex[2] = {};
@@ -125,5 +140,4 @@ class Renderer
     int viewportX = 0, viewportY = 0, viewportW = 1280, viewportH = 800;
     bool initialized = false, worldFinished = false, postEnabled = true;
     std::vector<Vertex> vertices;
-    std::array<std::vector<Vertex>, static_cast<size_t>(ModelKind::Count)> models;
 };

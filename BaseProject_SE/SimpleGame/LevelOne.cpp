@@ -110,42 +110,41 @@ void LevelOne::NewMap()
     flowTarget = map.Index(player);
     flow = map.Distances(flowTarget);
 
-    std::vector<int> candidates = map.OpenCells();
-    std::shuffle(candidates.begin(), candidates.end(), random);
-
-    for (int cell : candidates)
+    monsterSpawns.clear();
+    const int journey[] = {1, 0, 2, 3, 4};
+    for (int link = 0; link < 4; ++link)
     {
-        Point position = map.Center(cell);
-
-        if (map.VillageAt(position) >= 0 || Distance(position, map.Camp()) < 7 || !map.CanOccupy(position))
-        {
-            continue;
-        }
-
+        Point from = map.Villages()[journey[link]].center, to = map.Villages()[journey[link + 1]].center;
+        Point direction = Normalize({to.x - from.x, to.y - from.y});
+        float distance = Distance(from, to);
+        for (int along = 11; along < static_cast<int>(distance) - 10; ++along)
+            for (int side : {-12, -9, -6, -3, 3, 6, 9, 12})
+            {
+                Point point = {from.x + direction.x * along - direction.y * side,
+                    from.y + direction.y * along + direction.x * side};
+                if (map.VillageAt(point) < 0 && map.CanOccupy(point))
+                    monsterSpawns.push_back(point);
+            }
+    }
+    std::shuffle(monsterSpawns.begin(), monsterSpawns.end(), random);
+    for (Point position : monsterSpawns)
+    {
         bool occupied = false;
-
-        for (const Enemy& enemy : enemies)
-        {
-            occupied = occupied || Distance(position, enemy.position) < 2.5f;
-        }
-
+        for (const auto& enemy : enemies)
+            if (Distance(position, enemy.position) < 2.5f)
+                occupied = true;
         if (occupied)
-        {
             continue;
-        }
-
         Enemy enemy;
         enemy.home = enemy.position = position;
         enemy.kind = enemies.size() % 3 == 0 ? 1 : 0;
         enemy.health = enemy.kind ? 56 : 42;
         enemies.push_back(enemy);
-
-        if (enemies.size() == 320)
-        {
+        if (enemies.size() == 100)
             break;
-        }
     }
-
+    rumorDeliveries.clear();
+    moodEvents.clear();
     worldEvents.clear();
     nextWorldEvent = 1;
     PlaceNpcs();
@@ -307,15 +306,30 @@ void LevelOne::Defeat(Enemy& enemy)
     }
 
     enemy.dead = true;
-    enemy.respawn = 20;
+    enemy.respawn = 2;
     int amount = enemy.kind ? 55 : 35;
     int previousMaximum = progress.MaxHealth();
     int gainedLevels = progress.AddExperience(amount);
     health += progress.MaxHealth() - previousMaximum;
     progress.kills = std::min(999999, progress.kills + 1);
 
-    // Bound uncollected drops without discarding items: respawn waits for pickup when full.
-    loot.push_back({enemy.position, random() % 3 == 0 ? 0 : 1, 1});
+    // Bound uncollected drops by stacking rewards of the same item type.
+    int kind = random() % 3 == 0 ? 0 : 1;
+    if (loot.size() < 100)
+        loot.push_back({enemy.position, kind, 1});
+    else
+    {
+        auto item = std::find_if(loot.begin(),
+            loot.end(),
+            [&](const Loot& entry)
+            {
+                return entry.kind == kind;
+            });
+        if (item != loot.end())
+            item->quantity = std::min(999999, item->quantity + 1);
+        else
+            loot.push_back({enemy.position, kind, 1});
+    }
     ShowPopup(enemy.position, "+" + std::to_string(amount) + " 경험치", {.95f, .75f, .32f});
 
     if (gainedLevels > 0)
@@ -383,12 +397,10 @@ void LevelOne::UpdateEnemies(float dt)
         {
             enemy.respawn -= dt;
 
-            if (enemy.respawn <= 0 && Distance(player, enemy.home) > 6 && loot.size() < 100)
+            if (enemy.respawn <= 0)
             {
-                enemy.position = enemy.home;
-                enemy.health = enemy.kind ? 56 : 42;
-                enemy.dead = false;
-                enemy.cooldown = 1;
+                if (!RespawnEnemy(enemy))
+                    enemy.respawn = .5f;
             }
 
             continue;
@@ -635,7 +647,7 @@ void LevelOne::Update(float dt)
         Point direction = Normalize({sx / 28 + sy / 15, sy / 15 - sx / 28});
         aim = direction;
         facing = std::fabs(sx) > std::fabs(sy) ? (sx < 0 ? 1 : 2) : (sy < 0 ? 3 : 0);
-        float speed = attackAge < .3f ? 1.8f : 3.f;
+        float speed = attackAge < .3f ? 5.4f : 6.f;
         Point old = player;
         Point next = {player.x + direction.x * speed * dt, player.y};
 
@@ -696,4 +708,35 @@ void LevelOne::Update(float dt)
                          return popup.life <= 0;
                      }),
         popups.end());
+}
+
+bool LevelOne::RespawnEnemy(Enemy& enemy)
+{
+    if (monsterSpawns.empty())
+        return false;
+    size_t start = random() % monsterSpawns.size();
+    for (size_t i = 0; i < monsterSpawns.size(); ++i)
+    {
+        Point point = monsterSpawns[(start + i) % monsterSpawns.size()];
+        if (Distance(point, enemy.position) < 12 || Distance(point, player) < 10)
+            continue;
+        bool occupied = false;
+        for (const auto& other : enemies)
+            if (!other.dead && Distance(point, other.position) < 2)
+                occupied = true;
+        for (const auto& npc : npcs)
+            if (npc.health > 0 && Distance(point, npc.position) < 4)
+                occupied = true;
+        if (occupied)
+            continue;
+        enemy.home = enemy.position = point;
+        enemy.health = enemy.kind ? 56 : 42;
+        enemy.dead = false;
+        enemy.cooldown = 1;
+        enemy.respawn = 0;
+        enemy.flash = 0;
+        enemy.gait = 0;
+        return true;
+    }
+    return false;
 }

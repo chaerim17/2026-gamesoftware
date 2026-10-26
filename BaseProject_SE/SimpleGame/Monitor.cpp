@@ -10,6 +10,7 @@
 #include <locale>
 #include <chrono>
 #include <iostream>
+#include <algorithm>
 
 namespace
 {
@@ -239,29 +240,68 @@ std::string LevelOne::MonitorJson() const
     for (size_t v = 0; v < map.Villages().size(); ++v)
     {
         const auto& village = map.Villages()[v];
-        int population = 0, visitors = 0, threats = 0;
+        int population = 0, visitors = 0, dead = 0, injured = 0, fleeing = 0, hostile = 0, heard = 0,
+            violentRumors = 0;
+        int attacks = 0, deaths = 0, trades = 0, heals = 0, robberies = 0;
         for (const auto& n : npcs)
         {
-            if (n.health <= 0)
-                continue;
             if (n.village == static_cast<int>(v))
-                ++population;
-            if (map.VillageAt(n.position) == static_cast<int>(v))
             {
-                ++visitors;
-                if (n.health < 40 || n.action == "적대 인물 대응" || n.service == 9)
-                    ++threats;
+                if (n.health > 0)
+                    ++population;
+                else
+                    ++dead;
+            }
+            if (n.health <= 0 || map.VillageAt(n.position) != static_cast<int>(v))
+                continue;
+            ++visitors;
+            if (n.health < 70)
+                ++injured;
+            if (n.action == "도주·안전 확보")
+                ++fleeing;
+            if (n.action == "적대 인물 대응" || n.service == 9)
+                ++hostile;
+            if (n.knownEvent > 0 && n.knowledgeSource != "직접 목격")
+            {
+                ++heard;
+                if (n.memoryType == "attack" || n.memoryType == "death" || n.memoryType == "robbery" ||
+                    n.memoryType == "beast_attack")
+                    ++violentRumors;
             }
         }
+        for (const auto& event : moodEvents)
+        {
+            if (clock - event.time > 60 || event.village != static_cast<int>(v))
+                continue;
+            if (event.type == "attack" || event.type == "beast_attack")
+                ++attacks;
+            if (event.type == "death")
+                ++deaths;
+            if (event.type == "trade")
+                ++trades;
+            if (event.type == "heal")
+                ++heals;
+            if (event.type == "robbery")
+                ++robberies;
+        }
+        int safety = std::max(0,
+            std::min(100,
+                100 - attacks * 4 - deaths * 8 - robberies * 6 - fleeing * 8 - hostile * 6 - injured * 2 -
+                    violentRumors * 2 + heals * 2));
+        const char* mood = safety < 30 ? "혼란" : safety < 60 ? "불안" : safety < 85 ? "경계" : "안정";
         if (v)
             out << ',';
         out << "{\"id\":" << Monitor::Quote(village.id) << ",\"name\":" << Monitor::Quote(village.name)
             << ",\"purpose\":" << Monitor::Quote(village.purpose) << ",\"population\":" << population
             << ",\"present_npcs\":" << visitors << ",\"ruined\":" << (village.ruined ? "true" : "false")
-            << ",\"x\":" << village.center.x << ",\"y\":" << village.center.y << ",\"mood\":"
-            << Monitor::Quote(threats          ? "불안·경계"
-                              : village.ruined ? "폐허·추적"
-                                               : "안정")
+            << ",\"x\":" << village.center.x << ",\"y\":" << village.center.y
+            << ",\"mood\":" << Monitor::Quote(mood) << ",\"mood_statistics\":{\"safety_score\":" << safety
+            << ",\"registered_npcs\":" << population + dead << ",\"dead_residents\":" << dead
+            << ",\"injured_present\":" << injured << ",\"fleeing_present\":" << fleeing
+            << ",\"hostile_present\":" << hostile << ",\"rumor_holders\":" << heard
+            << ",\"violent_rumor_holders\":" << violentRumors
+            << ",\"event_window_seconds\":60,\"attacks\":" << attacks << ",\"deaths\":" << deaths
+            << ",\"robberies\":" << robberies << ",\"trades\":" << trades << ",\"heals\":" << heals << '}'
             << ",\"alignment\":" << Monitor::Quote(village.purpose) << ",\"rumors\":[";
         bool first = true;
         for (const auto& n : npcs)
@@ -303,7 +343,10 @@ std::string LevelOne::MonitorJson() const
             << (n.targetEnemy < 0 ? "null" : Monitor::Quote("enemy_" + std::to_string(n.targetEnemy)))
             << ",\"known_event_id\":" << n.knownEvent << ",\"memory\":" << Monitor::Quote(n.memory)
             << ",\"knowledge_source\":" << Monitor::Quote(n.knowledgeSource)
-            << ",\"knowledge_time_seconds\":" << n.knowledgeTime << ",\"relations\":{";
+            << ",\"knowledge_time_seconds\":" << n.knowledgeTime
+            << ",\"knowledge_type\":" << Monitor::Quote(n.memoryType)
+            << ",\"distance_since_knowledge\":" << n.knowledgeTravel
+            << ",\"rumors_delivered\":" << n.rumorsDelivered << ",\"relations\":{";
         bool firstRelation = true;
         for (const auto& relation : n.relations)
         {
@@ -323,7 +366,7 @@ std::string LevelOne::MonitorJson() const
         if (i)
             out << ',';
         out << "{\"id\":\"enemy_" << i
-            << "\",\"name\":" << Monitor::Quote(enemy.kind == 0 ? "멧돼지" : "늑대")
+            << "\",\"name\":" << Monitor::Quote(enemy.kind == 0 ? "잿빛살쾡이" : "황야들개")
             << ",\"category\":\"mob\",\"state\":" << Monitor::Quote(enemy.dead ? "dead" : "alive")
             << ",\"health\":" << enemy.health << ",\"respawn_seconds\":" << enemy.respawn
             << ",\"x\":" << enemy.position.x << ",\"y\":" << enemy.position.y << '}';
@@ -345,6 +388,24 @@ std::string LevelOne::MonitorJson() const
                                   : Monitor::Quote("level_one_npc_" + std::to_string(e.target)))
             << ",\"text\":" << Monitor::Quote(e.text) << ",\"x\":" << e.position.x
             << ",\"y\":" << e.position.y << '}';
+    }
+    out << "],\"rumor_transfers\":[";
+    for (size_t i = 0; i < rumorDeliveries.size(); ++i)
+    {
+        const auto& delivery = rumorDeliveries[i];
+        if (i)
+            out << ',';
+        out << "{\"event_id\":" << delivery.eventId << ",\"time_seconds\":" << delivery.time
+            << ",\"carrier_id\":" << Monitor::Quote("level_one_npc_" + std::to_string(delivery.carrier))
+            << ",\"receiver_id\":" << Monitor::Quote("level_one_npc_" + std::to_string(delivery.receiver))
+            << ",\"source_village_id\":"
+            << (delivery.sourceVillage < 0 ? "null"
+                                           : Monitor::Quote(map.Villages()[delivery.sourceVillage].id))
+            << ",\"destination_village_id\":"
+            << (delivery.destinationVillage < 0
+                       ? "null"
+                       : Monitor::Quote(map.Villages()[delivery.destinationVillage].id))
+            << ",\"carried_distance\":" << delivery.distance << '}';
     }
     out << ']';
     return out.str();

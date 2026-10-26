@@ -241,7 +241,11 @@ void Tutorial::DrawPerson(Renderer& r, Vec p, Color, bool isPlayer, float phase,
     int direction = isPlayer ? facing : npcs[appearance].direction;
     int frame = isPlayer ? (moving ? static_cast<int>(steps) % 8 : 0)
                          : (npcs[appearance].walking ? static_cast<int>(npcs[appearance].gait) % 8 : 0);
-    r.Character(Project(p), isPlayer ? 0 : 1 + appearance % 5, direction, frame);
+    r.Character(Project(p),
+        isPlayer ? 0 : 1 + appearance % 5,
+        direction,
+        frame,
+        (isPlayer ? moving : npcs[appearance].walking) ? 1 : 0);
 }
 
 void Tutorial::DrawFire(Renderer& r)
@@ -258,7 +262,7 @@ void Tutorial::DrawFire(Renderer& r)
 
 const char* Tutorial::AnimalName(int kind)
 {
-    return kind == 0 ? "숲사슴" : kind == 1 ? "멧돼지" : "회색늑대";
+    return kind == 0 ? "먼지사슴" : kind == 1 ? "잿빛살쾡이" : "황야들개";
 }
 
 void Tutorial::UpdateAnimals(float dt)

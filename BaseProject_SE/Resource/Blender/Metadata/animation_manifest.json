@@ -1,0 +1,4774 @@
+{
+  "version": "0.2.0",
+  "status": "first_pass",
+  "blender": "5.2.2 LTS",
+  "units": "meters",
+  "source_axes": "right-handed; +Z up; -Y forward",
+  "exchange_axes": "glTF right-handed; +Y up; +Z forward",
+  "fps": 30,
+  "source_spec": "Docs/통합_게임_기획서.md",
+  "spec_version": "0.2 (2026-10-12)",
+  "world_direction": "post-war tribal journey; coarse cloth, leather, worn iron, timber, stone, ordinary fire; sword and bow",
+  "assets": [
+    {
+      "id": "Humanoid_TribalWarrior",
+      "skeleton_id": "Humanoid_TribalWarrior_v1",
+      "blend": "Characters\\Humanoid_TribalWarrior.blend",
+      "glb": "Characters\\Humanoid_TribalWarrior.glb",
+      "preview": "Previews/Humanoid_TribalWarrior.png",
+      "deform_bones": 20,
+      "default_meshes": 72,
+      "alternate_meshes": 4,
+      "triangles_default": 1926,
+      "clips": [
+        {
+          "name": "HUM_BindPose",
+          "frames": [
+            1,
+            1
+          ],
+          "duration_seconds": 0.0,
+          "loop": false,
+          "motion": "reference",
+          "speed_mps": 0,
+          "events": []
+        },
+        {
+          "name": "HUM_Idle",
+          "frames": [
+            1,
+            61
+          ],
+          "duration_seconds": 2.0,
+          "loop": true,
+          "motion": "in_place",
+          "speed_mps": 0,
+          "events": []
+        },
+        {
+          "name": "HUM_Turn_Base",
+          "frames": [
+            1,
+            1
+          ],
+          "duration_seconds": 0.0,
+          "loop": false,
+          "motion": "reference",
+          "speed_mps": 0,
+          "events": []
+        },
+        {
+          "name": "HUM_Turn_L45_Pose",
+          "frames": [
+            1,
+            1
+          ],
+          "duration_seconds": 0.0,
+          "loop": false,
+          "motion": "reference",
+          "speed_mps": 0,
+          "events": []
+        },
+        {
+          "name": "HUM_Turn_R45_Pose",
+          "frames": [
+            1,
+            1
+          ],
+          "duration_seconds": 0.0,
+          "loop": false,
+          "motion": "reference",
+          "speed_mps": 0,
+          "events": []
+        },
+        {
+          "name": "HUM_Walk",
+          "frames": [
+            1,
+            31
+          ],
+          "duration_seconds": 1.0,
+          "loop": true,
+          "motion": "in_place",
+          "speed_mps": 0.9355,
+          "events": [
+            {
+              "name": "Foot_L_Contact",
+              "frame": 1
+            },
+            {
+              "name": "Foot_R_Contact",
+              "frame": 16
+            },
+            {
+              "name": "Cycle_End",
+              "frame": 31
+            }
+          ]
+        },
+        {
+          "name": "HUM_Run",
+          "frames": [
+            1,
+            21
+          ],
+          "duration_seconds": 0.6667,
+          "loop": true,
+          "motion": "in_place",
+          "speed_mps": 2.925,
+          "events": [
+            {
+              "name": "Foot_L_Contact",
+              "frame": 1
+            },
+            {
+              "name": "Foot_R_Contact",
+              "frame": 11
+            },
+            {
+              "name": "Cycle_End",
+              "frame": 21
+            }
+          ]
+        },
+        {
+          "name": "HUM_Turn_L90",
+          "frames": [
+            1,
+            25
+          ],
+          "duration_seconds": 0.8,
+          "loop": false,
+          "motion": "root_rotation",
+          "speed_mps": 0,
+          "events": [
+            {
+              "name": "Turn_End",
+              "frame": 25
+            }
+          ],
+          "root_yaw_degrees": 90
+        },
+        {
+          "name": "HUM_Turn_R90",
+          "frames": [
+            1,
+            25
+          ],
+          "duration_seconds": 0.8,
+          "loop": false,
+          "motion": "root_rotation",
+          "speed_mps": 0,
+          "events": [
+            {
+              "name": "Turn_End",
+              "frame": 25
+            }
+          ],
+          "root_yaw_degrees": -90
+        },
+        {
+          "name": "HUM_Turn_L180",
+          "frames": [
+            1,
+            37
+          ],
+          "duration_seconds": 1.2,
+          "loop": false,
+          "motion": "root_rotation",
+          "speed_mps": 0,
+          "events": [
+            {
+              "name": "Turn_End",
+              "frame": 37
+            }
+          ],
+          "root_yaw_degrees": 180
+        },
+        {
+          "name": "HUM_Turn_R180",
+          "frames": [
+            1,
+            37
+          ],
+          "duration_seconds": 1.2,
+          "loop": false,
+          "motion": "root_rotation",
+          "speed_mps": 0,
+          "events": [
+            {
+              "name": "Turn_End",
+              "frame": 37
+            }
+          ],
+          "root_yaw_degrees": -180
+        },
+        {
+          "name": "HUM_Attack",
+          "frames": [
+            1,
+            31
+          ],
+          "duration_seconds": 1.0,
+          "loop": false,
+          "motion": "in_place",
+          "speed_mps": 0,
+          "events": [
+            {
+              "name": "Windup",
+              "frame": 1
+            },
+            {
+              "name": "Hit_Window_Open",
+              "frame": 13
+            },
+            {
+              "name": "Hit_Peak",
+              "frame": 16
+            },
+            {
+              "name": "Hit_Window_Close",
+              "frame": 19
+            },
+            {
+              "name": "Recover_End",
+              "frame": 31
+            }
+          ]
+        },
+        {
+          "name": "HUM_Jump_Start",
+          "frames": [
+            1,
+            13
+          ],
+          "duration_seconds": 0.4,
+          "loop": false,
+          "motion": "in_place",
+          "speed_mps": 0,
+          "events": [
+            {
+              "name": "Takeoff_Ready",
+              "frame": 13
+            }
+          ]
+        },
+        {
+          "name": "HUM_Jump_Loop",
+          "frames": [
+            1,
+            25
+          ],
+          "duration_seconds": 0.8,
+          "loop": true,
+          "motion": "in_place",
+          "speed_mps": 0,
+          "events": []
+        },
+        {
+          "name": "HUM_Jump_Land",
+          "frames": [
+            1,
+            13
+          ],
+          "duration_seconds": 0.4,
+          "loop": false,
+          "motion": "in_place",
+          "speed_mps": 0,
+          "events": [
+            {
+              "name": "Land",
+              "frame": 1
+            },
+            {
+              "name": "Recover_End",
+              "frame": 13
+            }
+          ]
+        },
+        {
+          "name": "HUM_Jump",
+          "frames": [
+            1,
+            37
+          ],
+          "duration_seconds": 1.2,
+          "loop": false,
+          "motion": "root_translation",
+          "speed_mps": 0,
+          "events": [
+            {
+              "name": "Takeoff",
+              "frame": 1
+            },
+            {
+              "name": "Apex",
+              "frame": 19
+            },
+            {
+              "name": "Land",
+              "frame": 37
+            }
+          ]
+        }
+      ],
+      "modules": [
+        {
+          "object": "Baldric",
+          "slot": "baldric",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Belt_Pouch",
+          "slot": "pouch",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Body_Torso",
+          "slot": "body",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Brow_-1",
+          "slot": "face",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Brow_1",
+          "slot": "face",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Cloak_Brooch",
+          "slot": "cloak",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Cloak_Wool",
+          "slot": "cloak",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Ear_-1",
+          "slot": "ears",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Ear_1",
+          "slot": "ears",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Eye_-1",
+          "slot": "face",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Eye_1",
+          "slot": "face",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Face_Jaw",
+          "slot": "face",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Face_Mouth",
+          "slot": "face",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Face_Nose",
+          "slot": "face",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Forearm_Skin_L",
+          "slot": "arms",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Forearm_Skin_R",
+          "slot": "arms",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Forged_Buckle",
+          "slot": "belt",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Hair_Braid_0",
+          "slot": "hair",
+          "default": false,
+          "variant": "braid"
+        },
+        {
+          "object": "Hair_Braid_1",
+          "slot": "hair",
+          "default": false,
+          "variant": "braid"
+        },
+        {
+          "object": "Hair_Braid_2",
+          "slot": "hair",
+          "default": false,
+          "variant": "braid"
+        },
+        {
+          "object": "Hair_Cropped",
+          "slot": "hair",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Hair_Fringe",
+          "slot": "hair",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Hand_L",
+          "slot": "hands",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Hand_R",
+          "slot": "hands",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Head_Base",
+          "slot": "head",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Iron_Cap_Alternative",
+          "slot": "headwear",
+          "default": false,
+          "variant": "plain_iron_cap"
+        },
+        {
+          "object": "Jerkin_Lace_1.14",
+          "slot": "fastenings",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Jerkin_Lace_1.2",
+          "slot": "fastenings",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Jerkin_Lace_1.26",
+          "slot": "fastenings",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Leather_Belt",
+          "slot": "belt",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Leather_Bracer_L",
+          "slot": "bracers",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Leather_Bracer_R",
+          "slot": "bracers",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Leather_Jerkin",
+          "slot": "leather_jerkin",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Leather_Shoe_L",
+          "slot": "footwear",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Leather_Shoe_R",
+          "slot": "footwear",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Leg_Tie_L_0.45",
+          "slot": "leg_wraps",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Leg_Tie_L_0.62",
+          "slot": "leg_wraps",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Leg_Tie_L_0.79",
+          "slot": "leg_wraps",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Leg_Tie_R_0.45",
+          "slot": "leg_wraps",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Leg_Tie_R_0.62",
+          "slot": "leg_wraps",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Leg_Tie_R_0.79",
+          "slot": "leg_wraps",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Leg_Wrap_L",
+          "slot": "leg_wraps",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Leg_Wrap_R",
+          "slot": "leg_wraps",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Leggings_L",
+          "slot": "legs",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Leggings_R",
+          "slot": "legs",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Neck_Skin",
+          "slot": "neck",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Pupil_-1",
+          "slot": "face",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Pupil_1",
+          "slot": "face",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Shield_Iron_Boss",
+          "slot": "weapon_left",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Shield_Plank_Seam_-0.11",
+          "slot": "weapon_left",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Shield_Plank_Seam_0.11",
+          "slot": "weapon_left",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Shield_Rawhide_Rim_0",
+          "slot": "weapon_left",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Shield_Rawhide_Rim_1",
+          "slot": "weapon_left",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Shield_Rawhide_Rim_10",
+          "slot": "weapon_left",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Shield_Rawhide_Rim_11",
+          "slot": "weapon_left",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Shield_Rawhide_Rim_2",
+          "slot": "weapon_left",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Shield_Rawhide_Rim_3",
+          "slot": "weapon_left",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Shield_Rawhide_Rim_4",
+          "slot": "weapon_left",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Shield_Rawhide_Rim_5",
+          "slot": "weapon_left",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Shield_Rawhide_Rim_6",
+          "slot": "weapon_left",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Shield_Rawhide_Rim_7",
+          "slot": "weapon_left",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Shield_Rawhide_Rim_8",
+          "slot": "weapon_left",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Shield_Rawhide_Rim_9",
+          "slot": "weapon_left",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Shield_Wood_Disc",
+          "slot": "weapon_left",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Sword_Crossguard",
+          "slot": "weapon_right",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Sword_Forged_Blade",
+          "slot": "weapon_right",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Sword_Leather_Grip",
+          "slot": "weapon_right",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Sword_Pommel",
+          "slot": "weapon_right",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Tunic_Skirt_L",
+          "slot": "tunic_skirt",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Tunic_Skirt_R",
+          "slot": "tunic_skirt",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Tunic_Sleeve_L",
+          "slot": "sleeves",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Tunic_Sleeve_R",
+          "slot": "sleeves",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Tunic_Woven",
+          "slot": "torso_outfit",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Waterskin_Body",
+          "slot": "waterskin",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Waterskin_Neck",
+          "slot": "waterskin",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Waterskin_Stopper",
+          "slot": "waterskin",
+          "default": true,
+          "variant": "default"
+        }
+      ],
+      "taxonomy": "human",
+      "disposition": "player_or_npc",
+      "modular_slots": [
+        "head",
+        "face",
+        "hair",
+        "headwear",
+        "torso_outfit",
+        "sleeves",
+        "legs",
+        "hands",
+        "footwear",
+        "cloak",
+        "pouch",
+        "waterskin",
+        "leather_jerkin",
+        "leg_wraps",
+        "weapon_left",
+        "weapon_right"
+      ],
+      "walk_duty": 0.62,
+      "run_duty": 0.4,
+      "attack_style": "right-hand forged sword slash",
+      "world_role": "generic returning tribal warrior; not a confirmed named NPC"
+    },
+    {
+      "id": "Feline_Wildcat",
+      "skeleton_id": "Feline_Wildcat_v1",
+      "blend": "Creatures\\Feline_Wildcat.blend",
+      "glb": "Creatures\\Feline_Wildcat.glb",
+      "preview": "Previews/Feline_Wildcat.png",
+      "deform_bones": 23,
+      "default_meshes": 44,
+      "alternate_meshes": 1,
+      "triangles_default": 1148,
+      "clips": [
+        {
+          "name": "FEL_BindPose",
+          "frames": [
+            1,
+            1
+          ],
+          "duration_seconds": 0.0,
+          "loop": false,
+          "motion": "reference",
+          "speed_mps": 0,
+          "events": []
+        },
+        {
+          "name": "FEL_Idle",
+          "frames": [
+            1,
+            61
+          ],
+          "duration_seconds": 2.0,
+          "loop": true,
+          "motion": "in_place",
+          "speed_mps": 0,
+          "events": []
+        },
+        {
+          "name": "FEL_Turn_Base",
+          "frames": [
+            1,
+            1
+          ],
+          "duration_seconds": 0.0,
+          "loop": false,
+          "motion": "reference",
+          "speed_mps": 0,
+          "events": []
+        },
+        {
+          "name": "FEL_Turn_L45_Pose",
+          "frames": [
+            1,
+            1
+          ],
+          "duration_seconds": 0.0,
+          "loop": false,
+          "motion": "reference",
+          "speed_mps": 0,
+          "events": []
+        },
+        {
+          "name": "FEL_Turn_R45_Pose",
+          "frames": [
+            1,
+            1
+          ],
+          "duration_seconds": 0.0,
+          "loop": false,
+          "motion": "reference",
+          "speed_mps": 0,
+          "events": []
+        },
+        {
+          "name": "FEL_Walk",
+          "frames": [
+            1,
+            37
+          ],
+          "duration_seconds": 1.2,
+          "loop": true,
+          "motion": "in_place",
+          "speed_mps": 0.7949,
+          "events": [
+            {
+              "name": "Foot_FL_Contact",
+              "frame": 28
+            },
+            {
+              "name": "Foot_FR_Contact",
+              "frame": 10
+            },
+            {
+              "name": "Foot_HL_Contact",
+              "frame": 1
+            },
+            {
+              "name": "Foot_HR_Contact",
+              "frame": 19
+            },
+            {
+              "name": "Cycle_End",
+              "frame": 37
+            }
+          ]
+        },
+        {
+          "name": "FEL_Run",
+          "frames": [
+            1,
+            25
+          ],
+          "duration_seconds": 0.8,
+          "loop": true,
+          "motion": "in_place",
+          "speed_mps": 2.8125,
+          "events": [
+            {
+              "name": "Foot_HL_Contact",
+              "frame": 1
+            },
+            {
+              "name": "Foot_HR_Contact",
+              "frame": 23
+            },
+            {
+              "name": "Foot_FL_Contact",
+              "frame": 14
+            },
+            {
+              "name": "Foot_FR_Contact",
+              "frame": 12
+            },
+            {
+              "name": "Cycle_End",
+              "frame": 25
+            }
+          ]
+        },
+        {
+          "name": "FEL_Turn_L90",
+          "frames": [
+            1,
+            25
+          ],
+          "duration_seconds": 0.8,
+          "loop": false,
+          "motion": "root_rotation",
+          "speed_mps": 0,
+          "events": [
+            {
+              "name": "Turn_End",
+              "frame": 25
+            }
+          ],
+          "root_yaw_degrees": 90
+        },
+        {
+          "name": "FEL_Turn_R90",
+          "frames": [
+            1,
+            25
+          ],
+          "duration_seconds": 0.8,
+          "loop": false,
+          "motion": "root_rotation",
+          "speed_mps": 0,
+          "events": [
+            {
+              "name": "Turn_End",
+              "frame": 25
+            }
+          ],
+          "root_yaw_degrees": -90
+        },
+        {
+          "name": "FEL_Turn_L180",
+          "frames": [
+            1,
+            37
+          ],
+          "duration_seconds": 1.2,
+          "loop": false,
+          "motion": "root_rotation",
+          "speed_mps": 0,
+          "events": [
+            {
+              "name": "Turn_End",
+              "frame": 37
+            }
+          ],
+          "root_yaw_degrees": 180
+        },
+        {
+          "name": "FEL_Turn_R180",
+          "frames": [
+            1,
+            37
+          ],
+          "duration_seconds": 1.2,
+          "loop": false,
+          "motion": "root_rotation",
+          "speed_mps": 0,
+          "events": [
+            {
+              "name": "Turn_End",
+              "frame": 37
+            }
+          ],
+          "root_yaw_degrees": -180
+        },
+        {
+          "name": "FEL_Attack",
+          "frames": [
+            1,
+            31
+          ],
+          "duration_seconds": 1.0,
+          "loop": false,
+          "motion": "in_place",
+          "speed_mps": 0,
+          "events": [
+            {
+              "name": "Windup",
+              "frame": 1
+            },
+            {
+              "name": "Hit_Window_Open",
+              "frame": 13
+            },
+            {
+              "name": "Hit_Peak",
+              "frame": 16
+            },
+            {
+              "name": "Hit_Window_Close",
+              "frame": 19
+            },
+            {
+              "name": "Recover_End",
+              "frame": 31
+            }
+          ]
+        },
+        {
+          "name": "FEL_Jump_Start",
+          "frames": [
+            1,
+            13
+          ],
+          "duration_seconds": 0.4,
+          "loop": false,
+          "motion": "in_place",
+          "speed_mps": 0,
+          "events": [
+            {
+              "name": "Takeoff_Ready",
+              "frame": 13
+            }
+          ]
+        },
+        {
+          "name": "FEL_Jump_Loop",
+          "frames": [
+            1,
+            25
+          ],
+          "duration_seconds": 0.8,
+          "loop": true,
+          "motion": "in_place",
+          "speed_mps": 0,
+          "events": []
+        },
+        {
+          "name": "FEL_Jump_Land",
+          "frames": [
+            1,
+            13
+          ],
+          "duration_seconds": 0.4,
+          "loop": false,
+          "motion": "in_place",
+          "speed_mps": 0,
+          "events": [
+            {
+              "name": "Land",
+              "frame": 1
+            },
+            {
+              "name": "Recover_End",
+              "frame": 13
+            }
+          ]
+        },
+        {
+          "name": "FEL_Jump",
+          "frames": [
+            1,
+            37
+          ],
+          "duration_seconds": 1.2,
+          "loop": false,
+          "motion": "root_translation",
+          "speed_mps": 0,
+          "events": [
+            {
+              "name": "Takeoff",
+              "frame": 1
+            },
+            {
+              "name": "Apex",
+              "frame": 19
+            },
+            {
+              "name": "Land",
+              "frame": 37
+            }
+          ]
+        }
+      ],
+      "modules": [
+        {
+          "object": "Body_Haunch",
+          "slot": "body_rear",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Body_Thorax",
+          "slot": "body_front",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Ear_-1",
+          "slot": "ears",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Ear_1",
+          "slot": "ears",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Eye_-1",
+          "slot": "eyes",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Eye_1",
+          "slot": "eyes",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Fore_Pastern_FL",
+          "slot": "leg_FL",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Fore_Pastern_FR",
+          "slot": "leg_FR",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Head_Module",
+          "slot": "head",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Leg_Module_FL",
+          "slot": "leg_FL",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Leg_Module_FR",
+          "slot": "leg_FR",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Leg_Module_HL",
+          "slot": "leg_HL",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Leg_Module_HR",
+          "slot": "leg_HR",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Lower_Jaw",
+          "slot": "jaw",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Muzzle",
+          "slot": "muzzle",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Neck_Module",
+          "slot": "neck",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Nose",
+          "slot": "nose",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Paw_FL",
+          "slot": "feet",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Paw_FR",
+          "slot": "feet",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Paw_HL",
+          "slot": "feet",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Paw_HR",
+          "slot": "feet",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Pupil_-1",
+          "slot": "eyes",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Pupil_1",
+          "slot": "eyes",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Stripe_0_-1",
+          "slot": "coat_markings",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Stripe_0_1",
+          "slot": "coat_markings",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Stripe_1_-1",
+          "slot": "coat_markings",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Stripe_1_1",
+          "slot": "coat_markings",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Stripe_2_-1",
+          "slot": "coat_markings",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Stripe_2_1",
+          "slot": "coat_markings",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Stripe_3_-1",
+          "slot": "coat_markings",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Stripe_3_1",
+          "slot": "coat_markings",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Tail_Alternative",
+          "slot": "tail",
+          "default": false,
+          "variant": "short_tail"
+        },
+        {
+          "object": "Tail_Module",
+          "slot": "tail",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Toe_FL_-1",
+          "slot": "claws",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Toe_FL_0",
+          "slot": "claws",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Toe_FL_1",
+          "slot": "claws",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Toe_FR_-1",
+          "slot": "claws",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Toe_FR_0",
+          "slot": "claws",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Toe_FR_1",
+          "slot": "claws",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Toe_HL_-1",
+          "slot": "claws",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Toe_HL_0",
+          "slot": "claws",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Toe_HL_1",
+          "slot": "claws",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Toe_HR_-1",
+          "slot": "claws",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Toe_HR_0",
+          "slot": "claws",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Toe_HR_1",
+          "slot": "claws",
+          "default": true,
+          "variant": "default"
+        }
+      ],
+      "taxonomy": "feline",
+      "disposition": "dangerous",
+      "attack_style": "left_claw_and_bite",
+      "module_slots": [
+        "body_front",
+        "body_rear",
+        "neck",
+        "head",
+        "muzzle",
+        "ears",
+        "tail",
+        "leg_FL",
+        "leg_FR",
+        "leg_HL",
+        "leg_HR",
+        "feet"
+      ],
+      "walk_duty": 0.65,
+      "run_duty": 0.4,
+      "hindleg_chain": "hip -> knee (forward) -> hock (rear) -> paw/hoof -> toe"
+    },
+    {
+      "id": "Canine_WildDog",
+      "skeleton_id": "Canine_WildDog_v1",
+      "blend": "Creatures\\Canine_WildDog.blend",
+      "glb": "Creatures\\Canine_WildDog.glb",
+      "preview": "Previews/Canine_WildDog.png",
+      "deform_bones": 23,
+      "default_meshes": 37,
+      "alternate_meshes": 1,
+      "triangles_default": 1104,
+      "clips": [
+        {
+          "name": "CAN_BindPose",
+          "frames": [
+            1,
+            1
+          ],
+          "duration_seconds": 0.0,
+          "loop": false,
+          "motion": "reference",
+          "speed_mps": 0,
+          "events": []
+        },
+        {
+          "name": "CAN_Idle",
+          "frames": [
+            1,
+            61
+          ],
+          "duration_seconds": 2.0,
+          "loop": true,
+          "motion": "in_place",
+          "speed_mps": 0,
+          "events": []
+        },
+        {
+          "name": "CAN_Turn_Base",
+          "frames": [
+            1,
+            1
+          ],
+          "duration_seconds": 0.0,
+          "loop": false,
+          "motion": "reference",
+          "speed_mps": 0,
+          "events": []
+        },
+        {
+          "name": "CAN_Turn_L45_Pose",
+          "frames": [
+            1,
+            1
+          ],
+          "duration_seconds": 0.0,
+          "loop": false,
+          "motion": "reference",
+          "speed_mps": 0,
+          "events": []
+        },
+        {
+          "name": "CAN_Turn_R45_Pose",
+          "frames": [
+            1,
+            1
+          ],
+          "duration_seconds": 0.0,
+          "loop": false,
+          "motion": "reference",
+          "speed_mps": 0,
+          "events": []
+        },
+        {
+          "name": "CAN_Walk",
+          "frames": [
+            1,
+            37
+          ],
+          "duration_seconds": 1.2,
+          "loop": true,
+          "motion": "in_place",
+          "speed_mps": 0.6836,
+          "events": [
+            {
+              "name": "Foot_FL_Contact",
+              "frame": 28
+            },
+            {
+              "name": "Foot_FR_Contact",
+              "frame": 10
+            },
+            {
+              "name": "Foot_HL_Contact",
+              "frame": 1
+            },
+            {
+              "name": "Foot_HR_Contact",
+              "frame": 19
+            },
+            {
+              "name": "Cycle_End",
+              "frame": 37
+            }
+          ]
+        },
+        {
+          "name": "CAN_Run",
+          "frames": [
+            1,
+            25
+          ],
+          "duration_seconds": 0.8,
+          "loop": true,
+          "motion": "in_place",
+          "speed_mps": 2.4187,
+          "events": [
+            {
+              "name": "Foot_FL_Contact",
+              "frame": 1
+            },
+            {
+              "name": "Foot_HR_Contact",
+              "frame": 1
+            },
+            {
+              "name": "Foot_FR_Contact",
+              "frame": 13
+            },
+            {
+              "name": "Foot_HL_Contact",
+              "frame": 13
+            },
+            {
+              "name": "Cycle_End",
+              "frame": 25
+            }
+          ]
+        },
+        {
+          "name": "CAN_Turn_L90",
+          "frames": [
+            1,
+            25
+          ],
+          "duration_seconds": 0.8,
+          "loop": false,
+          "motion": "root_rotation",
+          "speed_mps": 0,
+          "events": [
+            {
+              "name": "Turn_End",
+              "frame": 25
+            }
+          ],
+          "root_yaw_degrees": 90
+        },
+        {
+          "name": "CAN_Turn_R90",
+          "frames": [
+            1,
+            25
+          ],
+          "duration_seconds": 0.8,
+          "loop": false,
+          "motion": "root_rotation",
+          "speed_mps": 0,
+          "events": [
+            {
+              "name": "Turn_End",
+              "frame": 25
+            }
+          ],
+          "root_yaw_degrees": -90
+        },
+        {
+          "name": "CAN_Turn_L180",
+          "frames": [
+            1,
+            37
+          ],
+          "duration_seconds": 1.2,
+          "loop": false,
+          "motion": "root_rotation",
+          "speed_mps": 0,
+          "events": [
+            {
+              "name": "Turn_End",
+              "frame": 37
+            }
+          ],
+          "root_yaw_degrees": 180
+        },
+        {
+          "name": "CAN_Turn_R180",
+          "frames": [
+            1,
+            37
+          ],
+          "duration_seconds": 1.2,
+          "loop": false,
+          "motion": "root_rotation",
+          "speed_mps": 0,
+          "events": [
+            {
+              "name": "Turn_End",
+              "frame": 37
+            }
+          ],
+          "root_yaw_degrees": -180
+        },
+        {
+          "name": "CAN_Attack",
+          "frames": [
+            1,
+            31
+          ],
+          "duration_seconds": 1.0,
+          "loop": false,
+          "motion": "in_place",
+          "speed_mps": 0,
+          "events": [
+            {
+              "name": "Windup",
+              "frame": 1
+            },
+            {
+              "name": "Hit_Window_Open",
+              "frame": 13
+            },
+            {
+              "name": "Hit_Peak",
+              "frame": 16
+            },
+            {
+              "name": "Hit_Window_Close",
+              "frame": 19
+            },
+            {
+              "name": "Recover_End",
+              "frame": 31
+            }
+          ]
+        },
+        {
+          "name": "CAN_Jump_Start",
+          "frames": [
+            1,
+            13
+          ],
+          "duration_seconds": 0.4,
+          "loop": false,
+          "motion": "in_place",
+          "speed_mps": 0,
+          "events": [
+            {
+              "name": "Takeoff_Ready",
+              "frame": 13
+            }
+          ]
+        },
+        {
+          "name": "CAN_Jump_Loop",
+          "frames": [
+            1,
+            25
+          ],
+          "duration_seconds": 0.8,
+          "loop": true,
+          "motion": "in_place",
+          "speed_mps": 0,
+          "events": []
+        },
+        {
+          "name": "CAN_Jump_Land",
+          "frames": [
+            1,
+            13
+          ],
+          "duration_seconds": 0.4,
+          "loop": false,
+          "motion": "in_place",
+          "speed_mps": 0,
+          "events": [
+            {
+              "name": "Land",
+              "frame": 1
+            },
+            {
+              "name": "Recover_End",
+              "frame": 13
+            }
+          ]
+        },
+        {
+          "name": "CAN_Jump",
+          "frames": [
+            1,
+            37
+          ],
+          "duration_seconds": 1.2,
+          "loop": false,
+          "motion": "root_translation",
+          "speed_mps": 0,
+          "events": [
+            {
+              "name": "Takeoff",
+              "frame": 1
+            },
+            {
+              "name": "Apex",
+              "frame": 19
+            },
+            {
+              "name": "Land",
+              "frame": 37
+            }
+          ]
+        }
+      ],
+      "modules": [
+        {
+          "object": "Body_Haunch",
+          "slot": "body_rear",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Body_Thorax",
+          "slot": "body_front",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Chest_Ruff",
+          "slot": "ruff",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Ear_-1",
+          "slot": "ears",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Ear_1",
+          "slot": "ears",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Eye_-1",
+          "slot": "eyes",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Eye_1",
+          "slot": "eyes",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Fore_Pastern_FL",
+          "slot": "leg_FL",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Fore_Pastern_FR",
+          "slot": "leg_FR",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Head_Module",
+          "slot": "head",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Leg_Module_FL",
+          "slot": "leg_FL",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Leg_Module_FR",
+          "slot": "leg_FR",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Leg_Module_HL",
+          "slot": "leg_HL",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Leg_Module_HR",
+          "slot": "leg_HR",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Lower_Jaw",
+          "slot": "jaw",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Muzzle",
+          "slot": "muzzle",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Neck_Module",
+          "slot": "neck",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Nose",
+          "slot": "nose",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Paw_FL",
+          "slot": "feet",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Paw_FR",
+          "slot": "feet",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Paw_HL",
+          "slot": "feet",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Paw_HR",
+          "slot": "feet",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Pupil_-1",
+          "slot": "eyes",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Pupil_1",
+          "slot": "eyes",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Tail_Alternative",
+          "slot": "tail",
+          "default": false,
+          "variant": "short_tail"
+        },
+        {
+          "object": "Tail_Module",
+          "slot": "tail",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Toe_FL_-1",
+          "slot": "claws",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Toe_FL_0",
+          "slot": "claws",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Toe_FL_1",
+          "slot": "claws",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Toe_FR_-1",
+          "slot": "claws",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Toe_FR_0",
+          "slot": "claws",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Toe_FR_1",
+          "slot": "claws",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Toe_HL_-1",
+          "slot": "claws",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Toe_HL_0",
+          "slot": "claws",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Toe_HL_1",
+          "slot": "claws",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Toe_HR_-1",
+          "slot": "claws",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Toe_HR_0",
+          "slot": "claws",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Toe_HR_1",
+          "slot": "claws",
+          "default": true,
+          "variant": "default"
+        }
+      ],
+      "taxonomy": "canine",
+      "disposition": "neutral",
+      "attack_style": "bite",
+      "module_slots": [
+        "body_front",
+        "body_rear",
+        "neck",
+        "head",
+        "muzzle",
+        "ears",
+        "tail",
+        "leg_FL",
+        "leg_FR",
+        "leg_HL",
+        "leg_HR",
+        "feet"
+      ],
+      "walk_duty": 0.65,
+      "run_duty": 0.4,
+      "hindleg_chain": "hip -> knee (forward) -> hock (rear) -> paw/hoof -> toe"
+    },
+    {
+      "id": "Cervid_ForestDeer",
+      "skeleton_id": "Cervid_ForestDeer_v1",
+      "blend": "Creatures\\Cervid_ForestDeer.blend",
+      "glb": "Creatures\\Cervid_ForestDeer.glb",
+      "preview": "Previews/Cervid_ForestDeer.png",
+      "deform_bones": 23,
+      "default_meshes": 42,
+      "alternate_meshes": 1,
+      "triangles_default": 1300,
+      "clips": [
+        {
+          "name": "CER_BindPose",
+          "frames": [
+            1,
+            1
+          ],
+          "duration_seconds": 0.0,
+          "loop": false,
+          "motion": "reference",
+          "speed_mps": 0,
+          "events": []
+        },
+        {
+          "name": "CER_Idle",
+          "frames": [
+            1,
+            61
+          ],
+          "duration_seconds": 2.0,
+          "loop": true,
+          "motion": "in_place",
+          "speed_mps": 0,
+          "events": []
+        },
+        {
+          "name": "CER_Turn_Base",
+          "frames": [
+            1,
+            1
+          ],
+          "duration_seconds": 0.0,
+          "loop": false,
+          "motion": "reference",
+          "speed_mps": 0,
+          "events": []
+        },
+        {
+          "name": "CER_Turn_L45_Pose",
+          "frames": [
+            1,
+            1
+          ],
+          "duration_seconds": 0.0,
+          "loop": false,
+          "motion": "reference",
+          "speed_mps": 0,
+          "events": []
+        },
+        {
+          "name": "CER_Turn_R45_Pose",
+          "frames": [
+            1,
+            1
+          ],
+          "duration_seconds": 0.0,
+          "loop": false,
+          "motion": "reference",
+          "speed_mps": 0,
+          "events": []
+        },
+        {
+          "name": "CER_Walk",
+          "frames": [
+            1,
+            37
+          ],
+          "duration_seconds": 1.2,
+          "loop": true,
+          "motion": "in_place",
+          "speed_mps": 0.8585,
+          "events": [
+            {
+              "name": "Foot_FL_Contact",
+              "frame": 28
+            },
+            {
+              "name": "Foot_FR_Contact",
+              "frame": 10
+            },
+            {
+              "name": "Foot_HL_Contact",
+              "frame": 1
+            },
+            {
+              "name": "Foot_HR_Contact",
+              "frame": 19
+            },
+            {
+              "name": "Cycle_End",
+              "frame": 37
+            }
+          ]
+        },
+        {
+          "name": "CER_Run",
+          "frames": [
+            1,
+            25
+          ],
+          "duration_seconds": 0.8,
+          "loop": true,
+          "motion": "in_place",
+          "speed_mps": 3.0375,
+          "events": [
+            {
+              "name": "Foot_FL_Contact",
+              "frame": 1
+            },
+            {
+              "name": "Foot_FR_Contact",
+              "frame": 24
+            },
+            {
+              "name": "Foot_HL_Contact",
+              "frame": 13
+            },
+            {
+              "name": "Foot_HR_Contact",
+              "frame": 12
+            },
+            {
+              "name": "Cycle_End",
+              "frame": 25
+            }
+          ]
+        },
+        {
+          "name": "CER_Turn_L90",
+          "frames": [
+            1,
+            25
+          ],
+          "duration_seconds": 0.8,
+          "loop": false,
+          "motion": "root_rotation",
+          "speed_mps": 0,
+          "events": [
+            {
+              "name": "Turn_End",
+              "frame": 25
+            }
+          ],
+          "root_yaw_degrees": 90
+        },
+        {
+          "name": "CER_Turn_R90",
+          "frames": [
+            1,
+            25
+          ],
+          "duration_seconds": 0.8,
+          "loop": false,
+          "motion": "root_rotation",
+          "speed_mps": 0,
+          "events": [
+            {
+              "name": "Turn_End",
+              "frame": 25
+            }
+          ],
+          "root_yaw_degrees": -90
+        },
+        {
+          "name": "CER_Turn_L180",
+          "frames": [
+            1,
+            37
+          ],
+          "duration_seconds": 1.2,
+          "loop": false,
+          "motion": "root_rotation",
+          "speed_mps": 0,
+          "events": [
+            {
+              "name": "Turn_End",
+              "frame": 37
+            }
+          ],
+          "root_yaw_degrees": 180
+        },
+        {
+          "name": "CER_Turn_R180",
+          "frames": [
+            1,
+            37
+          ],
+          "duration_seconds": 1.2,
+          "loop": false,
+          "motion": "root_rotation",
+          "speed_mps": 0,
+          "events": [
+            {
+              "name": "Turn_End",
+              "frame": 37
+            }
+          ],
+          "root_yaw_degrees": -180
+        },
+        {
+          "name": "CER_Attack",
+          "frames": [
+            1,
+            31
+          ],
+          "duration_seconds": 1.0,
+          "loop": false,
+          "motion": "in_place",
+          "speed_mps": 0,
+          "events": [
+            {
+              "name": "Windup",
+              "frame": 1
+            },
+            {
+              "name": "Hit_Window_Open",
+              "frame": 13
+            },
+            {
+              "name": "Hit_Peak",
+              "frame": 16
+            },
+            {
+              "name": "Hit_Window_Close",
+              "frame": 19
+            },
+            {
+              "name": "Recover_End",
+              "frame": 31
+            }
+          ]
+        },
+        {
+          "name": "CER_Jump_Start",
+          "frames": [
+            1,
+            13
+          ],
+          "duration_seconds": 0.4,
+          "loop": false,
+          "motion": "in_place",
+          "speed_mps": 0,
+          "events": [
+            {
+              "name": "Takeoff_Ready",
+              "frame": 13
+            }
+          ]
+        },
+        {
+          "name": "CER_Jump_Loop",
+          "frames": [
+            1,
+            25
+          ],
+          "duration_seconds": 0.8,
+          "loop": true,
+          "motion": "in_place",
+          "speed_mps": 0,
+          "events": []
+        },
+        {
+          "name": "CER_Jump_Land",
+          "frames": [
+            1,
+            13
+          ],
+          "duration_seconds": 0.4,
+          "loop": false,
+          "motion": "in_place",
+          "speed_mps": 0,
+          "events": [
+            {
+              "name": "Land",
+              "frame": 1
+            },
+            {
+              "name": "Recover_End",
+              "frame": 13
+            }
+          ]
+        },
+        {
+          "name": "CER_Jump",
+          "frames": [
+            1,
+            37
+          ],
+          "duration_seconds": 1.2,
+          "loop": false,
+          "motion": "root_translation",
+          "speed_mps": 0,
+          "events": [
+            {
+              "name": "Takeoff",
+              "frame": 1
+            },
+            {
+              "name": "Apex",
+              "frame": 19
+            },
+            {
+              "name": "Land",
+              "frame": 37
+            }
+          ]
+        }
+      ],
+      "modules": [
+        {
+          "object": "Antler_Main_-1",
+          "slot": "antlers",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Antler_Main_1",
+          "slot": "antlers",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Antler_Tine_-1",
+          "slot": "antlers",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Antler_Tine_1",
+          "slot": "antlers",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Antler_Tip_-1",
+          "slot": "antlers",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Antler_Tip_1",
+          "slot": "antlers",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Body_Haunch",
+          "slot": "body_rear",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Body_Thorax",
+          "slot": "body_front",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Coat_Spot_0_-1",
+          "slot": "coat_markings",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Coat_Spot_0_1",
+          "slot": "coat_markings",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Coat_Spot_1_-1",
+          "slot": "coat_markings",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Coat_Spot_1_1",
+          "slot": "coat_markings",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Coat_Spot_2_-1",
+          "slot": "coat_markings",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Coat_Spot_2_1",
+          "slot": "coat_markings",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Coat_Spot_3_-1",
+          "slot": "coat_markings",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Coat_Spot_3_1",
+          "slot": "coat_markings",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Ear_-1",
+          "slot": "ears",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Ear_1",
+          "slot": "ears",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Eye_-1",
+          "slot": "eyes",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Eye_1",
+          "slot": "eyes",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Fore_Pastern_FL",
+          "slot": "leg_FL",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Fore_Pastern_FR",
+          "slot": "leg_FR",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Head_Module",
+          "slot": "head",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Hoof_FL_-1",
+          "slot": "feet",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Hoof_FL_1",
+          "slot": "feet",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Hoof_FR_-1",
+          "slot": "feet",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Hoof_FR_1",
+          "slot": "feet",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Hoof_HL_-1",
+          "slot": "feet",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Hoof_HL_1",
+          "slot": "feet",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Hoof_HR_-1",
+          "slot": "feet",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Hoof_HR_1",
+          "slot": "feet",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Leg_Module_FL",
+          "slot": "leg_FL",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Leg_Module_FR",
+          "slot": "leg_FR",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Leg_Module_HL",
+          "slot": "leg_HL",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Leg_Module_HR",
+          "slot": "leg_HR",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Lower_Jaw",
+          "slot": "jaw",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Muzzle",
+          "slot": "muzzle",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Neck_Module",
+          "slot": "neck",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Nose",
+          "slot": "nose",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Pupil_-1",
+          "slot": "eyes",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Pupil_1",
+          "slot": "eyes",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Tail_Alternative",
+          "slot": "tail",
+          "default": false,
+          "variant": "short_tail"
+        },
+        {
+          "object": "Tail_Module",
+          "slot": "tail",
+          "default": true,
+          "variant": "default"
+        }
+      ],
+      "taxonomy": "cervid",
+      "disposition": "docile",
+      "attack_style": "antler_defensive_ram",
+      "module_slots": [
+        "body_front",
+        "body_rear",
+        "neck",
+        "head",
+        "muzzle",
+        "ears",
+        "tail",
+        "leg_FL",
+        "leg_FR",
+        "leg_HL",
+        "leg_HR",
+        "feet"
+      ],
+      "walk_duty": 0.65,
+      "run_duty": 0.4,
+      "hindleg_chain": "hip -> knee (forward) -> hock (rear) -> paw/hoof -> toe"
+    },
+    {
+      "id": "Camp_Tent_Cloth",
+      "skeleton_id": "Camp_Tent_Cloth_v1",
+      "blend": "Environment\\Camp_Tent_Cloth.blend",
+      "glb": "Environment\\Camp_Tent_Cloth.glb",
+      "preview": "Previews/Camp_Tent_Cloth.png",
+      "deform_bones": 3,
+      "default_meshes": 20,
+      "alternate_meshes": 0,
+      "triangles_default": 324,
+      "clips": [
+        {
+          "name": "TENT_Idle",
+          "frames": [
+            1,
+            1
+          ],
+          "duration_seconds": 0.0,
+          "loop": false,
+          "motion": "reference",
+          "speed_mps": 0,
+          "events": []
+        },
+        {
+          "name": "TENT_Flaps_Open",
+          "frames": [
+            1,
+            25
+          ],
+          "duration_seconds": 0.8,
+          "loop": false,
+          "motion": "in_place",
+          "speed_mps": 0,
+          "events": [
+            {
+              "name": "Open",
+              "frame": 25
+            }
+          ]
+        },
+        {
+          "name": "TENT_Flaps_Close",
+          "frames": [
+            1,
+            25
+          ],
+          "duration_seconds": 0.8,
+          "loop": false,
+          "motion": "in_place",
+          "speed_mps": 0,
+          "events": [
+            {
+              "name": "Closed",
+              "frame": 25
+            }
+          ]
+        }
+      ],
+      "modules": [
+        {
+          "object": "Guy_Rope_-1_-1.4",
+          "slot": "ropes",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Guy_Rope_-1_0",
+          "slot": "ropes",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Guy_Rope_-1_1.4",
+          "slot": "ropes",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Guy_Rope_1_-1.4",
+          "slot": "ropes",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Guy_Rope_1_0",
+          "slot": "ropes",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Guy_Rope_1_1.4",
+          "slot": "ropes",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Tent_Back",
+          "slot": "tent_back",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Tent_Canvas_-1",
+          "slot": "tent_canvas",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Tent_Canvas_1",
+          "slot": "tent_canvas",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Tent_Flap_L",
+          "slot": "tent_flap",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Tent_Flap_R",
+          "slot": "tent_flap",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Tent_Pole_-1.45",
+          "slot": "tent_poles",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Tent_Pole_1.45",
+          "slot": "tent_poles",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Tent_Ridge",
+          "slot": "tent_poles",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Wooden_Stake_-1_-1.4",
+          "slot": "stakes",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Wooden_Stake_-1_0",
+          "slot": "stakes",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Wooden_Stake_-1_1.4",
+          "slot": "stakes",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Wooden_Stake_1_-1.4",
+          "slot": "stakes",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Wooden_Stake_1_0",
+          "slot": "stakes",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Wooden_Stake_1_1.4",
+          "slot": "stakes",
+          "default": true,
+          "variant": "default"
+        }
+      ],
+      "category": "refugee and traveler camp tent",
+      "materials": [
+        "coarse woven cloth",
+        "wood",
+        "natural-fiber rope"
+      ],
+      "design_status": "generic movable camp; no named tribe or ritual inferred"
+    },
+    {
+      "id": "Nature_Wilderness_Kit",
+      "skeleton_id": "Nature_Wilderness_Kit_v1",
+      "blend": "Environment\\Nature_Wilderness_Kit.blend",
+      "glb": "Environment\\Nature_Wilderness_Kit.glb",
+      "preview": "Previews/Nature_Wilderness_Kit.png",
+      "deform_bones": 6,
+      "default_meshes": 26,
+      "alternate_meshes": 0,
+      "triangles_default": 570,
+      "clips": [
+        {
+          "name": "NATURE_Idle",
+          "frames": [
+            1,
+            1
+          ],
+          "duration_seconds": 0.0,
+          "loop": false,
+          "motion": "reference",
+          "speed_mps": 0,
+          "events": []
+        },
+        {
+          "name": "NATURE_Wind_Gentle",
+          "frames": [
+            1,
+            121
+          ],
+          "duration_seconds": 4.0,
+          "loop": true,
+          "motion": "in_place",
+          "speed_mps": 0,
+          "events": []
+        },
+        {
+          "name": "NATURE_Wind_Strong",
+          "frames": [
+            1,
+            91
+          ],
+          "duration_seconds": 3.0,
+          "loop": true,
+          "motion": "in_place",
+          "speed_mps": 0,
+          "events": []
+        }
+      ],
+      "modules": [
+        {
+          "object": "Grass_Blade_0",
+          "slot": "grass_clump",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Grass_Blade_1",
+          "slot": "grass_clump",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Grass_Blade_10",
+          "slot": "grass_clump",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Grass_Blade_11",
+          "slot": "grass_clump",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Grass_Blade_12",
+          "slot": "grass_clump",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Grass_Blade_13",
+          "slot": "grass_clump",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Grass_Blade_14",
+          "slot": "grass_clump",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Grass_Blade_2",
+          "slot": "grass_clump",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Grass_Blade_3",
+          "slot": "grass_clump",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Grass_Blade_4",
+          "slot": "grass_clump",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Grass_Blade_5",
+          "slot": "grass_clump",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Grass_Blade_6",
+          "slot": "grass_clump",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Grass_Blade_7",
+          "slot": "grass_clump",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Grass_Blade_8",
+          "slot": "grass_clump",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Grass_Blade_9",
+          "slot": "grass_clump",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Ground_Tile_2x2",
+          "slot": "ground_tile",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Rock_0",
+          "slot": "rocks",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Rock_1",
+          "slot": "rocks",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Rock_2",
+          "slot": "rocks",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Rock_3",
+          "slot": "rocks",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Tree_Branch_L",
+          "slot": "tree_branch",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Tree_Branch_R",
+          "slot": "tree_branch",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Tree_Foliage_L",
+          "slot": "tree_canopy",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Tree_Foliage_R",
+          "slot": "tree_canopy",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Tree_Foliage_Top",
+          "slot": "tree_canopy",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Tree_Trunk",
+          "slot": "tree_trunk",
+          "default": true,
+          "variant": "default"
+        }
+      ],
+      "category": "modular tree, grass, ground, rocks",
+      "ground_tile_m": [
+        2,
+        2
+      ],
+      "module_rule": "tree/grass deformed by bones; ground and rocks weighted to static root; each module can be separated with shared armature-space origin"
+    },
+    {
+      "id": "Dwelling_Timber_Thatch",
+      "skeleton_id": "Dwelling_Timber_Thatch_v1",
+      "blend": "Environment\\Dwelling_Timber_Thatch.blend",
+      "glb": "Environment\\Dwelling_Timber_Thatch.glb",
+      "preview": "Previews/Dwelling_Timber_Thatch.png",
+      "deform_bones": 2,
+      "default_meshes": 200,
+      "alternate_meshes": 0,
+      "triangles_default": 3656,
+      "clips": [
+        {
+          "name": "DWELLING_Idle",
+          "frames": [
+            1,
+            1
+          ],
+          "duration_seconds": 0.0,
+          "loop": false,
+          "motion": "reference",
+          "speed_mps": 0,
+          "events": []
+        },
+        {
+          "name": "DWELLING_Door_Open",
+          "frames": [
+            1,
+            31
+          ],
+          "duration_seconds": 1.0,
+          "loop": false,
+          "motion": "in_place",
+          "speed_mps": 0,
+          "events": [
+            {
+              "name": "Fully_Open",
+              "frame": 31
+            }
+          ]
+        },
+        {
+          "name": "DWELLING_Door_Close",
+          "frames": [
+            1,
+            31
+          ],
+          "duration_seconds": 1.0,
+          "loop": false,
+          "motion": "in_place",
+          "speed_mps": 0,
+          "events": [
+            {
+              "name": "Latch",
+              "frame": 30
+            }
+          ]
+        }
+      ],
+      "modules": [
+        {
+          "object": "Crossbeam_-2",
+          "slot": "beam",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Crossbeam_2",
+          "slot": "beam",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Daub_Back_-1",
+          "slot": "wall_2m",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Daub_Back_1",
+          "slot": "wall_2m",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Daub_Front_-1.26",
+          "slot": "front_wall",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Daub_Front_1.26",
+          "slot": "front_wall",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Daub_Wall_-1_-1",
+          "slot": "wall_2m",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Daub_Wall_-1_1",
+          "slot": "wall_2m",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Daub_Wall_1_-1",
+          "slot": "wall_2m",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Daub_Wall_1_1",
+          "slot": "wall_2m",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Door_Jamb_-0.5",
+          "slot": "doorframe",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Door_Jamb_0.5",
+          "slot": "doorframe",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Door_Lintel",
+          "slot": "doorframe",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Door_Plank_0",
+          "slot": "door",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Door_Plank_1",
+          "slot": "door",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Door_Plank_2",
+          "slot": "door",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Door_Plank_3",
+          "slot": "door",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Door_Plank_4",
+          "slot": "door",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Door_Plank_5",
+          "slot": "door",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Door_Wood_Batten_0.35",
+          "slot": "door",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Door_Wood_Batten_1.62",
+          "slot": "door",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Earth_Floor_-1_-1",
+          "slot": "floor_2x2",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Earth_Floor_-1_1",
+          "slot": "floor_2x2",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Earth_Floor_1_-1",
+          "slot": "floor_2x2",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Earth_Floor_1_1",
+          "slot": "floor_2x2",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Forged_Hinge_0.35",
+          "slot": "door",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Forged_Hinge_1.62",
+          "slot": "door",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Gable_Daub_-2",
+          "slot": "gable",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Gable_Daub_2",
+          "slot": "gable",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Roof_Ridgepole",
+          "slot": "ridgepole",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Stone_Footing_-1_0",
+          "slot": "stone_footing",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Stone_Footing_-1_1",
+          "slot": "stone_footing",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Stone_Footing_-1_2",
+          "slot": "stone_footing",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Stone_Footing_-1_3",
+          "slot": "stone_footing",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Stone_Footing_-1_4",
+          "slot": "stone_footing",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Stone_Footing_-1_5",
+          "slot": "stone_footing",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Stone_Footing_-1_6",
+          "slot": "stone_footing",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Stone_Footing_-1_7",
+          "slot": "stone_footing",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Stone_Footing_1_0",
+          "slot": "stone_footing",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Stone_Footing_1_1",
+          "slot": "stone_footing",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Stone_Footing_1_2",
+          "slot": "stone_footing",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Stone_Footing_1_3",
+          "slot": "stone_footing",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Stone_Footing_1_4",
+          "slot": "stone_footing",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Stone_Footing_1_5",
+          "slot": "stone_footing",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Stone_Footing_1_6",
+          "slot": "stone_footing",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Stone_Footing_1_7",
+          "slot": "stone_footing",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Straw_Tip_-1_0_0",
+          "slot": "roof_bundle",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Straw_Tip_-1_0_1",
+          "slot": "roof_bundle",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Straw_Tip_-1_10_0",
+          "slot": "roof_bundle",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Straw_Tip_-1_10_1",
+          "slot": "roof_bundle",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Straw_Tip_-1_11_0",
+          "slot": "roof_bundle",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Straw_Tip_-1_11_1",
+          "slot": "roof_bundle",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Straw_Tip_-1_12_0",
+          "slot": "roof_bundle",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Straw_Tip_-1_12_1",
+          "slot": "roof_bundle",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Straw_Tip_-1_13_0",
+          "slot": "roof_bundle",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Straw_Tip_-1_13_1",
+          "slot": "roof_bundle",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Straw_Tip_-1_14_0",
+          "slot": "roof_bundle",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Straw_Tip_-1_14_1",
+          "slot": "roof_bundle",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Straw_Tip_-1_15_0",
+          "slot": "roof_bundle",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Straw_Tip_-1_15_1",
+          "slot": "roof_bundle",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Straw_Tip_-1_16_0",
+          "slot": "roof_bundle",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Straw_Tip_-1_16_1",
+          "slot": "roof_bundle",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Straw_Tip_-1_17_0",
+          "slot": "roof_bundle",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Straw_Tip_-1_17_1",
+          "slot": "roof_bundle",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Straw_Tip_-1_18_0",
+          "slot": "roof_bundle",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Straw_Tip_-1_18_1",
+          "slot": "roof_bundle",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Straw_Tip_-1_19_0",
+          "slot": "roof_bundle",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Straw_Tip_-1_19_1",
+          "slot": "roof_bundle",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Straw_Tip_-1_1_0",
+          "slot": "roof_bundle",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Straw_Tip_-1_1_1",
+          "slot": "roof_bundle",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Straw_Tip_-1_20_0",
+          "slot": "roof_bundle",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Straw_Tip_-1_20_1",
+          "slot": "roof_bundle",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Straw_Tip_-1_21_0",
+          "slot": "roof_bundle",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Straw_Tip_-1_21_1",
+          "slot": "roof_bundle",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Straw_Tip_-1_22_0",
+          "slot": "roof_bundle",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Straw_Tip_-1_22_1",
+          "slot": "roof_bundle",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Straw_Tip_-1_2_0",
+          "slot": "roof_bundle",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Straw_Tip_-1_2_1",
+          "slot": "roof_bundle",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Straw_Tip_-1_3_0",
+          "slot": "roof_bundle",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Straw_Tip_-1_3_1",
+          "slot": "roof_bundle",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Straw_Tip_-1_4_0",
+          "slot": "roof_bundle",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Straw_Tip_-1_4_1",
+          "slot": "roof_bundle",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Straw_Tip_-1_5_0",
+          "slot": "roof_bundle",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Straw_Tip_-1_5_1",
+          "slot": "roof_bundle",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Straw_Tip_-1_6_0",
+          "slot": "roof_bundle",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Straw_Tip_-1_6_1",
+          "slot": "roof_bundle",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Straw_Tip_-1_7_0",
+          "slot": "roof_bundle",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Straw_Tip_-1_7_1",
+          "slot": "roof_bundle",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Straw_Tip_-1_8_0",
+          "slot": "roof_bundle",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Straw_Tip_-1_8_1",
+          "slot": "roof_bundle",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Straw_Tip_-1_9_0",
+          "slot": "roof_bundle",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Straw_Tip_-1_9_1",
+          "slot": "roof_bundle",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Straw_Tip_1_0_0",
+          "slot": "roof_bundle",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Straw_Tip_1_0_1",
+          "slot": "roof_bundle",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Straw_Tip_1_10_0",
+          "slot": "roof_bundle",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Straw_Tip_1_10_1",
+          "slot": "roof_bundle",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Straw_Tip_1_11_0",
+          "slot": "roof_bundle",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Straw_Tip_1_11_1",
+          "slot": "roof_bundle",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Straw_Tip_1_12_0",
+          "slot": "roof_bundle",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Straw_Tip_1_12_1",
+          "slot": "roof_bundle",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Straw_Tip_1_13_0",
+          "slot": "roof_bundle",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Straw_Tip_1_13_1",
+          "slot": "roof_bundle",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Straw_Tip_1_14_0",
+          "slot": "roof_bundle",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Straw_Tip_1_14_1",
+          "slot": "roof_bundle",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Straw_Tip_1_15_0",
+          "slot": "roof_bundle",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Straw_Tip_1_15_1",
+          "slot": "roof_bundle",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Straw_Tip_1_16_0",
+          "slot": "roof_bundle",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Straw_Tip_1_16_1",
+          "slot": "roof_bundle",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Straw_Tip_1_17_0",
+          "slot": "roof_bundle",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Straw_Tip_1_17_1",
+          "slot": "roof_bundle",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Straw_Tip_1_18_0",
+          "slot": "roof_bundle",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Straw_Tip_1_18_1",
+          "slot": "roof_bundle",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Straw_Tip_1_19_0",
+          "slot": "roof_bundle",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Straw_Tip_1_19_1",
+          "slot": "roof_bundle",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Straw_Tip_1_1_0",
+          "slot": "roof_bundle",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Straw_Tip_1_1_1",
+          "slot": "roof_bundle",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Straw_Tip_1_20_0",
+          "slot": "roof_bundle",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Straw_Tip_1_20_1",
+          "slot": "roof_bundle",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Straw_Tip_1_21_0",
+          "slot": "roof_bundle",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Straw_Tip_1_21_1",
+          "slot": "roof_bundle",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Straw_Tip_1_22_0",
+          "slot": "roof_bundle",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Straw_Tip_1_22_1",
+          "slot": "roof_bundle",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Straw_Tip_1_2_0",
+          "slot": "roof_bundle",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Straw_Tip_1_2_1",
+          "slot": "roof_bundle",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Straw_Tip_1_3_0",
+          "slot": "roof_bundle",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Straw_Tip_1_3_1",
+          "slot": "roof_bundle",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Straw_Tip_1_4_0",
+          "slot": "roof_bundle",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Straw_Tip_1_4_1",
+          "slot": "roof_bundle",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Straw_Tip_1_5_0",
+          "slot": "roof_bundle",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Straw_Tip_1_5_1",
+          "slot": "roof_bundle",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Straw_Tip_1_6_0",
+          "slot": "roof_bundle",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Straw_Tip_1_6_1",
+          "slot": "roof_bundle",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Straw_Tip_1_7_0",
+          "slot": "roof_bundle",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Straw_Tip_1_7_1",
+          "slot": "roof_bundle",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Straw_Tip_1_8_0",
+          "slot": "roof_bundle",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Straw_Tip_1_8_1",
+          "slot": "roof_bundle",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Straw_Tip_1_9_0",
+          "slot": "roof_bundle",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Straw_Tip_1_9_1",
+          "slot": "roof_bundle",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Thatch_Bundle_-1_0",
+          "slot": "roof_bundle",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Thatch_Bundle_-1_1",
+          "slot": "roof_bundle",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Thatch_Bundle_-1_10",
+          "slot": "roof_bundle",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Thatch_Bundle_-1_11",
+          "slot": "roof_bundle",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Thatch_Bundle_-1_12",
+          "slot": "roof_bundle",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Thatch_Bundle_-1_13",
+          "slot": "roof_bundle",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Thatch_Bundle_-1_14",
+          "slot": "roof_bundle",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Thatch_Bundle_-1_15",
+          "slot": "roof_bundle",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Thatch_Bundle_-1_16",
+          "slot": "roof_bundle",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Thatch_Bundle_-1_17",
+          "slot": "roof_bundle",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Thatch_Bundle_-1_18",
+          "slot": "roof_bundle",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Thatch_Bundle_-1_19",
+          "slot": "roof_bundle",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Thatch_Bundle_-1_2",
+          "slot": "roof_bundle",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Thatch_Bundle_-1_20",
+          "slot": "roof_bundle",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Thatch_Bundle_-1_21",
+          "slot": "roof_bundle",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Thatch_Bundle_-1_22",
+          "slot": "roof_bundle",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Thatch_Bundle_-1_3",
+          "slot": "roof_bundle",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Thatch_Bundle_-1_4",
+          "slot": "roof_bundle",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Thatch_Bundle_-1_5",
+          "slot": "roof_bundle",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Thatch_Bundle_-1_6",
+          "slot": "roof_bundle",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Thatch_Bundle_-1_7",
+          "slot": "roof_bundle",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Thatch_Bundle_-1_8",
+          "slot": "roof_bundle",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Thatch_Bundle_-1_9",
+          "slot": "roof_bundle",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Thatch_Bundle_1_0",
+          "slot": "roof_bundle",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Thatch_Bundle_1_1",
+          "slot": "roof_bundle",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Thatch_Bundle_1_10",
+          "slot": "roof_bundle",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Thatch_Bundle_1_11",
+          "slot": "roof_bundle",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Thatch_Bundle_1_12",
+          "slot": "roof_bundle",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Thatch_Bundle_1_13",
+          "slot": "roof_bundle",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Thatch_Bundle_1_14",
+          "slot": "roof_bundle",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Thatch_Bundle_1_15",
+          "slot": "roof_bundle",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Thatch_Bundle_1_16",
+          "slot": "roof_bundle",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Thatch_Bundle_1_17",
+          "slot": "roof_bundle",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Thatch_Bundle_1_18",
+          "slot": "roof_bundle",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Thatch_Bundle_1_19",
+          "slot": "roof_bundle",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Thatch_Bundle_1_2",
+          "slot": "roof_bundle",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Thatch_Bundle_1_20",
+          "slot": "roof_bundle",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Thatch_Bundle_1_21",
+          "slot": "roof_bundle",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Thatch_Bundle_1_22",
+          "slot": "roof_bundle",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Thatch_Bundle_1_3",
+          "slot": "roof_bundle",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Thatch_Bundle_1_4",
+          "slot": "roof_bundle",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Thatch_Bundle_1_5",
+          "slot": "roof_bundle",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Thatch_Bundle_1_6",
+          "slot": "roof_bundle",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Thatch_Bundle_1_7",
+          "slot": "roof_bundle",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Thatch_Bundle_1_8",
+          "slot": "roof_bundle",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Thatch_Bundle_1_9",
+          "slot": "roof_bundle",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Thatch_Roof_-1_-1",
+          "slot": "roof_2m",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Thatch_Roof_-1_1",
+          "slot": "roof_2m",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Thatch_Roof_1_-1",
+          "slot": "roof_2m",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Thatch_Roof_1_1",
+          "slot": "roof_2m",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Timber_Post_-2_-2",
+          "slot": "post",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Timber_Post_-2_2",
+          "slot": "post",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Timber_Post_0_2",
+          "slot": "post",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Timber_Post_2_-2",
+          "slot": "post",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Timber_Post_2_2",
+          "slot": "post",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Wall_Brace_-1_-1",
+          "slot": "timber_brace",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Wall_Brace_-1_1",
+          "slot": "timber_brace",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Wall_Brace_1_-1",
+          "slot": "timber_brace",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Wall_Brace_1_1",
+          "slot": "timber_brace",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Wallplate_-2",
+          "slot": "beam",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Wallplate_2",
+          "slot": "beam",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Wooden_Door_Latch",
+          "slot": "door",
+          "default": true,
+          "variant": "default"
+        }
+      ],
+      "category": "modular timber and daub dwelling",
+      "footprint_m": [
+        4,
+        4
+      ],
+      "snap_grid_m": 0.5,
+      "materials": [
+        "wood",
+        "daub",
+        "thatch",
+        "stone",
+        "hand-forged iron"
+      ],
+      "design_status": "world art interpretation; exact architectural culture unspecified"
+    },
+    {
+      "id": "Props_Hearth_Travel",
+      "skeleton_id": "Props_Hearth_Travel_v1",
+      "blend": "Environment\\Props_Hearth_Travel.blend",
+      "glb": "Environment\\Props_Hearth_Travel.glb",
+      "preview": "Previews/Props_Hearth_Travel.png",
+      "deform_bones": 4,
+      "default_meshes": 67,
+      "alternate_meshes": 0,
+      "triangles_default": 2412,
+      "clips": [
+        {
+          "name": "PROPS_Idle",
+          "frames": [
+            1,
+            1
+          ],
+          "duration_seconds": 0.0,
+          "loop": false,
+          "motion": "reference",
+          "speed_mps": 0,
+          "events": []
+        },
+        {
+          "name": "PROPS_Chest_Open",
+          "frames": [
+            1,
+            25
+          ],
+          "duration_seconds": 0.8,
+          "loop": false,
+          "motion": "in_place",
+          "speed_mps": 0,
+          "events": [
+            {
+              "name": "Fully_Open",
+              "frame": 25
+            }
+          ]
+        },
+        {
+          "name": "PROPS_Chest_Close",
+          "frames": [
+            1,
+            25
+          ],
+          "duration_seconds": 0.8,
+          "loop": false,
+          "motion": "in_place",
+          "speed_mps": 0,
+          "events": [
+            {
+              "name": "Closed",
+              "frame": 25
+            }
+          ]
+        },
+        {
+          "name": "PROPS_Ember_Lid_Lift",
+          "frames": [
+            1,
+            25
+          ],
+          "duration_seconds": 0.8,
+          "loop": false,
+          "motion": "in_place",
+          "speed_mps": 0,
+          "events": [
+            {
+              "name": "Lid_Lifted",
+              "frame": 25
+            }
+          ]
+        },
+        {
+          "name": "PROPS_Ember_Lid_Replace",
+          "frames": [
+            1,
+            25
+          ],
+          "duration_seconds": 0.8,
+          "loop": false,
+          "motion": "in_place",
+          "speed_mps": 0,
+          "events": [
+            {
+              "name": "Lid_Replaced",
+              "frame": 25
+            }
+          ]
+        },
+        {
+          "name": "PROPS_Fire_Flicker",
+          "frames": [
+            1,
+            61
+          ],
+          "duration_seconds": 2.0,
+          "loop": true,
+          "motion": "in_place",
+          "speed_mps": 0,
+          "events": []
+        }
+      ],
+      "modules": [
+        {
+          "object": "Arrow_Forged_Head_0",
+          "slot": "arrows",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Arrow_Forged_Head_1",
+          "slot": "arrows",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Arrow_Forged_Head_2",
+          "slot": "arrows",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Arrow_Shaft_0",
+          "slot": "arrows",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Arrow_Shaft_1",
+          "slot": "arrows",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Arrow_Shaft_2",
+          "slot": "arrows",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Bow_String",
+          "slot": "bow",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Chest_Lid_Plank_0",
+          "slot": "chest_lid",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Chest_Lid_Plank_1",
+          "slot": "chest_lid",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Chest_Lid_Plank_2",
+          "slot": "chest_lid",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Chest_Lid_Plank_3",
+          "slot": "chest_lid",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Chest_Lid_Plank_4",
+          "slot": "chest_lid",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Chest_Plain_Clasp",
+          "slot": "chest_lid",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Chest_Plank_0",
+          "slot": "chest",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Chest_Plank_1",
+          "slot": "chest",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Chest_Plank_2",
+          "slot": "chest",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Chest_Plank_3",
+          "slot": "chest",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Chest_Plank_4",
+          "slot": "chest",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Clay_Drinking_Cup",
+          "slot": "cup",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Clay_Storage_Jar",
+          "slot": "clay_vessel",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Ember_Carrier_Clay",
+          "slot": "ember_carrier",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Ember_Carrier_Lid",
+          "slot": "ember_lid",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Ember_Carry_Grip",
+          "slot": "ember_carrier",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Ember_Leather_Handle_-1",
+          "slot": "ember_carrier",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Ember_Leather_Handle_1",
+          "slot": "ember_carrier",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Ember_Lid_Grip",
+          "slot": "ember_lid",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Folded_Linen",
+          "slot": "cloth_bundle",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Forged_Chest_Strap_-0.66",
+          "slot": "chest",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Forged_Chest_Strap_-1.34",
+          "slot": "chest",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Hearth_Flame_0",
+          "slot": "hearth_flame",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Hearth_Flame_1",
+          "slot": "hearth_flame",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Hearth_Flame_2",
+          "slot": "hearth_flame",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Hearth_Log_0",
+          "slot": "hearth",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Hearth_Log_1",
+          "slot": "hearth",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Hearth_Log_2",
+          "slot": "hearth",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Hearth_Log_3",
+          "slot": "hearth",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Hearth_Stone_0",
+          "slot": "hearth",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Hearth_Stone_1",
+          "slot": "hearth",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Hearth_Stone_2",
+          "slot": "hearth",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Hearth_Stone_3",
+          "slot": "hearth",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Hearth_Stone_4",
+          "slot": "hearth",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Hearth_Stone_5",
+          "slot": "hearth",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Hearth_Stone_6",
+          "slot": "hearth",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Hearth_Stone_7",
+          "slot": "hearth",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Lid_Iron_Strap_-0.66",
+          "slot": "chest_lid",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Lid_Iron_Strap_-1.34",
+          "slot": "chest_lid",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Self_Bow_Limb_0",
+          "slot": "bow",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Self_Bow_Limb_1",
+          "slot": "bow",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Self_Bow_Limb_2",
+          "slot": "bow",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Self_Bow_Limb_3",
+          "slot": "bow",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Stitched_Waterskin",
+          "slot": "waterskin",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Stool_Leg_0",
+          "slot": "stool",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Stool_Leg_1",
+          "slot": "stool",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Stool_Leg_2",
+          "slot": "stool",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Stool_Seat",
+          "slot": "stool",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Table_Plank_0",
+          "slot": "table",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Table_Plank_1",
+          "slot": "table",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Table_Plank_2",
+          "slot": "table",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Table_Plank_3",
+          "slot": "table",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Table_Stretcher",
+          "slot": "table",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Table_Wood_Leg_0.16_0.28",
+          "slot": "table",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Table_Wood_Leg_0.16_0.71",
+          "slot": "table",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Table_Wood_Leg_1.14_0.28",
+          "slot": "table",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Table_Wood_Leg_1.14_0.71",
+          "slot": "table",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Waterskin_Neck",
+          "slot": "waterskin",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Waterskin_Stitch",
+          "slot": "waterskin",
+          "default": true,
+          "variant": "default"
+        },
+        {
+          "object": "Waterskin_Wood_Stopper",
+          "slot": "waterskin",
+          "default": true,
+          "variant": "default"
+        }
+      ],
+      "category": "hearth, carried embers, handmade travel tools and weapons",
+      "materials": [
+        "coarse cloth",
+        "leather",
+        "wood",
+        "clay",
+        "stone",
+        "natural-fiber rope",
+        "hand-forged iron"
+      ],
+      "ember_carrier_status": "non-magical art interpretation; exact cultural vessel form is not canon"
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+# Temporary Blender runtime, authoring scripts, logs and intermediate checks.
+_work/
+*.blend1
+*.blend2

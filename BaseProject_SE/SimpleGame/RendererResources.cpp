@@ -1,0 +1,147 @@
+﻿#include "stdafx.h"
+#include "Renderer.h"
+#include "GameStorage.h"
+#include <windows.h>
+#include <fstream>
+#include <iostream>
+#include <cmath>
+#include <cstdint>
+
+bool Renderer::LoadResourceAssets()
+{
+    static_assert(sizeof(ResourceSprite) == 32, "Resource atlas metadata layout changed.");
+    auto directory = GameStorage::Directory();
+    directory = directory.substr(0, directory.find_last_of(L"\\/")) + L"\\Resource\\Baked\\";
+    std::ifstream file((directory + L"world-atlas.bin").c_str(), std::ios::binary);
+    uint32_t header[4] = {};
+    file.read(reinterpret_cast<char*>(header), sizeof(header));
+    if (!file || header[0] != 0x31544152 || header[1] != 4096 || header[2] != 2048 || header[3] != 175)
+    {
+        std::cerr
+            << "Resource/Baked/world-atlas.bin이 없거나 형식이 다릅니다. 리소스를 변환하고 다시 빌드하세요.\n";
+        return false;
+    }
+    resourceSprites.resize(header[3]);
+    file.read(
+        reinterpret_cast<char*>(resourceSprites.data()), resourceSprites.size() * sizeof(ResourceSprite));
+    for (const auto& sprite : resourceSprites)
+    {
+        if (sprite.x + sprite.w > header[1] || sprite.y + sprite.h > header[2] || !sprite.w || !sprite.h ||
+            !std::isfinite(sprite.left) || !std::isfinite(sprite.top) || sprite.width != sprite.w ||
+            sprite.height != sprite.h)
+            return false;
+    }
+    std::vector<unsigned char> pixels(static_cast<size_t>(header[1]) * header[2] * 4);
+    file.read(reinterpret_cast<char*>(pixels.data()), pixels.size());
+    if (!file)
+        return false;
+    GLint maximum = 0;
+    glGetIntegerv(GL_MAX_TEXTURE_SIZE, &maximum);
+    if (maximum < 4096)
+    {
+        std::cerr << "4096 크기의 리소스 아틀라스를 지원하지 않습니다.\n";
+        return false;
+    }
+    auto upload = [&](GLuint& texture, int w, int h, const unsigned char* bytes)
+    {
+        glActiveTexture(GL_TEXTURE0);
+        glGenTextures(1, &texture);
+        glBindTexture(GL_TEXTURE_2D, texture);
+        glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA8, w, h, 0, GL_RGBA, GL_UNSIGNED_BYTE, bytes);
+        glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR);
+        glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
+        glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_CLAMP_TO_EDGE);
+        glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_CLAMP_TO_EDGE);
+    };
+    upload(resourceAtlas, 4096, 2048, pixels.data());
+    pixels.resize(1024 * 128 * 4);
+    std::ifstream terrain((directory + L"terrain.rgba").c_str(), std::ios::binary);
+    terrain.read(reinterpret_cast<char*>(pixels.data()), pixels.size());
+    if (!terrain)
+        return false;
+    upload(terrainAtlas, 1024, 128, pixels.data());
+    std::cout << "Resource GLB 기반 모델·애니메이션·텍스처 불러오기 완료\n";
+    return true;
+}
+
+void Renderer::ResourceQuad(unsigned index, Point base, float scale, Color color, bool flash)
+{
+    if (index >= resourceSprites.size())
+        return;
+    const auto& s = resourceSprites[index];
+    float x = base.x + s.left * scale, y = base.y + s.top * scale;
+    SurfaceQuad({x, y},
+        {x + s.width * scale, y},
+        {x + s.width * scale, y + s.height * scale},
+        {x, y + s.height * scale},
+        {s.x / 4096.f, s.y / 2048.f},
+        {(s.x + s.w) / 4096.f, s.y / 2048.f},
+        {(s.x + s.w) / 4096.f, (s.y + s.h) / 2048.f},
+        {s.x / 4096.f, (s.y + s.h) / 2048.f},
+        flash ? Material::ResourceFlash : Material::Resource,
+        color);
+}
+
+void Renderer::Character(Point feet, int appearance, int direction, int frame, int motion)
+{
+    unsigned offset = motion == 0   ? static_cast<unsigned>(clock * 3) % 2
+                      : motion == 2 ? 10 + frame % 4
+                      : motion == 3 ? 14 + frame % 4
+                                    : 2 + frame % 8;
+    static const Color colors[] = {{1.08f, 1.05f, .96f},
+        {1, .9f, .8f},
+        {.85f, .96f, 1},
+        {.9f, 1, .86f},
+        {1.12f, 1.08f, 1},
+        {.92f, .8f, .78f}};
+    ResourceQuad((direction % 4) * 18 + offset, feet, 1, colors[appearance % 6]);
+}
+
+void Renderer::Model(ModelKind kind,
+    Point base,
+    float scale,
+    float opacity,
+    float gait,
+    int facing,
+    float flash,
+    int motion,
+    int variant)
+{
+    unsigned sprite = 160;
+    if (kind == ModelKind::Boar || kind == ModelKind::Wolf || kind == ModelKind::Deer)
+    {
+        unsigned first = kind == ModelKind::Boar ? 72 : kind == ModelKind::Wolf ? 100 : 128;
+        if (motion < 0)
+            motion = gait != 0 ? 1 : 0;
+        unsigned frame = motion == 0   ? static_cast<unsigned>(clock * 3) % 2
+                         : motion == 2 ? 10 + static_cast<unsigned>(gait) % 4
+                                       : 2 + static_cast<unsigned>(gait) % 8;
+        sprite = first + (facing < 0 ? 14 : 0) + frame;
+    }
+    else if (kind == ModelKind::Pine)
+        sprite = 156 + static_cast<unsigned>(clock * 3) % 4;
+    else if (kind == ModelKind::Rock)
+        sprite = 160 + variant % 4;
+    else if (kind == ModelKind::Supply)
+        sprite = 164;
+    else if (kind == ModelKind::Cabin)
+        sprite = 165 + variant % 4;
+    else if (kind == ModelKind::Table)
+        sprite = 169;
+    else if (kind == ModelKind::Stool)
+        sprite = 170;
+    else if (kind == ModelKind::GrassClump)
+        sprite = 171 + static_cast<unsigned>(clock * 3) % 4;
+    else if (kind == ModelKind::Camp)
+    {
+        for (int i = 0; i < 4; ++i)
+            ResourceQuad(160 + i,
+                {base.x + (i % 2 ? 10.f : -10.f) * scale, base.y + (i / 2 ? 5.f : -5.f) * scale},
+                12.f / resourceSprites[160 + i].width * scale,
+                {1, 1, 1, opacity});
+        return;
+    }
+    if (kind == ModelKind::Rock && sprite < resourceSprites.size())
+        scale *= 38.f / resourceSprites[sprite].width;
+    ResourceQuad(sprite, base, scale, {flash > 0 ? flash : 1.f, 1, 1, opacity}, flash > 0);
+}

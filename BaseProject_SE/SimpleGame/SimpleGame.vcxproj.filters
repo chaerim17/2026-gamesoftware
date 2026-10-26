@@ -53,6 +53,7 @@
       <Filter>소스 파일</Filter>
     </ClCompile>
     <ClCompile Include="TutorialWorld.cpp"><Filter>소스 파일</Filter></ClCompile>
+    <ClCompile Include="RendererResources.cpp" />
     <ClCompile Include="RendererAssets.cpp"><Filter>소스 파일</Filter></ClCompile>
     <ClCompile Include="TutorialSimulation.cpp" />
     <ClCompile Include="Tutorial.cpp"><Filter>소스 파일</Filter></ClCompile>

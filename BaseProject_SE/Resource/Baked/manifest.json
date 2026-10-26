@@ -1,0 +1,129 @@
+{
+  "format": 1,
+  "source": "Resource/Blender GLB",
+  "assets": {
+    "human": {
+      "first": 0,
+      "count": 72,
+      "source": "Characters\\Humanoid_Scavenger.glb"
+    },
+    "cat": {
+      "first": 72,
+      "count": 28,
+      "source": "Creatures\\Feline_Ashstalker.glb"
+    },
+    "canine": {
+      "first": 100,
+      "count": 28,
+      "source": "Creatures\\Canine_Scraprunner.glb"
+    },
+    "deer": {
+      "first": 128,
+      "count": 28,
+      "source": "Creatures\\Cervid_Dustgrazer.glb"
+    },
+    "tree": {
+      "first": 156,
+      "count": 4,
+      "source": "Environment\\Nature_Ashland_Kit.glb"
+    },
+    "rock0": {
+      "first": 160,
+      "count": 1,
+      "source": "Environment\\Nature_Ashland_Kit.glb"
+    },
+    "rock1": {
+      "first": 161,
+      "count": 1,
+      "source": "Environment\\Nature_Ashland_Kit.glb"
+    },
+    "rock2": {
+      "first": 162,
+      "count": 1,
+      "source": "Environment\\Nature_Ashland_Kit.glb"
+    },
+    "rock3": {
+      "first": 163,
+      "count": 1,
+      "source": "Environment\\Nature_Ashland_Kit.glb"
+    },
+    "chest": {
+      "first": 164,
+      "count": 1,
+      "source": "Environment\\Props_Survival_Kit.glb"
+    },
+    "shelter0": {
+      "first": 165,
+      "count": 1,
+      "source": "Environment\\Shelter_Modular_Salvage.glb"
+    },
+    "shelter1": {
+      "first": 166,
+      "count": 1,
+      "source": "Environment\\Shelter_Modular_Salvage.glb"
+    },
+    "shelter2": {
+      "first": 167,
+      "count": 1,
+      "source": "Environment\\Shelter_Modular_Salvage.glb"
+    },
+    "shelter3": {
+      "first": 168,
+      "count": 1,
+      "source": "Environment\\Shelter_Modular_Salvage.glb"
+    },
+    "table": {
+      "first": 169,
+      "count": 1,
+      "source": "Environment\\Props_Survival_Kit.glb"
+    },
+    "stool": {
+      "first": 170,
+      "count": 1,
+      "source": "Environment\\Props_Survival_Kit.glb"
+    },
+    "grass0": {
+      "first": 171,
+      "count": 1,
+      "source": "Environment\\Nature_Ashland_Kit.glb"
+    },
+    "grass1": {
+      "first": 172,
+      "count": 1,
+      "source": "Environment\\Nature_Ashland_Kit.glb"
+    },
+    "grass2": {
+      "first": 173,
+      "count": 1,
+      "source": "Environment\\Nature_Ashland_Kit.glb"
+    },
+    "grass3": {
+      "first": 174,
+      "count": 1,
+      "source": "Environment\\Nature_Ashland_Kit.glb"
+    }
+  },
+  "sha256": {
+    "Characters\\Humanoid_Scavenger.glb": "c512666e3e9c019bc362306ebb16caf57a3d4166acae46b8a8c59e36effca0d6",
+    "Creatures\\Canine_Scraprunner.glb": "b357e00de1c50ed9791386741e0354d065af7b1c837cfce6ca92e46961bf0f5f",
+    "Creatures\\Cervid_Dustgrazer.glb": "bc4465a775b5fec0322a5cf8062e4597773d6d5701f87ec63c01790fae0ba52f",
+    "Creatures\\Feline_Ashstalker.glb": "052b92268654d191888cc31737ebe819b87ab17d0b880e5a84594fd5cd55a09e",
+    "Environment\\Nature_Ashland_Kit.glb": "688049343d75af082176fe4d2cba20f102b5ca7d4b60dedc645e86655a2568fc",
+    "Environment\\Props_Survival_Kit.glb": "8980132a01e5bcfcf2c793fbd41a8c40ee28964ab0d5f54830faead4ad34a516",
+    "Environment\\Shelter_Modular_Salvage.glb": "9feb1db887951c397c2ed41d9edb5006f1a46f91cd566fb7db6ae3cb8820199c"
+  },
+  "bake_script_sha256": "fb9d4b8aa6030e8a32363a2cca534531c8c1aa375906b36c4977bac3abb7c2fe",
+  "terrain_texture_sha256": {
+    "bark_basecolor.png": "dd7875a1016908e0a7fcadeb2618e58c7e94141124c19c4a6797ac83852fa364",
+    "cloth_basecolor.png": "a8d7da5a59f865d01d299f7610e2f39932e35d1a85c1913c95add4d88edbdf3c",
+    "cloth_sand_basecolor.png": "beb10d0421b9ef68b9a6bfd2d21627523ce6ac109d4b117f716023c76c09c2f0",
+    "grass_basecolor.png": "b2037def48726e99237f9881519481e60e7fc237bee299e2c8c7d26a266184e4",
+    "leaf_basecolor.png": "adcd1da4f1c9597020c5a7f1a6322c6d8d638806666dacf85b37b0a6d54e0c76",
+    "leather_basecolor.png": "c11c997f318dc6df3d3594afa6fa416eb97cd793c6b51006ff3479aa4a66bc17",
+    "metal_basecolor.png": "853187bff3d8dcb2a214ebc1eb98e6b893254132dafea248cf9bd2847e090c8a",
+    "rust_basecolor.png": "acd07ed7c4181fb9976cbcda9583d11a4d9c04c963f0f78e04fa2c2c8381d5ca",
+    "soil_basecolor.png": "fa85687a9787d5c3ca695c54f64ebc0f591e65acb26d9e51cd5d01fb22a352d5",
+    "stone_basecolor.png": "94cada4e484bab4132afaab4302eaa68699d305c186991b3e0a784fa8aea912a",
+    "wood_basecolor.png": "c55f3e50aaf8f4539aed335e6e70c83986aecbb86cccc1c49884fe14688d2cf7"
+  }
+}

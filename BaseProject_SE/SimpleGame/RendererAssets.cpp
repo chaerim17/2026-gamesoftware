@@ -137,13 +137,17 @@ bool Renderer::CreateAssets()
     glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_CLAMP_TO_EDGE);
     glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_CLAMP_TO_EDGE);
     font->Get(L'?', fontTex);
-    BakeCharacters();
+    bool resourcesLoaded = LoadResourceAssets();
 
-    return sprites != 0 && fontTex != 0 && CreateModels();
+    return resourcesLoaded && fontTex != 0;
 }
 
 void Renderer::ReleaseAssets()
 {
+    if (resourceAtlas)
+        glDeleteTextures(1, &resourceAtlas);
+    if (terrainAtlas)
+        glDeleteTextures(1, &terrainAtlas);
     if (font)
     {
         if (font->dc)
@@ -233,208 +237,4 @@ void Renderer::Text(float x, float y, const std::string& text, Color color, floa
             color);
         x += g.advance * factor;
     }
-}
-
-void Renderer::BakeCharacters()
-{
-    constexpr uint32_t Version = 1;
-    constexpr size_t PixelBytes = 1536 * 768 * 4;
-    std::vector<unsigned char> pixels;
-
-    if (GameStorage::Read(L"characters.cache", Version, PixelBytes, pixels) && pixels.size() == PixelBytes)
-    {
-        glActiveTexture(GL_TEXTURE0);
-        glGenTextures(1, &sprites);
-        glBindTexture(GL_TEXTURE_2D, sprites);
-        glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA8, 1536, 768, 0, GL_RGBA, GL_UNSIGNED_BYTE, pixels.data());
-        glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR);
-        glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
-        glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_CLAMP_TO_EDGE);
-        glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_CLAMP_TO_EDGE);
-        std::cout << "캐릭터 애니메이션 캐시 불러오기 완료\n";
-        return;
-    }
-
-    GLuint atlasFbo = 0;
-
-    if (!Target(atlasFbo, sprites, 1536, 768, GL_RGBA8))
-    {
-        if (atlasFbo)
-            glDeleteFramebuffers(1, &atlasFbo);
-
-        if (sprites)
-            glDeleteTextures(1, &sprites);
-        sprites = 0;
-        return;
-    }
-
-    // Keep the attached texture unbound while generating it to avoid texture feedback.
-    GLuint atlas = sprites;
-    sprites = 0;
-    glViewport(0, 0, 1536, 768);
-    canvasW = 1536;
-    canvasH = 768;
-    glClearColor(0, 0, 0, 0);
-    glClear(GL_COLOR_BUFFER_BIT);
-    glDisable(GL_DEPTH_TEST);
-    glDisable(GL_CULL_FACE);
-    glEnable(GL_BLEND);
-    glBlendFuncSeparate(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA, GL_ONE, GL_ONE_MINUS_SRC_ALPHA);
-    const Color cloth[6] = {{.32f, .39f, .40f},
-        {.52f, .36f, .24f},
-        {.32f, .44f, .31f},
-        {.55f, .29f, .25f},
-        {.33f, .44f, .48f},
-        {.55f, .49f, .33f}};
-    const Color skin(.75f, .57f, .39f), dark(.16f, .17f, .15f), leather(.29f, .22f, .15f),
-        steel(.58f, .65f, .64f);
-
-    for (int variant = 0; variant < 6; ++variant)
-        for (int dir = 0; dir < 4; ++dir)
-            for (int frame = 0; frame < 8; ++frame)
-            {
-                float ox = (variant % 3) * 512.f + frame * 64.f, oy = (variant / 3) * 384.f + dir * 96.f;
-                float x = ox + 32, y = oy + 86, cycle = frame * 6.2831853f / 8;
-                float stride = std::sin(cycle) * 5, bob = std::fabs(std::sin(cycle)) * 1.5f;
-                bool back = dir == 3, side = dir == 1 || dir == 2;
-                float facing = dir == 1 ? -1.f : 1.f;
-                Color tunic = cloth[variant];
-                // Cloak/backpack, segmented legs, knees and boots.
-                if (variant == 0)
-                    Quad({x - 10, y - 53 - bob},
-                        {x + 9, y - 53 - bob},
-                        {x + 15 + stride * .3f, y - 18},
-                        {x - 16 + stride * .3f, y - 18},
-                        {.57f, .23f, .17f});
-
-                for (int leg = 0; leg < 2; ++leg)
-                {
-                    float offset = (leg ? 1.f : -1.f) * (side ? 3.f : 6.f), step = leg ? stride : -stride;
-                    Line({x + offset, y - 25}, {x + offset + step * .5f, y - 13}, 6, dark);
-                    Line({x + offset + step * .5f, y - 13}, {x + offset + step, y - 3}, 5, leather);
-                    Rect(x + offset + step - 4, y - 5, side ? 10.f : 8.f, 5, dark);
-                    Line({x + offset + step - 2, y - 6},
-                        {x + offset + step + 2, y - 6},
-                        2,
-                        {.45f, .35f, .24f});
-                }
-
-                float bodyWidth = side ? 9.f : 12.f;
-                Quad({x - bodyWidth, y - 53 - bob},
-                    {x + bodyWidth, y - 53 - bob},
-                    {x + bodyWidth + 2, y - 24},
-                    {x - bodyWidth - 2, y - 24},
-                    tunic);
-                Quad({x - bodyWidth, y - 52 - bob},
-                    {x - 1, y - 51 - bob},
-                    {x - 2, y - 25},
-                    {x - bodyWidth - 2, y - 24},
-                    {tunic.r * .75f, tunic.g * .75f, tunic.b * .75f});
-
-                if (variant == 0 && !back)
-                {
-                    for (int row = 0; row < 5; ++row)
-                        for (int col = 0; col < 5; ++col)
-                            Ellipse(x - 8 + col * 4.f, y - 48 + row * 3.f, 1, 1, {.62f, .66f, .61f}, 6);
-                }
-
-                if (variant == 1 || variant == 5)
-                    Quad({x - 8, y - 43}, {x + 8, y - 43}, {x + 10, y - 22}, {x - 10, y - 22}, leather);
-                Rect(x - bodyWidth - 1, y - 31, bodyWidth * 2 + 2, 4, leather);
-                Rect(x - 2, y - 31, 4, 4, {.72f, .55f, .29f});
-                Line({x - 7, y - 52}, {x + 7, y - 32}, 2, {.57f, .43f, .29f});
-
-                for (int arm = 0; arm < 2; ++arm)
-                {
-                    float sign = arm ? 1.f : -1.f, swing = sign * stride * .6f;
-                    Line({x + sign * (bodyWidth - 1), y - 49 - bob},
-                        {x + sign * (bodyWidth + 4), y - 39 + swing},
-                        6,
-                        tunic);
-                    Line({x + sign * (bodyWidth + 4), y - 39 + swing},
-                        {x + sign * (bodyWidth + 3), y - 29 + swing},
-                        4,
-                        leather);
-                    Ellipse(x + sign * (bodyWidth + 3), y - 28 + swing, 3, 3, skin, 8);
-                }
-
-                // Neck, jaw, nose, hair and directional facial detail.
-                Rect(x - 3, y - 57 - bob, 6, 7, skin);
-                Ellipse(x, y - 64 - bob, side ? 8.f : 9.f, 10, skin, 12);
-                Ellipse(x - 1, y - 69 - bob, 9, 6, {.23f, .20f, .16f}, 10);
-
-                if (back)
-                    Ellipse(x, y - 63 - bob, 9, 9, {.24f, .21f, .17f}, 12);
-                else if (side)
-                {
-                    Rect(x + facing * 7, y - 64 - bob, 3, 4, skin);
-                    Rect(x + facing * 4, y - 66 - bob, 2, 2, dark);
-                }
-                else
-                {
-                    Rect(x - 4, y - 65 - bob, 2, 2, dark);
-                    Rect(x + 3, y - 65 - bob, 2, 2, dark);
-                    Line({x - 2, y - 59 - bob}, {x + 2, y - 59 - bob}, 1, leather);
-                }
-
-                if (variant == 1)
-                {
-                    Ellipse(x, y - 69 - bob, 12, 3, {.60f, .47f, .28f}, 12);
-                    Rect(x - 6, y - 77 - bob, 12, 7, {.53f, .41f, .25f});
-                }
-
-                if (variant == 4)
-                {
-                    Ellipse(x, y - 70 - bob, 10, 6, steel, 12);
-                    Rect(x - 10, y - 70 - bob, 20, 3, {.36f, .43f, .44f});
-                }
-
-                if (variant == 2 || variant == 3)
-                    Line({x - 8, y - 53 - bob}, {x + 8, y - 53 - bob}, 4, {.65f, .43f, .27f});
-
-                if (variant == 0)
-                {
-                    Line({x + 17, y - 17}, {x + 22, y - 49}, 3, steel);
-                    Line({x + 14, y - 27}, {x + 23, y - 25}, 3, {.73f, .57f, .30f});
-                    Ellipse(x - 15, y - 39, 8, 11, {.34f, .27f, .19f}, 12);
-                    Ellipse(x - 15, y - 39, 3, 4, steel, 10);
-                }
-
-                if (back && variant != 0)
-                {
-                    Rect(x - 8, y - 49, 16, 18, leather);
-                    Rect(x - 9, y - 50, 18, 4, {.49f, .37f, .25f});
-                }
-            }
-
-    Flush();
-    sprites = atlas;
-    pixels.resize(PixelBytes);
-    glActiveTexture(GL_TEXTURE0);
-    glBindTexture(GL_TEXTURE_2D, sprites);
-    glGetTexImage(GL_TEXTURE_2D, 0, GL_RGBA, GL_UNSIGNED_BYTE, pixels.data());
-    GameStorage::Write(L"characters.cache", Version, pixels);
-    std::cout << "캐릭터 애니메이션 생성 완료\n";
-    canvasW = Width;
-    canvasH = Height;
-    glBindFramebuffer(GL_FRAMEBUFFER, 0);
-    glDeleteFramebuffers(1, &atlasFbo);
-}
-
-void Renderer::Character(Point p, int appearance, int direction, int frame)
-{
-    int variant = appearance % 6;
-    frame = frame % 8;
-    direction = direction % 4;
-    float x = (variant % 3) * 512.f + frame * 64.f, y = (variant / 3) * 384.f + direction * 96.f;
-    SurfaceQuad({p.x - 32, p.y - 86},
-        {p.x + 32, p.y - 86},
-        {p.x + 32, p.y + 10},
-        {p.x - 32, p.y + 10},
-        {x / 1536.f, 1 - y / 768.f},
-        {(x + 64) / 1536.f, 1 - y / 768.f},
-        {(x + 64) / 1536.f, 1 - (y + 96) / 768.f},
-        {x / 1536.f, 1 - (y + 96) / 768.f},
-        Material::Sprite,
-        {1, 1, 1});
 }

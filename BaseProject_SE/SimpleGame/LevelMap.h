@@ -35,6 +35,14 @@ class LevelMap
         int village;
     };
 
+    struct Prop
+    {
+        Point position;
+        ModelKind kind;
+        float scale;
+    };
+
+    const std::vector<Prop>& Props() const;
     const std::vector<Village>& Villages() const;
     const std::vector<Building>& Buildings() const;
     int VillageAt(Point position) const;
@@ -45,6 +53,7 @@ class LevelMap
     int Index(Point position) const;
     Point Center(int index) const;
     std::vector<int> Distances(int start) const;
+    std::vector<Point> FindPath(Point from, Point target) const;
     Point NextStep(Point from, Point target, const std::vector<int>& field) const;
     Tile At(int index) const;
     Point Camp() const;
@@ -56,4 +65,5 @@ class LevelMap
     std::vector<int> openCells;
     std::vector<Village> villages;
     std::vector<Building> buildings;
+    std::vector<Prop> props;
 };

@@ -88,54 +88,82 @@ void LevelOne::PlaceNpcs()
             "버려진 길의 물자는 강한 사람이 차지하는 법이지.",
             {12, -6},
             9}};
-    auto connected = map.Distances(map.Index(map.Camp()));
-    for (const auto& seed : seeds)
+    const int affiliations[] = {2, 0, 2, 1, 3, 3, 1, 0, 4, 2};
+    std::vector<std::vector<Point>> slots(map.Villages().size());
+    for (size_t v = 0; v < map.Villages().size(); ++v)
     {
-        const int affiliations[] = {2, 0, 2, 1, 3, 3, 1, 0, 4, -1};
-        int affiliation = affiliations[seed.service];
-        Point origin = affiliation < 0 ? Point{-46.5f, 32.5f} : map.Villages()[affiliation].center;
-        Point desired = {origin.x + std::max(-3.f, std::min(3.f, seed.offset.x)),
-            origin.y + std::max(-3.f, std::min(3.f, seed.offset.y))};
-        Point best = map.Camp();
-        float nearest = 1e9f;
-        for (int cell : map.OpenCells())
-        {
-            Point candidate = map.Center(cell);
-            if (connected[cell] < 0 || !map.CanOccupy(candidate) || Distance(candidate, map.Camp()) < 2.5f)
-                continue;
-            bool occupied = false;
-            for (const auto& n : npcs)
-                if (Distance(candidate, n.position) < 2)
-                    occupied = true;
-            if (occupied)
-                continue;
-            float distance = Distance(candidate, desired);
-            if (distance < nearest)
+        Point center = map.Villages()[v].center;
+        for (int y = -6; y <= 6; y += 2)
+            for (int x = -6; x <= 6; x += 2)
             {
-                nearest = distance;
-                best = candidate;
+                Point point = {center.x + x, center.y + y};
+                if (map.CanOccupy(point) && Distance(point, center) > 1.5f)
+                    slots[v].push_back(point);
             }
-        }
-        if (nearest == 1e9f)
-            continue;
-        Npc npc;
-        npc.home = npc.position = npc.target = best;
-        npc.village = affiliation;
-        npc.name = seed.name;
-        npc.role = seed.role;
-        npc.personality = seed.personality;
-        npc.goal = seed.goal;
-        npc.line = seed.line;
-        npc.service = seed.service;
-        npc.timer = npcs.size() * .15f;
-        if (seed.service == 1)
-            npc.supplies = 15;
-        if (seed.service == 5)
+    }
+    auto place = [&](const Seed& seed, int village, bool major, int number)
+    {
+        if (slots[village].empty())
+            return;
+        Point desired = {map.Villages()[village].center.x + seed.offset.x,
+            map.Villages()[village].center.y + seed.offset.y};
+        auto best = std::min_element(slots[village].begin(),
+            slots[village].end(),
+            [&](Point a, Point b)
+            {
+                return Distance(a, desired) < Distance(b, desired);
+            });
+        Npc n;
+        n.home = n.position = n.target = *best;
+        slots[village].erase(best);
+        n.name = major ? std::string(seed.name)
+                       : std::string(map.Villages()[village].name) + " · " + seed.role + " " +
+                             std::to_string(number);
+        n.role = seed.role;
+        n.personality = seed.personality;
+        n.goal = seed.goal;
+        n.line = seed.line;
+        n.service = seed.service;
+        n.village = village;
+        n.timer = static_cast<float>(npcs.size() % 20) * .1f;
+        if (n.service == 1)
+            n.supplies = 15;
+        if (n.service == 5 && major)
         {
-            npc.health = 65;
-            npc.supplies = 1;
+            n.health = 65;
+            n.supplies = 1;
         }
-        npcs.push_back(npc);
+        if (!major && n.service == 8)
+        {
+            n.role = "터전 주민";
+            n.goal = "소속 마을의 밭과 물 지키기";
+            n.line = "이곳은 우리 삶의 터전입니다.";
+        }
+        npcs.push_back(std::move(n));
+    };
+    for (const auto& seed : seeds)
+        place(seed, affiliations[seed.service], true, 0);
+    const int pattern[] = {0, 1, 2, 3, 4, 5, 6, 7, 8, 2};
+    for (int v = 0; v < static_cast<int>(map.Villages().size()); ++v)
+    {
+        int count = 0;
+        for (const auto& n : npcs)
+            if (n.village == v)
+                ++count;
+        while (count < 19)
+        {
+            int role = pattern[count % 10];
+            place(seeds[role], v, false, count + 1);
+            ++count;
+        }
+        Seed courier = {"전령",
+            "전령",
+            "신중·정확한 전달",
+            "인접 마을에 소식을 직접 전달",
+            "길을 다녀와 들은 소식을 전합니다.",
+            {0, 2},
+            10};
+        place(courier, v, false, 20);
     }
 }
 
@@ -163,19 +191,24 @@ void LevelOne::SetNpcTarget(Npc& npc, Point target)
     if (cell < 0 || cell >= LevelMap::Count || !map.Open(cell))
         target = npc.home;
     Point next = map.CanOccupy(target) ? target : map.Center(map.Index(target));
-    if (!npc.route.empty() && map.Index(npc.target) == map.Index(next))
+    if (!npc.route.empty() && npc.routeIndex < npc.route.size() && map.Index(npc.target) == map.Index(next))
     {
         npc.target = next;
+        npc.route.back() = next;
         return;
     }
     npc.target = next;
-    npc.route = map.Distances(map.Index(npc.target));
+    npc.route = map.FindPath(npc.position, next);
+    npc.routeIndex = 0;
 }
 
 void LevelOne::NpcEvent(const char* type, int actor, int target, Point position, const std::string& text)
 {
     WorldEvent event = {nextWorldEvent++, actor, target, clock, type, text, position};
     worldEvents.push_back(event);
+    int village = map.VillageAt(position);
+    if (village >= 0)
+        moodEvents.push_back({clock, village, type});
     if (worldEvents.size() > 64)
         worldEvents.erase(worldEvents.begin());
     for (size_t i = 0; i < npcs.size(); ++i)
@@ -184,9 +217,15 @@ void LevelOne::NpcEvent(const char* type, int actor, int target, Point position,
         if (n.health <= 0 || Distance(n.position, position) > 8 || !map.ClearLine(n.position, position))
             continue;
         n.knownEvent = event.id;
+        n.knownEvents.push_back(event.id);
+        if (n.knownEvents.size() > 256)
+            n.knownEvents.pop_front();
         n.memory = text;
         n.knowledgeSource = "직접 목격";
         n.knowledgeTime = clock;
+        n.memoryType = event.type;
+        n.knowledgeTravel = 0;
+        n.knowledgeVillage = map.VillageAt(n.position);
         bool protector = n.service == 2 || n.service == 4 || n.service == 8;
         if (protector && event.type == "attack" && actor != static_cast<int>(i) && target >= 0 &&
             npcs[target].service != 9)
@@ -219,6 +258,8 @@ void LevelOne::HurtNpc(int target, int actor, int damage)
 
 void LevelOne::UpdateNpcs(float dt)
 {
+    while (!moodEvents.empty() && clock - moodEvents.front().time > 60)
+        moodEvents.pop_front();
     for (size_t i = 0; i < npcs.size(); ++i)
     {
         auto& n = npcs[i];
@@ -229,6 +270,9 @@ void LevelOne::UpdateNpcs(float dt)
             continue;
         }
         n.timer -= dt;
+        if (n.service == 10 && n.travelVillage >= 0 &&
+            Distance(n.position, map.Villages()[n.travelVillage].center) <= 2)
+            n.courierStay = std::max(0.f, n.courierStay - dt);
         n.cooldown = std::max(0.f, n.cooldown - dt);
         n.hunger = std::min(100.f, n.hunger + dt * .5f);
         bool fighter = n.service == 2 || n.service == 3 || n.service == 4 || n.service == 8 || n.service == 9;
@@ -277,8 +321,9 @@ void LevelOne::UpdateNpcs(float dt)
             else if (hostile == -2 && n.travelVillage >= 0 &&
                      Distance(n.position, map.Villages()[n.travelVillage].center) > 2)
             {
-                n.action = "마을 간 가족 행방 추적";
-                n.reason = "만난 사람에게 질문 후 다음 거점 탐색";
+                n.action = n.service == 10 ? "소문 운반·마을 간 이동" : "마을 간 가족 행방 추적";
+                n.reason = n.service == 10 ? "직접 이동 후 주민에게 소식 전달"
+                                           : "만난 사람에게 질문 후 다음 거점 탐색";
                 SetNpcTarget(n, map.Villages()[n.travelVillage].center);
             }
             else if (hostile != -2)
@@ -287,6 +332,25 @@ void LevelOne::UpdateNpcs(float dt)
                 n.action = "적대 인물 대응";
                 n.reason = "공격 경험 또는 직접 목격한 피해";
                 SetNpcTarget(n, hostile == -1 ? player : npcs[hostile].position);
+            }
+            else if (n.service == 10 && n.courierStay <= 0)
+            {
+                const int journey[] = {1, 0, 2, 3, 4};
+                int current = map.VillageAt(n.position), stop = 0;
+                for (int j = 0; j < 5; ++j)
+                    if (journey[j] == current)
+                        stop = j;
+                // Shuttle to an adjacent settlement; return from the end of the route.
+                if (stop == 4)
+                    n.journeyStep = -1;
+                if (stop == 0)
+                    n.journeyStep = 1;
+                int direction = n.journeyStep < 0 ? -1 : 1;
+                n.travelVillage = journey[stop + direction];
+                n.courierStay = 8;
+                n.action = "소문 운반·마을 간 이동";
+                n.reason = "근접 대면 전달을 위해 다음 마을로 출발";
+                SetNpcTarget(n, map.Villages()[n.travelVillage].center);
             }
             else
             {
@@ -323,7 +387,8 @@ void LevelOne::UpdateNpcs(float dt)
                         auto rel = n.relations.find(static_cast<int>(j));
                         if (rel != n.relations.end() && rel->second < -10)
                             continue;
-                        bool wanted = n.service == 1                     ? t.health < 90
+                        bool wanted = n.service == 10 ? map.VillageAt(n.position) == map.VillageAt(t.position)
+                                      : n.service == 1                   ? t.health < 90
                                       : n.service == 0                   ? t.supplies < 3 && t.coins >= 2
                                       : n.service == 5 || n.service == 7 ? t.service == 0
                                       : n.service == 9                   ? t.service == 0
@@ -342,9 +407,10 @@ void LevelOne::UpdateNpcs(float dt)
                     if (contact >= 0)
                     {
                         n.targetNpc = contact;
-                        n.action = n.service == 1                                       ? "부상자 찾아 이동"
-                                   : n.service == 9                                     ? "교역로 약탈"
-                                   : n.service == 6                                     ? "가족 소식 수집"
+                        n.action = n.service == 10  ? "마을 소식 수집·전달"
+                                   : n.service == 1 ? "부상자 찾아 이동"
+                                   : n.service == 9 ? "교역로 약탈"
+                                   : n.service == 6 ? "가족 소식 수집"
                                    : n.service == 2 || n.service == 4 || n.service == 8 ? "주민 호위"
                                                                                         : "물자 교섭·거래";
                         n.reason = n.goal;
@@ -372,7 +438,9 @@ void LevelOne::UpdateNpcs(float dt)
         // Move along a field rebuilt at most once per decision interval.
         if (Distance(n.position, n.target) > .4f)
         {
-            Point next = map.NextStep(n.position, n.target, n.route);
+            while (n.routeIndex < n.route.size() && Distance(n.position, n.route[n.routeIndex]) < .12f)
+                ++n.routeIndex;
+            Point next = n.routeIndex < n.route.size() ? n.route[n.routeIndex] : n.position;
             Point direction = Normalize({next.x - n.position.x, next.y - n.position.y});
             float speed = n.action == "도주·안전 확보" ? 2.1f : 1.2f;
             Point old = n.position, x = {n.position.x + direction.x * dt * speed, n.position.y};
@@ -384,6 +452,7 @@ void LevelOne::UpdateNpcs(float dt)
             float moved = Distance(old, n.position);
             n.walking = moved > .001f;
             n.gait += moved * 3.5f;
+            n.knowledgeTravel += moved;
             float sx = direction.x - direction.y, sy = direction.x + direction.y;
             n.direction = std::fabs(sx) > std::fabs(sy) ? (sx < 0 ? 1 : 2) : (sy < 0 ? 3 : 0);
         }
@@ -401,7 +470,7 @@ void LevelOne::UpdateNpcs(float dt)
                     if (e.health <= 0)
                     {
                         e.dead = true;
-                        e.respawn = 20;
+                        e.respawn = 2;
                         n.supplies = std::min(30, n.supplies + 2);
                         NpcEvent("hunt",
                             static_cast<int>(i),
@@ -489,20 +558,8 @@ void LevelOne::UpdateNpcs(float dt)
                         n.timer = 0;
                         n.cooldown = 15;
                     }
-                    if (n.knownEvent < t.knownEvent)
-                    {
-                        n.knownEvent = t.knownEvent;
-                        n.memory = t.memory;
-                        n.knowledgeTime = t.knowledgeTime;
-                        n.knowledgeSource = std::string(t.name) + "의 전언";
-                    }
-                    else if (t.knownEvent < n.knownEvent)
-                    {
-                        t.knownEvent = n.knownEvent;
-                        t.memory = n.memory;
-                        t.knowledgeTime = n.knowledgeTime;
-                        t.knowledgeSource = std::string(n.name) + "의 전언";
-                    }
+                    ShareRumor(static_cast<int>(i), target);
+                    ShareRumor(target, static_cast<int>(i));
                 }
             }
         }
@@ -529,4 +586,37 @@ void LevelOne::UpdateNpcs(float dt)
             }
         }
     }
+}
+
+void LevelOne::ShareRumor(int carrier, int receiver)
+{
+    auto& source = npcs[carrier];
+    auto& target = npcs[receiver];
+    if (source.health <= 0 || target.health <= 0 || source.knownEvent <= 0 || source.knowledgeTravel < 4)
+        return;
+    if (std::find(target.knownEvents.begin(), target.knownEvents.end(), source.knownEvent) !=
+        target.knownEvents.end())
+        return;
+    if (Distance(source.position, target.position) > 2.1f || !map.ClearLine(source.position, target.position))
+        return;
+    rumorDeliveries.push_back({source.knownEvent,
+        carrier,
+        receiver,
+        source.knowledgeVillage,
+        map.VillageAt(target.position),
+        clock,
+        source.knowledgeTravel});
+    if (rumorDeliveries.size() > 64)
+        rumorDeliveries.erase(rumorDeliveries.begin());
+    ++source.rumorsDelivered;
+    target.knownEvent = source.knownEvent;
+    target.knownEvents.push_back(source.knownEvent);
+    if (target.knownEvents.size() > 256)
+        target.knownEvents.pop_front();
+    target.memory = source.memory;
+    target.memoryType = source.memoryType;
+    target.knowledgeTime = source.knowledgeTime;
+    target.knowledgeSource = source.name + "의 전언";
+    target.knowledgeVillage = map.VillageAt(target.position);
+    target.knowledgeTravel = 0;
 }
