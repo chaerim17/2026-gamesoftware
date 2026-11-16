@@ -56,12 +56,14 @@ class LevelMap
     std::vector<Point> FindPath(Point from, Point target) const;
     Point NextStep(Point from, Point target, const std::vector<int>& field) const;
     Tile At(int index) const;
+    Tile GroundAt(int index) const;
     Point Camp() const;
     const std::vector<int>& OpenCells() const;
     bool IsConnected() const;
 
   private:
     std::array<Tile, Count> cells{};
+    std::vector<bool> dirtSurface;
     std::vector<int> openCells;
     std::vector<Village> villages;
     std::vector<Building> buildings;

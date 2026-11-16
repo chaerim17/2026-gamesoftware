@@ -10,7 +10,7 @@
 
 bool LevelMap::Open(int index) const
 {
-    return index >= 0 && index < Count && (cells[index] == Tile::Grass || cells[index] == Tile::Dirt);
+    return index >= 0 && index < Count && cells[index] != Tile::Water && cells[index] != Tile::Rock;
 }
 
 int LevelMap::Index(Point p) const
@@ -39,6 +39,14 @@ Point LevelMap::Camp() const
 LevelMap::Tile LevelMap::At(int index) const
 {
     return cells[index];
+}
+
+LevelMap::Tile LevelMap::GroundAt(int index) const
+{
+    if (cells[index] == Tile::Water)
+        return Tile::Water;
+
+    return dirtSurface[index] ? Tile::Dirt : Tile::Grass;
 }
 
 const std::vector<int>& LevelMap::OpenCells() const
@@ -185,6 +193,7 @@ void LevelMap::Generate(uint32_t seed)
 {
     std::mt19937 random(seed);
     cells.fill(Tile::Grass);
+    dirtSurface.assign(Count, false);
 
     for (int y = 0; y < Height; ++y)
     {
@@ -274,7 +283,7 @@ void LevelMap::Generate(uint32_t seed)
         for (int x = Index(Camp()) % Width - 4; x <= Index(Camp()) % Width + 4; ++x)
         {
             if (cells[y * Width + x] != Tile::Water)
-                cells[y * Width + x] = Tile::Dirt;
+                dirtSurface[y * Width + x] = true;
         }
     }
 
@@ -283,7 +292,7 @@ void LevelMap::Generate(uint32_t seed)
     auto paint = [&](int x, int y)
     {
         if (x > 0 && x < Width - 1 && y > 0 && y < Height - 1 && cells[y * Width + x] != Tile::Water)
-            cells[y * Width + x] = Tile::Dirt;
+            dirtSurface[y * Width + x] = true;
     };
     // All settlements have clear plazas and three-cell-wide land routes.
     for (const auto& village : villages)
@@ -360,7 +369,7 @@ void LevelMap::Generate(uint32_t seed)
                     continue;
                 if (std::abs(x - cell % Width) + std::abs(y - cell / Width) != 1)
                     continue;
-                int price = cells[next] == Tile::Dirt ? 10 : cells[next] == Tile::Rock ? 16 : 13;
+                int price = dirtSurface[next] ? 10 : cells[next] == Tile::Rock ? 16 : 13;
                 // Prefer fewer turns instead of weaving around every scenery tile.
                 if (parent[cell] != cell && next - cell != cell - parent[cell])
                     price += 4;
@@ -376,13 +385,20 @@ void LevelMap::Generate(uint32_t seed)
             continue;
         for (int cell = last;; cell = parent[cell])
         {
-            for (int dy = -1; dy <= 1; ++dy)
-                for (int dx = -1; dx <= 1; ++dx)
+            for (int dy = -2; dy <= 2; ++dy)
+                for (int dx = -2; dx <= 2; ++dx)
                 {
                     int x = cell % Width + dx, y = cell / Width + dy;
-                    if (x > 0 && x < Width - 1 && y > 0 && y < Height - 1 &&
-                        !buildingFootprint[y * Width + x])
-                        paint(x, y);
+                    if (x <= 0 || x >= Width - 1 || y <= 0 || y >= Height - 1)
+                        continue;
+
+                    int index = y * Width + x;
+                    if (buildingFootprint[index] || cells[index] == Tile::Water)
+                        continue;
+
+                    paint(x, y);
+                    if (cells[index] == Tile::Rock)
+                        cells[index] = Tile::Grass;
                 }
             if (cell == first)
                 break;
@@ -392,7 +408,7 @@ void LevelMap::Generate(uint32_t seed)
     auto reached = Distances(Index(Camp()));
     for (int i = 0; i < Count; ++i)
         if (Open(i) && reached[i] < 0)
-            cells[i] = Tile::Tree;
+            cells[i] = Tile::Rock;
 
     assert(std::count(cells.begin(), cells.end(), Tile::Water) == waterCount);
     assert(IsConnected());

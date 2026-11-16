@@ -45,19 +45,20 @@ void LevelOne::DrawWorld(Renderer& r)
             }
 
             LevelMap::Tile tile = map.At(i);
+            LevelMap::Tile ground = map.GroundAt(i);
             Point a = {center.x - .5f, center.y - .5f};
             Point b = {center.x + .5f, center.y - .5f};
             Point c = {center.x + .5f, center.y + .5f};
             Point d = {center.x - .5f, center.y + .5f};
-            Material material = tile == LevelMap::Tile::Water  ? Material::Water
-                                : tile == LevelMap::Tile::Dirt ? Material::Dirt
-                                                               : Material::Grass;
-            Color color = tile == LevelMap::Tile::Water  ? Color(.14f, .36f, .37f)
-                          : tile == LevelMap::Tile::Dirt ? Color(.44f, .36f, .24f)
-                                                         : Color(.27f, .33f, .20f);
+            Material material = ground == LevelMap::Tile::Water  ? Material::Water
+                                : ground == LevelMap::Tile::Dirt ? Material::Dirt
+                                                                 : Material::Grass;
+            Color color = ground == LevelMap::Tile::Water  ? Color(.14f, .36f, .37f)
+                          : ground == LevelMap::Tile::Dirt ? Color(.44f, .36f, .24f)
+                                                           : Color(.27f, .33f, .20f);
             r.SurfaceQuad(Project(a), Project(b), Project(c), Project(d), a, b, c, d, material, color);
 
-            if (tile == LevelMap::Tile::Grass && i % 37 == 0)
+            if (tile == LevelMap::Tile::Grass && ground == LevelMap::Tile::Grass && i % 37 == 0)
                 items.push_back({center.x + center.y, 8, i});
             if (tile == LevelMap::Tile::Tree || tile == LevelMap::Tile::Rock)
             {
@@ -165,7 +166,7 @@ void LevelOne::DrawWorld(Renderer& r)
             r.Model(item.type == 0 ? ModelKind::Pine : ModelKind::Rock,
                 p,
                 item.type == 0 ? .68f : .8f,
-                occludes ? .30f : 1.f);
+                item.type == 0 ? (occludes ? .30f : .72f) : 1.f);
         }
         else if (item.type == 2)
         {
