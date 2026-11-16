@@ -1,0 +1,2 @@
+# Vendored dependencies
+GLFW 3.4 source archive, GLEW 2.2.0 generated src/include, and pinned stb_truetype. See ../dependency-lock.json for origin archive/file hashes and stb commit. Build uses local source only. GLEW code-generation metadata is unnecessary because the released generated C source and headers are included. Nanum Gothic is in Resource/Fonts. Redistribution license copies are in ../licenses.

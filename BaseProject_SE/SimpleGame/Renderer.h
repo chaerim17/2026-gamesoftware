@@ -2,7 +2,7 @@
 #include <array>
 #include <vector>
 #include <string>
-#include "Dependencies/glew.h"
+#include <GL/glew.h>
 
 struct Point
 {

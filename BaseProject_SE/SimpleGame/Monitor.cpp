@@ -3,7 +3,7 @@
 #include "GameStorage.h"
 #include "Tutorial.h"
 #include "LevelOne.h"
-#include <windows.h>
+#include "Platform.h"
 #include <fstream>
 #include <sstream>
 #include <iomanip>
@@ -43,55 +43,13 @@ std::string Monitor::Quote(const std::string& value)
 void Monitor::StartServer()
 {
     auto directory = GameStorage::Directory();
-    if (directory.empty())
+    if (directory.empty() ||
+        !Platform::LaunchPython(
+            Platform::ExecutableDirectory() / "Monitor" / "server.py", directory / "monitor.json"))
     {
+        std::cerr << "모니터 시작 실패: Python 3 설치와 Monitor/server.py 배치를 확인하세요.\n";
         return;
     }
-
-    auto executableDirectory = directory.substr(0, directory.find_last_of(L"\\/"));
-    auto script = executableDirectory + L"\\Monitor\\server.py";
-    if (GetFileAttributesW(script.c_str()) == INVALID_FILE_ATTRIBUTES)
-    {
-        std::cerr << "모니터 서버 파일이 없습니다. 프로젝트를 다시 빌드해 주세요.\n";
-        return;
-    }
-
-    wchar_t interpreter[32768] = {};
-    bool launcher = false;
-    if (!SearchPathW(nullptr, L"python.exe", nullptr, 32768, interpreter, nullptr))
-    {
-        launcher = true;
-        if (!SearchPathW(nullptr, L"py.exe", nullptr, 32768, interpreter, nullptr))
-        {
-            std::cerr << "모니터 자동 시작에는 Python 3 설치가 필요합니다.\n";
-            return;
-        }
-    }
-
-    std::wstring command = L"\"" + std::wstring(interpreter) + L"\"";
-    command += launcher ? L" -3 " : L" ";
-    command += L"\"" + script + L"\" --data \"" + directory + L"\\monitor.json\" --parent-pid ";
-    command += std::to_wstring(GetCurrentProcessId());
-    STARTUPINFOW startup = {};
-    startup.cb = sizeof(startup);
-    PROCESS_INFORMATION process = {};
-    if (!CreateProcessW(interpreter,
-            &command[0],
-            nullptr,
-            nullptr,
-            FALSE,
-            CREATE_NO_WINDOW,
-            nullptr,
-            executableDirectory.c_str(),
-            &startup,
-            &process))
-    {
-        std::cerr << "모니터 서버 자동 시작 실패: " << GetLastError() << '\n';
-        return;
-    }
-
-    CloseHandle(process.hThread);
-    CloseHandle(process.hProcess);
     std::cout << "모니터 주소: http://127.0.0.1:8765/\n";
 }
 
@@ -100,16 +58,12 @@ void Monitor::Publish(const std::string& body, bool focused)
     auto directory = GameStorage::Directory();
     if (directory.empty())
         return;
-    auto path = directory + L"\\monitor.json";
-    auto temporary = path + L".tmp";
     auto stamp = std::chrono::duration_cast<std::chrono::milliseconds>(
         std::chrono::system_clock::now().time_since_epoch())
                      .count();
-    std::ofstream file(temporary, std::ios::binary | std::ios::trunc);
-    file << "{\"schema_version\":1,\"timestamp_ms\":" << stamp
-         << ",\"focused\":" << (focused ? "true" : "false") << ',' << body << '}';
-    file.close();
-    bool ok = !file.fail() && MoveFileExW(temporary.c_str(), path.c_str(), MOVEFILE_REPLACE_EXISTING);
+    std::string json = "{\"schema_version\":1,\"timestamp_ms\":" + std::to_string(stamp) +
+                       ",\"focused\":" + (focused ? "true" : "false") + ',' + body + '}';
+    bool ok = Platform::WriteAtomic(directory / "monitor.json", json.data(), json.size());
     static bool failed = false;
     if (!ok && !failed)
         std::cerr << "모니터 JSON 저장 실패\n";

@@ -1,7 +1,7 @@
 ﻿#include "stdafx.h"
 #include "Renderer.h"
 #include "GameStorage.h"
-#include <windows.h>
+#include "Platform.h"
 #include <fstream>
 #include <iostream>
 #include <cmath>
@@ -10,9 +10,8 @@
 bool Renderer::LoadResourceAssets()
 {
     static_assert(sizeof(ResourceSprite) == 32, "Resource atlas metadata layout changed.");
-    auto directory = GameStorage::Directory();
-    directory = directory.substr(0, directory.find_last_of(L"\\/")) + L"\\Resource\\Baked\\";
-    std::ifstream file((directory + L"world-atlas.bin").c_str(), std::ios::binary);
+    auto directory = Platform::ExecutableDirectory() / "Resource" / "Baked";
+    std::ifstream file(directory / "world-atlas.bin", std::ios::binary);
     uint32_t header[4] = {};
     file.read(reinterpret_cast<char*>(header), sizeof(header));
     if (!file || header[0] != 0x31544152 || header[1] != 4096 || header[2] != 2048 || header[3] != 175)
@@ -55,7 +54,7 @@ bool Renderer::LoadResourceAssets()
     };
     upload(resourceAtlas, 4096, 2048, pixels.data());
     pixels.resize(1024 * 128 * 4);
-    std::ifstream terrain((directory + L"terrain.rgba").c_str(), std::ios::binary);
+    std::ifstream terrain(directory / "terrain.rgba", std::ios::binary);
     terrain.read(reinterpret_cast<char*>(pixels.data()), pixels.size());
     if (!terrain)
         return false;

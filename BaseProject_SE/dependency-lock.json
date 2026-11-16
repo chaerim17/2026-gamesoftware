@@ -1,0 +1,35 @@
+{
+  "glfw": "3.4",
+  "glew": "2.2.0",
+  "stb_commit": "d14d46f6b44456eb88beac58cba833a4135d4c89",
+  "downloads": [
+    {
+      "url": "https://codeload.github.com/glfw/glfw/zip/refs/tags/3.4",
+      "sha256": "a133ddc3d3c66143eba9035621db8e0bcf34dba1ee9514a9e23e96afd39fd57a"
+    },
+    {
+      "url": "https://github.com/nigels-com/glew/releases/download/glew-2.2.0/glew-2.2.0.tgz",
+      "sha256": "d4fc82893cfb00109578d0a1a2337fb8ca335b3ceccf97b97e5cc7f08e4353e1"
+    },
+    {
+      "url": "https://api.github.com/repos/nothings/stb/commits/master",
+      "sha256": "98c84ee4b8a9997574135b13d54e0f4b984a09de2232befc07774c2f7acc438c"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/nothings/stb/d14d46f6b44456eb88beac58cba833a4135d4c89/stb_truetype.h",
+      "sha256": "ecd30b05e0dd4fea3a13c26810dd9e1992dc379049482c393d5a19e6b5090aab"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/nothings/stb/d14d46f6b44456eb88beac58cba833a4135d4c89/LICENSE",
+      "sha256": "bebfe904b14301657e4e5d655c811d51fd31b97c455b9cc2d8600d6bac6cff63"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/nanumgothic/NanumGothic-Regular.ttf",
+      "sha256": "76f45ef4a6bcff344c837c95a7dcc26e017e38b5846d5ae0cdcb5b86be2e2d31"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/nanumgothic/OFL.txt",
+      "sha256": "eeacf16032901d0ed0456876ec77b8f0fda6b3fecec7d972f8543eb602e6c30f"
+    }
+  ]
+}

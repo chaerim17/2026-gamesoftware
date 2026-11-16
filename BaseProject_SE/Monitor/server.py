@@ -2,6 +2,8 @@
 import argparse
 import json
 import ctypes
+import os
+import time
 import threading
 import urllib.request
 import sys
@@ -43,6 +45,11 @@ class Handler(BaseHTTPRequestHandler):
         pass
 
 def watch_parent(server):
+    if os.name != 'nt':
+        while os.getppid() == args.parent_pid:
+            time.sleep(0.25)
+        server.shutdown()
+        return
     kernel = ctypes.WinDLL('kernel32', use_last_error=True)
     kernel.OpenProcess.argtypes = [ctypes.c_ulong, ctypes.c_int, ctypes.c_ulong]
     kernel.OpenProcess.restype = ctypes.c_void_p

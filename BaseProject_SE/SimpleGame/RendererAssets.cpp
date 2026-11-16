@@ -1,31 +1,49 @@
 ﻿#include "stdafx.h"
-#ifndef NOMINMAX
-#define NOMINMAX
-#endif
 #include "Renderer.h"
-#include "GameStorage.h"
-#include <windows.h>
+#include "Platform.h"
+#define STB_TRUETYPE_IMPLEMENTATION
+#include <stb_truetype.h>
 #include <unordered_map>
+#include <fstream>
 #include <cmath>
 #include <iostream>
+#include <cstdint>
+#include <algorithm>
 
 namespace
 {
-    std::wstring Wide(const std::string& text)
+    std::u32string Decode(const std::string& text)
     {
-        if (text.empty())
-            return {};
-
-        int count = MultiByteToWideChar(
-            CP_UTF8, MB_ERR_INVALID_CHARS, text.data(), static_cast<int>(text.size()), nullptr, 0);
-
-        if (count <= 0)
-            return L"?";
-
-        std::wstring result(count, L' ');
-        MultiByteToWideChar(
-            CP_UTF8, MB_ERR_INVALID_CHARS, text.data(), static_cast<int>(text.size()), &result[0], count);
-
+        std::u32string result;
+        result.reserve(text.size());
+        for (size_t i = 0; i < text.size();)
+        {
+            unsigned char c = static_cast<unsigned char>(text[i++]);
+            if (c < 128)
+            {
+                result += c;
+                continue;
+            }
+            int extra = c >= 0xF0 ? 3 : c >= 0xE0 ? 2 : c >= 0xC2 ? 1 : 0;
+            uint32_t value = c & (extra == 3 ? 7 : extra == 2 ? 15 : 31);
+            if (!extra || i + extra > text.size())
+            {
+                result += U'?';
+                continue;
+            }
+            bool valid = true;
+            for (int n = 0; n < extra; ++n)
+            {
+                unsigned char next = static_cast<unsigned char>(text[i++]);
+                if ((next & 0xC0) != 0x80)
+                    valid = false;
+                value = (value << 6) | (next & 63);
+            }
+            uint32_t minimum = extra == 3 ? 0x10000 : extra == 2 ? 0x800 : 0x80;
+            result += valid && value >= minimum && value <= 0x10FFFF && !(value >= 0xD800 && value <= 0xDFFF)
+                          ? value
+                          : U'?';
+        }
         return result;
     }
 }
@@ -38,41 +56,62 @@ struct Renderer::FontCache
         float advance;
     };
 
-    HDC dc = nullptr;
-    HFONT face = nullptr;
-    HBITMAP bitmap = nullptr;
-    HGDIOBJ oldFace = nullptr, oldBitmap = nullptr;
-    void* pixels = nullptr;
-    std::unordered_map<wchar_t, Glyph> glyphs;
     static constexpr int Cell = 48, Size = 2048, Columns = Size / Cell;
+    std::vector<unsigned char> bytes;
+    stbtt_fontinfo info = {};
+    float scale = 1;
+    int baseline = 0;
+    std::unordered_map<uint32_t, Glyph> glyphs;
 
-    Glyph Get(wchar_t ch, GLuint texture)
+    bool Load()
+    {
+        auto path = Platform::ExecutableDirectory() / "Resource" / "Fonts" / "NanumGothic-Regular.ttf";
+        std::ifstream file(path, std::ios::binary | std::ios::ate);
+        if (!file)
+            return false;
+        auto size = static_cast<std::streamoff>(file.tellg());
+        if (size <= 0 || size > 32 * 1024 * 1024)
+            return false;
+        bytes.resize(static_cast<size_t>(size));
+        file.seekg(0);
+        file.read(reinterpret_cast<char*>(bytes.data()), bytes.size());
+        int offset = stbtt_GetFontOffsetForIndex(bytes.data(), 0);
+        if (!file || offset < 0 || !stbtt_InitFont(&info, bytes.data(), offset))
+            return false;
+        // Match the old 32-pixel em and retain the 48-pixel cell / 0.375 layout scale.
+        scale = stbtt_ScaleForMappingEmToPixels(&info, 32.f);
+        int ascent = 0, descent = 0, gap = 0;
+        stbtt_GetFontVMetrics(&info, &ascent, &descent, &gap);
+        baseline = static_cast<int>(std::round(ascent * scale));
+        return true;
+    }
+
+    Glyph Get(uint32_t ch, GLuint texture)
     {
         auto found = glyphs.find(ch);
-
         if (found != glyphs.end())
             return found->second;
-
-        // The prototype uses fewer than 500 glyphs; retain a visible fallback if expanded.
+        int glyph = stbtt_FindGlyphIndex(&info, static_cast<int>(ch));
+        if ((!glyph || glyphs.size() >= Columns * Columns) && ch != U'?')
+            return Get(U'?', texture);
         if (glyphs.size() >= Columns * Columns)
-        {
-            auto q = glyphs.find(L'?');
-
-            return q == glyphs.end() ? Glyph{0, 0, 24} : q->second;
-        }
-
-        PatBlt(dc, 0, 0, Cell, Cell, BLACKNESS);
-        TextOutW(dc, 2, 0, &ch, 1);
-        GdiFlush();
-        SIZE extent = {};
-        GetTextExtentPoint32W(dc, &ch, 1, &extent);
+            return {0, 0, 24};
+        int advance = 0, bearing = 0;
+        stbtt_GetGlyphHMetrics(&info, glyph, &advance, &bearing);
+        int width = 0, height = 0, xoff = 0, yoff = 0;
+        unsigned char* bitmap =
+            stbtt_GetGlyphBitmap(&info, scale, scale, glyph, &width, &height, &xoff, &yoff);
+        unsigned char mask[Cell * Cell] = {};
+        for (int y = 0; y < height; ++y)
+            for (int x = 0; x < width; ++x)
+            {
+                int dx = x + xoff + 2, dy = y + yoff + baseline;
+                if (bitmap && dx >= 0 && dx < Cell && dy >= 0 && dy < Cell)
+                    mask[dy * Cell + dx] = bitmap[y * width + x];
+            }
+        stbtt_FreeBitmap(bitmap, nullptr);
         int index = static_cast<int>(glyphs.size());
-        Glyph g = {(index % Columns) * Cell, (index / Columns) * Cell, static_cast<float>(extent.cx)};
-        unsigned char mask[Cell * Cell];
-        const unsigned char* bgra = static_cast<const unsigned char*>(pixels);
-
-        for (int i = 0; i < Cell * Cell; ++i)
-            mask[i] = bgra[i * 4 + 1];
+        Glyph g = {(index % Columns) * Cell, (index / Columns) * Cell, advance * scale};
         glActiveTexture(GL_TEXTURE2);
         glBindTexture(GL_TEXTURE_2D, texture);
         glPixelStorei(GL_UNPACK_ALIGNMENT, 1);
@@ -80,7 +119,6 @@ struct Renderer::FontCache
         glPixelStorei(GL_UNPACK_ALIGNMENT, 4);
         glActiveTexture(GL_TEXTURE0);
         glyphs.emplace(ch, g);
-
         return g;
     }
 };
@@ -88,45 +126,11 @@ struct Renderer::FontCache
 bool Renderer::CreateAssets()
 {
     font = new FontCache();
-    font->dc = CreateCompatibleDC(nullptr);
-
-    if (!font->dc)
-        return false;
-
-    BITMAPINFO info = {};
-    info.bmiHeader.biSize = sizeof(BITMAPINFOHEADER);
-    info.bmiHeader.biWidth = FontCache::Cell;
-    info.bmiHeader.biHeight = -FontCache::Cell;
-    info.bmiHeader.biPlanes = 1;
-    info.bmiHeader.biBitCount = 32;
-    info.bmiHeader.biCompression = BI_RGB;
-    font->bitmap = CreateDIBSection(font->dc, &info, DIB_RGB_COLORS, &font->pixels, nullptr, 0);
-    font->face = CreateFontW(-32,
-        0,
-        0,
-        0,
-        FW_NORMAL,
-        FALSE,
-        FALSE,
-        FALSE,
-        DEFAULT_CHARSET,
-        OUT_DEFAULT_PRECIS,
-        CLIP_DEFAULT_PRECIS,
-        ANTIALIASED_QUALITY,
-        DEFAULT_PITCH,
-        L"Malgun Gothic");
-
-    if (!font->bitmap || !font->face || !font->pixels)
+    if (!font->Load())
     {
-        std::cerr << "한글 글꼴 생성 실패\n";
-
+        std::cerr << "Resource/Fonts/NanumGothic-Regular.ttf 로딩 실패\n";
         return false;
     }
-
-    font->oldBitmap = SelectObject(font->dc, font->bitmap);
-    font->oldFace = SelectObject(font->dc, font->face);
-    SetBkMode(font->dc, TRANSPARENT);
-    SetTextColor(font->dc, RGB(255, 255, 255));
     glGenTextures(1, &fontTex);
     glBindTexture(GL_TEXTURE_2D, fontTex);
     std::vector<unsigned char> empty(FontCache::Size * FontCache::Size, 0);
@@ -136,10 +140,8 @@ bool Renderer::CreateAssets()
     glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
     glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_CLAMP_TO_EDGE);
     glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_CLAMP_TO_EDGE);
-    font->Get(L'?', fontTex);
-    bool resourcesLoaded = LoadResourceAssets();
-
-    return resourcesLoaded && fontTex != 0;
+    font->Get(U'?', fontTex);
+    return LoadResourceAssets() && fontTex != 0;
 }
 
 void Renderer::ReleaseAssets()
@@ -148,32 +150,10 @@ void Renderer::ReleaseAssets()
         glDeleteTextures(1, &resourceAtlas);
     if (terrainAtlas)
         glDeleteTextures(1, &terrainAtlas);
-    if (font)
-    {
-        if (font->dc)
-        {
-            if (font->oldFace)
-                SelectObject(font->dc, font->oldFace);
-
-            if (font->oldBitmap)
-                SelectObject(font->dc, font->oldBitmap);
-        }
-
-        if (font->face)
-            DeleteObject(font->face);
-
-        if (font->bitmap)
-            DeleteObject(font->bitmap);
-
-        if (font->dc)
-            DeleteDC(font->dc);
-        delete font;
-        font = nullptr;
-    }
-
+    delete font;
+    font = nullptr;
     if (fontTex)
         glDeleteTextures(1, &fontTex);
-
     if (sprites)
         glDeleteTextures(1, &sprites);
 }
@@ -182,48 +162,39 @@ float Renderer::TextWidth(const std::string& text, float scale)
 {
     if (!font)
         return 0;
-
     float width = 0, line = 0;
-
-    for (wchar_t ch : Wide(text))
+    for (char32_t ch : Decode(text))
     {
-        if (ch == L'\n')
+        if (ch == U'\n')
         {
-            if (line > width)
-                width = line;
+            width = std::max(width, line);
             line = 0;
         }
         else
             line += font->Get(ch, fontTex).advance * scale * .375f;
     }
-
-    return line > width ? line : width;
+    return std::max(width, line);
 }
 
 void Renderer::Text(float x, float y, const std::string& text, Color color, float scale, float maxWidth)
 {
     if (!font)
         return;
-
     float start = x, factor = scale * .375f, cell = FontCache::Cell * factor;
-
-    for (wchar_t ch : Wide(text))
+    for (char32_t ch : Decode(text))
     {
-        if (ch == L'\n')
+        if (ch == U'\n')
         {
             x = start;
             y += scale * 17.f;
             continue;
         }
-
-        FontCache::Glyph g = font->Get(ch, fontTex);
-
+        auto g = font->Get(ch, fontTex);
         if (maxWidth > 0 && x > start && x - start + g.advance * factor > maxWidth)
         {
             x = start;
             y += scale * 17.f;
         }
-
         float u = g.x / 2048.f, v = g.y / 2048.f;
         SurfaceQuad({x, y},
             {x + cell, y},

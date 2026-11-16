@@ -1,2 +1,6 @@
 # Runtime model caches and local character progress
 GameData/
+
+# CMake build outputs
+/build/
+/CMakeUserPresets.json
