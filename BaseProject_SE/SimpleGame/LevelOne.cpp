@@ -649,18 +649,27 @@ void LevelOne::Update(float dt)
         facing = std::fabs(sx) > std::fabs(sy) ? (sx < 0 ? 1 : 2) : (sy < 0 ? 3 : 0);
         float speed = attackAge < .3f ? 5.4f : 6.f;
         Point old = player;
-        Point next = {player.x + direction.x * speed * dt, player.y};
+        Point delta = {direction.x * speed * dt, direction.y * speed * dt};
+        Point next = {old.x + delta.x, old.y + delta.y};
 
         if (map.CanOccupy(next))
         {
             player = next;
         }
-
-        next = {player.x, player.y + direction.y * speed * dt};
-
-        if (map.CanOccupy(next))
+        else
         {
-            player = next;
+            // Slide along obstacles when the combined movement is blocked.
+            Point horizontal = {old.x + delta.x, old.y};
+            if (map.CanOccupy(horizontal))
+            {
+                player = horizontal;
+            }
+
+            Point vertical = {player.x, old.y + delta.y};
+            if (map.CanOccupy(vertical))
+            {
+                player = vertical;
+            }
         }
 
         moving = Distance(old, player) > .001f;
