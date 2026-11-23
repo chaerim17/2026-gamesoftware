@@ -128,11 +128,11 @@
         }
       },
       "contact_duty": {
-        "Walk": 0.62,
+        "Walk": 0.6,
         "Run": 0.4
       },
       "nominal_speeds_mps": {
-        "Walk": 0.9355,
+        "Walk": 0.6667,
         "Run": 2.925
       }
     },

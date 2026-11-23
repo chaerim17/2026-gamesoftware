@@ -1,4 +1,4 @@
-﻿#include "stdafx.h"
+#include "stdafx.h"
 #include "LevelOne.h"
 #include <algorithm>
 #include <cmath>
@@ -145,6 +145,13 @@ void LevelOne::DrawWorld(Renderer& r)
         if (Visible(prop.position))
             items.push_back({prop.position.x + prop.position.y, 9, static_cast<int>(i)});
     }
+    for (int i = 0; i < 6; ++i)
+    {
+        if ((i != 4 || routeChoice >= 0) && Visible(storySites[i]))
+        {
+            items.push_back({storySites[i].x + storySites[i].y, 10, i});
+        }
+    }
     items.push_back({player.x + player.y, 4, 0});
     items.push_back({map.Camp().x + map.Camp().y, 5, 0});
     std::stable_sort(items.begin(),
@@ -156,7 +163,22 @@ void LevelOne::DrawWorld(Renderer& r)
 
     for (const DrawItem& item : items)
     {
-        if (item.type == 0 || item.type == 1)
+        if (item.type == 10)
+        {
+            Point p = Project(storySites[item.index]);
+            const ModelKind kinds[] = {ModelKind::StoryHearth,
+                ModelKind::StoryBaggage,
+                ModelKind::StoryMarker,
+                ModelKind::StorySatchel,
+                routeChoice == 1 ? ModelKind::StoryCampsite : ModelKind::StorySupplies,
+                ModelKind::StoryBrazier};
+            r.Model(kinds[item.index], p);
+            if (item.index == 5 && journeyStage == JourneyStage::Reunited)
+            {
+                r.Flame(p, .4f);
+            }
+        }
+        else if (item.type == 0 || item.type == 1)
         {
             Point center = map.Center(item.index);
             Point p = Project(center);
@@ -216,7 +238,9 @@ void LevelOne::DrawWorld(Renderer& r)
         else if (item.type == 7)
         {
             const auto& building = map.Buildings()[item.index];
-            r.Model(map.Villages()[building.village].ruined ? ModelKind::Rock : ModelKind::Cabin,
+            r.Model((building.ruined || map.Villages()[building.village].ruined) ? ModelKind::StoryBurnedHouse
+                    : (building.village == 0 || building.village == 3)           ? ModelKind::StoryTent
+                                                                                 : ModelKind::Cabin,
                 Project(building.position),
                 1.f,
                 1,
@@ -237,11 +261,7 @@ void LevelOne::DrawWorld(Renderer& r)
                 r.Text(p.x - 30, p.y - 30, std::string(npc.name) + " 사망", {.75f, .55f, .45f}, .8f);
                 continue;
             }
-            r.Character(p,
-                1 + item.index % 5,
-                npc.direction,
-                npc.walking ? static_cast<int>(npc.gait) % 8 : 0,
-                npc.walking ? 1 : 0);
+            r.Character(p, 1 + item.index % 5, npc.direction, npc.gait, npc.walking ? 1 : 0);
             r.Text(p.x - 35, p.y - 80, npc.name, {.9f, .85f, .67f}, 1.f);
             if (npc.health < 100)
                 Bar(r, p.x - 20, p.y - 56, 40, 4, npc.health / 100.f, {.85f, .3f, .2f});
@@ -253,7 +273,7 @@ void LevelOne::DrawWorld(Renderer& r)
                 r.Character(Project(player),
                     0,
                     facing,
-                    attackAge < .32f ? static_cast<int>(attackAge / .08f) : static_cast<int>(steps),
+                    attackAge < .32f ? attackAge / .08f : steps,
                     attackAge < .32f ? 2
                     : moving         ? 3
                                      : 0);
@@ -273,6 +293,53 @@ void LevelOne::DrawWorld(Renderer& r)
         {
             Point name = Project(village.center, 110);
             r.Text(name.x - 60, name.y, village.name, {.95f, .85f, .6f}, 1.f);
+        }
+    }
+
+    // Draw navigation beacons after scenery so trees and roofs cannot hide them.
+    for (int i = 0; i < 6; ++i)
+    {
+        if (!StorySiteActive(i) || !Visible(storySites[i], 220))
+        {
+            continue;
+        }
+
+        Point base = Project(storySites[i]);
+        float pulse = .85f + .15f * std::sin(clock * 2.5f + i);
+        const float height = 170;
+        const float clearHeight = 48;
+        // Leave the prop unobscured; vertex alpha fades smoothly toward the ground.
+        for (int layer = 0; layer < 3; ++layer)
+        {
+            float width = 23.f - layer * 8.f;
+            r.GradientQuad({base.x - width, base.y - clearHeight},
+                {base.x + width, base.y - clearHeight},
+                {base.x + width * .45f, base.y - height},
+                {base.x - width * .45f, base.y - height},
+                {1.f, .73f, .27f, 0},
+                {1.f, .73f, .27f, (.08f + layer * .045f) * pulse});
+        }
+        r.GradientQuad({base.x - 1, base.y - clearHeight},
+            {base.x + 1, base.y - clearHeight},
+            {base.x + 1, base.y - height},
+            {base.x - 1, base.y - height},
+            {1.f, .93f, .60f, 0},
+            {1.f, .93f, .60f, .6f * pulse});
+        r.Ellipse(base.x, base.y, 22 * pulse, 9 * pulse, {1.f, .76f, .30f, .08f});
+        for (int particle = 0; particle < 4; ++particle)
+        {
+            float phase = std::fmod(clock * .32f + particle * .25f + i * .13f, 1.f);
+            float x = base.x + std::sin(phase * 6.28f + particle) * 10;
+            float fade = std::max(0.f, (phase * height - clearHeight) / (height - clearHeight));
+            r.Ellipse(x, base.y - phase * height, 2, 3, {1.f, .9f, .5f, fade * (1 - phase) * .8f}, 8);
+        }
+
+        const char* labels[] = {
+            "꺼진 화덕", "버려진 짐", "피난 전언", "전령의 짐", "행렬의 흔적", "고향의 불씨"};
+        r.Text(base.x - r.TextWidth(labels[i], 1.f) * .5f, base.y - height - 24, labels[i], Gold, 1.f);
+        if (Distance(player, storySites[i]) < 2.2f && map.ClearLine(player, storySites[i]))
+        {
+            r.Text(base.x - 35, base.y - height - 49, "[E] 조사", Cream, 1.2f);
         }
     }
 
@@ -332,6 +399,16 @@ void LevelOne::DrawMap(Renderer& r)
         r.Rect(p.x - 3, p.y - 3, 6, 6, village.ruined ? Color(.6f, .5f, .4f) : Gold);
         r.Text(p.x + 4, p.y - 4, std::to_string(i + 1), Cream, .9f);
     }
+    if (journeyStage == JourneyStage::Camp || journeyStage == JourneyStage::Arrival)
+    {
+        for (size_t i = 1; i < journeyRoute.size(); ++i)
+        {
+            r.Line(position(journeyRoute[i - 1]), position(journeyRoute[i]), 1, Gold);
+        }
+    }
+    Point target = position(JourneyTarget());
+    r.Ellipse(target.x, target.y, 5, 5, {1, .85f, .3f}, 8);
+    r.Text(target.x + 5, target.y - 10, "목표", Gold, .9f);
     Point camp = position(map.Camp());
     Point hero = position(player);
     r.Ellipse(camp.x, camp.y, 4, 4, Gold, 8);
@@ -345,7 +422,7 @@ void LevelOne::DrawHud(Renderer& r)
     r.Text(40, 700, region < 0 ? "마을 사이의 야생" : map.Villages()[region].name, Cream, 1.4f);
     r.Rect(24, 24, 700, 150, Ink);
     r.Text(44, 32, "첫 레벨 · 불씨를 따라가는 여정", Gold, 2.2f);
-    r.Text(44, 73, "레벨 3 달성 → 성장 포인트 6개 배분 → 캠프로 귀환", Cream, 1.5f);
+    r.Text(44, 73, JourneyObjective(), Cream, 1.25f);
     r.Text(44,
         110,
         "레벨 " + std::to_string(progress.Level()) + "    생명력 " + std::to_string(health) + " / " +
@@ -377,7 +454,7 @@ void LevelOne::DrawHud(Renderer& r)
     r.Rect(24, 750, 1232, 34, Ink);
     r.Text(40,
         754,
-        "WASD 이동   클릭/Space 공격   E 획득/휴식   F 회복   C 능력치   I 가방   H 도움말",
+        "WASD 이동   클릭/Space 공격   E 조사/대화   J 여정   F 회복   C 능력치   I 가방   H 도움말",
         Cream,
         1.25f);
     r.Text(40,
@@ -394,6 +471,8 @@ void LevelOne::DrawHud(Renderer& r)
         r.Text(128, 193, notice, Gold, 1.35f, 1020);
     }
 
+    DrawJourney(r);
+
     bool nearLoot = false;
 
     for (const Loot& item : loot)
@@ -403,11 +482,12 @@ void LevelOne::DrawHud(Renderer& r)
     }
 
     int nearNpc = NearestNpc();
-    if (panel == Panel::None && health > 0 && (nearLoot || nearNpc >= 0 || Distance(player, map.Camp()) < 2))
+    if (panel == Panel::None && health > 0 && NearbyStorySite() < 0 &&
+        (nearLoot || nearNpc >= 0 || Distance(player, map.Camp()) < 2))
     {
         std::string prompt = nearLoot       ? "[E] 아이템 획득"
                              : nearNpc >= 0 ? "[E] " + std::string(npcs[nearNpc].name) + " 상호작용"
-                             : GoalReady()  ? "[E] 첫 레벨 완료"
+                             : GoalReady()  ? "[E] 첫 여정 완료"
                                             : "[E] 캠프에서 회복";
         float width = r.TextWidth(prompt, 1.6f) + 32;
         r.Rect(640 - width * .5f, 650, width, 40, Ink);
@@ -435,6 +515,31 @@ void LevelOne::DrawPanels(Renderer& r)
         return;
     }
 
+    if (panel == Panel::Story || panel == Panel::Journal)
+    {
+        r.Rect(0, 0, 1280, 800, {.025f, .045f, .045f, .85f});
+        r.Rect(120, 190, 1040, 470, Ink);
+        r.Text(150, 210, panel == Panel::Story ? storyTitle : "불씨를 따라 · 여정 기록", Gold, 2.f);
+        if (panel == Panel::Story)
+        {
+            r.Text(150, 270, storyText, Cream, 1.45f, 970);
+            r.Text(150, 620, choosingRoute ? "1 / 2 경로 선택 · Esc 닫기" : "E 또는 Esc 닫기", Gold, 1.3f);
+        }
+        else
+        {
+            r.Text(150, 258, JourneyObjective(), Gold, 1.35f, 970);
+            float y = 300;
+            size_t first = journal.size() > 7 ? journal.size() - 7 : 0;
+            for (size_t i = first; i < journal.size(); ++i)
+            {
+                r.Text(150, y, journal[i], Cream, 1.15f, 970);
+                y += 40;
+            }
+            r.Text(150, 620, "J 또는 Esc 닫기 · 금빛 지도 표식이 현재 목적지입니다.", Gold, 1.2f);
+        }
+        return;
+    }
+
     r.Rect(0, 0, 1280, 800, {.025f, .045f, .045f, .74f});
     r.Rect(270, 218, 740, 380, Ink);
     r.Rect(270, 218, 740, 3, Gold);
@@ -442,14 +547,18 @@ void LevelOne::DrawPanels(Renderer& r)
     if (panel == Panel::Pause)
     {
         r.Text(310, 247, "잠시 쉬어가기", Gold, 2.5f);
-        r.Text(310, 314, "Esc 계속하기\nN 새 사냥터 생성 · 성장과 아이템 유지\nQ 저장 후 종료", Cream, 1.8f);
+        r.Text(310,
+            314,
+            "Esc 계속하기\nN 새 월드 · 여정 초기화 / 성장과 아이템 유지\nQ 종료 · 현재 저장 비활성",
+            Cream,
+            1.8f);
     }
     else if (health <= 0)
     {
         r.Text(310, 247, "쓰러졌습니다", Gold, 2.5f);
         r.Text(310,
             320,
-            "경험치와 아이템은 잃지 않습니다.\nR 캠프로 돌아가기\nEsc 일시정지 / 종료",
+            "경험치와 아이템은 잃지 않습니다.\nR 거점으로 돌아가기\nEsc 일시정지 / 종료",
             Cream,
             1.8f);
     }
@@ -494,22 +603,21 @@ void LevelOne::DrawPanels(Renderer& r)
     }
     else if (panel == Panel::Complete)
     {
-        r.Text(310, 245, "첫 레벨 완료", Gold, 2.6f);
+        r.Text(310, 245, "첫 여정 완료", Gold, 2.6f);
         r.Text(310,
             310,
-            "전투, 획득, 경험치 성장과 능력치 배분을 마쳤습니다.\n현재 레벨 " +
-                std::to_string(progress.Level()) + " · 누적 경험치 " +
-                std::to_string(progress.totalExperience) +
-                "\n\nEsc 계속 사냥하기\nN 새로운 사냥터로    Q 저장 후 종료",
+            "고향의 흔적을 따라 부족의 생존을 확인했습니다.\n현재 레벨 " + std::to_string(progress.Level()) +
+                " · 누적 경험치 " + std::to_string(progress.totalExperience) +
+                "\n\nEsc 계속 사냥하기\nN 새로운 월드로    Q 종료 · 현재 저장 비활성",
             Cream,
             1.65f);
     }
     else
     {
-        r.Text(310, 247, "사냥터 안내", Gold, 2.5f);
+        r.Text(310, 247, "여정 안내", Gold, 2.5f);
         r.Text(310,
             304,
-            "WASD 이동 · 마우스 왼쪽 클릭 방향으로 검 공격\nSpace 바라보는 방향으로 연속 공격\nE 전리품 획득 / 캠프 회복 · F 약초 사용\nC 능력치와 포인트 배분 · I 가방\nTab 지도 · P 후처리 · Esc 일시정지\n\n레벨 3, 포인트 6개 배분, 아이템 획득 후 캠프로 돌아오세요.\nH 또는 Esc 닫기",
+            "WASD 이동 · 마우스 왼쪽 클릭 방향으로 검 공격\nSpace 바라보는 방향으로 연속 공격\nE 전리품 획득 / 캠프 회복 · F 약초 사용\nC 능력치와 포인트 배분 · I 가방\nTab 지도 · P 후처리 · Esc 일시정지\n\nJ 여정 기록 · 금빛 표식에서 E 조사 · 전령의 짐에서 1/2 경로 선택\nH 또는 Esc 닫기",
             Cream,
             1.5f);
     }
@@ -523,4 +631,19 @@ void LevelOne::Render(Renderer& r)
     DrawHud(r);
     DrawPanels(r);
     r.End();
+}
+
+void LevelOne::DrawJourney(Renderer& r)
+{
+    Point target = JourneyTarget();
+    r.Text(40,
+        244,
+        "여정 표식까지 " + std::to_string(static_cast<int>(Distance(player, target))) + " · J 단서 기록",
+        Gold,
+        1.1f);
+    if (NearbyStorySite() >= 0 && panel == Panel::None && health > 0)
+    {
+        r.Rect(445, 644, 390, 40, Ink);
+        r.Text(465, 650, "[E] 흔적 조사 / 여정 진행", Gold, 1.5f);
+    }
 }

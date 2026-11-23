@@ -1,4 +1,4 @@
-﻿#pragma once
+#pragma once
 #include "Renderer.h"
 #include <array>
 #include <vector>
@@ -27,12 +27,14 @@ class LevelMap
         const char* purpose;
         Point center;
         bool ruined;
+        int radius = 8;
     };
 
     struct Building
     {
         Point position;
         int village;
+        bool ruined = false;
     };
 
     struct Prop
@@ -40,6 +42,13 @@ class LevelMap
         Point position;
         ModelKind kind;
         float scale;
+    };
+
+    struct LocalDistanceField
+    {
+        int left = 0, top = 0, width = 0, height = 0;
+        std::vector<int> distances;
+        int At(int worldIndex) const;
     };
 
     const std::vector<Prop>& Props() const;
@@ -54,7 +63,8 @@ class LevelMap
     Point Center(int index) const;
     std::vector<int> Distances(int start) const;
     std::vector<Point> FindPath(Point from, Point target) const;
-    Point NextStep(Point from, Point target, const std::vector<int>& field) const;
+    LocalDistanceField LocalDistances(int start, int radius) const;
+    Point NextStep(Point from, Point target, const LocalDistanceField& field) const;
     Tile At(int index) const;
     Tile GroundAt(int index) const;
     Point Camp() const;

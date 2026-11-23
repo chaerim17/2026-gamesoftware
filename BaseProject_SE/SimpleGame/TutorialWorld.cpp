@@ -239,8 +239,7 @@ void Tutorial::DrawPerson(Renderer& r, Vec p, Color, bool isPlayer, float phase,
         return;
 
     int direction = isPlayer ? facing : npcs[appearance].direction;
-    int frame = isPlayer ? (moving ? static_cast<int>(steps) % 8 : 0)
-                         : (npcs[appearance].walking ? static_cast<int>(npcs[appearance].gait) % 8 : 0);
+    float frame = isPlayer ? steps : npcs[appearance].gait;
     r.Character(Project(p),
         isPlayer ? 0 : 1 + appearance % 5,
         direction,
@@ -332,7 +331,7 @@ void Tutorial::UpdateAnimals(float dt)
 
         if (Distance(a.pos, old) > .001f)
         {
-            a.gait += dt * speed * 5;
+            a.gait += dt * speed;
             a.facing = direction.x - direction.y < 0 ? -1 : 1;
         }
         else

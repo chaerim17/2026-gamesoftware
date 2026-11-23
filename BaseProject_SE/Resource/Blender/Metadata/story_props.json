@@ -1,0 +1,4516 @@
+[
+  {
+    "id": "Story_Extinguished_Hearth",
+    "skeleton_id": "Story_Extinguished_Hearth_v1",
+    "blend": "StoryProps\\Story_Extinguished_Hearth.blend",
+    "glb": "StoryProps\\Story_Extinguished_Hearth.glb",
+    "preview": "Previews/Story_Extinguished_Hearth.png",
+    "deform_bones": 1,
+    "default_meshes": 54,
+    "alternate_meshes": 0,
+    "triangles_default": 1160,
+    "clips": [
+      {
+        "name": "STORY_Idle",
+        "frames": [
+          1,
+          1
+        ],
+        "duration_seconds": 0.0,
+        "loop": false,
+        "motion": "reference",
+        "speed_mps": 0,
+        "events": []
+      }
+    ],
+    "modules": [
+      {
+        "object": "Ash_Chip_0",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Ash_Chip_1",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Ash_Chip_10",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Ash_Chip_11",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Ash_Chip_12",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Ash_Chip_13",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Ash_Chip_14",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Ash_Chip_15",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Ash_Chip_16",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Ash_Chip_17",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Ash_Chip_18",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Ash_Chip_19",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Ash_Chip_2",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Ash_Chip_20",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Ash_Chip_21",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Ash_Chip_22",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Ash_Chip_23",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Ash_Chip_24",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Ash_Chip_25",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Ash_Chip_26",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Ash_Chip_27",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Ash_Chip_3",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Ash_Chip_4",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Ash_Chip_5",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Ash_Chip_6",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Ash_Chip_7",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Ash_Chip_8",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Ash_Chip_9",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Ash_Scatter",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Charred_End_0-1",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Charred_End_01",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Charred_End_1-1",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Charred_End_11",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Charred_End_2-1",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Charred_End_21",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Charred_End_3-1",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Charred_End_31",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Charred_End_4-1",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Charred_End_41",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Charred_Log_0",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Charred_Log_1",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Charred_Log_2",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Charred_Log_3",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Charred_Log_4",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Hearth_Stone_0",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Hearth_Stone_1",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Hearth_Stone_2",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Hearth_Stone_3",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Hearth_Stone_4",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Hearth_Stone_5",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Hearth_Stone_6",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Hearth_Stone_7",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Hearth_Stone_8",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Hearth_Stone_9",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      }
+    ],
+    "category": "story investigation prop",
+    "display_name_ko": "꺼진 화덕",
+    "priority": "필수",
+    "interaction_role": "불씨를 챙겨 떠난 흔적",
+    "integration": "asset only; no gameplay code or trigger implementation"
+  },
+  {
+    "id": "Story_Abandoned_Baggage",
+    "skeleton_id": "Story_Abandoned_Baggage_v1",
+    "blend": "StoryProps\\Story_Abandoned_Baggage.blend",
+    "glb": "StoryProps\\Story_Abandoned_Baggage.glb",
+    "preview": "Previews/Story_Abandoned_Baggage.png",
+    "deform_bones": 1,
+    "default_meshes": 175,
+    "alternate_meshes": 0,
+    "triangles_default": 4348,
+    "clips": [
+      {
+        "name": "STORY_Idle",
+        "frames": [
+          1,
+          1
+        ],
+        "duration_seconds": 0.0,
+        "loop": false,
+        "motion": "reference",
+        "speed_mps": 0,
+        "events": []
+      }
+    ],
+    "modules": [
+      {
+        "object": "Basket_Handle_-1",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Handle_1",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Handle_Grip",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_0_0",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_0_1",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_0_10",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_0_11",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_0_12",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_0_13",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_0_14",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_0_15",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_0_2",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_0_3",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_0_4",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_0_5",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_0_6",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_0_7",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_0_8",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_0_9",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_1_0",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_1_1",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_1_10",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_1_11",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_1_12",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_1_13",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_1_14",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_1_15",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_1_2",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_1_3",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_1_4",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_1_5",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_1_6",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_1_7",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_1_8",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_1_9",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_2_0",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_2_1",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_2_10",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_2_11",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_2_12",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_2_13",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_2_14",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_2_15",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_2_2",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_2_3",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_2_4",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_2_5",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_2_6",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_2_7",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_2_8",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_2_9",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_3_0",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_3_1",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_3_10",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_3_11",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_3_12",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_3_13",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_3_14",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_3_15",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_3_2",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_3_3",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_3_4",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_3_5",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_3_6",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_3_7",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_3_8",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_3_9",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_4_0",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_4_1",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_4_10",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_4_11",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_4_12",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_4_13",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_4_14",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_4_15",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_4_2",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_4_3",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_4_4",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_4_5",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_4_6",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_4_7",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_4_8",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_4_9",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_5_0",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_5_1",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_5_10",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_5_11",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_5_12",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_5_13",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_5_14",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_5_15",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_5_2",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_5_3",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_5_4",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_5_5",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_5_6",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_5_7",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_5_8",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_5_9",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_6_0",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_6_1",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_6_10",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_6_11",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_6_12",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_6_13",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_6_14",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_6_15",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_6_2",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_6_3",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_6_4",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_6_5",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_6_6",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_6_7",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_6_8",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_6_9",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_7_0",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_7_1",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_7_10",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_7_11",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_7_12",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_7_13",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_7_14",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_7_15",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_7_2",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_7_3",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_7_4",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_7_5",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_7_6",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_7_7",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_7_8",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_7_9",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_8_0",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_8_1",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_8_10",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_8_11",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_8_12",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_8_13",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_8_14",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_8_15",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_8_2",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_8_3",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_8_4",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_8_5",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_8_6",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_8_7",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_8_8",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_8_9",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_9_0",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_9_1",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_9_10",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_9_11",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_9_12",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_9_13",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_9_14",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_9_15",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_9_2",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_9_3",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_9_4",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_9_5",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_9_6",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_9_7",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_9_8",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_9_9",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Woven_Body",
+        "slot": "pottery",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Loose_Cloth_Tie",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Loose_Cloth_Tie.001",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Pottery_Shard_0",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Pottery_Shard_1",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Pottery_Shard_2",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Pottery_Shard_3",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Pottery_Shard_4",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Pottery_Shard_5",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Pottery_Shard_6",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Pottery_Shard_7",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Unknotted_Cloth",
+        "slot": "cloth",
+        "default": true,
+        "variant": "default"
+      }
+    ],
+    "category": "story investigation prop",
+    "display_name_ko": "버려진 피난 짐",
+    "priority": "필수",
+    "interaction_role": "급히 짐을 정리한 흔적",
+    "integration": "asset only; no gameplay code or trigger implementation"
+  },
+  {
+    "id": "Story_Message_Marker",
+    "skeleton_id": "Story_Message_Marker_v1",
+    "blend": "StoryProps\\Story_Message_Marker.blend",
+    "glb": "StoryProps\\Story_Message_Marker.glb",
+    "preview": "Previews/Story_Message_Marker.png",
+    "deform_bones": 1,
+    "default_meshes": 7,
+    "alternate_meshes": 0,
+    "triangles_default": 144,
+    "clips": [
+      {
+        "name": "STORY_Idle",
+        "frames": [
+          1,
+          1
+        ],
+        "duration_seconds": 0.0,
+        "loop": false,
+        "motion": "reference",
+        "speed_mps": 0,
+        "events": []
+      }
+    ],
+    "modules": [
+      {
+        "object": "Folded_Note",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Message_Knot",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Message_Stake",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Note_Ink_Line",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Note_Ink_Line.001",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Note_Ink_Line.002",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Tied_Cloth_Stream",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      }
+    ],
+    "category": "story investigation prop",
+    "display_name_ko": "전언 표식",
+    "priority": "필수",
+    "interaction_role": "피난 방향을 알리는 조사물",
+    "integration": "asset only; no gameplay code or trigger implementation"
+  },
+  {
+    "id": "Story_Messenger_Satchel",
+    "skeleton_id": "Story_Messenger_Satchel_v1",
+    "blend": "StoryProps\\Story_Messenger_Satchel.blend",
+    "glb": "StoryProps\\Story_Messenger_Satchel.glb",
+    "preview": "Previews/Story_Messenger_Satchel.png",
+    "deform_bones": 1,
+    "default_meshes": 15,
+    "alternate_meshes": 0,
+    "triangles_default": 504,
+    "clips": [
+      {
+        "name": "STORY_Idle",
+        "frames": [
+          1,
+          1
+        ],
+        "duration_seconds": 0.0,
+        "loop": false,
+        "motion": "reference",
+        "speed_mps": 0,
+        "events": []
+      }
+    ],
+    "modules": [
+      {
+        "object": "Messenger_Satchel",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Route_Map_Ink",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Route_Map_Ink.001",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Route_Map_Ink.002",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Route_Map_Ink.003",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Route_Map_Ink.004",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Route_Map_Ink.005",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Route_Map_Ink.006",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Satchel_Flap",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Satchel_Strap_Top",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Scroll_Rolled_Edge",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Scroll_Rolled_Edge.001",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Unrolled_Parchment",
+        "slot": "cloth",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Worn_Shoulder_Strap",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Worn_Shoulder_Strap.001",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      }
+    ],
+    "category": "story investigation prop",
+    "display_name_ko": "전령의 가방",
+    "priority": "필수",
+    "interaction_role": "경로 선택 지점",
+    "integration": "asset only; no gameplay code or trigger implementation"
+  },
+  {
+    "id": "Story_Supply_Bundle",
+    "skeleton_id": "Story_Supply_Bundle_v1",
+    "blend": "StoryProps\\Story_Supply_Bundle.blend",
+    "glb": "StoryProps\\Story_Supply_Bundle.glb",
+    "preview": "Previews/Story_Supply_Bundle.png",
+    "deform_bones": 1,
+    "default_meshes": 26,
+    "alternate_meshes": 0,
+    "triangles_default": 692,
+    "clips": [
+      {
+        "name": "STORY_Idle",
+        "frames": [
+          1,
+          1
+        ],
+        "duration_seconds": 0.0,
+        "loop": false,
+        "motion": "reference",
+        "speed_mps": 0,
+        "events": []
+      }
+    ],
+    "modules": [
+      {
+        "object": "Bundle_Tie",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Herb_Leaf",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Herb_Leaf.001",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Herb_Leaf.002",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Herb_Leaf.003",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Herb_Leaf.004",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Herb_Leaf.005",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Herb_Leaf.006",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Herb_Leaf.007",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Herb_Leaf.008",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Herb_Leaf.009",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Herb_Leaf.010",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Herb_Stem",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Herb_Stem.001",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Herb_Stem.002",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Herb_Stem.003",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Herb_Stem.004",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Herb_Stem.005",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Herb_Stem.006",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Herb_Stem.007",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Herb_Stem.008",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Herb_Stem.009",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Herb_Stem.010",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Pouch_Drawstring",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Small_Drawstring_Pouch",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Wrapped_Bundle",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      }
+    ],
+    "category": "story investigation prop",
+    "display_name_ko": "보급품 묶음",
+    "priority": "필수",
+    "interaction_role": "옛길의 보상 지점",
+    "integration": "asset only; no gameplay code or trigger implementation"
+  },
+  {
+    "id": "Story_Abandoned_Campsite",
+    "skeleton_id": "Story_Abandoned_Campsite_v1",
+    "blend": "StoryProps\\Story_Abandoned_Campsite.blend",
+    "glb": "StoryProps\\Story_Abandoned_Campsite.glb",
+    "preview": "Previews/Story_Abandoned_Campsite.png",
+    "deform_bones": 1,
+    "default_meshes": 56,
+    "alternate_meshes": 0,
+    "triangles_default": 1392,
+    "clips": [
+      {
+        "name": "STORY_Idle",
+        "frames": [
+          1,
+          1
+        ],
+        "duration_seconds": 0.0,
+        "loop": false,
+        "motion": "reference",
+        "speed_mps": 0,
+        "events": []
+      }
+    ],
+    "modules": [
+      {
+        "object": "Abandoned_Cloth",
+        "slot": "cloth",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Ash_Chip_0",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Ash_Chip_1",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Ash_Chip_10",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Ash_Chip_11",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Ash_Chip_12",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Ash_Chip_13",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Ash_Chip_14",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Ash_Chip_15",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Ash_Chip_16",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Ash_Chip_17",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Ash_Chip_18",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Ash_Chip_19",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Ash_Chip_2",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Ash_Chip_20",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Ash_Chip_21",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Ash_Chip_22",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Ash_Chip_23",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Ash_Chip_24",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Ash_Chip_25",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Ash_Chip_26",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Ash_Chip_27",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Ash_Chip_3",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Ash_Chip_4",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Ash_Chip_5",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Ash_Chip_6",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Ash_Chip_7",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Ash_Chip_8",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Ash_Chip_9",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Ash_Scatter",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Flattened_Grass",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Flattened_Grass.001",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Flattened_Grass.002",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Flattened_Grass.003",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Flattened_Grass.004",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Flattened_Grass.005",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Flattened_Grass.006",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Flattened_Grass.007",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Flattened_Grass.008",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Flattened_Grass.009",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Flattened_Grass.010",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Flattened_Grass.011",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Flattened_Grass.012",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Flattened_Grass.013",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Flattened_Grass.014",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Flattened_Grass.015",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Flattened_Grass.016",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Flattened_Grass.017",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Flattened_Grass.018",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Flattened_Grass.019",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Flattened_Grass.020",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Flattened_Grass.021",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Small_Burned_Twig",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Small_Burned_Twig.001",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Small_Burned_Twig.002",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Small_Burned_Twig.003",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      }
+    ],
+    "category": "story investigation prop",
+    "display_name_ko": "버려진 야영 흔적",
+    "priority": "필수",
+    "interaction_role": "우회로 조사 지점",
+    "integration": "asset only; no gameplay code or trigger implementation"
+  },
+  {
+    "id": "Story_Ember_Brazier",
+    "skeleton_id": "Story_Ember_Brazier_v1",
+    "blend": "StoryProps\\Story_Ember_Brazier.blend",
+    "glb": "StoryProps\\Story_Ember_Brazier.glb",
+    "preview": "Previews/Story_Ember_Brazier.png",
+    "deform_bones": 1,
+    "default_meshes": 20,
+    "alternate_meshes": 0,
+    "triangles_default": 720,
+    "clips": [
+      {
+        "name": "STORY_Idle",
+        "frames": [
+          1,
+          1
+        ],
+        "duration_seconds": 0.0,
+        "loop": false,
+        "motion": "reference",
+        "speed_mps": 0,
+        "events": []
+      }
+    ],
+    "modules": [
+      {
+        "object": "Ash_Inside",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Brazier_Handle",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Brazier_Handle.001",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Brazier_Leg",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Brazier_Leg.001",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Portable_Ember_Brazier",
+        "slot": "pottery",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Preserved_Ember",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Preserved_Ember.001",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Preserved_Ember.002",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Preserved_Ember.003",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Preserved_Ember.004",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Preserved_Ember.005",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Preserved_Ember.006",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Preserved_Ember.007",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Preserved_Ember.008",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Preserved_Ember.009",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Preserved_Ember.010",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Preserved_Ember.011",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Removed_Clay_Lid",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Wooden_Carry_Grip",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      }
+    ],
+    "category": "story investigation prop",
+    "display_name_ko": "불씨 화로",
+    "priority": "필수",
+    "interaction_role": "고향을 상징하는 재회 지점",
+    "integration": "asset only; no gameplay code or trigger implementation"
+  },
+  {
+    "id": "Story_Burned_House",
+    "skeleton_id": "Story_Burned_House_v1",
+    "blend": "StoryProps\\Story_Burned_House.blend",
+    "glb": "StoryProps\\Story_Burned_House.glb",
+    "preview": "Previews/Story_Burned_House.png",
+    "deform_bones": 1,
+    "default_meshes": 92,
+    "alternate_meshes": 0,
+    "triangles_default": 2336,
+    "clips": [
+      {
+        "name": "STORY_Idle",
+        "frames": [
+          1,
+          1
+        ],
+        "duration_seconds": 0.0,
+        "loop": false,
+        "motion": "reference",
+        "speed_mps": 0,
+        "events": []
+      }
+    ],
+    "modules": [
+      {
+        "object": "Ash_Chip_0",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Ash_Chip_1",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Ash_Chip_10",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Ash_Chip_11",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Ash_Chip_12",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Ash_Chip_13",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Ash_Chip_14",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Ash_Chip_15",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Ash_Chip_16",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Ash_Chip_17",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Ash_Chip_18",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Ash_Chip_19",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Ash_Chip_2",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Ash_Chip_20",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Ash_Chip_21",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Ash_Chip_22",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Ash_Chip_23",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Ash_Chip_24",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Ash_Chip_25",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Ash_Chip_26",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Ash_Chip_27",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Ash_Chip_3",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Ash_Chip_4",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Ash_Chip_5",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Ash_Chip_6",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Ash_Chip_7",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Ash_Chip_8",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Ash_Chip_9",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Ash_Scatter",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Broken_Roof_Board",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Broken_Roof_Board.001",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Broken_Roof_Board.002",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Broken_Roof_Board.003",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Broken_Roof_Board.004",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Broken_Roof_Board.005",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Broken_Roof_Board.006",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Broken_Roof_Board.007",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Broken_Roof_Board.008",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Broken_Roof_Board.009",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Broken_Roof_Board.010",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Broken_Roof_Board.011",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Broken_Roof_Board.012",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Broken_Roof_Board.013",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Broken_Roof_Board.014",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Broken_Roof_Board.015",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Burned_Upright",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Burned_Upright.001",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Burned_Upright.002",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Burned_Upright.003",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Collapsed_Rafter",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Collapsed_Rafter.001",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Collapsed_Rafter.002",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Collapsed_Rafter.003",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Collapsed_Rafter.004",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Collapsed_Rafter.005",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Collapsed_Rafter.006",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Collapsed_Rafter.007",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Collapsed_Rafter.008",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Low_Stone_Wall",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Low_Stone_Wall.001",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Low_Stone_Wall.002",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Low_Stone_Wall.003",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Low_Stone_Wall.004",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Low_Stone_Wall.005",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Low_Stone_Wall.006",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Low_Stone_Wall.007",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Low_Stone_Wall.008",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Low_Stone_Wall.009",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Low_Stone_Wall.010",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Low_Stone_Wall.011",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Low_Stone_Wall.012",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Low_Stone_Wall.013",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Low_Stone_Wall.014",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Low_Stone_Wall.015",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Low_Stone_Wall.016",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Low_Stone_Wall.017",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Low_Stone_Wall.018",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Low_Stone_Wall.019",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Low_Stone_Wall.020",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Low_Stone_Wall.021",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Low_Stone_Wall.022",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Low_Stone_Wall.023",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Low_Stone_Wall.024",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Low_Stone_Wall.025",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Low_Stone_Wall.026",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Low_Stone_Wall.027",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Low_Stone_Wall.028",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Low_Stone_Wall.029",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Low_Stone_Wall.030",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Low_Stone_Wall.031",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Low_Stone_Wall.032",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Low_Stone_Wall.033",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      }
+    ],
+    "category": "story investigation prop",
+    "display_name_ko": "불탄 집 잔해",
+    "priority": "다음",
+    "interaction_role": "시작 마을 폐허",
+    "integration": "asset only; no gameplay code or trigger implementation"
+  },
+  {
+    "id": "Story_Broken_Fence_Cart",
+    "skeleton_id": "Story_Broken_Fence_Cart_v1",
+    "blend": "StoryProps\\Story_Broken_Fence_Cart.blend",
+    "glb": "StoryProps\\Story_Broken_Fence_Cart.glb",
+    "preview": "Previews/Story_Broken_Fence_Cart.png",
+    "deform_bones": 1,
+    "default_meshes": 62,
+    "alternate_meshes": 0,
+    "triangles_default": 1628,
+    "clips": [
+      {
+        "name": "STORY_Idle",
+        "frames": [
+          1,
+          1
+        ],
+        "duration_seconds": 0.0,
+        "loop": false,
+        "motion": "reference",
+        "speed_mps": 0,
+        "events": []
+      }
+    ],
+    "modules": [
+      {
+        "object": "Broken_Fence_Rail",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Cart_Axle",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Cart_Bed_Plank",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Cart_Bed_Plank.001",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Cart_Bed_Plank.002",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Cart_Bed_Plank.003",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Cart_Bed_Plank.004",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Cart_Shaft",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Cart_Shaft.001",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Cart_Side",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Cart_Side.001",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Fallen_Rail",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Snapped_Fence_Post",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Snapped_Fence_Post.001",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Wheel_Spoke",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Wheel_Spoke.001",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Wheel_Spoke.002",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Wheel_Spoke.003",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Wheel_Spoke.004",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Wheel_Spoke.005",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Wheel_Spoke.006",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Wheel_Spoke.007",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Wheel_Spoke.008",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Wheel_Spoke.009",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Wheel_Spoke.010",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Wheel_Spoke.011",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Wheel_Spoke.012",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Wheel_Spoke.013",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Wheel_Spoke.014",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Wheel_Spoke.015",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Wooden_Wheel_Rim",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Wooden_Wheel_Rim.001",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Wooden_Wheel_Rim.002",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Wooden_Wheel_Rim.003",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Wooden_Wheel_Rim.004",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Wooden_Wheel_Rim.005",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Wooden_Wheel_Rim.006",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Wooden_Wheel_Rim.007",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Wooden_Wheel_Rim.008",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Wooden_Wheel_Rim.009",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Wooden_Wheel_Rim.010",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Wooden_Wheel_Rim.011",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Wooden_Wheel_Rim.012",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Wooden_Wheel_Rim.013",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Wooden_Wheel_Rim.014",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Wooden_Wheel_Rim.015",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Wooden_Wheel_Rim.016",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Wooden_Wheel_Rim.017",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Wooden_Wheel_Rim.018",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Wooden_Wheel_Rim.019",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Wooden_Wheel_Rim.020",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Wooden_Wheel_Rim.021",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Wooden_Wheel_Rim.022",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Wooden_Wheel_Rim.023",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Wooden_Wheel_Rim.024",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Wooden_Wheel_Rim.025",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Wooden_Wheel_Rim.026",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Wooden_Wheel_Rim.027",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Wooden_Wheel_Rim.028",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Wooden_Wheel_Rim.029",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Wooden_Wheel_Rim.030",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Wooden_Wheel_Rim.031",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      }
+    ],
+    "category": "story investigation prop",
+    "display_name_ko": "부서진 울타리·수레",
+    "priority": "다음",
+    "interaction_role": "피난 동선 장식",
+    "integration": "asset only; no gameplay code or trigger implementation"
+  },
+  {
+    "id": "Story_Refugee_Tent",
+    "skeleton_id": "Story_Refugee_Tent_v1",
+    "blend": "StoryProps\\Story_Refugee_Tent.blend",
+    "glb": "StoryProps\\Story_Refugee_Tent.glb",
+    "preview": "Previews/Story_Refugee_Tent.png",
+    "deform_bones": 1,
+    "default_meshes": 192,
+    "alternate_meshes": 0,
+    "triangles_default": 5416,
+    "clips": [
+      {
+        "name": "STORY_Idle",
+        "frames": [
+          1,
+          1
+        ],
+        "duration_seconds": 0.0,
+        "loop": false,
+        "motion": "reference",
+        "speed_mps": 0,
+        "events": []
+      }
+    ],
+    "modules": [
+      {
+        "object": "Basket_Handle_-1",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Handle_1",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Handle_Grip",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_0_0",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_0_1",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_0_10",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_0_11",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_0_12",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_0_13",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_0_14",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_0_15",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_0_2",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_0_3",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_0_4",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_0_5",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_0_6",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_0_7",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_0_8",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_0_9",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_1_0",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_1_1",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_1_10",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_1_11",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_1_12",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_1_13",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_1_14",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_1_15",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_1_2",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_1_3",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_1_4",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_1_5",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_1_6",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_1_7",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_1_8",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_1_9",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_2_0",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_2_1",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_2_10",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_2_11",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_2_12",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_2_13",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_2_14",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_2_15",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_2_2",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_2_3",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_2_4",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_2_5",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_2_6",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_2_7",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_2_8",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_2_9",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_3_0",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_3_1",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_3_10",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_3_11",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_3_12",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_3_13",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_3_14",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_3_15",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_3_2",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_3_3",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_3_4",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_3_5",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_3_6",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_3_7",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_3_8",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_3_9",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_4_0",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_4_1",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_4_10",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_4_11",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_4_12",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_4_13",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_4_14",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_4_15",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_4_2",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_4_3",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_4_4",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_4_5",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_4_6",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_4_7",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_4_8",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_4_9",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_5_0",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_5_1",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_5_10",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_5_11",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_5_12",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_5_13",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_5_14",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_5_15",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_5_2",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_5_3",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_5_4",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_5_5",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_5_6",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_5_7",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_5_8",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_5_9",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_6_0",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_6_1",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_6_10",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_6_11",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_6_12",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_6_13",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_6_14",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_6_15",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_6_2",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_6_3",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_6_4",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_6_5",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_6_6",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_6_7",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_6_8",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_6_9",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_7_0",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_7_1",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_7_10",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_7_11",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_7_12",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_7_13",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_7_14",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_7_15",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_7_2",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_7_3",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_7_4",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_7_5",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_7_6",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_7_7",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_7_8",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_7_9",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_8_0",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_8_1",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_8_10",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_8_11",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_8_12",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_8_13",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_8_14",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_8_15",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_8_2",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_8_3",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_8_4",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_8_5",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_8_6",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_8_7",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_8_8",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_8_9",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_9_0",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_9_1",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_9_10",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_9_11",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_9_12",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_9_13",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_9_14",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_9_15",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_9_2",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_9_3",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_9_4",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_9_5",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_9_6",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_9_7",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_9_8",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Weave_9_9",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Basket_Woven_Body",
+        "slot": "pottery",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Bundle_Tie",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Bundle_Tie.001",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Canvas_Repair_Patch",
+        "slot": "cloth",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Cooking_Pot",
+        "slot": "pottery",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Rolled_Entry_Flap",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Rolled_Entry_Flap.001",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Sleeping_Mat",
+        "slot": "cloth",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Tent_Guy_Rope",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Tent_Guy_Rope.001",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Tent_Guy_Rope.002",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Tent_Guy_Rope.003",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Tent_Guy_Rope.004",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Tent_Guy_Rope.005",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Tent_Outer_Hem_-1",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Tent_Outer_Hem_1",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Tent_Ridge",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Tent_Sagged_Cloth_-1",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Tent_Sagged_Cloth_1",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Tent_Stake",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Tent_Stake.001",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Tent_Stake.002",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Tent_Stake.003",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Tent_Stake.004",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Tent_Stake.005",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Tent_Wood_Pole",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Tent_Wood_Pole.001",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Wrapped_Bundle",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      },
+      {
+        "object": "Wrapped_Bundle.001",
+        "slot": "detail",
+        "default": true,
+        "variant": "default"
+      }
+    ],
+    "category": "story investigation prop",
+    "display_name_ko": "피난민 천막",
+    "priority": "다음",
+    "interaction_role": "피난민 임시 거처",
+    "integration": "asset only; no gameplay code or trigger implementation"
+  }
+]

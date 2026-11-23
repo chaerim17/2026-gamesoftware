@@ -1,4 +1,4 @@
-﻿#include "stdafx.h"
+#include "stdafx.h"
 #include "LevelMap.h"
 #include <random>
 #include <queue>
@@ -131,11 +131,78 @@ std::vector<int> LevelMap::Distances(int start) const
     return result;
 }
 
-Point LevelMap::NextStep(Point from, Point target, const std::vector<int>& field) const
+int LevelMap::LocalDistanceField::At(int worldIndex) const
+{
+    if (worldIndex < 0 || worldIndex >= LevelMap::Count)
+    {
+        return -1;
+    }
+
+    int x = worldIndex % LevelMap::Width - left;
+    int y = worldIndex / LevelMap::Width - top;
+    if (x < 0 || x >= width || y < 0 || y >= height)
+    {
+        return -1;
+    }
+
+    return distances[y * width + x];
+}
+
+LevelMap::LocalDistanceField LevelMap::LocalDistances(int start, int radius) const
+{
+    LocalDistanceField result;
+    if (!Open(start) || radius < 0)
+    {
+        return result;
+    }
+
+    radius = std::min(radius, std::max(Width, Height));
+    int centerX = start % Width, centerY = start / Width;
+    result.left = std::max(0, centerX - radius);
+    result.top = std::max(0, centerY - radius);
+    result.width = std::min(Width - 1, centerX + radius) - result.left + 1;
+    result.height = std::min(Height - 1, centerY + radius) - result.top + 1;
+    result.distances.assign(result.width * result.height, -1);
+
+    auto localIndex = [&](int cell)
+    {
+        return (cell / Width - result.top) * result.width + cell % Width - result.left;
+    };
+    std::queue<int> pending;
+    result.distances[localIndex(start)] = 0;
+    pending.push(start);
+    while (!pending.empty())
+    {
+        int current = pending.front();
+        pending.pop();
+        int x = current % Width, y = current / Width;
+        for (int offset : {-1, 1, -Width, Width})
+        {
+            int nextX = x + (offset == -1 ? -1 : offset == 1 ? 1 : 0);
+            int nextY = y + (offset == -Width ? -1 : offset == Width ? 1 : 0);
+            if (nextX < result.left || nextX >= result.left + result.width || nextY < result.top ||
+                nextY >= result.top + result.height)
+            {
+                continue;
+            }
+
+            int next = nextY * Width + nextX;
+            if (Open(next) && result.At(next) < 0)
+            {
+                result.distances[localIndex(next)] = result.At(current) + 1;
+                pending.push(next);
+            }
+        }
+    }
+
+    return result;
+}
+
+Point LevelMap::NextStep(Point from, Point target, const LocalDistanceField& field) const
 {
     int index = Index(from);
 
-    if (!Open(index) || field[index] < 0)
+    if (!Open(index) || field.At(index) < 0)
     {
         return from;
     }
@@ -164,7 +231,7 @@ Point LevelMap::NextStep(Point from, Point target, const std::vector<int>& field
             continue;
         }
 
-        if (Open(next) && field[next] >= 0 && field[next] < field[best])
+        if (Open(next) && field.At(next) >= 0 && field.At(next) < field.At(best))
         {
             best = next;
         }
@@ -208,8 +275,13 @@ void LevelMap::Generate(uint32_t seed)
     }
 
     // Five settlements follow a roughly 180-unit-radius pentagon around the world center.
-    villages = {{"refugee_camp", "불씨 피난민 캠프", "부족의 불씨·휴식·소식 수집", Camp(), false},
-        {"homeland_ruins", "옛 고향의 폐허", "피난 흔적·가족 행방 조사", {.5f, 180.5f}, true},
+    villages = {{"refugee_camp", "불씨 피난민 캠프", "부족의 불씨·휴식·소식 수집", Camp(), false, 17},
+        {"homeland_ruins",
+            "고향 재건 마을",
+            "폐허 옆에 자리 잡은 생존자·피난 흔적 조사",
+            {.5f, 180.5f},
+            false,
+            17},
         {"road_market", "길목 교역마을 (임시)", "교역·호위·산적 위협", {-105.5f, -145.5f}, false},
         {"other_refugees", "갈림길 정착지 (임시)", "다른 피난민·물자 교섭", {106.5f, -145.5f}, false},
         {"first_fire_village",
@@ -298,20 +370,41 @@ void LevelMap::Generate(uint32_t seed)
     for (const auto& village : villages)
     {
         int cx = Index(village.center) % Width, cy = Index(village.center) / Width;
-        for (int y = cy - 7; y <= cy + 7; ++y)
-            for (int x = cx - 7; x <= cx + 7; ++x)
+        int radius = village.radius - 1;
+        for (int y = cy - radius; y <= cy + radius; ++y)
+            for (int x = cx - radius; x <= cx + radius; ++x)
+            {
+                int dx = std::abs(x - cx), dy = std::abs(y - cy);
+                if (village.radius > 8 && dx > 2 && dy > 2 && (dx > 5 || dy > 5))
+                    cells[y * Width + x] = Tile::Grass;
+
                 paint(x, y);
+            }
     }
     for (size_t i = 0; i < villages.size(); ++i)
     {
         const auto& village = villages[i];
-        for (Point offset : {Point{-5.f, -5.f}, Point{4.f, -5.f}, Point{-5.f, 4.f}, Point{4.f, 4.f}})
+        std::vector<Point> plots = {{-5.f, -5.f}, {4.f, -5.f}, {-5.f, 4.f}, {4.f, 4.f}};
+        if (village.radius > 8)
+        {
+            plots = {{-12.f, -12.f},
+                {-6.f, -12.f},
+                {5.f, -12.f},
+                {11.f, -12.f},
+                {-12.f, 10.f},
+                {-6.f, 10.f},
+                {5.f, 10.f},
+                {11.f, 10.f}};
+        }
+        for (Point offset : plots)
         {
             Point position = {village.center.x + offset.x, village.center.y + offset.y};
             int cell = Index(position);
             buildings.push_back({position, static_cast<int>(i)});
             // Visual cabins occupy the same two-by-two base in collision data.
             cells[cell] = cells[cell + 1] = cells[cell + Width] = cells[cell + Width + 1] = Tile::Rock;
+            if (i == 1 && offset.x == -12.f && offset.y == -12.f)
+                buildings.back().ruined = true;
         }
     }
 
@@ -323,6 +416,10 @@ void LevelMap::Generate(uint32_t seed)
         {
             Point position = {village.center.x - 2 + i * 2, village.center.y - 3};
             ModelKind kind = village.ruined ? ModelKind::Rock : kinds[i];
+            if (VillageAt(village.center) == 1 && i == 2)
+            {
+                kind = ModelKind::StoryFenceCart;
+            }
             props.push_back({position, kind, i == 1 ? .9f : 1.f});
             cells[Index(position)] = Tile::Rock;
         }
@@ -336,9 +433,9 @@ void LevelMap::Generate(uint32_t seed)
     }
     for (const auto& prop : props)
         buildingFootprint[Index(prop.position)] = true;
-    // Only the four intended story links create roads. Never cut water or buildings.
-    const int journey[] = {1, 0, 2, 3, 4};
-    for (int link = 0; link < 4; ++link)
+    // The story roads form a loop between the five settlements. Never cut water or buildings.
+    const int journey[] = {1, 0, 2, 3, 4, 1};
+    for (size_t link = 0; link + 1 < sizeof(journey) / sizeof(journey[0]); ++link)
     {
         int first = Index(villages[journey[link]].center), last = Index(villages[journey[link + 1]].center);
         std::vector<int> cost(Count, std::numeric_limits<int>::max()), parent(Count, -1);
@@ -437,8 +534,9 @@ int LevelMap::VillageAt(Point position) const
 {
     for (size_t i = 0; i < villages.size(); ++i)
     {
-        const auto& center = villages[i].center;
-        if (std::fabs(position.x - center.x) <= 8 && std::fabs(position.y - center.y) <= 8)
+        const auto& village = villages[i];
+        if (std::fabs(position.x - village.center.x) <= village.radius &&
+            std::fabs(position.y - village.center.y) <= village.radius)
             return static_cast<int>(i);
     }
     return -1;

@@ -92,12 +92,16 @@ void LevelOne::PlaceNpcs()
     std::vector<std::vector<Point>> slots(map.Villages().size());
     for (size_t v = 0; v < map.Villages().size(); ++v)
     {
-        Point center = map.Villages()[v].center;
-        for (int y = -6; y <= 6; y += 2)
-            for (int x = -6; x <= 6; x += 2)
+        const auto& village = map.Villages()[v];
+        Point center = village.center;
+        int extent = village.radius > 8 ? 12 : 6;
+        int spacing = village.radius > 8 ? 4 : 2;
+        float clearRadius = village.radius > 8 ? 6.f : 1.5f;
+        for (int y = -extent; y <= extent; y += spacing)
+            for (int x = -extent; x <= extent; x += spacing)
             {
                 Point point = {center.x + x, center.y + y};
-                if (map.CanOccupy(point) && Distance(point, center) > 1.5f)
+                if (map.CanOccupy(point) && Distance(point, center) > clearRadius)
                     slots[v].push_back(point);
             }
     }
@@ -451,7 +455,7 @@ void LevelOne::UpdateNpcs(float dt)
                 n.position = y;
             float moved = Distance(old, n.position);
             n.walking = moved > .001f;
-            n.gait += moved * 3.5f;
+            n.gait += moved;
             n.knowledgeTravel += moved;
             float sx = direction.x - direction.y, sy = direction.x + direction.y;
             n.direction = std::fabs(sx) > std::fabs(sy) ? (sx < 0 ? 1 : 2) : (sy < 0 ? 3 : 0);

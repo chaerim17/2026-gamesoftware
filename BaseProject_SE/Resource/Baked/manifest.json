@@ -1,129 +1,667 @@
 {
-  "format": 1,
+  "format": 2,
   "source": "Resource/Blender GLB",
   "assets": {
     "human": {
       "first": 0,
       "count": 72,
-      "source": "Characters\\Humanoid_Scavenger.glb"
+      "source": "Characters\\Humanoid_TribalWarrior.glb",
+      "render_scale": 1.0,
+      "frames": [
+        {
+          "clip": "Idle",
+          "phase": 0.0
+        },
+        {
+          "clip": "Idle",
+          "phase": 0.5
+        },
+        {
+          "clip": "Walk",
+          "phase": 0.0
+        },
+        {
+          "clip": "Walk",
+          "phase": 0.125
+        },
+        {
+          "clip": "Walk",
+          "phase": 0.25
+        },
+        {
+          "clip": "Walk",
+          "phase": 0.375
+        },
+        {
+          "clip": "Walk",
+          "phase": 0.5
+        },
+        {
+          "clip": "Walk",
+          "phase": 0.625
+        },
+        {
+          "clip": "Walk",
+          "phase": 0.75
+        },
+        {
+          "clip": "Walk",
+          "phase": 0.875
+        },
+        {
+          "clip": "Attack",
+          "phase": 0.0
+        },
+        {
+          "clip": "Attack",
+          "phase": 0.25
+        },
+        {
+          "clip": "Attack",
+          "phase": 0.5
+        },
+        {
+          "clip": "Attack",
+          "phase": 0.75
+        },
+        {
+          "clip": "Run",
+          "phase": 0.0
+        },
+        {
+          "clip": "Run",
+          "phase": 0.25
+        },
+        {
+          "clip": "Run",
+          "phase": 0.5
+        },
+        {
+          "clip": "Run",
+          "phase": 0.75
+        }
+      ]
     },
     "cat": {
       "first": 72,
       "count": 28,
-      "source": "Creatures\\Feline_Ashstalker.glb"
+      "source": "Creatures\\Feline_Wildcat.glb",
+      "render_scale": 1.0,
+      "frames": [
+        {
+          "clip": "Idle",
+          "phase": 0.0
+        },
+        {
+          "clip": "Idle",
+          "phase": 0.5
+        },
+        {
+          "clip": "Walk",
+          "phase": 0.0
+        },
+        {
+          "clip": "Walk",
+          "phase": 0.125
+        },
+        {
+          "clip": "Walk",
+          "phase": 0.25
+        },
+        {
+          "clip": "Walk",
+          "phase": 0.375
+        },
+        {
+          "clip": "Walk",
+          "phase": 0.5
+        },
+        {
+          "clip": "Walk",
+          "phase": 0.625
+        },
+        {
+          "clip": "Walk",
+          "phase": 0.75
+        },
+        {
+          "clip": "Walk",
+          "phase": 0.875
+        },
+        {
+          "clip": "Attack",
+          "phase": 0.0
+        },
+        {
+          "clip": "Attack",
+          "phase": 0.25
+        },
+        {
+          "clip": "Attack",
+          "phase": 0.5
+        },
+        {
+          "clip": "Attack",
+          "phase": 0.75
+        }
+      ]
     },
     "canine": {
       "first": 100,
       "count": 28,
-      "source": "Creatures\\Canine_Scraprunner.glb"
+      "source": "Creatures\\Canine_WildDog.glb",
+      "render_scale": 1.0,
+      "frames": [
+        {
+          "clip": "Idle",
+          "phase": 0.0
+        },
+        {
+          "clip": "Idle",
+          "phase": 0.5
+        },
+        {
+          "clip": "Walk",
+          "phase": 0.0
+        },
+        {
+          "clip": "Walk",
+          "phase": 0.125
+        },
+        {
+          "clip": "Walk",
+          "phase": 0.25
+        },
+        {
+          "clip": "Walk",
+          "phase": 0.375
+        },
+        {
+          "clip": "Walk",
+          "phase": 0.5
+        },
+        {
+          "clip": "Walk",
+          "phase": 0.625
+        },
+        {
+          "clip": "Walk",
+          "phase": 0.75
+        },
+        {
+          "clip": "Walk",
+          "phase": 0.875
+        },
+        {
+          "clip": "Attack",
+          "phase": 0.0
+        },
+        {
+          "clip": "Attack",
+          "phase": 0.25
+        },
+        {
+          "clip": "Attack",
+          "phase": 0.5
+        },
+        {
+          "clip": "Attack",
+          "phase": 0.75
+        }
+      ]
     },
     "deer": {
       "first": 128,
       "count": 28,
-      "source": "Creatures\\Cervid_Dustgrazer.glb"
+      "source": "Creatures\\Cervid_ForestDeer.glb",
+      "render_scale": 1.0,
+      "frames": [
+        {
+          "clip": "Idle",
+          "phase": 0.0
+        },
+        {
+          "clip": "Idle",
+          "phase": 0.5
+        },
+        {
+          "clip": "Walk",
+          "phase": 0.0
+        },
+        {
+          "clip": "Walk",
+          "phase": 0.125
+        },
+        {
+          "clip": "Walk",
+          "phase": 0.25
+        },
+        {
+          "clip": "Walk",
+          "phase": 0.375
+        },
+        {
+          "clip": "Walk",
+          "phase": 0.5
+        },
+        {
+          "clip": "Walk",
+          "phase": 0.625
+        },
+        {
+          "clip": "Walk",
+          "phase": 0.75
+        },
+        {
+          "clip": "Walk",
+          "phase": 0.875
+        },
+        {
+          "clip": "Attack",
+          "phase": 0.0
+        },
+        {
+          "clip": "Attack",
+          "phase": 0.25
+        },
+        {
+          "clip": "Attack",
+          "phase": 0.5
+        },
+        {
+          "clip": "Attack",
+          "phase": 0.75
+        }
+      ]
     },
     "tree": {
       "first": 156,
       "count": 4,
-      "source": "Environment\\Nature_Ashland_Kit.glb"
+      "source": "Environment\\Nature_Wilderness_Kit.glb",
+      "render_scale": 1.0,
+      "frames": [
+        {
+          "clip": "Wind_Gentle",
+          "phase": 0.0
+        },
+        {
+          "clip": "Wind_Gentle",
+          "phase": 0.25
+        },
+        {
+          "clip": "Wind_Gentle",
+          "phase": 0.5
+        },
+        {
+          "clip": "Wind_Gentle",
+          "phase": 0.75
+        }
+      ]
     },
     "rock0": {
       "first": 160,
       "count": 1,
-      "source": "Environment\\Nature_Ashland_Kit.glb"
+      "source": "Environment\\Nature_Wilderness_Kit.glb",
+      "render_scale": 1.0,
+      "frames": [
+        {
+          "clip": "Idle",
+          "phase": 0
+        }
+      ]
     },
     "rock1": {
       "first": 161,
       "count": 1,
-      "source": "Environment\\Nature_Ashland_Kit.glb"
+      "source": "Environment\\Nature_Wilderness_Kit.glb",
+      "render_scale": 1.0,
+      "frames": [
+        {
+          "clip": "Idle",
+          "phase": 0
+        }
+      ]
     },
     "rock2": {
       "first": 162,
       "count": 1,
-      "source": "Environment\\Nature_Ashland_Kit.glb"
+      "source": "Environment\\Nature_Wilderness_Kit.glb",
+      "render_scale": 1.0,
+      "frames": [
+        {
+          "clip": "Idle",
+          "phase": 0
+        }
+      ]
     },
     "rock3": {
       "first": 163,
       "count": 1,
-      "source": "Environment\\Nature_Ashland_Kit.glb"
+      "source": "Environment\\Nature_Wilderness_Kit.glb",
+      "render_scale": 1.0,
+      "frames": [
+        {
+          "clip": "Idle",
+          "phase": 0
+        }
+      ]
     },
     "chest": {
       "first": 164,
       "count": 1,
-      "source": "Environment\\Props_Survival_Kit.glb"
+      "source": "Environment\\Props_Hearth_Travel.glb",
+      "render_scale": 1.0,
+      "frames": [
+        {
+          "clip": "Idle",
+          "phase": 0
+        }
+      ]
     },
     "shelter0": {
       "first": 165,
       "count": 1,
-      "source": "Environment\\Shelter_Modular_Salvage.glb"
+      "source": "Environment\\Dwelling_Timber_Thatch.glb",
+      "render_scale": 0.5,
+      "frames": [
+        {
+          "clip": "Idle",
+          "phase": 0
+        }
+      ]
     },
     "shelter1": {
       "first": 166,
       "count": 1,
-      "source": "Environment\\Shelter_Modular_Salvage.glb"
+      "source": "Environment\\Dwelling_Timber_Thatch.glb",
+      "render_scale": 0.5,
+      "frames": [
+        {
+          "clip": "Idle",
+          "phase": 0
+        }
+      ]
     },
     "shelter2": {
       "first": 167,
       "count": 1,
-      "source": "Environment\\Shelter_Modular_Salvage.glb"
+      "source": "Environment\\Dwelling_Timber_Thatch.glb",
+      "render_scale": 0.5,
+      "frames": [
+        {
+          "clip": "Idle",
+          "phase": 0
+        }
+      ]
     },
     "shelter3": {
       "first": 168,
       "count": 1,
-      "source": "Environment\\Shelter_Modular_Salvage.glb"
+      "source": "Environment\\Dwelling_Timber_Thatch.glb",
+      "render_scale": 0.5,
+      "frames": [
+        {
+          "clip": "Idle",
+          "phase": 0
+        }
+      ]
     },
     "table": {
       "first": 169,
       "count": 1,
-      "source": "Environment\\Props_Survival_Kit.glb"
+      "source": "Environment\\Props_Hearth_Travel.glb",
+      "render_scale": 1.0,
+      "frames": [
+        {
+          "clip": "Idle",
+          "phase": 0
+        }
+      ]
     },
     "stool": {
       "first": 170,
       "count": 1,
-      "source": "Environment\\Props_Survival_Kit.glb"
+      "source": "Environment\\Props_Hearth_Travel.glb",
+      "render_scale": 1.0,
+      "frames": [
+        {
+          "clip": "Idle",
+          "phase": 0
+        }
+      ]
     },
     "grass0": {
       "first": 171,
       "count": 1,
-      "source": "Environment\\Nature_Ashland_Kit.glb"
+      "source": "Environment\\Nature_Wilderness_Kit.glb",
+      "render_scale": 1.0,
+      "frames": [
+        {
+          "clip": "Wind_Gentle",
+          "phase": 0.0
+        }
+      ]
     },
     "grass1": {
       "first": 172,
       "count": 1,
-      "source": "Environment\\Nature_Ashland_Kit.glb"
+      "source": "Environment\\Nature_Wilderness_Kit.glb",
+      "render_scale": 1.0,
+      "frames": [
+        {
+          "clip": "Wind_Gentle",
+          "phase": 0.25
+        }
+      ]
     },
     "grass2": {
       "first": 173,
       "count": 1,
-      "source": "Environment\\Nature_Ashland_Kit.glb"
+      "source": "Environment\\Nature_Wilderness_Kit.glb",
+      "render_scale": 1.0,
+      "frames": [
+        {
+          "clip": "Wind_Gentle",
+          "phase": 0.5
+        }
+      ]
     },
     "grass3": {
       "first": 174,
       "count": 1,
-      "source": "Environment\\Nature_Ashland_Kit.glb"
+      "source": "Environment\\Nature_Wilderness_Kit.glb",
+      "render_scale": 1.0,
+      "frames": [
+        {
+          "clip": "Wind_Gentle",
+          "phase": 0.75
+        }
+      ]
+    },
+    "tent": {
+      "first": 175,
+      "count": 1,
+      "source": "Environment\\Camp_Tent_Cloth.glb",
+      "render_scale": 0.45,
+      "frames": [
+        {
+          "clip": "Idle",
+          "phase": 0
+        }
+      ]
+    },
+    "hearth": {
+      "first": 176,
+      "count": 1,
+      "source": "Environment\\Props_Hearth_Travel.glb",
+      "render_scale": 1.0,
+      "frames": [
+        {
+          "clip": "Idle",
+          "phase": 0
+        }
+      ]
+    },
+    "StoryHearth": {
+      "first": 177,
+      "count": 1,
+      "source": "StoryProps\\Story_Extinguished_Hearth.glb",
+      "render_scale": 1.0,
+      "frames": [
+        {
+          "clip": "Idle",
+          "phase": 0
+        }
+      ]
+    },
+    "StoryBaggage": {
+      "first": 178,
+      "count": 1,
+      "source": "StoryProps\\Story_Abandoned_Baggage.glb",
+      "render_scale": 1.0,
+      "frames": [
+        {
+          "clip": "Idle",
+          "phase": 0
+        }
+      ]
+    },
+    "StoryMarker": {
+      "first": 179,
+      "count": 1,
+      "source": "StoryProps\\Story_Message_Marker.glb",
+      "render_scale": 1.0,
+      "frames": [
+        {
+          "clip": "Idle",
+          "phase": 0
+        }
+      ]
+    },
+    "StorySatchel": {
+      "first": 180,
+      "count": 1,
+      "source": "StoryProps\\Story_Messenger_Satchel.glb",
+      "render_scale": 1.0,
+      "frames": [
+        {
+          "clip": "Idle",
+          "phase": 0
+        }
+      ]
+    },
+    "StorySupplies": {
+      "first": 181,
+      "count": 1,
+      "source": "StoryProps\\Story_Supply_Bundle.glb",
+      "render_scale": 1.0,
+      "frames": [
+        {
+          "clip": "Idle",
+          "phase": 0
+        }
+      ]
+    },
+    "StoryCampsite": {
+      "first": 182,
+      "count": 1,
+      "source": "StoryProps\\Story_Abandoned_Campsite.glb",
+      "render_scale": 1.0,
+      "frames": [
+        {
+          "clip": "Idle",
+          "phase": 0
+        }
+      ]
+    },
+    "StoryBrazier": {
+      "first": 183,
+      "count": 1,
+      "source": "StoryProps\\Story_Ember_Brazier.glb",
+      "render_scale": 1.0,
+      "frames": [
+        {
+          "clip": "Idle",
+          "phase": 0
+        }
+      ]
+    },
+    "StoryBurnedHouse": {
+      "first": 184,
+      "count": 1,
+      "source": "StoryProps\\Story_Burned_House.glb",
+      "render_scale": 0.7391238686400349,
+      "frames": [
+        {
+          "clip": "Idle",
+          "phase": 0
+        }
+      ]
+    },
+    "StoryFenceCart": {
+      "first": 185,
+      "count": 1,
+      "source": "StoryProps\\Story_Broken_Fence_Cart.glb",
+      "render_scale": 0.5996080537668557,
+      "frames": [
+        {
+          "clip": "Idle",
+          "phase": 0
+        }
+      ]
+    },
+    "StoryTent": {
+      "first": 186,
+      "count": 1,
+      "source": "StoryProps\\Story_Refugee_Tent.glb",
+      "render_scale": 0.8708915044723937,
+      "frames": [
+        {
+          "clip": "Idle",
+          "phase": 0
+        }
+      ]
     }
   },
-  "sha256": {
-    "Characters\\Humanoid_Scavenger.glb": "c512666e3e9c019bc362306ebb16caf57a3d4166acae46b8a8c59e36effca0d6",
-    "Creatures\\Canine_Scraprunner.glb": "b357e00de1c50ed9791386741e0354d065af7b1c837cfce6ca92e46961bf0f5f",
-    "Creatures\\Cervid_Dustgrazer.glb": "bc4465a775b5fec0322a5cf8062e4597773d6d5701f87ec63c01790fae0ba52f",
-    "Creatures\\Feline_Ashstalker.glb": "052b92268654d191888cc31737ebe819b87ab17d0b880e5a84594fd5cd55a09e",
-    "Environment\\Nature_Ashland_Kit.glb": "688049343d75af082176fe4d2cba20f102b5ca7d4b60dedc645e86655a2568fc",
-    "Environment\\Props_Survival_Kit.glb": "8980132a01e5bcfcf2c793fbd41a8c40ee28964ab0d5f54830faead4ad34a516",
-    "Environment\\Shelter_Modular_Salvage.glb": "9feb1db887951c397c2ed41d9edb5006f1a46f91cd566fb7db6ae3cb8820199c"
+  "animation": {
+    "walk_stride_metres": [
+      0.6667,
+      0.9538800000000001,
+      0.8203199999999999,
+      1.0302
+    ],
+    "run_stride_metres": [
+      1.9500974999999998,
+      2.25,
+      1.93496,
+      2.43
+    ],
+    "idle_seconds": [
+      2.0,
+      2.0,
+      2.0,
+      2.0
+    ]
   },
-  "bake_script_sha256": "fb9d4b8aa6030e8a32363a2cca534531c8c1aa375906b36c4977bac3abb7c2fe",
-  "terrain_texture_sha256": {
-    "bark_basecolor.png": "dd7875a1016908e0a7fcadeb2618e58c7e94141124c19c4a6797ac83852fa364",
-    "cloth_basecolor.png": "a8d7da5a59f865d01d299f7610e2f39932e35d1a85c1913c95add4d88edbdf3c",
-    "cloth_sand_basecolor.png": "beb10d0421b9ef68b9a6bfd2d21627523ce6ac109d4b117f716023c76c09c2f0",
-    "grass_basecolor.png": "b2037def48726e99237f9881519481e60e7fc237bee299e2c8c7d26a266184e4",
-    "leaf_basecolor.png": "adcd1da4f1c9597020c5a7f1a6322c6d8d638806666dacf85b37b0a6d54e0c76",
-    "leather_basecolor.png": "c11c997f318dc6df3d3594afa6fa416eb97cd793c6b51006ff3479aa4a66bc17",
-    "metal_basecolor.png": "853187bff3d8dcb2a214ebc1eb98e6b893254132dafea248cf9bd2847e090c8a",
-    "rust_basecolor.png": "acd07ed7c4181fb9976cbcda9583d11a4d9c04c963f0f78e04fa2c2c8381d5ca",
-    "soil_basecolor.png": "fa85687a9787d5c3ca695c54f64ebc0f591e65acb26d9e51cd5d01fb22a352d5",
-    "stone_basecolor.png": "94cada4e484bab4132afaab4302eaa68699d305c186991b3e0a784fa8aea912a",
-    "wood_basecolor.png": "c55f3e50aaf8f4539aed335e6e70c83986aecbb86cccc1c49884fe14688d2cf7"
+  "fingerprint": "70df59dc8842c3905ee5237e21c972d1064ff25ceed2b7f296db2d94ebe0e07d",
+  "sha256": {
+    "Characters\\Humanoid_TribalWarrior.glb": "16fab967c988114644985723bbd7f3925337fd3b003ecea2bc5986027050a14b",
+    "Creatures\\Canine_WildDog.glb": "34c99ccb9751106e01c4d6e9295dfa8f68ddfbc7002e99413e519e336677b80a",
+    "Creatures\\Cervid_ForestDeer.glb": "918b4663e4a976590f0946515d07976ba6d414a7f161476e45f1b37bfd264946",
+    "Creatures\\Feline_Wildcat.glb": "2ce983b04c22c2c704ec9680603873f7fb00f8c53b8c75c888752c1924edb8d4",
+    "Environment\\Camp_Tent_Cloth.glb": "5fa6a55f339337c0e6324599cd1206946d4a742d6d5d5bfe3d1cd988809e4a6a",
+    "Environment\\Dwelling_Timber_Thatch.glb": "e8386ddbb923030f3096d2fdbecdbab32c076c54e923c5965a3163d4b87233b1",
+    "Environment\\Nature_Wilderness_Kit.glb": "fe1d7df88d55990bfe612e8cc985b50b3c938acd5dbd7cd8978b6040026180d2",
+    "Environment\\Props_Hearth_Travel.glb": "29ca2810e0ad4b7bdbdbcb5602602faabbf41a61a6877f0f58dbbab2cd06739d",
+    "StoryProps\\Story_Abandoned_Baggage.glb": "dab1bd93aac9547c8b74f303f7cc294ca8beb2c4f6fb9cd3aeeb2cd2e3cb6149",
+    "StoryProps\\Story_Abandoned_Campsite.glb": "7026c4eec0cd7eb8244e6ad3ede0375033bc2745b12c52b0f5ed055aa04fca48",
+    "StoryProps\\Story_Broken_Fence_Cart.glb": "fb9bf6402b790c4e9cacc52afda6967d2c235c564601c62f2bd6a01162321ed3",
+    "StoryProps\\Story_Burned_House.glb": "68f7f191529474a3d14b79675824519268036e9f1022da731dc0162a5346e76e",
+    "StoryProps\\Story_Ember_Brazier.glb": "a16e036d88dd5ae250387811c399925dbc192c0ec24ac4b705d00a066e807c92",
+    "StoryProps\\Story_Extinguished_Hearth.glb": "450556fac7a575a6d181047c6430a1f444165045ddd49b5e4fb876fb21064b0e",
+    "StoryProps\\Story_Message_Marker.glb": "4c2bef39817a68b1e1dbd883806d19a08a9b1e391c066e9cb1630ef060d19345",
+    "StoryProps\\Story_Messenger_Satchel.glb": "973c492ee12b98f57e85e241bc5aec8fd9d8c98e1b5c4950d7eef588b25a0f49",
+    "StoryProps\\Story_Refugee_Tent.glb": "06558b6bc0428372d880cf251d7109619179af1036e40fc3637478f578328ee1",
+    "StoryProps\\Story_Supply_Bundle.glb": "a2a0e1c55dc52230de5529c74af81b6358e53e738622994612cdfe9e21fc3792"
   }
 }

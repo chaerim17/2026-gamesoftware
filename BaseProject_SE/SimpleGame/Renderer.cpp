@@ -1,4 +1,4 @@
-﻿#include "stdafx.h"
+#include "stdafx.h"
 #include "Renderer.h"
 #include <cmath>
 #include <cstddef>
@@ -549,6 +549,16 @@ void Renderer::Quad(Point a, Point b, Point c, Point d, Color col)
 {
     Triangle(a, b, c, col);
     Triangle(a, c, d, col);
+}
+
+void Renderer::GradientQuad(Point a, Point b, Point c, Point d, Color bottom, Color top)
+{
+    Push(a, bottom);
+    Push(b, bottom);
+    Push(c, top);
+    Push(a, bottom);
+    Push(c, top);
+    Push(d, top);
 }
 
 void Renderer::SurfaceTriangle(Point a, Point b, Point c, Point ua, Point ub, Point uc, Material m, Color col)

@@ -556,7 +556,7 @@ void Tutorial::Update(float dt)
     }
 
     if (moving)
-        steps += dt * 10;
+        steps += dt * 2.7f;
     UpdateAnimals(dt);
     float smooth = 1 - std::exp(-dt * 5);
     camera.x += (player.x - camera.x) * smooth;

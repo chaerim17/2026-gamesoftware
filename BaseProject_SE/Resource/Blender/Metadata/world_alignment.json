@@ -2,7 +2,7 @@
   "source_spec": "Docs/통합_게임_기획서.md",
   "spec_version": "0.2 (2026-10-12)",
   "source_sha256": "4738a5ca583506538c8795f00ea3521c5599c9ad272e7bdb0790dfb19314d803",
-  "resource_version": "0.2.0",
+  "resource_version": "0.3.0",
   "interpretation_status": "art interpretations; specific cultural forms and architecture remain proposals",
   "requirements": [
     {
@@ -198,5 +198,6 @@
     "No bow shooting clip; bow and arrows are detachable meshes.",
     "Engine import and quarter-view gameplay not tested.",
     "New model shapes do not establish canonical tribe names, rituals, historical cultures or NPC identities."
-  ]
+  ],
+  "revision_note": "All eight models refined in their existing world direction; filenames, rigs and animation clips preserved."
 }

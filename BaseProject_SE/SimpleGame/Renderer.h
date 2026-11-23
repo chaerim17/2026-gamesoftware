@@ -1,4 +1,4 @@
-﻿#pragma once
+#pragma once
 #include <array>
 #include <vector>
 #include <string>
@@ -47,6 +47,17 @@ enum class ModelKind
     Table,
     Stool,
     GrassClump,
+    Tent,
+    StoryHearth,
+    StoryBaggage,
+    StoryMarker,
+    StorySatchel,
+    StorySupplies,
+    StoryCampsite,
+    StoryBrazier,
+    StoryBurnedHouse,
+    StoryFenceCart,
+    StoryTent,
     Count
 };
 
@@ -71,6 +82,7 @@ class Renderer
     void End();
     void Triangle(Point a, Point b, Point c, Color color);
     void Quad(Point a, Point b, Point c, Point d, Color color);
+    void GradientQuad(Point a, Point b, Point c, Point d, Color bottom, Color top);
     void SurfaceTriangle(
         Point a, Point b, Point c, Point ua, Point ub, Point uc, Material material, Color color);
     void SurfaceQuad(Point a,
@@ -98,7 +110,7 @@ class Renderer
         int variant = 0);
     void Flame(Point base, float scale = 1);
     bool ToCanvas(int x, int y, Point& output) const;
-    void Character(Point feet, int appearance, int direction, int frame, int motion = 1);
+    void Character(Point feet, int appearance, int direction, float frame, int motion = 1);
     void Text(
         float x, float y, const std::string& utf8, Color color, float scale = 2.f, float maxWidth = 0.f);
     float TextWidth(const std::string& utf8, float scale = 2.f);

@@ -1,4 +1,4 @@
-﻿#pragma once
+#pragma once
 #include "LevelMap.h"
 #include "PlayerProgress.h"
 #include <array>
@@ -128,9 +128,40 @@ class LevelOne
         Stats,
         Inventory,
         Pause,
-        Complete
+        Complete,
+        Journal,
+        Story
     };
 
+    enum class JourneyStage
+    {
+        Ruins,
+        Witness,
+        Crossing,
+        Camp,
+        Arrival,
+        Reunited
+    };
+
+    JourneyStage journeyStage = JourneyStage::Ruins;
+    std::array<Point, 6> storySites{};
+    std::array<bool, 3> clues{};
+    std::array<Point, 2> crossingSites{};
+    std::vector<Point> journeyRoute;
+    std::vector<std::string> journal;
+    std::string storyTitle, storyText;
+    int routeChoice = -1;
+    bool choosingRoute = false;
+    bool routeInvestigated = false;
+    void BeginJourney();
+    void ChooseJourneyRoute(int choice);
+    bool InteractJourney();
+    int NearbyStorySite() const;
+    bool StorySiteActive(int site) const;
+    Point JourneyTarget() const;
+    std::string JourneyObjective() const;
+    void OpenStory(const std::string& title, const std::string& text);
+    void DrawJourney(Renderer& renderer);
     void NewMap();
     void StartAttack();
     void ResolveAttack();
@@ -160,7 +191,7 @@ class LevelOne
     std::vector<Npc> npcs;
     std::vector<Loot> loot;
     std::vector<Popup> popups;
-    std::vector<int> flow;
+    LevelMap::LocalDistanceField flow;
     std::array<bool, 256> keys{};
     std::mt19937 random;
     Panel panel = Panel::None;

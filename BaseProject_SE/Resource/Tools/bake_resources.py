@@ -9,9 +9,10 @@ from PIL import Image
 parser=argparse.ArgumentParser()
 parser.add_argument('--source',type=Path,required=True)
 parser.add_argument('--output',type=Path,required=True)
+parser.add_argument('--reuse-base',action='store_true',help='Reuse validated base atlas frames; rebake story props only')
 args=parser.parse_args();args.output.mkdir(parents=True,exist_ok=True)
 SIZE=192; SS=2; ANCHOR=np.array([96,144])*SS
-records=[];atlas=Image.new('RGBA',(4096,2048));manifest={'format':1,'source':'Resource/Blender GLB','assets':{}}
+records=[];atlas=Image.new('RGBA',(4096,2048));manifest={'format':2,'source':'Resource/Blender GLB','assets':{}}
 
 def matrix(t,r,s):
  x,y,z,w=r;r=np.array([[1-2*(y*y+z*z),2*(x*y-z*w),2*(x*z+y*w)], [2*(x*y+z*w),1-2*(x*x+z*z),2*(y*z-x*w)],[2*(x*z-y*w),2*(y*z+x*w),1-2*(x*x+y*y)]])
@@ -35,8 +36,9 @@ class Glb:
  def geometry(self,select,clip,phase):
   trs=[[np.array(n.get('translation',[0,0,0]),float),np.array(n.get('rotation',[0,0,0,1]),float),np.array(n.get('scale',[1,1,1]),float)] for n in self.g['nodes']]
   action=next((a for key,a in self.anim.items() if key.endswith('_'+clip)),None)
+  if action is None: raise RuntimeError(f'Missing clip {clip} in {self.path.name}')
   if action:
-   duration=max(float(self.accessor(s['input'])[-1,0]) for s in action['samplers']);time=phase*duration
+   duration=max(float(self.accessor(s['input'])[-1,0]) for s in action['samplers']);begin=min(float(self.accessor(s['input'])[0,0]) for s in action['samplers']);time=begin+phase*(duration-begin)
    for channel in action['channels']:
     sampler=action['samplers'][channel['sampler']];times=self.accessor(sampler['input'])[:,0];values=self.accessor(sampler['output']);j=max(0,min(len(times)-1,int(np.searchsorted(times,time,side='right')-1)));k=min(j+1,len(times)-1)
     factor=0 if sampler.get('interpolation')=='STEP' or times[k]==times[j] else (time-times[j])/(times[k]-times[j]);a=values[j];b=values[k];path=channel['target']['path']
@@ -91,38 +93,109 @@ def draw(parts,origin,angle,scale,tint=(1,1,1)):
  image[...,:3]=np.where(image[...,:3]<=.0031308,image[...,:3]*12.92,1.055*np.maximum(image[...,:3],0)**(1/2.4)-.055)
  return Image.fromarray(np.uint8(np.clip(image,0,1)*255)).resize((SIZE,SIZE),Image.Resampling.LANCZOS)
 
-def bake(name,source,select,scale,frames,angles,tint=(1,1,1)):
+def bake(name,source,select,scale,frames,angles,tint=(1,1,1),max_width=None):
  asset=Glb(source);reference=asset.geometry(select,'Idle',0);allv=np.concatenate([x[0] for x in reference]);origin=(allv.min(axis=0)+allv.max(axis=0))*.5;origin[1]=allv[:,1].min();start=len(records)
+ poses={(clip,phase):asset.geometry(select,clip,phase) for clip,phase in frames}
+ fit=1.0
+ for angle in angles:
+  c,s=math.cos(angle),math.sin(angle);rot=np.array([[c,0,s],[0,1,0],[-s,0,c]])
+  for parts in poses.values():
+   verts=np.concatenate([part[0] for part in parts]);v=(verts-origin)@rot.T*scale
+   xy=np.column_stack([(v[:,0]-v[:,2])*28,(v[:,0]+v[:,2])*15-v[:,1]*40])
+   if max_width is not None:fit=min(fit,max_width/max(float(np.ptp(xy[:,0])),1e-6))
+   for axis,anchor in [(0,96),(1,144)]:
+    lo,hi=xy[:,axis].min(),xy[:,axis].max()
+    if lo<0:fit=min(fit,(anchor-4)/(-lo))
+    if hi>0:fit=min(fit,(SIZE-anchor-4)/hi)
+ scale*=fit
  for angle in angles:
   for clip,phase in frames:
-   im=draw(asset.geometry(select,clip,phase),origin,angle,scale,tint);box=im.getbbox()
+   im=draw(poses[(clip,phase)],origin,angle,scale,tint);box=im.getbbox()
    if not box:raise RuntimeError('Empty mesh projection: '+name)
    if box[0]<2 or box[1]<2 or box[2]>SIZE-2 or box[3]>SIZE-2:raise RuntimeError('Clipped projection: '+name+' '+str(box))
    x,y=(len(records)%21)*SIZE,(len(records)//21)*SIZE;atlas.paste(im,(x,y));left,top,right,bottom=box
    records.append((x+left,y+top,right-left,bottom-top,float(left-96),float(top-144),float(right-left),float(bottom-top)))
  im.save(args.output/(name+'-preview.png'))
- manifest['assets'][name]={'first':start,'count':len(records)-start,'source':str(asset.path.relative_to(args.source))}
+ manifest['assets'][name]={'first':start,'count':len(records)-start,'source':str(asset.path.relative_to(args.source)), 'render_scale':scale, 'frames':[{'clip':c,'phase':f} for c,f in frames]}
  print(name,start,len(records)-start,flush=True)
 
 human=[('Idle',i/2) for i in range(2)]+[('Walk',i/8) for i in range(8)]+[('Attack',i/4) for i in range(4)]+[('Run',i/4) for i in range(4)]
 animal=human[:14]
-bake('human','Humanoid_Scavenger',lambda n:not any(x in n for x in ['Oxygen','OrangePatch','ChestPlate']),1,human,[math.pi/4,-math.pi/4,3*math.pi/4,5*math.pi/4])
-for name,source in [('cat','Feline_Ashstalker'),('canine','Canine_Scraprunner'),('deer','Cervid_Dustgrazer')]:bake(name,source,lambda n:True,1,animal,[3*math.pi/4,-math.pi/4])
-bake('tree','Nature_Ashland_Kit',lambda n:n.startswith('Tree_'),1,[('Wind_Gentle',i/4) for i in range(4)],[0])
-for i in range(4):bake('rock'+str(i),'Nature_Ashland_Kit',lambda n,i=i:n=='Rock_'+str(i),1,[('Idle',0)],[0])
-bake('chest','Props_Survival_Kit',lambda n:n.startswith(('Chest_','Lid_')),1,[('Idle',0)],[0])
-for i,tint in enumerate([(1,1,1),(1.05,.92,.78),(.82,.95,.82),(.88,.9,1)]):bake('shelter'+str(i),'Shelter_Modular_Salvage',lambda n:not n.startswith(('Warning','Roof_Rib')), .5,[('Idle',0)],[0],tint)
-bake('table','Props_Survival_Kit',lambda n:n.startswith('Table_'),1,[('Idle',0)],[0])
-bake('stool','Props_Survival_Kit',lambda n:n.startswith('Stool_'),1,[('Idle',0)],[0])
-for i in range(4):bake('grass'+str(i),'Nature_Ashland_Kit',lambda n:n.startswith('Grass_'),1,[('Wind_Gentle',i/4)],[0])
-assert len(records)==175
-with (args.output/'world-atlas.bin').open('wb') as f:
- f.write(struct.pack('<IIII',0x31544152,4096,2048,len(records)))
+if args.reuse_base:
+ previous=json.loads((args.output/'manifest.json').read_text(encoding='utf-8'))
+ base_assets={name:item for name,item in previous['assets'].items() if item['first']<177}
+ for item in base_assets.values():
+  source=item['source']
+  if hashlib.sha256((args.source/source).read_bytes()).hexdigest()!=previous['sha256'][source]:
+   raise RuntimeError('Base source changed; run a full bake: '+source)
+ raw=(args.output/'world-atlas.bin').read_bytes()
+ magic,w,h,count,_=struct.unpack_from('<IIIIQ',raw)
+ if (magic,w,h)!=(0x32544152,4096,2048) or count<177 or len(raw)!=24+count*32+w*h*4:
+  raise RuntimeError('Invalid base atlas; run a full bake')
+ records.extend(struct.unpack_from('<IIIIffff',raw,24+i*32) for i in range(177))
+ atlas=Image.frombytes('RGBA',(w,h),raw[24+count*32:])
+ manifest['assets'].update(base_assets)
+else:
+ bake('human','Humanoid_TribalWarrior',lambda n:True,1,human,[math.pi/4,-math.pi/4,3*math.pi/4,5*math.pi/4])
+ for name,source in [('cat','Feline_Wildcat'),('canine','Canine_WildDog'),('deer','Cervid_ForestDeer')]:bake(name,source,lambda n:True,1,animal,[3*math.pi/4,-math.pi/4])
+ bake('tree','Nature_Wilderness_Kit',lambda n:n.startswith(('Tree_','Canopy_','Crown_Twig_','Visible_Root_')),1,[('Wind_Gentle',i/4) for i in range(4)],[0])
+ for i in range(4):bake('rock'+str(i),'Nature_Wilderness_Kit',lambda n,i=i:n=='Rock_'+str(i),1,[('Idle',0)],[0])
+ bake('chest','Props_Hearth_Travel',lambda n:n.startswith(('Chest_','Lid_','Forged_Chest_')),1,[('Idle',0)],[0])
+ for i,tint in enumerate([(1,1,1),(1.05,.92,.78),(.82,.95,.82),(.88,.9,1)]):bake('shelter'+str(i),'Dwelling_Timber_Thatch',lambda n:not n.startswith(('Warning','Roof_Rib')), .5,[('Idle',0)],[0],tint)
+ bake('table','Props_Hearth_Travel',lambda n:n.startswith('Table_'),1,[('Idle',0)],[0])
+ bake('stool','Props_Hearth_Travel',lambda n:n.startswith('Stool_'),1,[('Idle',0)],[0])
+ for i in range(4):bake('grass'+str(i),'Nature_Wilderness_Kit',lambda n:n.startswith('Grass_'),1,[('Wind_Gentle',i/4)],[0])
+ bake('tent','Camp_Tent_Cloth',lambda n:True,.45,[('Idle',0)],[0])
+ bake('hearth','Props_Hearth_Travel',lambda n:n.startswith('Hearth_') and not n.startswith('Hearth_Flame_'),1,[('Idle',0)],[0])
+assert len(records)==177
+story_props=[
+ ('StoryHearth','Story_Extinguished_Hearth',64),
+ ('StoryBaggage','Story_Abandoned_Baggage',64),
+ ('StoryMarker','Story_Message_Marker',64),
+ ('StorySatchel','Story_Messenger_Satchel',64),
+ ('StorySupplies','Story_Supply_Bundle',64),
+ ('StoryCampsite','Story_Abandoned_Campsite',80),
+ ('StoryBrazier','Story_Ember_Brazier',64),
+ ('StoryBurnedHouse','Story_Burned_House',112),
+ ('StoryFenceCart','Story_Broken_Fence_Cart',64),
+ ('StoryTent','Story_Refugee_Tent',112),
+]
+for name,source,width in story_props:
+ angle=math.pi/4 if name=='StoryTent' else 0
+ bake(name,source,lambda n:True,1,[('Idle',0)],[angle],max_width=width)
+assert len(records)==177+len(story_props)
+assert len(records)<=21*(2048//SIZE)
+source_hashes={str(f.relative_to(args.source)):hashlib.sha256(f.read_bytes()).hexdigest() for f in args.source.rglob('*.glb')}
+fingerprint=hashlib.sha256((json.dumps(source_hashes,sort_keys=True)+Path(__file__).read_text(encoding='utf-8-sig')).encode()).hexdigest()
+identity=int(fingerprint[:16],16)
+meta=json.loads((args.source/'Metadata/animation_manifest.json').read_text(encoding='utf-8-sig'))
+ids=['Humanoid_TribalWarrior','Feline_Wildcat','Canine_WildDog','Cervid_ForestDeer']
+walk=[];run=[];idle=[]
+for asset_id in ids:
+ item=next(a for a in meta['assets'] if a['id']==asset_id)
+ clips={c['name'].split('_',1)[1]:c for c in item['clips']}
+ walk.append(clips['Walk']['duration_seconds']*clips['Walk']['speed_mps'])
+ run.append(clips['Run']['duration_seconds']*clips['Run']['speed_mps'])
+ idle.append(clips['Idle']['duration_seconds'])
+manifest['animation']={'walk_stride_metres':walk,'run_stride_metres':run,'idle_seconds':idle}
+manifest['fingerprint']=fingerprint
+header='#pragma once\n#include <cstdint>\nnamespace ResourceAnimation\n{\n'
+header+=f'constexpr std::uint32_t Magic=0x32544152, Count={len(records)}, FingerprintLow=0x{identity&0xffffffff:08x}u, FingerprintHigh=0x{identity>>32:08x}u;\n'
+header+=f'constexpr const char* BuildId="{fingerprint[:16]}";\n'
+for name,values in [('WalkStride',walk),('RunStride',run),('IdleSeconds',idle)]:
+ header+='constexpr float '+name+'[]={'+','.join(f'{v:.8f}f' for v in values)+'};\n'
+for name,source,width in story_props:
+ header+=f'constexpr unsigned {name}={manifest["assets"][name]["first"]};\n'
+header+='}\n'
+with (args.output/'world-atlas.bin.tmp').open('wb') as f:
+ f.write(struct.pack('<IIIIQ',0x32544152,4096,2048,len(records),identity))
  for record in records:f.write(struct.pack('<IIIIffff',*record))
  f.write(atlas.tobytes())
+(args.output/'world-atlas.bin.tmp').replace(args.output/'world-atlas.bin')
+(args.output/'AnimationLayout.h').write_text(header,encoding='utf-8')
 atlas.save(args.output/'world-atlas.png')
 terrain=Image.new('RGBA',(1024,128))
-for i,name in enumerate(['grass','soil','stone','wood','leaf','bark','cloth_sand','leather']):terrain.paste(Image.open(args.source/'Textures'/(name+'_basecolor.png')).convert('RGBA').resize((128,128)),(i*128,0))
+for i,name in enumerate(['grass','soil','stone','wood','thatch','bark','cloth_sand','leather']):terrain.paste(Image.open(args.source/'Textures'/(name+'_basecolor.png')).convert('RGBA').resize((128,128)),(i*128,0))
 (args.output/'terrain.rgba').write_bytes(terrain.tobytes())
 manifest['sha256']={str(f.relative_to(args.source)):hashlib.sha256(f.read_bytes()).hexdigest() for f in args.source.rglob('*.glb')}
 (args.output/'manifest.json').write_text(json.dumps(manifest,ensure_ascii=False,indent=2),encoding='utf-8')

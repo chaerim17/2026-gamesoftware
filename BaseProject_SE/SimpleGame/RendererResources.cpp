@@ -1,5 +1,6 @@
-﻿#include "stdafx.h"
+#include "stdafx.h"
 #include "Renderer.h"
+#include "../Resource/Baked/AnimationLayout.h"
 #include "GameStorage.h"
 #include "Platform.h"
 #include <fstream>
@@ -12,9 +13,11 @@ bool Renderer::LoadResourceAssets()
     static_assert(sizeof(ResourceSprite) == 32, "Resource atlas metadata layout changed.");
     auto directory = Platform::ExecutableDirectory() / "Resource" / "Baked";
     std::ifstream file(directory / "world-atlas.bin", std::ios::binary);
-    uint32_t header[4] = {};
+    uint32_t header[6] = {};
     file.read(reinterpret_cast<char*>(header), sizeof(header));
-    if (!file || header[0] != 0x31544152 || header[1] != 4096 || header[2] != 2048 || header[3] != 175)
+    if (!file || header[0] != ResourceAnimation::Magic || header[1] != 4096 || header[2] != 2048 ||
+        header[3] != ResourceAnimation::Count || header[4] != ResourceAnimation::FingerprintLow ||
+        header[5] != ResourceAnimation::FingerprintHigh)
     {
         std::cerr
             << "Resource/Baked/world-atlas.bin이 없거나 형식이 다릅니다. 리소스를 변환하고 다시 빌드하세요.\n";
@@ -59,7 +62,8 @@ bool Renderer::LoadResourceAssets()
     if (!terrain)
         return false;
     upload(terrainAtlas, 1024, 128, pixels.data());
-    std::cout << "Resource GLB 기반 모델·애니메이션·텍스처 불러오기 완료\n";
+    std::cout << "Resource 개선 모델·애니메이션 캐시 로딩 완료 | build_id=" << ResourceAnimation::BuildId
+              << "\n";
     return true;
 }
 
@@ -81,12 +85,13 @@ void Renderer::ResourceQuad(unsigned index, Point base, float scale, Color color
         color);
 }
 
-void Renderer::Character(Point feet, int appearance, int direction, int frame, int motion)
+void Renderer::Character(Point feet, int appearance, int direction, float frame, int motion)
 {
-    unsigned offset = motion == 0   ? static_cast<unsigned>(clock * 3) % 2
-                      : motion == 2 ? 10 + frame % 4
-                      : motion == 3 ? 14 + frame % 4
-                                    : 2 + frame % 8;
+    unsigned offset = motion == 0   ? static_cast<unsigned>(clock / ResourceAnimation::IdleSeconds[0] * 2) % 2
+                      : motion == 2 ? 10 + static_cast<unsigned>(frame) % 4
+                      : motion == 3
+                          ? 14 + static_cast<unsigned>(frame / ResourceAnimation::RunStride[0] * 4) % 4
+                          : 2 + static_cast<unsigned>(frame / ResourceAnimation::WalkStride[0] * 8) % 8;
     static const Color colors[] = {{1.08f, 1.05f, .96f},
         {1, .9f, .8f},
         {.85f, .96f, 1},
@@ -112,9 +117,11 @@ void Renderer::Model(ModelKind kind,
         unsigned first = kind == ModelKind::Boar ? 72 : kind == ModelKind::Wolf ? 100 : 128;
         if (motion < 0)
             motion = gait != 0 ? 1 : 0;
-        unsigned frame = motion == 0   ? static_cast<unsigned>(clock * 3) % 2
-                         : motion == 2 ? 10 + static_cast<unsigned>(gait) % 4
-                                       : 2 + static_cast<unsigned>(gait) % 8;
+        unsigned species = kind == ModelKind::Boar ? 1 : kind == ModelKind::Wolf ? 2 : 3;
+        unsigned frame =
+            motion == 0   ? static_cast<unsigned>(clock / ResourceAnimation::IdleSeconds[species] * 2) % 2
+            : motion == 2 ? 10 + static_cast<unsigned>(clock * 4) % 4
+                          : 2 + static_cast<unsigned>(gait / ResourceAnimation::WalkStride[species] * 8) % 8;
         sprite = first + (facing < 0 ? 14 : 0) + frame;
     }
     else if (kind == ModelKind::Pine)
@@ -132,14 +139,29 @@ void Renderer::Model(ModelKind kind,
     else if (kind == ModelKind::GrassClump)
         sprite = 171 + static_cast<unsigned>(clock * 3) % 4;
     else if (kind == ModelKind::Camp)
-    {
-        for (int i = 0; i < 4; ++i)
-            ResourceQuad(160 + i,
-                {base.x + (i % 2 ? 10.f : -10.f) * scale, base.y + (i / 2 ? 5.f : -5.f) * scale},
-                12.f / resourceSprites[160 + i].width * scale,
-                {1, 1, 1, opacity});
-        return;
-    }
+        sprite = 176;
+    else if (kind == ModelKind::Tent)
+        sprite = 175;
+    else if (kind == ModelKind::StoryHearth)
+        sprite = ResourceAnimation::StoryHearth;
+    else if (kind == ModelKind::StoryBaggage)
+        sprite = ResourceAnimation::StoryBaggage;
+    else if (kind == ModelKind::StoryMarker)
+        sprite = ResourceAnimation::StoryMarker;
+    else if (kind == ModelKind::StorySatchel)
+        sprite = ResourceAnimation::StorySatchel;
+    else if (kind == ModelKind::StorySupplies)
+        sprite = ResourceAnimation::StorySupplies;
+    else if (kind == ModelKind::StoryCampsite)
+        sprite = ResourceAnimation::StoryCampsite;
+    else if (kind == ModelKind::StoryBrazier)
+        sprite = ResourceAnimation::StoryBrazier;
+    else if (kind == ModelKind::StoryBurnedHouse)
+        sprite = ResourceAnimation::StoryBurnedHouse;
+    else if (kind == ModelKind::StoryFenceCart)
+        sprite = ResourceAnimation::StoryFenceCart;
+    else if (kind == ModelKind::StoryTent)
+        sprite = ResourceAnimation::StoryTent;
     if (kind == ModelKind::Rock && sprite < resourceSprites.size())
         scale *= 38.f / resourceSprites[sprite].width;
     ResourceQuad(sprite, base, scale, {flash > 0 ? flash : 1.f, 1, 1, opacity}, flash > 0);
