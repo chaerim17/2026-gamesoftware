@@ -1,28 +1,22 @@
 #include "stdafx.h"
 #include "LevelOne.h"
 #include <algorithm>
-#include <chrono>
 #include <cmath>
 #include <cctype>
+#include <utility>
 
 namespace
 {
     // Wolves acquire targets within 10 units; leave room for short obstacle detours.
     constexpr int EnemyPathRadius = 24;
 
-    uint32_t FreshSeed()
-    {
-        static uint32_t sequence = 0;
-        return static_cast<uint32_t>(std::chrono::high_resolution_clock::now().time_since_epoch().count()) ^
-               (++sequence * 2654435761u);
-    }
 }
 
 LevelOne::LevelOne()
 {
     // TODO: 게임 완성 단계에서 성장 정보 불러오기 복구.
     // progress.Load();
-    NewMap();
+    RestartWorld();
     Notice("J로 여정 기록을 열 수 있습니다. 금빛 표식에 다가가 E로 조사하세요.");
 }
 
@@ -93,11 +87,13 @@ bool LevelOne::Visible(Point p, float margin) const
     return screen.x > -margin && screen.x < 1280 + margin && screen.y > -margin && screen.y < 800 + margin;
 }
 
-void LevelOne::NewMap()
+void LevelOne::RestartWorld()
 {
-    seed = FreshSeed();
-    random.seed(seed);
-    map.Generate(seed);
+    random.seed(LevelMap::LayoutSeed);
+    map.LoadFixedWorld();
+    clock = steps = 0;
+    aim = attackAim = {1, 1};
+    facing = 0;
     player = map.Villages()[1].center;
     player.y += 2;
     camera = player;
@@ -155,6 +151,8 @@ void LevelOne::NewMap()
     loot.push_back({{map.Camp().x + 2, map.Camp().y}, 0, 2});
     loot.push_back({{map.Camp().x - 2, map.Camp().y}, 1, 1});
     BeginJourney();
+    BeginCaravan();
+    dodgeTime = dodgeCooldown = 0;
 }
 
 void LevelOne::ClearInput()
@@ -224,7 +222,7 @@ void LevelOne::KeyDown(unsigned char raw)
         else if (key == 'n' && health > 0)
         {
             Save();
-            NewMap();
+            RestartWorld();
         }
 
         return;
@@ -288,6 +286,10 @@ void LevelOne::KeyDown(unsigned char raw)
     {
         Heal();
     }
+    else if (key == 'v')
+    {
+        StartDodge();
+    }
 }
 
 void LevelOne::AttackAt(Point canvas)
@@ -308,7 +310,7 @@ void LevelOne::AttackAt(Point canvas)
 
 void LevelOne::StartAttack()
 {
-    if (health <= 0 || panel != Panel::None || attackCooldown > 0)
+    if (health <= 0 || panel != Panel::None || attackCooldown > 0 || dodgeTime > 0)
     {
         return;
     }
@@ -370,7 +372,7 @@ void LevelOne::ResolveAttack()
     {
         float distance = Distance(player, enemy.position);
 
-        if (enemy.dead || distance > 2.2f || !map.ClearLine(player, enemy.position))
+        if (enemy.dead || distance > 2.2f || !CombatClearLine(player, enemy.position))
         {
             continue;
         }
@@ -383,6 +385,14 @@ void LevelOne::ResolveAttack()
         }
 
         int damage = std::max(1, progress.Attack() - (enemy.kind ? 2 : 1));
+        if (enemy.caravanWolf)
+        {
+            caravan.helped = true;
+            if (enemy.attack == WolfAttack::Recovery)
+            {
+                damage += damage / 2;
+            }
+        }
         enemy.health -= damage;
         enemy.flash = .18f;
         ShowPopup(enemy.position, std::to_string(damage), {1, .88f, .66f});
@@ -416,6 +426,10 @@ void LevelOne::UpdateEnemies(float dt)
 
         if (enemy.dead)
         {
+            if (enemy.caravanWolf)
+            {
+                continue;
+            }
             enemy.respawn -= dt;
 
             if (enemy.respawn <= 0)
@@ -424,6 +438,16 @@ void LevelOne::UpdateEnemies(float dt)
                     enemy.respawn = .5f;
             }
 
+            continue;
+        }
+
+        if (enemy.caravanWolf)
+        {
+            UpdateCaravanWolf(enemy, dt);
+            if (health <= 0)
+            {
+                return;
+            }
             continue;
         }
 
@@ -549,6 +573,11 @@ void LevelOne::Interact()
             Notice(std::string(npc.name) + ": 당신을 믿지 않습니다.");
             return;
         }
+        if (nearNpc == caravan.merchant && caravan.stage != CaravanStage::Arrived)
+        {
+            Notice(npc.name + ": " + npc.line);
+            return;
+        }
         if (npc.service == 0)
         {
             if (progress.hides >= 2 && progress.herbs < 999 && npc.supplies > 0)
@@ -638,6 +667,7 @@ void LevelOne::Respawn()
                                                                                           : storySites[5];
     camera = player;
     health = progress.MaxHealth();
+    dodgeTime = dodgeCooldown = 0;
     immunity = 2;
     hitPending = false;
     attackCooldown = 0;
@@ -662,12 +692,22 @@ void LevelOne::Update(float dt)
     immunity = std::max(0.f, immunity - dt);
     attackCooldown = std::max(0.f, attackCooldown - dt);
     attackAge += dt;
+    dodgeCooldown = std::max(0.f, dodgeCooldown - dt);
     moving = false;
 
     float sx = (keys['d'] ? 1.f : 0.f) - (keys['a'] ? 1.f : 0.f);
     float sy = (keys['s'] ? 1.f : 0.f) - (keys['w'] ? 1.f : 0.f);
 
-    if (sx != 0 || sy != 0)
+    if (dodgeTime > 0)
+    {
+        float duration = std::min(dt, dodgeTime);
+        Point old = player;
+        player = MoveCombatActor(player, dodgeDirection, duration * 15.f);
+        dodgeTime = std::max(0.f, dodgeTime - dt);
+        moving = Distance(old, player) > .001f;
+        steps += Distance(old, player);
+    }
+    else if (sx != 0 || sy != 0)
     {
         Point direction = Normalize({sx / 28 + sy / 15, sy / 15 - sx / 28});
         aim = direction;
@@ -677,7 +717,7 @@ void LevelOne::Update(float dt)
         Point delta = {direction.x * speed * dt, direction.y * speed * dt};
         Point next = {old.x + delta.x, old.y + delta.y};
 
-        if (map.CanOccupy(next))
+        if (CanMoveActor(next))
         {
             player = next;
         }
@@ -685,13 +725,13 @@ void LevelOne::Update(float dt)
         {
             // Slide along obstacles when the combined movement is blocked.
             Point horizontal = {old.x + delta.x, old.y};
-            if (map.CanOccupy(horizontal))
+            if (CanMoveActor(horizontal))
             {
                 player = horizontal;
             }
 
             Point vertical = {player.x, old.y + delta.y};
-            if (map.CanOccupy(vertical))
+            if (CanMoveActor(vertical))
             {
                 player = vertical;
             }
@@ -726,6 +766,8 @@ void LevelOne::Update(float dt)
 
     UpdateEnemies(dt);
     UpdateNpcs(dt);
+    UpdateCaravan(dt);
+    UpdateBypassTrail();
     float blend = 1 - std::exp(-dt * 6);
     camera.x += (player.x - camera.x) * blend;
     camera.y += (player.y - camera.y) * blend;
@@ -752,6 +794,8 @@ bool LevelOne::RespawnEnemy(Enemy& enemy)
     for (size_t i = 0; i < monsterSpawns.size(); ++i)
     {
         Point point = monsterSpawns[(start + i) % monsterSpawns.size()];
+        if (caravan.stage != CaravanStage::Absent && Distance(point, caravan.site) < 18)
+            continue;
         if (Distance(point, enemy.position) < 12 || Distance(point, player) < 10)
             continue;
         bool occupied = false;
@@ -837,6 +881,11 @@ void LevelOne::BeginJourney()
     storySites[4] = crossingSites[0];
     storySites[5] = nearest({map.Camp().x, map.Camp().y + 2});
     journeyRoute.clear();
+    bypassTrail.clear();
+    bypassTrailDirections.clear();
+    bypassRoutes.clear();
+    bypassTrailSeen.clear();
+    BuildBypassTrail();
 }
 
 bool LevelOne::StorySiteActive(int site) const
@@ -852,7 +901,7 @@ bool LevelOne::StorySiteActive(int site) const
     }
     if (site == 4)
     {
-        return journeyStage == JourneyStage::Camp;
+        return journeyStage == JourneyStage::Camp && routeChoice == 0;
     }
     return journeyStage == JourneyStage::Reunited || journeyStage == JourneyStage::Arrival ||
            journeyStage == JourneyStage::Camp;
@@ -886,6 +935,10 @@ Point LevelOne::JourneyTarget() const
             }
         }
     }
+    if (journeyStage == JourneyStage::Camp && routeChoice == 1 && !bypassTrail.empty())
+    {
+        return bypassTrail.front();
+    }
     return storySites[journeyStage == JourneyStage::Crossing ? 3
                       : journeyStage == JourneyStage::Camp   ? 4
                                                              : 5];
@@ -903,7 +956,7 @@ std::string LevelOne::JourneyObjective() const
             return "길목의 전령 흔적에서 이동 경로 선택하기";
         case JourneyStage::Camp:
             return routeChoice == 0 ? "옛길의 짐 보관처 조사 → 피난민 캠프"
-                                    : "우회로의 야영 흔적 조사 → 피난민 캠프";
+                                    : "이어지는 야영 흔적을 따라 피난민 캠프로 이동";
         case JourneyStage::Arrival:
             return "피난민 캠프의 불씨 표식에서 E로 귀환 알리기";
         default:
@@ -920,11 +973,15 @@ void LevelOne::ChooseJourneyRoute(int choice)
     auto onward = map.FindPath(storySites[4], storySites[5]);
     journeyRoute.insert(journeyRoute.end(), onward.begin(), onward.end());
     journeyStage = JourneyStage::Camp;
-    journal.push_back(choice == 0 ? "옛길 선택: 짐 보관처에서 남은 보급품을 찾는다."
-                                  : "우회로 선택: 멀리 남겨진 야영 흔적을 따라간다.");
+    journal.push_back(
+        choice == 0
+            ? "옛길 선택: 짐 보관처에서 남은 보급품을 찾는다."
+            : "우회로 선택: 잿자리·버려진 짐·발자국을 따라 캠프로 간다. 가까이 지나면 흔적을 확인한다.");
     panel = Panel::None;
     ClearInput();
-    Notice("경로를 기록했습니다. 지도와 J의 목표를 확인하세요.");
+    Notice(choice == 1
+               ? "흔적이 여러 방향으로 갈라집니다. 현장의 발자국과 야영 흔적을 따라 자유롭게 이동하세요."
+               : "경로를 기록했습니다. 지도와 J의 목표를 확인하세요.");
 }
 
 bool LevelOne::InteractJourney()
@@ -1008,4 +1065,152 @@ bool LevelOne::InteractJourney()
                 "\n\n먼저 떠난 이들은 교역마을로 갔다.\n그들을 따라잡고, 함께 살아갈 길을 찾아야 한다.\n\n첫 완료 보상: 경험치 100 · 생명력 회복\nE 또는 Esc를 누르면 자유 탐험을 계속합니다.");
     }
     return true;
+}
+
+void LevelOne::BuildBypassTrail()
+{
+    bypassTrail.clear();
+    bypassTrailDirections.clear();
+    bypassRoutes.clear();
+    bypassTrailSeen.clear();
+    // The physical trail network belongs to the fixed world, not a dialogue choice.
+    Point start = storySites[3], finish = storySites[5];
+    Point forward = Normalize({finish.x - start.x, finish.y - start.y});
+    Point side = {-forward.y, forward.x};
+    float length = Distance(start, finish);
+    const auto reachable = map.Distances(map.Index(start));
+    std::vector<Point> nodes = {start};
+    auto reserveNode = [&](float along, float across)
+    {
+        Point desired = {start.x + forward.x * length * along + side.x * across,
+            start.y + forward.y * length * along + side.y * across};
+        Point best = start;
+        float bestScore = 1000000;
+        for (int cell : map.OpenCells())
+        {
+            Point candidate = map.Center(cell);
+            float score = Distance(candidate, desired);
+            if (score >= bestScore || reachable[cell] < 0 || !map.CanOccupy(candidate) ||
+                map.VillageAt(candidate) >= 0)
+            {
+                continue;
+            }
+            bool distinct = true;
+            for (Point previous : nodes)
+            {
+                distinct = distinct && Distance(candidate, previous) >= 14;
+            }
+            for (const auto& building : map.Buildings())
+            {
+                distinct = distinct && Distance(candidate, building.position) >= 7;
+            }
+            if (distinct)
+            {
+                best = candidate;
+                bestScore = score;
+            }
+        }
+        nodes.push_back(best);
+    };
+    reserveNode(.16f, 12);
+    reserveNode(.32f, 46);
+    reserveNode(.34f, -36);
+    reserveNode(.51f, 2);
+    reserveNode(.67f, 40);
+    reserveNode(.69f, -42);
+    reserveNode(.86f, -8);
+    nodes.push_back(finish);
+
+    // Two loops, with a cross-link between the first pair of branches.
+    const int links[][2] = {
+        {0, 1}, {1, 2}, {1, 3}, {2, 3}, {2, 4}, {3, 4}, {4, 5}, {4, 6}, {5, 7}, {6, 7}, {7, 8}};
+    for (const auto& link : links)
+    {
+        auto path = map.FindPath(nodes[link[0]], nodes[link[1]]);
+        if (!path.empty())
+        {
+            bypassRoutes.push_back(std::move(path));
+        }
+    }
+    for (const auto& path : bypassRoutes)
+    {
+        float walked = 0;
+        for (size_t i = 1; i < path.size(); ++i)
+        {
+            walked += Distance(path[i - 1], path[i]);
+            if (walked < 9)
+            {
+                continue;
+            }
+            Point point = path[i];
+            bool nearStructure = false;
+            for (const auto& building : map.Buildings())
+            {
+                nearStructure = nearStructure || Distance(point, building.position) < 7;
+            }
+            for (const auto& prop : map.Props())
+            {
+                nearStructure = nearStructure || Distance(point, prop.position) < 4;
+            }
+            if (nearStructure)
+            {
+                continue;
+            }
+            bool distinct = Distance(point, start) > 4 && Distance(point, finish) > 4;
+            for (Point previous : bypassTrail)
+            {
+                distinct = distinct && Distance(point, previous) >= 5;
+            }
+            if (distinct)
+            {
+                bypassTrail.push_back(point);
+                Point next = i + 1 < path.size() ? path[i + 1] : path[i];
+                Point previous = path[i - 1];
+                bypassTrailDirections.push_back(
+                    Distance(next, point) > .001f ? Normalize({next.x - point.x, next.y - point.y})
+                                                  : Normalize({point.x - previous.x, point.y - previous.y}));
+                walked = 0;
+            }
+        }
+    }
+    if (bypassTrail.empty())
+    {
+        bypassTrail.push_back(storySites[4]);
+        bypassTrailDirections.push_back(
+            Normalize({storySites[5].x - storySites[4].x, storySites[5].y - storySites[4].y}));
+    }
+    map.ClearTrailScenery(bypassTrail);
+    flowTarget = -1;
+    pathTimer = 0;
+    bypassTrailSeen.assign(bypassTrail.size(), false);
+}
+
+void LevelOne::UpdateBypassTrail()
+{
+    if (routeChoice != 1 || health <= 0)
+    {
+        return;
+    }
+    for (size_t i = 0; i < bypassTrail.size(); ++i)
+    {
+        if (!bypassTrailSeen[i] && Distance(player, bypassTrail[i]) < 3 &&
+            map.ClearLine(player, bypassTrail[i]))
+        {
+            bypassTrailSeen[i] = true;
+            if (i % 3 == 0)
+            {
+                const char* traces[] = {"식은 잿자리 옆에 여러 사람의 발자국이 이어진다.",
+                    "남겨진 생활 짐에 고향에서 쓰던 천이 묶여 있다.",
+                    "불씨 표식과 작은 야영 흔적이 캠프 방향으로 이어진다."};
+                Notice(traces[(i / 3) % 3]);
+                if (journeyStage == JourneyStage::Camp)
+                {
+                    routeInvestigated = true;
+                    journeyStage = JourneyStage::Arrival;
+                    journal.push_back(
+                        "우회로: 야영 흔적과 고향의 표식을 확인했다. 흔적은 피난민 캠프로 이어진다.");
+                }
+            }
+        }
+    }
 }

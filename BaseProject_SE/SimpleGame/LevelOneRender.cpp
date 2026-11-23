@@ -76,6 +76,23 @@ void LevelOne::DrawWorld(Renderer& r)
             }
         }
 
+    for (const auto& enemy : enemies)
+    {
+        if (enemy.dead || !enemy.caravanWolf || enemy.attack != WolfAttack::Windup ||
+            !Visible(enemy.position))
+        {
+            continue;
+        }
+        Point side = {-enemy.chargeDirection.y * .65f, enemy.chargeDirection.x * .65f};
+        Point end = {enemy.position.x + enemy.chargeDirection.x * 3.3f,
+            enemy.position.y + enemy.chargeDirection.y * 3.3f};
+        r.Quad(Project({enemy.position.x + side.x, enemy.position.y + side.y}),
+            Project({enemy.position.x - side.x, enemy.position.y - side.y}),
+            Project({end.x - side.x, end.y - side.y}),
+            Project({end.x + side.x, end.y + side.y}),
+            {1.f, .22f, .10f, .3f + .15f * std::sin(clock * 18)});
+    }
+
     r.BeginShadows();
 
     for (const DrawItem& item : items)
@@ -107,6 +124,10 @@ void LevelOne::DrawWorld(Renderer& r)
     for (const auto& prop : map.Props())
         if (Visible(prop.position))
             r.SoftShadow(Project(prop.position), 14, 6, 20, .7f);
+    if (caravan.stage != CaravanStage::Absent && Visible(caravan.cart))
+    {
+        r.SoftShadow(Project(caravan.cart), 25, 9, 25, .7f);
+    }
     r.SoftShadow(Project(player), 11, 5, 28, .95f);
     r.EndShadows();
 
@@ -147,10 +168,21 @@ void LevelOne::DrawWorld(Renderer& r)
     }
     for (int i = 0; i < 6; ++i)
     {
-        if ((i != 4 || routeChoice >= 0) && Visible(storySites[i]))
+        if ((i != 4 || routeChoice == 0) && Visible(storySites[i]))
         {
             items.push_back({storySites[i].x + storySites[i].y, 10, i});
         }
+    }
+    for (size_t i = 0; i < bypassTrail.size(); ++i)
+    {
+        if (Visible(bypassTrail[i]))
+        {
+            items.push_back({bypassTrail[i].x + bypassTrail[i].y, 12, static_cast<int>(i)});
+        }
+    }
+    if (caravan.stage != CaravanStage::Absent && Visible(caravan.cart))
+    {
+        items.push_back({caravan.cart.x + caravan.cart.y, 11, 0});
     }
     items.push_back({player.x + player.y, 4, 0});
     items.push_back({map.Camp().x + map.Camp().y, 5, 0});
@@ -163,7 +195,36 @@ void LevelOne::DrawWorld(Renderer& r)
 
     for (const DrawItem& item : items)
     {
-        if (item.type == 10)
+        if (item.type == 12)
+        {
+            int index = item.index;
+            Point position = bypassTrail[index];
+            Point direction = bypassTrailDirections[index];
+            if (index % 3 == 0)
+            {
+                const ModelKind props[] = {
+                    ModelKind::StoryCampsite, ModelKind::StoryBaggage, ModelKind::StoryMarker};
+                r.Model(props[(index / 3) % 3], Project(position), .8f);
+            }
+            // Low footprints point onward without adding another interaction beacon.
+            for (int footprint = 0; footprint < 5; ++footprint)
+            {
+                float side = footprint % 2 == 0 ? .18f : -.18f;
+                Point ground = {position.x + direction.x * footprint * .42f - direction.y * side,
+                    position.y + direction.y * footprint * .42f + direction.x * side};
+                if (!map.CanOccupy(ground) || !map.ClearLine(position, ground))
+                {
+                    continue;
+                }
+                Point p = Project(ground);
+                r.Ellipse(p.x, p.y, 3, 1.8f, {.18f, .14f, .10f, .7f}, 8);
+            }
+        }
+        else if (item.type == 11)
+        {
+            r.Model(ModelKind::StoryFenceCart, Project(caravan.cart), 1.3f);
+        }
+        else if (item.type == 10)
         {
             Point p = Project(storySites[item.index]);
             const ModelKind kinds[] = {ModelKind::StoryHearth,
@@ -201,9 +262,23 @@ void LevelOne::DrawWorld(Renderer& r)
                 enemy.gait,
                 enemy.facing,
                 enemy.flash > 0 ? .65f : 0,
-                enemy.cooldown > .75f && Distance(player, enemy.position) < 2 ? 2
-                : Distance(player, enemy.position) < 10                       ? 1
-                                                                              : 0);
+                enemy.caravanWolf ? (enemy.attack == WolfAttack::Charge    ? 2
+                                        : enemy.attack == WolfAttack::Hunt ? 1
+                                                                           : 0)
+                : enemy.cooldown > .75f && Distance(player, enemy.position) < 2 ? 2
+                : Distance(player, enemy.position) < 10                         ? 1
+                                                                                : 0);
+            if (enemy.caravanWolf)
+            {
+                if (enemy.attack == WolfAttack::Windup)
+                {
+                    r.Text(p.x - 28, p.y - 78, "돌진 준비!", {1, .48f, .22f}, 1.2f);
+                }
+                else if (enemy.attack == WolfAttack::Recovery)
+                {
+                    r.Text(p.x - 22, p.y - 78, "빈틈", {.6f, .95f, .7f}, 1.1f);
+                }
+            }
 
             if (Distance(player, enemy.position) < 7 || enemy.flash > 0)
             {
@@ -293,6 +368,42 @@ void LevelOne::DrawWorld(Renderer& r)
         {
             Point name = Project(village.center, 110);
             r.Text(name.x - 60, name.y, village.name, {.95f, .85f, .6f}, 1.f);
+        }
+    }
+
+    if (caravan.stage != CaravanStage::Absent && caravan.stage != CaravanStage::Failed &&
+        Visible(npcs[caravan.merchant].position))
+    {
+        const auto& merchant = npcs[caravan.merchant];
+        Point p = Project(merchant.position, 112);
+        const char* speech = caravan.stage == CaravanStage::Blocked      ? "늑대들이 길을 막았소!"
+                             : caravan.stage == CaravanStage::Travelling ? "교역마을로 가겠소!"
+                             : caravan.helped                            ? "길에서 도와준 분이군!"
+                                                                         : "약초를 거래하겠소.";
+        r.Text(p.x - r.TextWidth(speech, 1.1f) * .5f, p.y, speech, Cream, 1.1f);
+    }
+
+    // Hollow outlines and labels remain readable without covering the trail props.
+    for (size_t i = 0; i < bypassTrail.size(); ++i)
+    {
+        Point trace = bypassTrail[i];
+        if (routeChoice != 1 || Distance(player, trace) > 14 || !Visible(trace))
+        {
+            continue;
+        }
+        Point p = Project(trace);
+        Color color = Gold;
+        for (int side : {-1, 1})
+        {
+            float x = p.x + side * 23;
+            r.Line({x, p.y - 9}, {x, p.y + 9}, 2, color);
+            r.Line({x, p.y - 9}, {x - side * 7, p.y - 9}, 2, color);
+            r.Line({x, p.y + 9}, {x - side * 7, p.y + 9}, 2, color);
+        }
+        if (i % 3 == 0)
+        {
+            r.Line({p.x, p.y - 19}, {p.x, p.y - 43}, 1, color);
+            r.Text(p.x - 30, p.y - 65, "피난 흔적", Cream, 1.f);
         }
     }
 
@@ -399,16 +510,21 @@ void LevelOne::DrawMap(Renderer& r)
         r.Rect(p.x - 3, p.y - 3, 6, 6, village.ruined ? Color(.6f, .5f, .4f) : Gold);
         r.Text(p.x + 4, p.y - 4, std::to_string(i + 1), Cream, .9f);
     }
-    if (journeyStage == JourneyStage::Camp || journeyStage == JourneyStage::Arrival)
+    bool hideBypassGuide =
+        routeChoice == 1 && (journeyStage == JourneyStage::Camp || journeyStage == JourneyStage::Arrival);
+    if (!hideBypassGuide && (journeyStage == JourneyStage::Camp || journeyStage == JourneyStage::Arrival))
     {
         for (size_t i = 1; i < journeyRoute.size(); ++i)
         {
             r.Line(position(journeyRoute[i - 1]), position(journeyRoute[i]), 1, Gold);
         }
     }
-    Point target = position(JourneyTarget());
-    r.Ellipse(target.x, target.y, 5, 5, {1, .85f, .3f}, 8);
-    r.Text(target.x + 5, target.y - 10, "목표", Gold, .9f);
+    if (!hideBypassGuide)
+    {
+        Point target = position(JourneyTarget());
+        r.Ellipse(target.x, target.y, 5, 5, {1, .85f, .3f}, 8);
+        r.Text(target.x + 5, target.y - 10, "목표", Gold, .9f);
+    }
     Point camp = position(map.Camp());
     Point hero = position(player);
     r.Ellipse(camp.x, camp.y, 4, 4, Gold, 8);
@@ -454,7 +570,7 @@ void LevelOne::DrawHud(Renderer& r)
     r.Rect(24, 750, 1232, 34, Ink);
     r.Text(40,
         754,
-        "WASD 이동   클릭/Space 공격   E 조사/대화   J 여정   F 회복   C 능력치   I 가방   H 도움말",
+        "WASD 이동   클릭/Space 공격   E 조사/대화   V 회피   J 여정   F 회복   C 능력치   I 가방   H 도움말",
         Cream,
         1.25f);
     r.Text(40,
@@ -471,6 +587,22 @@ void LevelOne::DrawHud(Renderer& r)
         r.Text(128, 193, notice, Gold, 1.35f, 1020);
     }
 
+    r.Text(
+        760, 244, dodgeCooldown > 0 ? "V 회피 대기" : "V 회피 가능", dodgeCooldown > 0 ? Cream : Gold, 1.1f);
+    if (caravan.stage == CaravanStage::Blocked && Distance(player, caravan.site) < 22 && caravan.discovered)
+    {
+        int remaining = 0;
+        for (int index : caravan.wolves)
+        {
+            remaining += enemies[index].dead ? 0 : 1;
+        }
+        r.Text(40,
+            278,
+            "길가의 짐수레 · 늑대 " + std::to_string(remaining) +
+                "마리 / V로 돌진 회피 · 빈틈에 공격 · 위험하면 물러나기",
+            Gold,
+            1.1f);
+    }
     DrawJourney(r);
 
     bool nearLoot = false;
@@ -535,7 +667,12 @@ void LevelOne::DrawPanels(Renderer& r)
                 r.Text(150, y, journal[i], Cream, 1.15f, 970);
                 y += 40;
             }
-            r.Text(150, 620, "J 또는 Esc 닫기 · 금빛 지도 표식이 현재 목적지입니다.", Gold, 1.2f);
+            r.Text(150,
+                620,
+                routeChoice == 1 ? "J 또는 Esc 닫기 · 우회로는 현장의 흔적을 따라 자유롭게 탐험하세요."
+                                 : "J 또는 Esc 닫기 · 금빛 지도 표식이 현재 목적지입니다.",
+                Gold,
+                1.2f);
         }
         return;
     }
@@ -549,7 +686,7 @@ void LevelOne::DrawPanels(Renderer& r)
         r.Text(310, 247, "잠시 쉬어가기", Gold, 2.5f);
         r.Text(310,
             314,
-            "Esc 계속하기\nN 새 월드 · 여정 초기화 / 성장과 아이템 유지\nQ 종료 · 현재 저장 비활성",
+            "Esc 계속하기\nN 여정 다시 시작 · 같은 지형 / 성장·아이템 유지\nQ 종료 · 현재 저장 비활성",
             Cream,
             1.8f);
     }
@@ -608,7 +745,7 @@ void LevelOne::DrawPanels(Renderer& r)
             310,
             "고향의 흔적을 따라 부족의 생존을 확인했습니다.\n현재 레벨 " + std::to_string(progress.Level()) +
                 " · 누적 경험치 " + std::to_string(progress.totalExperience) +
-                "\n\nEsc 계속 사냥하기\nN 새로운 월드로    Q 종료 · 현재 저장 비활성",
+                "\n\nEsc 계속 사냥하기\nN 같은 월드에서 다시 시작    Q 종료 · 현재 저장 비활성",
             Cream,
             1.65f);
     }
@@ -617,7 +754,7 @@ void LevelOne::DrawPanels(Renderer& r)
         r.Text(310, 247, "여정 안내", Gold, 2.5f);
         r.Text(310,
             304,
-            "WASD 이동 · 마우스 왼쪽 클릭 방향으로 검 공격\nSpace 바라보는 방향으로 연속 공격\nE 전리품 획득 / 캠프 회복 · F 약초 사용\nC 능력치와 포인트 배분 · I 가방\nTab 지도 · P 후처리 · Esc 일시정지\n\nJ 여정 기록 · 금빛 표식에서 E 조사 · 전령의 짐에서 1/2 경로 선택\nH 또는 Esc 닫기",
+            "WASD 이동 · 마우스 왼쪽 클릭 방향으로 검 공격\nSpace 바라보는 방향으로 연속 공격 · V 이동 방향으로 회피\nE 전리품 획득 / 캠프 회복 · F 약초 사용\nC 능력치와 포인트 배분 · I 가방\nTab 지도 · P 후처리 · Esc 일시정지\n\nJ 여정 기록 · 금빛 표식에서 E 조사 · 전령의 짐에서 1/2 경로 선택\nH 또는 Esc 닫기",
             Cream,
             1.5f);
     }
@@ -635,12 +772,19 @@ void LevelOne::Render(Renderer& r)
 
 void LevelOne::DrawJourney(Renderer& r)
 {
-    Point target = JourneyTarget();
-    r.Text(40,
-        244,
-        "여정 표식까지 " + std::to_string(static_cast<int>(Distance(player, target))) + " · J 단서 기록",
-        Gold,
-        1.1f);
+    if (routeChoice == 1 && (journeyStage == JourneyStage::Camp || journeyStage == JourneyStage::Arrival))
+    {
+        r.Text(40, 244, "갈라지는 흔적을 따라 자유롭게 탐험 · J 여정 기록", Gold, 1.1f);
+    }
+    else
+    {
+        Point target = JourneyTarget();
+        r.Text(40,
+            244,
+            "여정 표식까지 " + std::to_string(static_cast<int>(Distance(player, target))) + " · J 단서 기록",
+            Gold,
+            1.1f);
+    }
     if (NearbyStorySite() >= 0 && panel == Panel::None && health > 0)
     {
         r.Rect(445, 644, 390, 40, Ink);

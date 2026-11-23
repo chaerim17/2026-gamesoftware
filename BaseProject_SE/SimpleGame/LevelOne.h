@@ -93,6 +93,14 @@ class LevelOne
     void UpdateNpcs(float dt);
     int NearestNpc() const;
 
+    enum class WolfAttack
+    {
+        Hunt,
+        Windup,
+        Charge,
+        Recovery
+    };
+
     struct Enemy
     {
         Point home, position;
@@ -104,6 +112,12 @@ class LevelOne
         float gait = 0;
         int facing = 1;
         bool dead = false;
+        bool caravanWolf = false;
+        WolfAttack attack = WolfAttack::Hunt;
+        float attackTimer = 0;
+        Point chargeDirection = {};
+        std::vector<Point> retreatRoute;
+        size_t retreatStep = 0;
     };
 
     struct Loot
@@ -148,11 +162,46 @@ class LevelOne
     std::array<bool, 3> clues{};
     std::array<Point, 2> crossingSites{};
     std::vector<Point> journeyRoute;
+    std::vector<Point> bypassTrail, bypassTrailDirections;
+    std::vector<std::vector<Point>> bypassRoutes;
+    std::vector<bool> bypassTrailSeen;
+    void BuildBypassTrail();
+    void UpdateBypassTrail();
     std::vector<std::string> journal;
     std::string storyTitle, storyText;
     int routeChoice = -1;
     bool choosingRoute = false;
     bool routeInvestigated = false;
+    enum class CaravanStage
+    {
+        Absent,
+        Blocked,
+        Travelling,
+        Arrived,
+        Failed
+    };
+
+    struct CaravanEncounter
+    {
+        CaravanStage stage = CaravanStage::Absent;
+        Point site = {}, cart = {};
+        int merchant = -1;
+        std::vector<int> wolves;
+        std::vector<Point> route, cartRoute;
+        size_t routeStep = 0, cartStep = 0;
+        bool discovered = false;
+        bool helped = false;
+    } caravan;
+
+    Point dodgeDirection = {};
+    float dodgeTime = 0, dodgeCooldown = 0;
+    void BeginCaravan();
+    void UpdateCaravan(float dt);
+    void UpdateCaravanWolf(Enemy& enemy, float dt);
+    void StartDodge();
+    bool CanMoveActor(Point position) const;
+    bool CombatClearLine(Point from, Point to) const;
+    Point MoveCombatActor(Point position, Point direction, float distance) const;
     void BeginJourney();
     void ChooseJourneyRoute(int choice);
     bool InteractJourney();
@@ -162,7 +211,7 @@ class LevelOne
     std::string JourneyObjective() const;
     void OpenStory(const std::string& title, const std::string& text);
     void DrawJourney(Renderer& renderer);
-    void NewMap();
+    void RestartWorld();
     void StartAttack();
     void ResolveAttack();
     void UpdateEnemies(float dt);
@@ -195,7 +244,6 @@ class LevelOne
     std::array<bool, 256> keys{};
     std::mt19937 random;
     Panel panel = Panel::None;
-    uint32_t seed = 0;
     int health = 100;
     int facing = 0;
     float clock = 0;

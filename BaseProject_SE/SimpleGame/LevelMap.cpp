@@ -256,9 +256,9 @@ bool LevelMap::IsConnected() const
     return true;
 }
 
-void LevelMap::Generate(uint32_t seed)
+void LevelMap::LoadFixedWorld()
 {
-    std::mt19937 random(seed);
+    std::mt19937 random(LayoutSeed);
     cells.fill(Tile::Grass);
     dirtSurface.assign(Count, false);
 
@@ -612,4 +612,76 @@ std::vector<Point> LevelMap::FindPath(Point from, Point target) const
 const std::vector<LevelMap::Prop>& LevelMap::Props() const
 {
     return props;
+}
+
+void LevelMap::ClearTrailScenery(const std::vector<Point>& trail)
+{
+    std::vector<bool> protectedCells(Count, false);
+    for (const auto& building : buildings)
+    {
+        int cell = Index(building.position);
+        for (int offset : {0, 1, Width, Width + 1})
+        {
+            if (cell >= 0 && cell + offset < Count)
+            {
+                protectedCells[cell + offset] = true;
+            }
+        }
+    }
+    for (const auto& prop : props)
+    {
+        int cell = Index(prop.position);
+        if (cell >= 0)
+        {
+            protectedCells[cell] = true;
+        }
+    }
+
+    std::vector<int> opened;
+    for (Point point : trail)
+    {
+        int center = Index(point);
+        if (center < 0)
+        {
+            continue;
+        }
+        int cx = center % Width, cy = center / Width;
+        // Keep a compact clearing; overlay markers handle distant foreground occlusion.
+        for (int y = std::max(1, cy - 3); y <= std::min(Height - 2, cy + 3); ++y)
+        {
+            for (int x = std::max(1, cx - 3); x <= std::min(Width - 2, cx + 3); ++x)
+            {
+                int cell = y * Width + x;
+                int dx = x - cx, dy = y - cy;
+                if (dx * dx + dy * dy > 9 || protectedCells[cell])
+                {
+                    continue;
+                }
+                if (cells[cell] == Tile::Tree || cells[cell] == Tile::Rock)
+                {
+                    if (cells[cell] == Tile::Rock)
+                    {
+                        opened.push_back(cell);
+                    }
+                    cells[cell] = Tile::Grass;
+                }
+            }
+        }
+    }
+    auto reachable = Distances(Index(Camp()));
+    for (int cell : opened)
+    {
+        if (reachable[cell] < 0)
+        {
+            cells[cell] = Tile::Rock;
+        }
+    }
+    openCells.clear();
+    for (int cell = 0; cell < Count; ++cell)
+    {
+        if (Open(cell))
+        {
+            openCells.push_back(cell);
+        }
+    }
 }

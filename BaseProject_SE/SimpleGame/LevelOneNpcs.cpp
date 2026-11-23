@@ -1,4 +1,4 @@
-﻿#include "stdafx.h"
+#include "stdafx.h"
 #include "LevelOne.h"
 #include <algorithm>
 #include <cmath>
@@ -267,6 +267,10 @@ void LevelOne::UpdateNpcs(float dt)
     for (size_t i = 0; i < npcs.size(); ++i)
     {
         auto& n = npcs[i];
+        if (static_cast<int>(i) == caravan.merchant && caravan.stage != CaravanStage::Absent)
+        {
+            continue;
+        }
         n.walking = false;
         if (n.health <= 0)
         {
@@ -570,7 +574,7 @@ void LevelOne::UpdateNpcs(float dt)
         // Nearby beasts can fight an NPC without attributing their kills to the player.
         for (auto& e : enemies)
         {
-            if (!e.dead && e.cooldown <= 0 && Distance(e.position, n.position) < 1.5f &&
+            if (!e.dead && !e.caravanWolf && e.cooldown <= 0 && Distance(e.position, n.position) < 1.5f &&
                 map.ClearLine(e.position, n.position))
             {
                 e.cooldown = 1.5f;

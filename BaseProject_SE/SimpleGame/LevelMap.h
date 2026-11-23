@@ -10,6 +10,8 @@ class LevelMap
     static constexpr int Width = 512;
     static constexpr int Height = 480;
     static constexpr int Count = Width * Height;
+    // Fixed world layout v1. Keep stable until an intentional map redesign.
+    static constexpr uint32_t LayoutSeed = 20261123u;
 
     enum class Tile
     {
@@ -55,7 +57,8 @@ class LevelMap
     const std::vector<Village>& Villages() const;
     const std::vector<Building>& Buildings() const;
     int VillageAt(Point position) const;
-    void Generate(uint32_t seed);
+    void LoadFixedWorld();
+    void ClearTrailScenery(const std::vector<Point>& trail);
     bool Open(int index) const;
     bool CanOccupy(Point position) const;
     bool ClearLine(Point from, Point to) const;
