@@ -3,10 +3,12 @@
 #include <algorithm>
 #include <cmath>
 
-bool LevelOne::CanMoveActor(Point position) const
+bool LevelOne::CanMoveActor(Point position, bool ignoreGuard) const
 {
     return map.CanOccupy(position) &&
-           (caravan.stage == CaravanStage::Absent || Distance(position, caravan.cart) > 1.f);
+           (caravan.stage == CaravanStage::Absent || Distance(position, caravan.cart) > 1.f) &&
+           (ignoreGuard || !warriorCamp.placed || warriorCamp.health <= 0 ||
+               Distance(position, warriorCamp.guard) > .6f);
 }
 
 bool LevelOne::CombatClearLine(Point from, Point to) const
@@ -31,14 +33,14 @@ bool LevelOne::CombatClearLine(Point from, Point to) const
     return Distance({from.x + delta.x * fraction, from.y + delta.y * fraction}, caravan.cart) > 1.f;
 }
 
-Point LevelOne::MoveCombatActor(Point position, Point direction, float distance) const
+Point LevelOne::MoveCombatActor(Point position, Point direction, float distance, bool ignoreGuard) const
 {
     // Substeps prevent a dodge or charge from passing through a thin obstacle.
     while (distance > .0001f)
     {
         float step = std::min(distance, .12f);
         Point next = {position.x + direction.x * step, position.y + direction.y * step};
-        if (!CanMoveActor(next))
+        if (!CanMoveActor(next, ignoreGuard))
         {
             break;
         }
@@ -339,16 +341,25 @@ void LevelOne::UpdateCaravan(float dt)
         {
             merchant.relations[-1] += 20;
             merchant.memory = "플레이어가 교역로의 늑대 무리를 물리쳐 주었다.";
-            journal.push_back("짐수레 구조: 상인이 교역마을로 출발했다. 약초 2개와 경험치 80을 받았다.");
-            int maximum = progress.MaxHealth();
-            progress.AddExperience(80);
-            if (health > 0)
+            if (!progress.caravanRewarded)
             {
-                health += progress.MaxHealth() - maximum;
+                journal.push_back("짐수레 구조: 상인이 교역마을로 출발했다. 약초 2개와 경험치 80을 받았다.");
+                int maximum = progress.MaxHealth();
+                progress.AddExperience(80);
+                if (health > 0)
+                {
+                    health += progress.MaxHealth() - maximum;
+                }
+                progress.herbs = std::min(999, progress.herbs + 2);
+                progress.caravanRewarded = true;
+                Save();
+                Notice("상인: 덕분에 살았소! 약초를 챙기시오. 교역마을에서 봅시다. / 경험치 +80 · 약초 +2");
             }
-            progress.herbs = std::min(999, progress.herbs + 2);
+            else
+            {
+                Notice("상인: 다시 길을 열어 주었군. 교역마을에서 봅시다.");
+            }
             NpcEvent("rescue", -1, caravan.merchant, caravan.site, "플레이어의 도움으로 짐수레 교역로 개방");
-            Notice("상인: 덕분에 살았소! 약초를 챙기시오. 교역마을에서 봅시다. / 경험치 +80 · 약초 +2");
         }
         else
         {

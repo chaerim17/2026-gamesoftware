@@ -36,8 +36,8 @@ class Glb:
   self.data[i]=result;return result
  def geometry(self,select,clip,phase):
   trs=[[np.array(n.get('translation',[0,0,0]),float),np.array(n.get('rotation',[0,0,0,1]),float),np.array(n.get('scale',[1,1,1]),float)] for n in self.g['nodes']]
-  action=next((a for key,a in self.anim.items() if key==clip or key.endswith('_'+clip)),None)
-  if action is None: raise RuntimeError(f'Missing clip {clip} in {self.path.name}')
+  action=None if clip is None else next((a for key,a in self.anim.items() if key==clip or key.endswith('_'+clip)),None)
+  if clip is not None and action is None: raise RuntimeError(f'Missing clip {clip} in {self.path.name}')
   if action:
    duration=max(float(self.accessor(s['input'])[-1,0]) for s in action['samplers']);begin=min(float(self.accessor(s['input'])[0,0]) for s in action['samplers']);time=begin+phase*(duration-begin)
    for channel in action['channels']:
@@ -167,14 +167,29 @@ for name,source,width in story_props:
 assert len(records)==177+len(story_props)
 combat=json.loads((args.source/'Combat/combat_manifest.json').read_text(encoding='utf-8-sig'))
 combat_names=[]
+combat_inputs=[args.source/'Combat/combat_manifest.json']+[args.source/'Combat'/('Player_'+w+'.glb') for w in ('Sword','Spear')]+list((args.source/'Combat/Icons').glob('*.png'))
+reuse_combat=args.reuse_base and all(previous.get('sha256',{}).get(str(f.relative_to(args.source)))==hashlib.sha256(f.read_bytes()).hexdigest() for f in combat_inputs)
+def reuse_sprite_group(name):
+ if not reuse_combat or name not in previous['assets']:return False
+ item=previous['assets'][name]
+ if item['first']!=len(records):return False
+ records.extend(struct.unpack_from('<IIIIffff',raw,24+i*32) for i in range(item['first'],item['first']+item['count']))
+ manifest['assets'][name]=item
+ print(name,'cached',item['count'],flush=True)
+ return True
 for weapon in ('Sword','Spear'):
  frames=[(weapon+'_Idle',i/2) for i in range(2)]+[(weapon+'_Walk',i/8) for i in range(8)]+[(weapon+'_Attack',i/7) for i in range(8)]+[(weapon+'_Run',i/4) for i in range(4)]
  name='Player'+weapon;combat_names.append(name)
- bake(name,'Player_'+weapon,lambda n:True,1,frames,[math.pi/4,-math.pi/4,3*math.pi/4,5*math.pi/4],body_anchor=True)
+ if not reuse_sprite_group(name):
+  bake(name,'Player_'+weapon,lambda n:True,1,frames,[math.pi/4,-math.pi/4,3*math.pi/4,5*math.pi/4],body_anchor=True)
  name='Icon'+weapon;combat_names.append(name)
+ if reuse_sprite_group(name):continue
  icon=Image.open(args.source/'Combat/Icons'/(weapon+'_256.png')).convert('RGBA').resize((SIZE,SIZE),Image.Resampling.LANCZOS)
  x,y=(len(records)%21)*SIZE,(len(records)//21)*SIZE;atlas.paste(icon,(x,y));records.append((x,y,SIZE,SIZE,0.,0.,float(SIZE),float(SIZE)))
  manifest['assets'][name]={'first':len(records)-1,'count':1,'source':'Combat/Icons/'+weapon+'_256.png'}
+for weapon in ('Sword','Spear'):
+ name='Ground'+weapon;combat_names.append(name)
+ bake(name,'Weapon_Ground_Pickups',lambda n,w=weapon:n==w+'_Weapon',1,[(None,0)],[0],max_width=72)
 assert len(records)<=21*(ATLAS_H//SIZE)
 input_files=list(args.source.rglob('*.glb'))+list((args.source/'Combat').glob('*.json'))+list((args.source/'Combat/Icons').glob('*.png'))
 source_hashes={str(f.relative_to(args.source)):hashlib.sha256(f.read_bytes()).hexdigest() for f in input_files}

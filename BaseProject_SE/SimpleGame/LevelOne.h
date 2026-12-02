@@ -193,15 +193,41 @@ class LevelOne
         bool helped = false;
     } caravan;
 
+    enum class GuardState
+    {
+        Guarding,
+        Windup,
+        Strike,
+        Recovering,
+        Returning
+    };
+
+    struct WarriorCamp
+    {
+        bool placed = false, discovered = false, walking = false;
+        Point site = {}, guard = {}, aim = {1, 0};
+        std::vector<Point> breadcrumbs, route;
+        size_t routeStep = 0;
+        int health = 110;
+        float timer = 0, attackAge = 10, gait = 0, flash = 0, pathTimer = 0;
+        GuardState state = GuardState::Guarding;
+        bool struck = false;
+    } warriorCamp;
+
+    void BeginWarriorCamp();
+    void UpdateWarriorCamp(float dt);
+    void HurtCampGuard();
+    bool InteractWarriorCamp();
+
     Point dodgeDirection = {};
     float dodgeTime = 0, dodgeCooldown = 0;
     void BeginCaravan();
     void UpdateCaravan(float dt);
     void UpdateCaravanWolf(Enemy& enemy, float dt);
     void StartDodge();
-    bool CanMoveActor(Point position) const;
+    bool CanMoveActor(Point position, bool ignoreGuard = false) const;
     bool CombatClearLine(Point from, Point to) const;
-    Point MoveCombatActor(Point position, Point direction, float distance) const;
+    Point MoveCombatActor(Point position, Point direction, float distance, bool ignoreGuard = false) const;
     void BeginJourney();
     void ChooseJourneyRoute(int choice);
     bool InteractJourney();
@@ -212,6 +238,7 @@ class LevelOne
     void OpenStory(const std::string& title, const std::string& text);
     void DrawJourney(Renderer& renderer);
     void RestartWorld();
+    void RestoreJourney();
     void StartAttack();
     void EquipWeapon(int slot);
     bool WeaponHits(Point target) const;

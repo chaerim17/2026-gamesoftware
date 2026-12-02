@@ -14,16 +14,16 @@ namespace
 
 LevelOne::LevelOne()
 {
-    // TODO: 게임 완성 단계에서 성장 정보 불러오기 복구.
-    // progress.Load();
+    progress.Load();
     RestartWorld();
-    Notice("J로 여정 기록을 열 수 있습니다. 금빛 표식에 다가가 E로 조사하세요.");
+    RestoreJourney();
+    Notice(progress.hasWorldSnapshot ? "저장한 장비와 여정 진행을 불러왔습니다. J에서 목표를 확인하세요."
+                                     : "J로 여정 기록을 열 수 있습니다. 금빛 표식에 다가가 E로 조사하세요.");
 }
 
 LevelOne::~LevelOne()
 {
-    // TODO: 게임 완성 단계에서 종료 시 성장 정보 저장 복구.
-    // progress.Save();
+    Save();
 }
 
 bool LevelOne::WantsQuit() const
@@ -33,9 +33,23 @@ bool LevelOne::WantsQuit() const
 
 void LevelOne::Save()
 {
-    // TODO: 게임 완성 단계에서 성장 정보 저장 복구.
-    // saveFailed = !progress.Save();
-    saveFailed = false;
+    progress.savedJourneyStage = static_cast<int>(journeyStage);
+    progress.savedRouteChoice = routeChoice;
+    progress.savedClueMask = 0;
+    for (int i = 0; i < 3; ++i)
+    {
+        progress.savedClueMask |= clues[i] ? 1 << i : 0;
+    }
+    progress.savedRouteInvestigated = routeInvestigated;
+    Point checkpoint = health > 0 ? player
+                       : journeyStage == JourneyStage::Ruins || journeyStage == JourneyStage::Witness
+                           ? storySites[0]
+                           : map.Camp();
+    progress.savedX = checkpoint.x;
+    progress.savedY = checkpoint.y;
+    progress.savedHealth = health > 0 ? health : progress.MaxHealth();
+    progress.hasWorldSnapshot = true;
+    saveFailed = !progress.Save();
 }
 
 void LevelOne::Notice(const std::string& text)
@@ -91,6 +105,7 @@ void LevelOne::RestartWorld()
 {
     random.seed(LevelMap::LayoutSeed);
     map.LoadFixedWorld();
+    warriorCamp = WarriorCamp{};
     clock = steps = 0;
     aim = attackAim = {1, 1};
     facing = 0;
@@ -152,6 +167,7 @@ void LevelOne::RestartWorld()
     loot.push_back({{map.Camp().x - 2, map.Camp().y}, 1, 1});
     BeginJourney();
     BeginCaravan();
+    BeginWarriorCamp();
     dodgeTime = dodgeCooldown = 0;
 }
 
@@ -223,6 +239,7 @@ void LevelOne::KeyDown(unsigned char raw)
         {
             Save();
             RestartWorld();
+            Save();
         }
 
         return;
@@ -374,6 +391,7 @@ void LevelOne::Defeat(Enemy& enemy)
 void LevelOne::ResolveAttack()
 {
     hitPending = false;
+    HurtCampGuard();
 
     for (Enemy& enemy : enemies)
     {
@@ -510,6 +528,11 @@ bool LevelOne::GoalReady() const
 
 void LevelOne::Interact()
 {
+    if (InteractWarriorCamp())
+    {
+        return;
+    }
+
     if (InteractJourney())
     {
         return;
@@ -761,6 +784,7 @@ void LevelOne::Update(float dt)
     UpdateEnemies(dt);
     UpdateNpcs(dt);
     UpdateCaravan(dt);
+    UpdateWarriorCamp(dt);
     UpdateBypassTrail();
     float blend = 1 - std::exp(-dt * 6);
     camera.x += (player.x - camera.x) * blend;
@@ -789,6 +813,8 @@ bool LevelOne::RespawnEnemy(Enemy& enemy)
     {
         Point point = monsterSpawns[(start + i) % monsterSpawns.size()];
         if (caravan.stage != CaravanStage::Absent && Distance(point, caravan.site) < 18)
+            continue;
+        if (warriorCamp.placed && Distance(point, warriorCamp.site) < 14)
             continue;
         if (Distance(point, enemy.position) < 12 || Distance(point, player) < 10)
             continue;
@@ -973,6 +999,7 @@ void LevelOne::ChooseJourneyRoute(int choice)
             : "우회로 선택: 잿자리·버려진 짐·발자국을 따라 캠프로 간다. 가까이 지나면 흔적을 확인한다.");
     panel = Panel::None;
     ClearInput();
+    Save();
     Notice(choice == 1
                ? "흔적이 여러 방향으로 갈라집니다. 현장의 발자국과 야영 흔적을 따라 자유롭게 이동하세요."
                : "경로를 기록했습니다. 지도와 J의 목표를 확인하세요.");
@@ -989,6 +1016,7 @@ bool LevelOne::InteractJourney()
         // Testimony provides the destination without inspecting the physical message.
         journeyStage = JourneyStage::Crossing;
         journal.push_back(npcs[witness].name + ": 사람들은 불씨를 챙겨 피난민 캠프로 떠났다.");
+        Save();
         OpenStory("생존자의 증언",
             "사람들은 끌려간 게 아니오. 함께 떠났소.\n길에 전령의 짐이 남아 있을 거요. 거기서 방향을 확인하시오.");
         return true;
@@ -1009,6 +1037,7 @@ bool LevelOne::InteractJourney()
         {
             journeyStage = clues[2] ? JourneyStage::Crossing : JourneyStage::Witness;
         }
+        Save();
         OpenStory("고향에 남은 흔적", std::string(records[site]) + "\n\n" + JourneyObjective());
     }
     else if (site == 3)
@@ -1027,6 +1056,7 @@ bool LevelOne::InteractJourney()
             progress.herbs = std::min(999, progress.herbs + 2);
         }
         journeyStage = JourneyStage::Arrival;
+        Save();
         OpenStory("행렬을 따라", journal.back() + "\n\n이제 캠프의 금빛 표식에서 귀환을 알리자.");
     }
     else if (site == 5)
@@ -1041,8 +1071,13 @@ bool LevelOne::InteractJourney()
         {
             journal.push_back("재회: 부족의 생존을 확인했다. 다음 행선지는 교역마을이다.");
             journeyStage = JourneyStage::Reunited;
-            progress.AddExperience(100);
+            if (!progress.reunionRewarded)
+            {
+                progress.AddExperience(100);
+                progress.reunionRewarded = true;
+            }
             health = progress.MaxHealth();
+            Save();
             NpcEvent("reunion", -1, -1, player, "귀환한 전사가 피난민 캠프에서 부족의 생존을 확인");
         }
         std::string greeting = "남겨진 장부: 살아남은 이들은 교역마을로 향했다.";
@@ -1203,6 +1238,7 @@ void LevelOne::UpdateBypassTrail()
                     journeyStage = JourneyStage::Arrival;
                     journal.push_back(
                         "우회로: 야영 흔적과 고향의 표식을 확인했다. 흔적은 피난민 캠프로 이어진다.");
+                    Save();
                 }
             }
         }
@@ -1221,6 +1257,11 @@ void LevelOne::EquipWeapon(int slot)
         return;
     }
     auto weapon = static_cast<PlayerProgress::Weapon>(slot);
+    if (!progress.OwnsWeapon(weapon))
+    {
+        Notice("아직 양손창이 없습니다. 옛길 밖의 버려진 전사 야영지를 찾아보세요.");
+        return;
+    }
     if (progress.equippedWeapon == weapon)
     {
         return;
@@ -1248,4 +1289,50 @@ bool LevelOne::WeaponHits(Point target) const
         return forward >= 0 && side <= .45f;
     }
     return distance <= .4f || forward >= distance * .38f;
+}
+
+void LevelOne::RestoreJourney()
+{
+    if (!progress.hasWorldSnapshot)
+    {
+        return;
+    }
+    journeyStage = static_cast<JourneyStage>(progress.savedJourneyStage);
+    routeChoice = progress.savedRouteChoice;
+    routeInvestigated = progress.savedRouteInvestigated;
+    for (int i = 0; i < 3; ++i)
+    {
+        clues[i] = (progress.savedClueMask & (1 << i)) != 0;
+    }
+    if (routeChoice >= 0)
+    {
+        storySites[4] = crossingSites[routeChoice];
+        journeyRoute = map.FindPath(storySites[3], storySites[4]);
+        auto onward = map.FindPath(storySites[4], storySites[5]);
+        journeyRoute.insert(journeyRoute.end(), onward.begin(), onward.end());
+    }
+    Point saved = {progress.savedX, progress.savedY};
+    if (CanMoveActor(saved))
+    {
+        player = camera = saved;
+        health = progress.savedHealth;
+    }
+    flowTarget = -1;
+    pathTimer = 0;
+    const char* restoredClues[] = {"꺼진 화덕: 불씨를 옮긴 흔적을 확인했다.",
+        "버려진 짐: 피난을 준비한 흔적을 확인했다.",
+        "피난 전언: 사람들은 불씨 피난민 캠프로 향했다."};
+    for (int i = 0; i < 3; ++i)
+    {
+        if (clues[i])
+        {
+            journal.push_back(restoredClues[i]);
+        }
+    }
+    journal.push_back("저장한 여정 복원: " + JourneyObjective());
+    if (progress.warriorCampCleared)
+    {
+        journal.push_back(progress.ownsSpear ? "전사 야영지에서 양손창을 획득했다."
+                                             : "전사 야영지의 방패병을 물리쳤다. 남겨진 창을 찾을 수 있다.");
+    }
 }

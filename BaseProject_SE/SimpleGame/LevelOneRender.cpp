@@ -93,6 +93,19 @@ void LevelOne::DrawWorld(Renderer& r)
             {1.f, .22f, .10f, .3f + .15f * std::sin(clock * 18)});
     }
 
+    if (warriorCamp.placed && warriorCamp.health > 0 && warriorCamp.state == GuardState::Windup &&
+        Visible(warriorCamp.guard))
+    {
+        Point origin = warriorCamp.guard;
+        Point direction = warriorCamp.aim;
+        Point side = {-direction.y * .8f, direction.x * .8f};
+        Point end = {origin.x + direction.x * 2.7f, origin.y + direction.y * 2.7f};
+        r.Quad(Project({origin.x + side.x, origin.y + side.y}),
+            Project({origin.x - side.x, origin.y - side.y}),
+            Project({end.x - side.x, end.y - side.y}),
+            Project({end.x + side.x, end.y + side.y}),
+            {1.f, .25f, .1f, .35f});
+    }
     r.BeginShadows();
 
     for (const DrawItem& item : items)
@@ -129,6 +142,10 @@ void LevelOne::DrawWorld(Renderer& r)
         r.SoftShadow(Project(caravan.cart), 25, 9, 25, .7f);
     }
     r.SoftShadow(Project(player), 11, 5, 28, .95f);
+    if (warriorCamp.placed && warriorCamp.health > 0 && Visible(warriorCamp.guard))
+    {
+        r.SoftShadow(Project(warriorCamp.guard), 11, 5, 28, .9f);
+    }
     r.EndShadows();
 
     for (size_t i = 0; i < enemies.size(); ++i)
@@ -184,6 +201,29 @@ void LevelOne::DrawWorld(Renderer& r)
     {
         items.push_back({caravan.cart.x + caravan.cart.y, 11, 0});
     }
+    if (warriorCamp.placed)
+    {
+        if (Visible(warriorCamp.site))
+        {
+            items.push_back({warriorCamp.site.x + warriorCamp.site.y, 13, 0});
+            if (warriorCamp.health <= 0 && !progress.ownsSpear)
+            {
+                items.push_back({warriorCamp.site.x + warriorCamp.site.y, 15, 0});
+            }
+        }
+        if (warriorCamp.health > 0 && Visible(warriorCamp.guard))
+        {
+            items.push_back({warriorCamp.guard.x + warriorCamp.guard.y, 14, 0});
+        }
+        for (size_t i = 0; i < warriorCamp.breadcrumbs.size(); ++i)
+        {
+            Point position = warriorCamp.breadcrumbs[i];
+            if (Visible(position))
+            {
+                items.push_back({position.x + position.y, 16, static_cast<int>(i)});
+            }
+        }
+    }
     items.push_back({player.x + player.y, 4, 0});
     items.push_back({map.Camp().x + map.Camp().y, 5, 0});
     std::stable_sort(items.begin(),
@@ -195,7 +235,51 @@ void LevelOne::DrawWorld(Renderer& r)
 
     for (const DrawItem& item : items)
     {
-        if (item.type == 12)
+        if (item.type == 13)
+        {
+            r.Model(ModelKind::StoryCampsite, Project(warriorCamp.site), 1.2f);
+            r.Model(ModelKind::StoryBaggage, Project({warriorCamp.site.x + 1, warriorCamp.site.y - 1}), .7f);
+        }
+        else if (item.type == 14)
+        {
+            const auto& camp = warriorCamp;
+            Point p = Project(camp.guard);
+            float sx = camp.aim.x - camp.aim.y, sy = camp.aim.x + camp.aim.y;
+            int direction = std::fabs(sx) > std::fabs(sy) ? (sx < 0 ? 1 : 2) : (sy < 0 ? 3 : 0);
+            bool attack = camp.state == GuardState::Windup || camp.state == GuardState::Strike;
+            r.ArmedCharacter(p,
+                0,
+                direction,
+                camp.gait,
+                camp.attackAge,
+                attack                                ? 2
+                : camp.state == GuardState::Returning ? 1
+                                                      : 0);
+            if (camp.state == GuardState::Guarding || camp.state == GuardState::Windup)
+            {
+                Point shield =
+                    Project({camp.guard.x + camp.aim.x * .4f, camp.guard.y + camp.aim.y * .4f}, 28);
+                r.Ellipse(shield.x, shield.y, 11, 15, {.55f, .58f, .57f});
+                r.Ellipse(shield.x, shield.y, 8, 12, {.32f, .21f, .12f});
+                r.Line({shield.x, shield.y - 9}, {shield.x, shield.y + 9}, 2, {.68f, .65f, .51f});
+            }
+            Bar(r, p.x - 30, p.y - 85, 60, 5, camp.health / 110.f, {.8f, .23f, .17f});
+            const char* state = camp.state == GuardState::Windup       ? "공격 준비!"
+                                : camp.state == GuardState::Recovering ? "빈틈!"
+                                                                       : "방패병";
+            r.Text(p.x - 30, p.y - 108, state, camp.flash > 0 ? Color(1, .6f, .4f) : Cream, 1.1f);
+        }
+        else if (item.type == 15)
+        {
+            Point p = Project(warriorCamp.site);
+            r.Model(ModelKind::GroundSpear, p);
+            r.Text(p.x - 28, p.y - 42, "양손창", Gold, 1.1f);
+        }
+        else if (item.type == 16)
+        {
+            r.Model(ModelKind::GroundSword, Project(warriorCamp.breadcrumbs[item.index]), .45f);
+        }
+        else if (item.type == 12)
         {
             int index = item.index;
             Point position = bypassTrail[index];
@@ -624,8 +708,19 @@ void LevelOne::DrawHud(Renderer& r)
             nearLoot || (Distance(player, item.position) <= 1.6f && map.ClearLine(player, item.position));
     }
 
+    bool nearWeapon = warriorCamp.placed && progress.warriorCampCleared && !progress.ownsSpear &&
+                      Distance(player, warriorCamp.site) <= 2.4f && map.ClearLine(player, warriorCamp.site);
+    if (nearWeapon && panel == Panel::None && health > 0)
+    {
+        r.Rect(440, 644, 400, 40, Ink);
+        r.Text(460, 650, "[E] 남겨진 양손창 획득", Gold, 1.5f);
+    }
+    if (warriorCamp.discovered && warriorCamp.health > 0 && Distance(player, warriorCamp.site) < 16)
+    {
+        r.Text(40, 307, "전사 야영지 · 정면 방패를 피해 측면이나 공격 후 빈틈 노리기", Gold, 1.1f);
+    }
     int nearNpc = NearestNpc();
-    if (panel == Panel::None && health > 0 && NearbyStorySite() < 0 &&
+    if (!nearWeapon && panel == Panel::None && health > 0 && NearbyStorySite() < 0 &&
         (nearLoot || nearNpc >= 0 || Distance(player, map.Camp()) < 2))
     {
         std::string prompt = nearLoot       ? "[E] 아이템 획득"
@@ -697,7 +792,7 @@ void LevelOne::DrawPanels(Renderer& r)
         r.Text(310, 247, "잠시 쉬어가기", Gold, 2.5f);
         r.Text(310,
             314,
-            "Esc 계속하기\nN 여정 다시 시작 · 같은 지형 / 성장·아이템 유지\nQ 종료 · 현재 저장 비활성",
+            "Esc 계속하기\nN 여정 다시 시작 · 같은 지형 / 성장·아이템 유지\nQ 저장 후 종료",
             Cream,
             1.8f);
     }
@@ -745,11 +840,18 @@ void LevelOne::DrawPanels(Renderer& r)
         {
             float x = 310.f + slot * 330;
             bool equipped = static_cast<int>(progress.equippedWeapon) == slot;
+            bool owned = progress.OwnsWeapon(static_cast<PlayerProgress::Weapon>(slot));
             r.Rect(x, 296, 300, 112, equipped ? Color(.25f, .25f, .15f) : Color(.10f, .14f, .13f));
             r.EquipmentIcon(slot, {x + 6, 310}, 80);
             r.Text(x + 92, 310, slot == 0 ? "1 한손검" : "2 양손창", equipped ? Gold : Cream, 1.5f);
             r.Text(x + 92, 343, slot == 0 ? "거리 2.2 · 넓은 베기" : "거리 3.5 · 좁은 찌르기", Cream, 1.1f);
-            r.Text(x + 92, 374, equipped ? "장착 중" : "숫자 키로 장착", Gold, 1.1f);
+            r.Text(x + 92,
+                374,
+                equipped ? "장착 중"
+                : owned  ? "숫자 키로 장착"
+                         : "미보유 · 야영지에서 획득",
+                Gold,
+                1.1f);
         }
         r.Text(310,
             428,
@@ -759,7 +861,7 @@ void LevelOne::DrawPanels(Renderer& r)
             1.3f);
         r.Text(310,
             480,
-            "공격·회피 중 교체 불가 · 두 무기 모두 소지\n1 / 2 장비 교체 · I 또는 Esc 닫기",
+            "검으로 시작 · 양손창은 전사 야영지에서 획득\n1 / 2 장비 교체 · I 또는 Esc 닫기",
             Cream,
             1.3f);
     }
@@ -770,7 +872,7 @@ void LevelOne::DrawPanels(Renderer& r)
             310,
             "고향의 흔적을 따라 부족의 생존을 확인했습니다.\n현재 레벨 " + std::to_string(progress.Level()) +
                 " · 누적 경험치 " + std::to_string(progress.totalExperience) +
-                "\n\nEsc 계속 사냥하기\nN 같은 월드에서 다시 시작    Q 종료 · 현재 저장 비활성",
+                "\n\nEsc 계속 사냥하기\nN 같은 월드에서 다시 시작    Q 저장 후 종료",
             Cream,
             1.65f);
     }
@@ -779,7 +881,7 @@ void LevelOne::DrawPanels(Renderer& r)
         r.Text(310, 247, "여정 안내", Gold, 2.5f);
         r.Text(310,
             304,
-            "WASD 이동 · 마우스 왼쪽 클릭 방향으로 검 공격\nSpace 바라보는 방향으로 연속 공격 · V 이동 방향으로 회피\nE 전리품 획득 / 캠프 회복 · F 약초 사용\n1 검 / 2 창 교체 · C 능력치 · I 가방과 장비\nTab 지도 · P 후처리 · Esc 일시정지\n\nJ 여정 기록 · 금빛 표식에서 E 조사 · 전령의 짐에서 1/2 경로 선택\nH 또는 Esc 닫기",
+            "WASD 이동 · 마우스 왼쪽 클릭 방향으로 무기 공격\nSpace 바라보는 방향으로 연속 공격 · V 이동 방향으로 회피\nE 전리품 획득 / 캠프 회복 · F 약초 사용\n1 검 / 2 창 교체 · C 능력치 · I 가방과 장비\nTab 지도 · P 후처리 · Esc 일시정지\n\nJ 여정 기록 · 금빛 표식에서 E 조사 · 전령의 짐에서 1/2 경로 선택\nH 또는 Esc 닫기",
             Cream,
             1.5f);
     }

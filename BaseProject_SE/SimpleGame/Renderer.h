@@ -58,6 +58,8 @@ enum class ModelKind
     StoryBurnedHouse,
     StoryFenceCart,
     StoryTent,
+    GroundSword,
+    GroundSpear,
     Count
 };
 

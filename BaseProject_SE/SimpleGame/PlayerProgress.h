@@ -9,6 +9,15 @@ class PlayerProgress
         Spear
     };
     Weapon equippedWeapon = Weapon::Sword;
+    bool ownsSpear = false;
+    bool warriorCampCleared = false;
+    bool caravanRewarded = false;
+    bool reunionRewarded = false;
+    int savedJourneyStage = 0, savedRouteChoice = -1, savedClueMask = 0;
+    bool savedRouteInvestigated = false, hasWorldSnapshot = false;
+    float savedX = 0, savedY = 0;
+    int savedHealth = 100;
+    bool OwnsWeapon(Weapon weapon) const;
     const char* WeaponName() const;
     float AttackReach() const;
     float AttackDuration() const;

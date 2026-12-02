@@ -823,6 +823,30 @@
       "first": 364,
       "count": 1,
       "source": "Combat/Icons/Spear_256.png"
+    },
+    "GroundSword": {
+      "first": 365,
+      "count": 1,
+      "source": "Combat\\Weapon_Ground_Pickups.glb",
+      "render_scale": 1.0,
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ]
+    },
+    "GroundSpear": {
+      "first": 366,
+      "count": 1,
+      "source": "Combat\\Weapon_Ground_Pickups.glb",
+      "render_scale": 1.0,
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ]
     }
   },
   "animation": {
@@ -845,7 +869,7 @@
       2.0
     ]
   },
-  "fingerprint": "aa6b725dec012a832a9fe08375a940967d101ece7b553d5f1d0884fb5ca5c22e",
+  "fingerprint": "47b0ed64355e35b34011a356f3adc36ba6a9cc3b0e1be4fdefc82f83e6bbf437",
   "sha256": {
     "Characters\\Humanoid_TribalWarrior.glb": "16fab967c988114644985723bbd7f3925337fd3b003ecea2bc5986027050a14b",
     "Combat\\Player_Spear.glb": "14130c90a147705df027a7804b25b1f151ccda60c5e17e89d026576ee1246366",

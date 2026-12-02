@@ -168,6 +168,10 @@ void Renderer::Model(ModelKind kind,
         sprite = ResourceAnimation::StoryFenceCart;
     else if (kind == ModelKind::StoryTent)
         sprite = ResourceAnimation::StoryTent;
+    else if (kind == ModelKind::GroundSword)
+        sprite = ResourceAnimation::GroundSword;
+    else if (kind == ModelKind::GroundSpear)
+        sprite = ResourceAnimation::GroundSpear;
     if (kind == ModelKind::Rock && sprite < resourceSprites.size())
         scale *= 38.f / resourceSprites[sprite].width;
     ResourceQuad(sprite, base, scale, {flash > 0 ? flash : 1.f, 1, 1, opacity}, flash > 0);

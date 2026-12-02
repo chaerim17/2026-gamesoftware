@@ -72,6 +72,7 @@
     </ClCompile>
     <ClCompile Include="LevelOneNpcs.cpp" />
     <ClCompile Include="LevelOneEncounters.cpp" />
+    <ClCompile Include="LevelOneWarriorCamp.cpp" />
     <ClCompile Include="LevelOne.cpp">
       <Filter>소스 파일</Filter>
     </ClCompile>

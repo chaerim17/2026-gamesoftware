@@ -3,6 +3,7 @@
 #include "GameStorage.h"
 #include "../Resource/Baked/AnimationLayout.h"
 #include <cstring>
+#include <cmath>
 
 namespace
 {
@@ -100,8 +101,6 @@ bool PlayerProgress::SpendPoint(int attribute)
 
 bool PlayerProgress::Save() const
 {
-    // TODO: 게임 완성 단계에서 아래 저장/불러오기 구현 복구.
-    /*
     uint32_t values[] = {static_cast<uint32_t>(totalExperience),
         static_cast<uint32_t>(strength),
         static_cast<uint32_t>(vitality),
@@ -109,35 +108,51 @@ bool PlayerProgress::Save() const
         static_cast<uint32_t>(herbs),
         static_cast<uint32_t>(hides),
         static_cast<uint32_t>(kills),
-        static_cast<uint32_t>(collected)};
+        static_cast<uint32_t>(collected),
+        static_cast<uint32_t>(equippedWeapon),
+        ownsSpear ? 1u : 0u,
+        warriorCampCleared ? 1u : 0u,
+        caravanRewarded ? 1u : 0u,
+        reunionRewarded ? 1u : 0u,
+        static_cast<uint32_t>(savedJourneyStage),
+        static_cast<uint32_t>(savedRouteChoice + 1),
+        static_cast<uint32_t>(savedClueMask),
+        savedRouteInvestigated ? 1u : 0u,
+        0u,
+        0u,
+        hasWorldSnapshot ? 1u : 0u,
+        static_cast<uint32_t>(savedHealth)};
+    static_assert(sizeof(values) == 84, "Progress save layout changed.");
+    static_assert(sizeof(float) == sizeof(uint32_t), "Position storage requires 32-bit floats.");
+    std::memcpy(&values[17], &savedX, sizeof(savedX));
+    std::memcpy(&values[18], &savedY, sizeof(savedY));
     std::vector<unsigned char> bytes(sizeof(values));
     std::memcpy(bytes.data(), values, sizeof(values));
-
-    return GameStorage::Write(L"progress.save", 1, bytes);
-    */
-    return true;
+    return GameStorage::Write(L"progress.save", 2, bytes);
 }
 
 bool PlayerProgress::Load()
 {
-    // TODO: 게임 완성 단계에서 아래 저장/불러오기 구현 복구.
-    /*
     std::vector<unsigned char> bytes;
-
-    if (!GameStorage::Read(L"progress.save", 1, 32, bytes) || bytes.size() != 32)
+    bool legacy = false;
+    if (!GameStorage::Read(L"progress.save", 2, 84, bytes) || bytes.size() != 84)
     {
-        return false;
+        bytes.clear();
+        if (!GameStorage::Read(L"progress.save", 1, 32, bytes) || bytes.size() != 32)
+        {
+            return false;
+        }
+        legacy = true;
     }
-
-    uint32_t values[8] = {};
-    std::memcpy(values, bytes.data(), sizeof(values));
-
+    uint32_t values[21] = {};
+    std::memcpy(values, bytes.data(), bytes.size());
     if (values[0] > 10000000 || values[1] > 147 || values[2] > 147 || values[3] > 147 || values[4] > 999 ||
-        values[5] > 999999 || values[6] > 999999 || values[7] > 999999)
+        values[5] > 999999 || values[6] > 999999 || values[7] > 999999 || values[8] > 1 || values[9] > 1 ||
+        values[10] > 1 || values[11] > 1 || values[12] > 1 || values[13] > 5 || values[14] > 2 ||
+        values[15] > 7 || values[16] > 1 || values[19] > 1)
     {
         return false;
     }
-
     PlayerProgress candidate;
     candidate.totalExperience = values[0];
     candidate.strength = values[1];
@@ -147,16 +162,42 @@ bool PlayerProgress::Load()
     candidate.hides = values[5];
     candidate.kills = values[6];
     candidate.collected = values[7];
-
-    if (candidate.AvailablePoints() < 0)
+    if (!legacy)
+    {
+        candidate.equippedWeapon = static_cast<Weapon>(values[8]);
+        candidate.ownsSpear = values[9] != 0;
+        candidate.warriorCampCleared = values[10] != 0;
+        candidate.caravanRewarded = values[11] != 0;
+        candidate.reunionRewarded = values[12] != 0;
+        candidate.savedJourneyStage = values[13];
+        candidate.savedRouteChoice = static_cast<int>(values[14]) - 1;
+        candidate.savedClueMask = values[15];
+        candidate.savedRouteInvestigated = values[16] != 0;
+        candidate.hasWorldSnapshot = values[19] != 0;
+        candidate.savedHealth = values[20];
+        std::memcpy(&candidate.savedX, &values[17], sizeof(candidate.savedX));
+        std::memcpy(&candidate.savedY, &values[18], sizeof(candidate.savedY));
+        if (candidate.savedHealth <= 0 || candidate.savedHealth > candidate.MaxHealth() ||
+            !std::isfinite(candidate.savedX) || !std::isfinite(candidate.savedY) ||
+            std::fabs(candidate.savedX) >= 256 || std::fabs(candidate.savedY) >= 240 ||
+            (candidate.savedJourneyStage >= 3 && candidate.savedRouteChoice < 0) ||
+            (candidate.savedJourneyStage >= 4 && !candidate.savedRouteInvestigated))
+        {
+            return false;
+        }
+    }
+    if (candidate.AvailablePoints() < 0 || !candidate.OwnsWeapon(candidate.equippedWeapon) ||
+        (candidate.ownsSpear && !candidate.warriorCampCleared))
     {
         return false;
     }
-
     *this = candidate;
     return true;
-    */
-    return false;
+}
+
+bool PlayerProgress::OwnsWeapon(Weapon weapon) const
+{
+    return weapon == Weapon::Sword || (weapon == Weapon::Spear && ownsSpear);
 }
 
 const char* PlayerProgress::WeaponName() const
