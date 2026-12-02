@@ -295,7 +295,7 @@ void LevelOne::UpdateNpcs(float dt)
     for (size_t i = 0; i < npcs.size(); ++i)
     {
         auto& n = npcs[i];
-        if (IsStoryActor(static_cast<int>(i)))
+        if (IsStoryActor(static_cast<int>(i)) || IsHometownActor(static_cast<int>(i)))
         {
             continue;
         }
@@ -848,6 +848,10 @@ bool LevelOne::PlanCommunityNpc(int index)
             return true;
         }
     }
+    if (PlanHometownVisitor(index))
+    {
+        return true;
+    }
     if (role == 1 && n.supplies <= 3 && supplyStory.campStock > 0 && Distance(n.position, map.Camp()) < 8)
     {
         int taken = std::min(2, supplyStory.campStock);
@@ -977,7 +981,7 @@ bool LevelOne::CommunityContact(int index, int target)
                 ? "라크에게 가족이 피난민 무리와 함께 이동했다는 목격담을 들었다."
                 : "나린에게 가족이 이곳을 거쳐 계곡으로 향했다는 전언을 확인했다. 생사는 아직 모른다.";
     }
-    else if (role == 7 && n.communityStage == 0 && t.communityRole == 5 && t.supplies >= 3 &&
+    else if (role == 7 && n.communityStage == 0 && t.communityRole == 5 && t.supplies >= 2 &&
              n.supplies <= 98)
     {
         t.supplies -= 2;

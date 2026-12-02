@@ -94,6 +94,26 @@ class LevelOne
     void PlaceNpcs();
     void UpdateNpcs(float dt);
     std::array<int, 10> namedNpcs{};
+
+    struct HometownStory
+    {
+        std::array<int, 4> actors = {-1, -1, -1, -1};
+        unsigned flags = 0;
+        int priority = 0, materials = 0, selected = -1;
+        float care = 0, salvageWork = 0, repairWork = 0, saveTimer = 0;
+        Point worksite = {};
+    } hometown;
+
+    void BeginHometown();
+    void SnapshotHometown();
+    void UpdateHometown(float dt);
+    void MoveHometownNpc(int npc, Point target, float dt);
+    bool IsHometownActor(int npc) const;
+    bool PlanHometownVisitor(int npc);
+    bool InteractHometown(int npc);
+    void HometownAction(int action);
+    std::string HometownDescription() const;
+    void HometownEvent(unsigned flag, int actor, int target, const std::string& text);
     bool doanDelivered = false;
     void UpdateCommunity();
     void BeginCommunity();
@@ -159,7 +179,8 @@ class LevelOne
         Journal,
         Story,
         Village,
-        NpcPlan
+        NpcPlan,
+        Hometown
     };
 
     enum class JourneyStage

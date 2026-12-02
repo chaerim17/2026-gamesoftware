@@ -28,6 +28,7 @@ class PlayerProgress
     bool lookoutShortcut = false, restCampEnabled = false, herbCacheHarvested = false;
     std::array<uint32_t, 48> npcStoryData{};
     std::array<uint32_t, 128> communityData{};
+    std::array<uint32_t, 96> hometownData{};
     bool MapCellExplored(int x, int y) const;
     bool RevealMap(float x, float y, float radius);
     int HerbHealing() const;

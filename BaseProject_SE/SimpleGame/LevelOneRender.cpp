@@ -1,4 +1,4 @@
-#include "stdafx.h"
+﻿#include "stdafx.h"
 #include "LevelOne.h"
 #include <algorithm>
 #include <cmath>
@@ -245,6 +245,10 @@ void LevelOne::DrawWorld(Renderer& r)
             items.push_back({landmarks[i].position.x + landmarks[i].position.y, 18 + i, i});
         }
     }
+    if (hometown.actors[0] >= 0 && Visible(hometown.worksite))
+    {
+        items.push_back({hometown.worksite.x + hometown.worksite.y, 21, 0});
+    }
     items.push_back({player.x + player.y, 4, 0});
     items.push_back({map.Camp().x + map.Camp().y, 5, 0});
     std::stable_sort(items.begin(),
@@ -256,7 +260,20 @@ void LevelOne::DrawWorld(Renderer& r)
 
     for (const DrawItem& item : items)
     {
-        if (item.type == 18)
+        if (item.type == 21)
+        {
+            Point p = Project(hometown.worksite);
+            r.Model((hometown.flags & 8) ? ModelKind::StoryTent : ModelKind::StorySupplies, p, .45f);
+            if (Distance(player, hometown.worksite) < 10)
+            {
+                r.Text(p.x - 55,
+                    p.y - 110,
+                    (hometown.flags & 8) ? "함께 먹는 저녁 자리" : "무크의 공동 재건터",
+                    Gold,
+                    .9f);
+            }
+        }
+        else if (item.type == 18)
         {
             DrawLookout(r);
         }
@@ -527,7 +544,8 @@ void LevelOne::DrawWorld(Renderer& r)
                 r.Model(ModelKind::StoryBaggage, {p.x + 11, p.y + 3}, .45f);
             }
             r.Text(p.x - 35, p.y - 80, npc.name, {.9f, .85f, .67f}, 1.f);
-            if (IsStoryActor(item.index) && Distance(player, npc.position) < 9)
+            if ((IsStoryActor(item.index) || IsHometownActor(item.index)) &&
+                Distance(player, npc.position) < 9)
             {
                 r.Text(p.x - 70, p.y - 105, npc.action, {.96f, .78f, .48f}, .9f);
             }
@@ -937,6 +955,25 @@ void LevelOne::DrawPanels(Renderer& r)
 {
     if (panel == Panel::None && health > 0)
     {
+        return;
+    }
+
+    if (panel == Panel::Hometown)
+    {
+        r.Rect(0, 0, 1280, 800, {.025f, .045f, .045f, .85f});
+        r.Rect(90, 70, 1100, 670, Ink);
+        r.Text(120, 90, "남은 사람들의 저녁 · 고향 재건 마을", Gold, 1.8f);
+        r.Text(120, 145, HometownDescription(), Cream, 1.05f, 1020);
+        r.Text(120, 445, "세라에게 직접 부탁: 1 보리 먼저 치료 / 2 무크 먼저 치료", Gold, 1.1f);
+        r.Text(120, 480, "3 세라에게 약초 2개 지원 · 부상자 치료에 사용", Cream, 1.1f);
+        r.Text(120, 515, "4 무크에게 고철 2개 지원 · 자재 선별 시간 단축", Cream, 1.1f);
+        r.Text(120, 550, "5 무크와 가죽 2개를 공동 식량으로 교환", Cream, 1.1f);
+        r.Text(120, 585, "6 J에 사정 기록 / 도움을 주고 두 일이 끝났다면 공동 저녁 함께하기", Cream, 1.05f);
+        r.Text(120, 620, "E 또는 Esc 닫기 · 대화를 닫으면 주민들이 계속 행동합니다.", Cream, 1.f);
+        if (noticeTimer > 0)
+        {
+            r.Text(120, 670, notice, Gold, 1.f, 1020);
+        }
         return;
     }
 

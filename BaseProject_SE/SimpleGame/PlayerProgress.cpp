@@ -148,39 +148,45 @@ bool PlayerProgress::Save() const
     std::memcpy(&values[17], &savedX, sizeof(savedX));
     std::memcpy(&values[18], &savedY, sizeof(savedY));
     static_assert(820 + sizeof(communityData) == 1332, "Community save layout changed.");
-    std::vector<unsigned char> bytes(820 + sizeof(communityData));
+    static_assert(1332 + sizeof(hometownData) == 1716, "Hometown save layout changed.");
+    std::vector<unsigned char> bytes(1332 + sizeof(hometownData));
     std::memcpy(bytes.data(), values, sizeof(values));
     std::memcpy(bytes.data() + sizeof(values), exploredMap.data(), exploredMap.size());
     std::memcpy(
         bytes.data() + sizeof(values) + exploredMap.size(), npcStoryData.data(), sizeof(npcStoryData));
     std::memcpy(bytes.data() + 820, communityData.data(), sizeof(communityData));
-    return GameStorage::Write(L"progress.save", 6, bytes);
+    std::memcpy(bytes.data() + 1332, hometownData.data(), sizeof(hometownData));
+    return GameStorage::Write(L"progress.save", 7, bytes);
 }
 
 bool PlayerProgress::Load()
 {
     std::vector<unsigned char> bytes;
     bool legacy = false;
-    if (!GameStorage::Read(L"progress.save", 6, 1332, bytes) || bytes.size() != 1332)
+    if (!GameStorage::Read(L"progress.save", 7, 1716, bytes) || bytes.size() != 1716)
     {
         bytes.clear();
-        if (!GameStorage::Read(L"progress.save", 5, 820, bytes) || bytes.size() != 820)
+        if (!GameStorage::Read(L"progress.save", 6, 1332, bytes) || bytes.size() != 1332)
         {
             bytes.clear();
-            if (!GameStorage::Read(L"progress.save", 4, 628, bytes) || bytes.size() != 628)
+            if (!GameStorage::Read(L"progress.save", 5, 820, bytes) || bytes.size() != 820)
             {
                 bytes.clear();
-                if (!GameStorage::Read(L"progress.save", 3, 128, bytes) || bytes.size() != 128)
+                if (!GameStorage::Read(L"progress.save", 4, 628, bytes) || bytes.size() != 628)
                 {
                     bytes.clear();
-                    if (!GameStorage::Read(L"progress.save", 2, 84, bytes) || bytes.size() != 84)
+                    if (!GameStorage::Read(L"progress.save", 3, 128, bytes) || bytes.size() != 128)
                     {
                         bytes.clear();
-                        if (!GameStorage::Read(L"progress.save", 1, 32, bytes) || bytes.size() != 32)
+                        if (!GameStorage::Read(L"progress.save", 2, 84, bytes) || bytes.size() != 84)
                         {
-                            return false;
+                            bytes.clear();
+                            if (!GameStorage::Read(L"progress.save", 1, 32, bytes) || bytes.size() != 32)
+                            {
+                                return false;
+                            }
+                            legacy = true;
                         }
-                        legacy = true;
                     }
                 }
             }
@@ -237,9 +243,13 @@ bool PlayerProgress::Load()
     {
         std::memcpy(candidate.npcStoryData.data(), bytes.data() + 628, sizeof(candidate.npcStoryData));
     }
-    if (bytes.size() == 1332)
+    if (bytes.size() >= 1332)
     {
         std::memcpy(candidate.communityData.data(), bytes.data() + 820, sizeof(candidate.communityData));
+    }
+    if (bytes.size() == 1716)
+    {
+        std::memcpy(candidate.hometownData.data(), bytes.data() + 1332, sizeof(candidate.hometownData));
     }
     if (!legacy)
     {

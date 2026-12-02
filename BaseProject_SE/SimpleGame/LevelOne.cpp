@@ -48,6 +48,7 @@ void LevelOne::Save()
     progress.hasWorldSnapshot = true;
     SnapshotNpcStory();
     SnapshotCommunity();
+    SnapshotHometown();
     saveFailed = !progress.Save();
     if (!saveFailed)
     {
@@ -180,6 +181,7 @@ void LevelOne::RestartWorld()
     BeginExploration();
     BeginNpcStory();
     BeginCommunity();
+    BeginHometown();
     dodgeTime = dodgeCooldown = 0;
 }
 
@@ -204,6 +206,20 @@ void LevelOne::KeyDown(unsigned char raw)
     }
 
     keys[key] = true;
+
+    if (panel == Panel::Hometown)
+    {
+        if (key >= '1' && key <= '6')
+        {
+            HometownAction(key - '0');
+        }
+        else if (key == 27 || key == 'e')
+        {
+            panel = Panel::None;
+            ClearInput();
+        }
+        return;
+    }
 
     if (panel == Panel::NpcPlan)
     {
@@ -641,7 +657,7 @@ void LevelOne::Interact()
     int nearNpc = NearestNpc();
     if (nearNpc >= 0)
     {
-        if (InteractNpcStory(nearNpc))
+        if (InteractHometown(nearNpc) || InteractNpcStory(nearNpc))
         {
             return;
         }
@@ -853,6 +869,7 @@ void LevelOne::Update(float dt)
 
     UpdateEnemies(dt);
     UpdateNpcs(dt);
+    UpdateHometown(dt);
     UpdateNpcStory(dt);
     UpdateCaravan(dt);
     UpdateCommunity();
