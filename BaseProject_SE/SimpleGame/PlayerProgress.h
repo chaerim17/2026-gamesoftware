@@ -5,6 +5,8 @@
 class PlayerProgress
 {
   public:
+    // 개발 중에는 이전 실행의 진행을 읽거나 파일로 기록하지 않음.
+    static constexpr bool PersistenceEnabled = false;
     enum class Weapon
     {
         Sword,

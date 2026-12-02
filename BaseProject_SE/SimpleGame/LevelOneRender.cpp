@@ -1050,7 +1050,13 @@ void LevelOne::DrawPanels(Renderer& r)
         {
             r.Text(130, 550, notice, Gold, 1.1f, 1000);
         }
-        r.Text(130, 650, "E 또는 Esc 닫기 · 전용 보상과 의뢰 진행은 저장됩니다.", Cream, 1.2f);
+        r.Text(130,
+            650,
+            PlayerProgress::PersistenceEnabled
+                ? "E 또는 Esc 닫기 · 전용 보상과 의뢰 진행은 저장됩니다."
+                : "E 또는 Esc 닫기 · 개발 중에는 게임을 다시 켜면 진행이 초기화됩니다.",
+            Cream,
+            1.2f);
         return;
     }
 
@@ -1091,11 +1097,8 @@ void LevelOne::DrawPanels(Renderer& r)
     if (panel == Panel::Pause)
     {
         r.Text(310, 247, "잠시 쉬어가기", Gold, 2.5f);
-        r.Text(310,
-            314,
-            "Esc 계속하기\nN 여정 다시 시작 · 같은 지형 / 성장·아이템 유지\nQ 저장 후 종료",
-            Cream,
-            1.8f);
+        r.Text(
+            310, 314, "Esc 계속하기\nN 여정 다시 시작 · 같은 지형 / 성장·아이템 유지\nQ 종료", Cream, 1.8f);
     }
     else if (health <= 0)
     {
@@ -1174,7 +1177,7 @@ void LevelOne::DrawPanels(Renderer& r)
             310,
             "고향의 흔적을 따라 부족의 생존을 확인했습니다.\n현재 레벨 " + std::to_string(progress.Level()) +
                 " · 누적 경험치 " + std::to_string(progress.totalExperience) +
-                "\n\nEsc 계속 사냥하기\nN 같은 월드에서 다시 시작    Q 저장 후 종료",
+                "\n\nEsc 계속 사냥하기\nN 같은 월드에서 다시 시작    Q 종료",
             Cream,
             1.65f);
     }

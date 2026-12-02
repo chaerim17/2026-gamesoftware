@@ -53,6 +53,8 @@ class LevelOne
         int travelVillage = -1, journeyStep = 0;
         int communityRole = -1, communityStage = 0;
         float gait = 0, timer = 0;
+        float nextSocial = 0, routineUntil = 0, contactUntil = 0;
+        int lastContact = -2, routinePhase = 0;
         bool walking = false;
         std::vector<Point> route;
         size_t routeIndex = 0;
@@ -93,6 +95,9 @@ class LevelOne
     bool RespawnEnemy(Enemy& enemy);
     void PlaceNpcs();
     void UpdateNpcs(float dt);
+    void SetNpcRoutine(int npc);
+    void FinishNpcContact(int npc);
+    Point NpcMeetingPoint(int npc, int target) const;
     std::array<int, 10> namedNpcs{};
 
     struct HometownStory

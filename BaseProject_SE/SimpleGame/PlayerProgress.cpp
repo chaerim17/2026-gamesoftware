@@ -103,6 +103,11 @@ bool PlayerProgress::SpendPoint(int attribute)
 
 bool PlayerProgress::Save() const
 {
+    if (!PersistenceEnabled)
+    {
+        return true;
+    }
+
     uint32_t values[] = {static_cast<uint32_t>(totalExperience),
         static_cast<uint32_t>(strength),
         static_cast<uint32_t>(vitality),
@@ -161,6 +166,11 @@ bool PlayerProgress::Save() const
 
 bool PlayerProgress::Load()
 {
+    if (!PersistenceEnabled)
+    {
+        return false;
+    }
+
     std::vector<unsigned char> bytes;
     bool legacy = false;
     if (!GameStorage::Read(L"progress.save", 7, 1716, bytes) || bytes.size() != 1716)
