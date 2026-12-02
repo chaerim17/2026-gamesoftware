@@ -51,17 +51,18 @@ int PlayerProgress::AvailablePoints() const
 
 int PlayerProgress::MaxHealth() const
 {
-    return 100 + (Level() - 1) * 20 + vitality * 10;
+    return 100 + (Level() - 1) * 20 + vitality * 10 + (townStates[4] == 3 ? 40 : 0);
 }
 
 int PlayerProgress::Attack() const
 {
-    return 18 + (Level() - 1) * 4 + strength * 2 + (equippedWeapon == Weapon::Spear ? 4 : 0);
+    return 18 + (Level() - 1) * 4 + strength * 2 + (equippedWeapon == Weapon::Spear ? 4 : 0) +
+           (townStates[2] == 3 ? 3 : 0);
 }
 
 int PlayerProgress::Defense() const
 {
-    return 3 + (Level() - 1) + toughness;
+    return 3 + (Level() - 1) + toughness + (townStates[3] == 3 ? 3 : 0);
 }
 
 int PlayerProgress::AddExperience(int amount)
@@ -121,30 +122,45 @@ bool PlayerProgress::Save() const
         0u,
         0u,
         hasWorldSnapshot ? 1u : 0u,
-        static_cast<uint32_t>(savedHealth)};
-    static_assert(sizeof(values) == 84, "Progress save layout changed.");
+        static_cast<uint32_t>(savedHealth),
+        static_cast<uint32_t>(townStates[0]),
+        static_cast<uint32_t>(townStates[1]),
+        static_cast<uint32_t>(townStates[2]),
+        static_cast<uint32_t>(townStates[3]),
+        static_cast<uint32_t>(townStates[4]),
+        static_cast<uint32_t>(townKills[0]),
+        static_cast<uint32_t>(townKills[1]),
+        static_cast<uint32_t>(townKills[2]),
+        static_cast<uint32_t>(townKills[3]),
+        static_cast<uint32_t>(townKills[4]),
+        static_cast<uint32_t>(salvage)};
+    static_assert(sizeof(values) == 128, "Progress save layout changed.");
     static_assert(sizeof(float) == sizeof(uint32_t), "Position storage requires 32-bit floats.");
     std::memcpy(&values[17], &savedX, sizeof(savedX));
     std::memcpy(&values[18], &savedY, sizeof(savedY));
     std::vector<unsigned char> bytes(sizeof(values));
     std::memcpy(bytes.data(), values, sizeof(values));
-    return GameStorage::Write(L"progress.save", 2, bytes);
+    return GameStorage::Write(L"progress.save", 3, bytes);
 }
 
 bool PlayerProgress::Load()
 {
     std::vector<unsigned char> bytes;
     bool legacy = false;
-    if (!GameStorage::Read(L"progress.save", 2, 84, bytes) || bytes.size() != 84)
+    if (!GameStorage::Read(L"progress.save", 3, 128, bytes) || bytes.size() != 128)
     {
         bytes.clear();
-        if (!GameStorage::Read(L"progress.save", 1, 32, bytes) || bytes.size() != 32)
+        if (!GameStorage::Read(L"progress.save", 2, 84, bytes) || bytes.size() != 84)
         {
-            return false;
+            bytes.clear();
+            if (!GameStorage::Read(L"progress.save", 1, 32, bytes) || bytes.size() != 32)
+            {
+                return false;
+            }
+            legacy = true;
         }
-        legacy = true;
     }
-    uint32_t values[21] = {};
+    uint32_t values[32] = {};
     std::memcpy(values, bytes.data(), bytes.size());
     if (values[0] > 10000000 || values[1] > 147 || values[2] > 147 || values[3] > 147 || values[4] > 999 ||
         values[5] > 999999 || values[6] > 999999 || values[7] > 999999 || values[8] > 1 || values[9] > 1 ||
@@ -162,6 +178,21 @@ bool PlayerProgress::Load()
     candidate.hides = values[5];
     candidate.kills = values[6];
     candidate.collected = values[7];
+    const uint32_t goals[] = {0, 3, 0, 3, 1};
+    for (int i = 0; i < 5; ++i)
+    {
+        if (values[21 + i] > 3 || values[26 + i] > goals[i])
+        {
+            return false;
+        }
+        candidate.townStates[i] = values[21 + i];
+        candidate.townKills[i] = values[26 + i];
+    }
+    if (values[31] > 999)
+    {
+        return false;
+    }
+    candidate.salvage = values[31];
     if (!legacy)
     {
         candidate.equippedWeapon = static_cast<Weapon>(values[8]);
@@ -218,4 +249,14 @@ float PlayerProgress::AttackDuration() const
 float PlayerProgress::AttackHitTime() const
 {
     return ResourceAnimation::CombatHitSeconds[static_cast<int>(equippedWeapon)];
+}
+
+int PlayerProgress::HerbHealing() const
+{
+    return townStates[0] == 3 ? 50 : 35;
+}
+
+int PlayerProgress::WildlifeBonus() const
+{
+    return townStates[1] == 3 ? 2 : 0;
 }

@@ -168,6 +168,7 @@ void LevelOne::RestartWorld()
     BeginJourney();
     BeginCaravan();
     BeginWarriorCamp();
+    BeginVillageActivities();
     dodgeTime = dodgeCooldown = 0;
 }
 
@@ -192,6 +193,20 @@ void LevelOne::KeyDown(unsigned char raw)
     }
 
     keys[key] = true;
+
+    if (panel == Panel::Village)
+    {
+        if (key == '1' || key == '2')
+        {
+            VillageAction(key - '0');
+        }
+        else if (key == 27 || key == 'e')
+        {
+            panel = Panel::None;
+            ClearInput();
+        }
+        return;
+    }
 
     if (panel == Panel::Story)
     {
@@ -354,7 +369,7 @@ void LevelOne::Defeat(Enemy& enemy)
 
     enemy.dead = true;
     enemy.respawn = 2;
-    int amount = enemy.kind ? 55 : 35;
+    int amount = enemy.villageThreat == 4 ? 150 : enemy.kind ? 55 : 35;
     int previousMaximum = progress.MaxHealth();
     int gainedLevels = progress.AddExperience(amount);
     health += progress.MaxHealth() - previousMaximum;
@@ -400,7 +415,7 @@ void LevelOne::ResolveAttack()
             continue;
         }
 
-        int damage = std::max(1, progress.Attack() - (enemy.kind ? 2 : 1));
+        int damage = std::max(1, progress.Attack() + progress.WildlifeBonus() - (enemy.kind ? 2 : 1));
         if (enemy.caravanWolf)
         {
             caravan.helped = true;
@@ -438,7 +453,7 @@ void LevelOne::UpdateEnemies(float dt)
 
         if (enemy.dead)
         {
-            if (enemy.caravanWolf)
+            if (enemy.caravanWolf || enemy.villageThreat >= 0)
             {
                 continue;
             }
@@ -453,7 +468,7 @@ void LevelOne::UpdateEnemies(float dt)
             continue;
         }
 
-        if (enemy.caravanWolf)
+        if (enemy.caravanWolf || enemy.villageThreat == 3 || enemy.villageThreat == 4)
         {
             UpdateCaravanWolf(enemy, dt);
             if (health <= 0)
@@ -533,6 +548,10 @@ void LevelOne::Interact()
         return;
     }
 
+    if (InteractVillageFacility())
+    {
+        return;
+    }
     if (InteractJourney())
     {
         return;
@@ -672,7 +691,7 @@ void LevelOne::Heal()
     }
 
     --progress.herbs;
-    int recovered = std::min(35, progress.MaxHealth() - health);
+    int recovered = std::min(progress.HerbHealing(), progress.MaxHealth() - health);
     health += recovered;
     ShowPopup(player, "+" + std::to_string(recovered) + " 회복", {.48f, .95f, .54f});
     Save();
@@ -785,6 +804,7 @@ void LevelOne::Update(float dt)
     UpdateNpcs(dt);
     UpdateCaravan(dt);
     UpdateWarriorCamp(dt);
+    UpdateVillageActivities();
     UpdateBypassTrail();
     float blend = 1 - std::exp(-dt * 6);
     camera.x += (player.x - camera.x) * blend;
@@ -1330,6 +1350,13 @@ void LevelOne::RestoreJourney()
         }
     }
     journal.push_back("저장한 여정 복원: " + JourneyObjective());
+    for (int village = 0; village < 5; ++village)
+    {
+        if (progress.townStates[village] > 0)
+        {
+            journal.push_back(VillageTitle(village) + ": " + VillageQuestStatus(village));
+        }
+    }
     if (progress.warriorCampCleared)
     {
         journal.push_back(progress.ownsSpear ? "전사 야영지에서 양손창을 획득했다."

@@ -113,6 +113,9 @@ class LevelOne
         int facing = 1;
         bool dead = false;
         bool caravanWolf = false;
+        int villageThreat = -1;
+        bool villageCredited = false;
+        int maxHealth = 0;
         WolfAttack attack = WolfAttack::Hunt;
         float attackTimer = 0;
         Point chargeDirection = {};
@@ -144,7 +147,8 @@ class LevelOne
         Pause,
         Complete,
         Journal,
-        Story
+        Story,
+        Village
     };
 
     enum class JourneyStage
@@ -192,6 +196,25 @@ class LevelOne
         bool discovered = false;
         bool helped = false;
     } caravan;
+
+    struct VillageActivity
+    {
+        Point facility = {};
+        std::array<Point, 3> spawns{};
+        bool placed = false;
+    };
+
+    std::array<VillageActivity, 5> villageActivities{};
+    int selectedVillage = -1;
+    void BeginVillageActivities();
+    void SpawnVillageThreats(int village);
+    void UpdateVillageActivities();
+    int NearbyVillageFacility() const;
+    bool InteractVillageFacility();
+    void VillageAction(int action);
+    std::string VillageTitle(int village) const;
+    std::string VillageDescription(int village) const;
+    std::string VillageQuestStatus(int village) const;
 
     enum class GuardState
     {

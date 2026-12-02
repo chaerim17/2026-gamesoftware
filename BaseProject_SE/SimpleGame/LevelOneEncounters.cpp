@@ -244,7 +244,7 @@ void LevelOne::UpdateCaravanWolf(Enemy& enemy, float dt)
         bool hit = Distance(closest, player) < .9f && CombatClearLine(enemy.position, player);
         if (hit && immunity <= 0 && health > 0)
         {
-            int damage = std::max(1, 17 - progress.Defense());
+            int damage = std::max(1, (enemy.villageThreat == 4 ? 25 : 17) - progress.Defense());
             health = std::max(0, health - damage);
             immunity = .5f;
             ShowPopup(player, "-" + std::to_string(damage), {1, .35f, .25f});

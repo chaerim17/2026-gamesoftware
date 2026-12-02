@@ -1,4 +1,5 @@
 #pragma once
+#include <array>
 
 class PlayerProgress
 {
@@ -17,6 +18,11 @@ class PlayerProgress
     bool savedRouteInvestigated = false, hasWorldSnapshot = false;
     float savedX = 0, savedY = 0;
     int savedHealth = 100;
+    std::array<int, 5> townStates{};
+    std::array<int, 5> townKills{};
+    int salvage = 0;
+    int HerbHealing() const;
+    int WildlifeBonus() const;
     bool OwnsWeapon(Weapon weapon) const;
     const char* WeaponName() const;
     float AttackReach() const;

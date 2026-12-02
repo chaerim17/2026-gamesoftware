@@ -275,18 +275,17 @@ void LevelMap::LoadFixedWorld()
     }
 
     // Five settlements follow a roughly 180-unit-radius pentagon around the world center.
-    villages = {{"refugee_camp", "불씨 피난민 캠프", "부족의 불씨·휴식·소식 수집", Camp(), false, 17},
-        {"homeland_ruins",
-            "고향 재건 마을",
-            "폐허 옆에 자리 잡은 생존자·피난 흔적 조사",
-            {.5f, 180.5f},
-            false,
-            17},
-        {"road_market", "길목 교역마을 (임시)", "교역·호위·산적 위협", {-105.5f, -145.5f}, false},
-        {"other_refugees", "갈림길 정착지 (임시)", "다른 피난민·물자 교섭", {106.5f, -145.5f}, false},
+    villages = {{"refugee_camp", "불씨 피난민 캠프", "부족의 불씨·재회·약초소·회복법", Camp(), false, 17},
+        {"homeland_ruins", "고향 재건 마을", "폐허 조사·사냥 부적·고철 수급", {.5f, 180.5f}, false, 17},
+        {"road_market", "길목 교역마을 (임시)", "교역·무기 보강·특별 교환", {-105.5f, -145.5f}, false},
+        {"other_refugees",
+            "갈림길 정착지 (임시)",
+            "피난민 생활·늑대 토벌·방어구 보강",
+            {106.5f, -145.5f},
+            false},
         {"first_fire_village",
             "첫 불의 계곡 주민 마을",
-            "기존 주민의 삶·터전·정착 갈등",
+            "기존 주민의 터전·포식자 토벌·수호 매듭",
             {171.5f, 56.5f},
             false}};
     // Water may not occupy a settlement plot. Roads are planned against the water below.

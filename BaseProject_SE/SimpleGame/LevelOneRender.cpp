@@ -78,8 +78,8 @@ void LevelOne::DrawWorld(Renderer& r)
 
     for (const auto& enemy : enemies)
     {
-        if (enemy.dead || !enemy.caravanWolf || enemy.attack != WolfAttack::Windup ||
-            !Visible(enemy.position))
+        if (enemy.dead || !(enemy.caravanWolf || enemy.villageThreat == 3 || enemy.villageThreat == 4) ||
+            enemy.attack != WolfAttack::Windup || !Visible(enemy.position))
         {
             continue;
         }
@@ -224,6 +224,14 @@ void LevelOne::DrawWorld(Renderer& r)
             }
         }
     }
+    for (int village = 0; village < 5; ++village)
+    {
+        const auto& activity = villageActivities[village];
+        if (activity.placed && Visible(activity.facility))
+        {
+            items.push_back({activity.facility.x + activity.facility.y, 17, village});
+        }
+    }
     items.push_back({player.x + player.y, 4, 0});
     items.push_back({map.Camp().x + map.Camp().y, 5, 0});
     std::stable_sort(items.begin(),
@@ -235,7 +243,32 @@ void LevelOne::DrawWorld(Renderer& r)
 
     for (const DrawItem& item : items)
     {
-        if (item.type == 13)
+        if (item.type == 17)
+        {
+            int village = item.index;
+            Point p = Project(villageActivities[village].facility);
+            const ModelKind models[] = {ModelKind::StorySupplies,
+                ModelKind::StoryFenceCart,
+                ModelKind::Table,
+                ModelKind::StoryTent,
+                ModelKind::StoryBrazier};
+            const Color colors[] = {{.64f, .9f, .60f},
+                {.9f, .76f, .49f},
+                {1.f, .67f, .34f},
+                {.63f, .8f, 1.f},
+                {.97f, .85f, .58f}};
+            r.Model(models[village], p, village == 3 ? .65f : .85f);
+            if (village == 2)
+            {
+                r.Model(ModelKind::GroundSword, {p.x + 6, p.y - 16}, .65f);
+            }
+            r.Text(p.x - 60, p.y - 90, VillageTitle(village), colors[village], 1.1f);
+            if (Distance(player, villageActivities[village].facility) < 2.1f)
+            {
+                r.Text(p.x - 50, p.y - 114, "[E] 의뢰·전용 서비스", Cream, 1.1f);
+            }
+        }
+        else if (item.type == 13)
         {
             r.Model(ModelKind::StoryCampsite, Project(warriorCamp.site), 1.2f);
             r.Model(ModelKind::StoryBaggage, Project({warriorCamp.site.x + 1, warriorCamp.site.y - 1}), .7f);
@@ -341,18 +374,19 @@ void LevelOne::DrawWorld(Renderer& r)
             Point p = Project(enemy.position);
             r.Model(enemy.kind ? ModelKind::Wolf : ModelKind::Boar,
                 p,
-                .9f,
+                enemy.villageThreat == 4 ? 1.25f : .9f,
                 1,
                 enemy.gait,
                 enemy.facing,
                 enemy.flash > 0 ? .65f : 0,
-                enemy.caravanWolf ? (enemy.attack == WolfAttack::Charge    ? 2
-                                        : enemy.attack == WolfAttack::Hunt ? 1
-                                                                           : 0)
+                (enemy.caravanWolf || enemy.villageThreat == 3 || enemy.villageThreat == 4)
+                    ? (enemy.attack == WolfAttack::Charge    ? 2
+                          : enemy.attack == WolfAttack::Hunt ? 1
+                                                             : 0)
                 : enemy.cooldown > .75f && Distance(player, enemy.position) < 2 ? 2
                 : Distance(player, enemy.position) < 10                         ? 1
                                                                                 : 0);
-            if (enemy.caravanWolf)
+            if (enemy.caravanWolf || enemy.villageThreat == 3 || enemy.villageThreat == 4)
             {
                 if (enemy.attack == WolfAttack::Windup)
                 {
@@ -364,6 +398,13 @@ void LevelOne::DrawWorld(Renderer& r)
                 }
             }
 
+            if (enemy.villageThreat >= 0)
+            {
+                const char* title = enemy.villageThreat == 4   ? "계곡의 포식자"
+                                    : enemy.villageThreat == 1 ? "사냥 의뢰 멧돼지"
+                                                               : "정착지 위협 늑대";
+                r.Text(p.x - 45, p.y - 105, title, Gold, 1.f);
+            }
             if (Distance(player, enemy.position) < 7 || enemy.flash > 0)
             {
                 Bar(r,
@@ -371,7 +412,9 @@ void LevelOne::DrawWorld(Renderer& r)
                     p.y - 52,
                     42,
                     4,
-                    enemy.health / (enemy.kind ? 56.f : 42.f),
+                    enemy.health / (enemy.maxHealth > 0 ? static_cast<float>(enemy.maxHealth)
+                                       : enemy.kind     ? 56.f
+                                                        : 42.f),
                     {.75f, .24f, .17f});
             }
         }
@@ -605,6 +648,15 @@ void LevelOne::DrawMap(Renderer& r)
         r.Rect(p.x - 3, p.y - 3, 6, 6, village.ruined ? Color(.6f, .5f, .4f) : Gold);
         r.Text(p.x + 4, p.y - 4, std::to_string(i + 1), Cream, .9f);
     }
+    for (int village : {1, 3, 4})
+    {
+        if (villageActivities[village].placed && progress.townStates[village] == 1)
+        {
+            Point p = position(villageActivities[village].spawns[0]);
+            r.Ellipse(p.x, p.y, 4, 4, {1.f, .6f, .2f}, 8);
+            r.Text(p.x + 4, p.y - 10, "사냥", Gold, .8f);
+        }
+    }
     bool hideBypassGuide =
         routeChoice == 1 && (journeyStage == JourneyStage::Camp || journeyStage == JourneyStage::Arrival);
     if (!hideBypassGuide && (journeyStage == JourneyStage::Camp || journeyStage == JourneyStage::Arrival))
@@ -698,6 +750,18 @@ void LevelOne::DrawHud(Renderer& r)
             Gold,
             1.1f);
     }
+    if (region >= 0)
+    {
+        r.Text(760, 278, VillageTitle(region), Gold, 1.1f);
+    }
+    for (int village : {1, 3, 4})
+    {
+        if (villageActivities[village].placed && progress.townStates[village] == 1 &&
+            Distance(player, villageActivities[village].spawns[0]) < 24)
+        {
+            r.Text(40, 338, VillageTitle(village) + " · " + VillageQuestStatus(village), Gold, 1.1f);
+        }
+    }
     DrawJourney(r);
 
     bool nearLoot = false;
@@ -719,8 +783,14 @@ void LevelOne::DrawHud(Renderer& r)
     {
         r.Text(40, 307, "전사 야영지 · 정면 방패를 피해 측면이나 공격 후 빈틈 노리기", Gold, 1.1f);
     }
+    int nearFacility = NearbyVillageFacility();
+    if (!nearWeapon && nearFacility >= 0 && panel == Panel::None && health > 0)
+    {
+        r.Rect(390, 644, 500, 40, Ink);
+        r.Text(410, 650, "[E] " + VillageTitle(nearFacility), Gold, 1.4f);
+    }
     int nearNpc = NearestNpc();
-    if (!nearWeapon && panel == Panel::None && health > 0 && NearbyStorySite() < 0 &&
+    if (nearFacility < 0 && !nearWeapon && panel == Panel::None && health > 0 && NearbyStorySite() < 0 &&
         (nearLoot || nearNpc >= 0 || Distance(player, map.Camp()) < 2))
     {
         std::string prompt = nearLoot       ? "[E] 아이템 획득"
@@ -750,6 +820,42 @@ void LevelOne::DrawPanels(Renderer& r)
 {
     if (panel == Panel::None && health > 0)
     {
+        return;
+    }
+
+    if (panel == Panel::Village && selectedVillage >= 0 && selectedVillage < 5)
+    {
+        int village = selectedVillage;
+        r.Rect(0, 0, 1280, 800, {.025f, .045f, .045f, .85f});
+        r.Rect(100, 160, 1080, 540, Ink);
+        r.Text(130, 180, VillageTitle(village), Gold, 2.1f);
+        r.Text(130, 226, map.Villages()[village].name, Cream, 1.3f);
+        r.Text(130, 270, VillageDescription(village), Cream, 1.3f, 1000);
+        r.Text(130, 350, VillageQuestStatus(village), Gold, 1.3f, 1000);
+        r.Text(130,
+            410,
+            progress.townStates[village] == 0   ? "1 의뢰 시작 / 제작 의뢰 받기"
+            : progress.townStates[village] == 3 ? "1 완료한 의뢰 확인"
+                                                : "1 조건 확인 / 재료 제출 / 보상 받기",
+            Cream,
+            1.4f);
+        const char* service = village == 0   ? "2 약초 1개로 완전 회복"
+                              : village == 2 ? "2 가죽 1개 → 약초 1개"
+                              : village == 3 ? "2 가죽 3개 → 고철 1개"
+                                             : "2 다른 마을 특산품 안내";
+        r.Text(130, 455, service, Cream, 1.4f);
+        r.Text(130,
+            500,
+            "고철 " + std::to_string(progress.salvage) + " · 가죽 " + std::to_string(progress.hides) +
+                " · 약초 " + std::to_string(progress.herbs) + " · 약초 회복량 " +
+                std::to_string(progress.HerbHealing()),
+            Cream,
+            1.3f);
+        if (noticeTimer > 0)
+        {
+            r.Text(130, 550, notice, Gold, 1.1f, 1000);
+        }
+        r.Text(130, 650, "E 또는 Esc 닫기 · 전용 보상과 의뢰 진행은 저장됩니다.", Cream, 1.2f);
         return;
     }
 
@@ -861,7 +967,8 @@ void LevelOne::DrawPanels(Renderer& r)
             1.3f);
         r.Text(310,
             480,
-            "검으로 시작 · 양손창은 전사 야영지에서 획득\n1 / 2 장비 교체 · I 또는 Esc 닫기",
+            "고철 " + std::to_string(progress.salvage) +
+                "개 · 무기 강화: 교역마을\n1 / 2 장비 교체 · I 또는 Esc 닫기",
             Cream,
             1.3f);
     }

@@ -574,7 +574,8 @@ void LevelOne::UpdateNpcs(float dt)
         // Nearby beasts can fight an NPC without attributing their kills to the player.
         for (auto& e : enemies)
         {
-            if (!e.dead && !e.caravanWolf && e.cooldown <= 0 && Distance(e.position, n.position) < 1.5f &&
+            if (!e.dead && !e.caravanWolf && e.villageThreat != 3 && e.villageThreat != 4 &&
+                e.cooldown <= 0 && Distance(e.position, n.position) < 1.5f &&
                 map.ClearLine(e.position, n.position))
             {
                 e.cooldown = 1.5f;

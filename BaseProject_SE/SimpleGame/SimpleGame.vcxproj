@@ -41,6 +41,7 @@
     <ClCompile Include="LevelOneNpcs.cpp" />
     <ClCompile Include="LevelOneEncounters.cpp" />
     <ClCompile Include="LevelOneWarriorCamp.cpp" />
+    <ClCompile Include="LevelOneVillages.cpp" />
     <ClCompile Include="LevelOne.cpp" />
     <ClCompile Include="LevelOneRender.cpp" />
     <ClCompile Include="Renderer.cpp" />
