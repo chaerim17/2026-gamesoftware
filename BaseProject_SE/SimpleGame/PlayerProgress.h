@@ -1,8 +1,18 @@
-﻿#pragma once
+#pragma once
 
 class PlayerProgress
 {
   public:
+    enum class Weapon
+    {
+        Sword,
+        Spear
+    };
+    Weapon equippedWeapon = Weapon::Sword;
+    const char* WeaponName() const;
+    float AttackReach() const;
+    float AttackDuration() const;
+    float AttackHitTime() const;
     bool Load();
     bool Save() const;
     int AddExperience(int amount);

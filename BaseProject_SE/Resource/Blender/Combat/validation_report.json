@@ -1,0 +1,22 @@
+{
+  "assets": [
+    {
+      "id": "Sword",
+      "clips": 8,
+      "bind_skeleton_matches": true,
+      "root_stationary": true,
+      "loops_closed": true,
+      "glb_reimport": true
+    },
+    {
+      "id": "Spear",
+      "clips": 8,
+      "bind_skeleton_matches": true,
+      "root_stationary": true,
+      "loops_closed": true,
+      "glb_reimport": true
+    }
+  ],
+  "errors": [],
+  "spear_secondary_grip_max_error_m": 8.429452019840365e-07
+}

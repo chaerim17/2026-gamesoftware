@@ -98,7 +98,7 @@ void LevelOne::RestartWorld()
     player.y += 2;
     camera = player;
     health = progress.MaxHealth();
-    attackAge = 1;
+    attackAge = progress.AttackDuration();
     attackCooldown = immunity = pathTimer = 0;
     hitPending = false;
     enemies.clear();
@@ -263,6 +263,12 @@ void LevelOne::KeyDown(unsigned char raw)
         return;
     }
 
+    if ((panel == Panel::None || panel == Panel::Inventory) && (key == '1' || key == '2'))
+    {
+        EquipWeapon(key - '1');
+        return;
+    }
+
     if (panel == Panel::Inventory && key == 'f')
     {
         Heal();
@@ -316,8 +322,9 @@ void LevelOne::StartAttack()
     }
 
     attackAim = Normalize(aim);
+    attackFacing = facing;
     attackAge = 0;
-    attackCooldown = .55f;
+    attackCooldown = progress.AttackDuration();
     hitPending = true;
 }
 
@@ -370,16 +377,7 @@ void LevelOne::ResolveAttack()
 
     for (Enemy& enemy : enemies)
     {
-        float distance = Distance(player, enemy.position);
-
-        if (enemy.dead || distance > 2.2f || !CombatClearLine(player, enemy.position))
-        {
-            continue;
-        }
-
-        Point direction = Normalize({enemy.position.x - player.x, enemy.position.y - player.y});
-
-        if (distance > .4f && direction.x * attackAim.x + direction.y * attackAim.y < .38f)
+        if (enemy.dead || !WeaponHits(enemy.position) || !CombatClearLine(player, enemy.position))
         {
             continue;
         }
@@ -405,11 +403,7 @@ void LevelOne::ResolveAttack()
     for (size_t i = 0; i < npcs.size(); ++i)
     {
         const auto& npc = npcs[i];
-        float distance = Distance(player, npc.position);
-        if (npc.health <= 0 || distance > 2.2f || !map.ClearLine(player, npc.position))
-            continue;
-        Point direction = Normalize({npc.position.x - player.x, npc.position.y - player.y});
-        if (distance > .4f && direction.x * attackAim.x + direction.y * attackAim.y < .38f)
+        if (npc.health <= 0 || !WeaponHits(npc.position) || !map.ClearLine(player, npc.position))
             continue;
         HurtNpc(static_cast<int>(i), -1, progress.Attack());
     }
@@ -671,7 +665,7 @@ void LevelOne::Respawn()
     immunity = 2;
     hitPending = false;
     attackCooldown = 0;
-    attackAge = 1;
+    attackAge = progress.AttackDuration();
     pathTimer = 0;
     flowTarget = -1;
     panel = Panel::None;
@@ -712,7 +706,7 @@ void LevelOne::Update(float dt)
         Point direction = Normalize({sx / 28 + sy / 15, sy / 15 - sx / 28});
         aim = direction;
         facing = std::fabs(sx) > std::fabs(sy) ? (sx < 0 ? 1 : 2) : (sy < 0 ? 3 : 0);
-        float speed = attackAge < .3f ? 5.4f : 6.f;
+        float speed = attackAge < progress.AttackDuration() ? 3.6f : 6.f;
         Point old = player;
         Point delta = {direction.x * speed * dt, direction.y * speed * dt};
         Point next = {old.x + delta.x, old.y + delta.y};
@@ -746,7 +740,7 @@ void LevelOne::Update(float dt)
         StartAttack();
     }
 
-    if (hitPending && attackAge >= .12f)
+    if (hitPending && attackAge >= progress.AttackHitTime())
     {
         ResolveAttack();
     }
@@ -825,7 +819,7 @@ void LevelOne::OpenStory(const std::string& title, const std::string& text)
     storyText = text;
     panel = Panel::Story;
     hitPending = false;
-    attackAge = 1;
+    attackAge = progress.AttackDuration();
     ClearInput();
 }
 
@@ -1213,4 +1207,45 @@ void LevelOne::UpdateBypassTrail()
             }
         }
     }
+}
+
+void LevelOne::EquipWeapon(int slot)
+{
+    if (slot < 0 || slot > 1 || health <= 0)
+    {
+        return;
+    }
+    if (attackAge < progress.AttackDuration() || dodgeTime > 0)
+    {
+        Notice("공격이나 회피가 끝난 뒤 무기를 교체하세요.");
+        return;
+    }
+    auto weapon = static_cast<PlayerProgress::Weapon>(slot);
+    if (progress.equippedWeapon == weapon)
+    {
+        return;
+    }
+    progress.equippedWeapon = weapon;
+    attackAge = progress.AttackDuration();
+    hitPending = false;
+    Save();
+    Notice(std::string(progress.WeaponName()) + " 장착 / " +
+           (slot == 0 ? "가까운 적을 넓게 베기" : "긴 거리의 적을 좁게 찌르기"));
+}
+
+bool LevelOne::WeaponHits(Point target) const
+{
+    Point delta = {target.x - player.x, target.y - player.y};
+    float distance = Distance(player, target);
+    if (distance > progress.AttackReach())
+    {
+        return false;
+    }
+    float forward = delta.x * attackAim.x + delta.y * attackAim.y;
+    if (progress.equippedWeapon == PlayerProgress::Weapon::Spear)
+    {
+        float side = std::fabs(delta.x * attackAim.y - delta.y * attackAim.x);
+        return forward >= 0 && side <= .45f;
+    }
+    return distance <= .4f || forward >= distance * .38f;
 }

@@ -61,7 +61,7 @@ void LevelOne::StartDodge()
     dodgeCooldown = 1.1f;
     immunity = std::max(immunity, .22f);
     hitPending = false;
-    attackAge = 1;
+    attackAge = progress.AttackDuration();
 }
 
 void LevelOne::BeginCaravan()

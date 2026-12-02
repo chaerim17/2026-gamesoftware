@@ -345,13 +345,14 @@ void LevelOne::DrawWorld(Renderer& r)
         {
             if (immunity == 0 || static_cast<int>(clock * 18) % 2 == 0 || health == 0)
             {
-                r.Character(Project(player),
-                    0,
-                    facing,
-                    attackAge < .32f ? attackAge / .08f : steps,
-                    attackAge < .32f ? 2
-                    : moving         ? 3
-                                     : 0);
+                r.ArmedCharacter(Project(player),
+                    static_cast<int>(progress.equippedWeapon),
+                    attackAge < progress.AttackDuration() ? attackFacing : facing,
+                    steps,
+                    attackAge,
+                    attackAge < progress.AttackDuration() ? 2
+                    : moving                              ? 3
+                                                          : 0);
             }
         }
         else
@@ -454,17 +455,27 @@ void LevelOne::DrawWorld(Renderer& r)
         }
     }
 
-    if (attackAge < .32f && health > 0)
+    float hitEffect = std::fabs(attackAge - progress.AttackHitTime());
+    if (attackAge < progress.AttackDuration() && hitEffect < .14f && health > 0)
     {
-        float direction = std::atan2(attackAim.y, attackAim.x);
-
-        for (int i = 0; i < 18; ++i)
+        Color effect(1.6f, 1.3f, .66f, (1 - hitEffect / .14f) * .65f);
+        if (progress.equippedWeapon == PlayerProgress::Weapon::Spear)
         {
-            float angle = direction - 1.1f + i * 2.2f / 18;
-            float next = angle + 2.2f / 18;
-            Point a = {player.x + std::cos(angle) * 2.05f, player.y + std::sin(angle) * 2.05f};
-            Point b = {player.x + std::cos(next) * 2.05f, player.y + std::sin(next) * 2.05f};
-            r.Line(Project(a, 22), Project(b, 22), 3, {1.6f, 1.3f, .66f, (1 - attackAge / .32f) * .7f});
+            Point tip = {player.x + attackAim.x * progress.AttackReach(),
+                player.y + attackAim.y * progress.AttackReach()};
+            r.Line(Project(player, 22), Project(tip, 22), 3, effect);
+        }
+        else
+        {
+            float direction = std::atan2(attackAim.y, attackAim.x);
+            for (int i = 0; i < 18; ++i)
+            {
+                float angle = direction - 1.1f + i * 2.2f / 18;
+                float next = angle + 2.2f / 18;
+                Point a = {player.x + std::cos(angle) * 2.05f, player.y + std::sin(angle) * 2.05f};
+                Point b = {player.x + std::cos(next) * 2.05f, player.y + std::sin(next) * 2.05f};
+                r.Line(Project(a, 22), Project(b, 22), 3, effect);
+            }
         }
     }
 }
@@ -570,14 +581,14 @@ void LevelOne::DrawHud(Renderer& r)
     r.Rect(24, 750, 1232, 34, Ink);
     r.Text(40,
         754,
-        "WASD 이동   클릭/Space 공격   E 조사/대화   V 회피   J 여정   F 회복   C 능력치   I 가방   H 도움말",
+        "WASD 이동   클릭/Space 공격   1 검 / 2 창   V 회피   E 상호작용   J 여정   I 가방   C 능력치   F 회복",
         Cream,
         1.25f);
     r.Text(40,
         705,
-        "공격 " + std::to_string(progress.Attack()) + "  방어 " + std::to_string(progress.Defense()) +
-            "  약초 " + std::to_string(progress.herbs) + "  성장 포인트 " +
-            std::to_string(progress.AvailablePoints()),
+        std::string(progress.WeaponName()) + "  공격 " + std::to_string(progress.Attack()) + "  방어 " +
+            std::to_string(progress.Defense()) + "  약초 " + std::to_string(progress.herbs) +
+            "  성장 포인트 " + std::to_string(progress.AvailablePoints()),
         Cream,
         1.4f);
 
@@ -729,14 +740,28 @@ void LevelOne::DrawPanels(Renderer& r)
     }
     else if (panel == Panel::Inventory)
     {
-        r.Text(310, 247, "여행 가방", Gold, 2.5f);
+        r.Text(310, 247, "여행 가방 · 장비", Gold, 2.2f);
+        for (int slot = 0; slot < 2; ++slot)
+        {
+            float x = 310.f + slot * 330;
+            bool equipped = static_cast<int>(progress.equippedWeapon) == slot;
+            r.Rect(x, 296, 300, 112, equipped ? Color(.25f, .25f, .15f) : Color(.10f, .14f, .13f));
+            r.EquipmentIcon(slot, {x + 6, 310}, 80);
+            r.Text(x + 92, 310, slot == 0 ? "1 한손검" : "2 양손창", equipped ? Gold : Cream, 1.5f);
+            r.Text(x + 92, 343, slot == 0 ? "거리 2.2 · 넓은 베기" : "거리 3.5 · 좁은 찌르기", Cream, 1.1f);
+            r.Text(x + 92, 374, equipped ? "장착 중" : "숫자 키로 장착", Gold, 1.1f);
+        }
         r.Text(310,
-            315,
-            "약초 " + std::to_string(progress.herbs) + "개  ·  F로 생명력 35 회복\n가죽 " +
-                std::to_string(progress.hides) + "개  ·  사냥 전리품\n처치 " +
-                std::to_string(progress.kills) + "회\n\nI 또는 Esc 닫기",
+            428,
+            "약초 " + std::to_string(progress.herbs) + "개 · F 회복 / 가죽 " +
+                std::to_string(progress.hides) + "개 / 처치 " + std::to_string(progress.kills) + "회",
             Cream,
-            1.8f);
+            1.3f);
+        r.Text(310,
+            480,
+            "공격·회피 중 교체 불가 · 두 무기 모두 소지\n1 / 2 장비 교체 · I 또는 Esc 닫기",
+            Cream,
+            1.3f);
     }
     else if (panel == Panel::Complete)
     {
@@ -754,7 +779,7 @@ void LevelOne::DrawPanels(Renderer& r)
         r.Text(310, 247, "여정 안내", Gold, 2.5f);
         r.Text(310,
             304,
-            "WASD 이동 · 마우스 왼쪽 클릭 방향으로 검 공격\nSpace 바라보는 방향으로 연속 공격 · V 이동 방향으로 회피\nE 전리품 획득 / 캠프 회복 · F 약초 사용\nC 능력치와 포인트 배분 · I 가방\nTab 지도 · P 후처리 · Esc 일시정지\n\nJ 여정 기록 · 금빛 표식에서 E 조사 · 전령의 짐에서 1/2 경로 선택\nH 또는 Esc 닫기",
+            "WASD 이동 · 마우스 왼쪽 클릭 방향으로 검 공격\nSpace 바라보는 방향으로 연속 공격 · V 이동 방향으로 회피\nE 전리품 획득 / 캠프 회복 · F 약초 사용\n1 검 / 2 창 교체 · C 능력치 · I 가방과 장비\nTab 지도 · P 후처리 · Esc 일시정지\n\nJ 여정 기록 · 금빛 표식에서 E 조사 · 전령의 짐에서 1/2 경로 선택\nH 또는 Esc 닫기",
             Cream,
             1.5f);
     }

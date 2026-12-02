@@ -621,6 +621,208 @@
           "phase": 0
         }
       ]
+    },
+    "PlayerSword": {
+      "first": 187,
+      "count": 88,
+      "source": "Combat\\Player_Sword.glb",
+      "render_scale": 1.0,
+      "frames": [
+        {
+          "clip": "Sword_Idle",
+          "phase": 0.0
+        },
+        {
+          "clip": "Sword_Idle",
+          "phase": 0.5
+        },
+        {
+          "clip": "Sword_Walk",
+          "phase": 0.0
+        },
+        {
+          "clip": "Sword_Walk",
+          "phase": 0.125
+        },
+        {
+          "clip": "Sword_Walk",
+          "phase": 0.25
+        },
+        {
+          "clip": "Sword_Walk",
+          "phase": 0.375
+        },
+        {
+          "clip": "Sword_Walk",
+          "phase": 0.5
+        },
+        {
+          "clip": "Sword_Walk",
+          "phase": 0.625
+        },
+        {
+          "clip": "Sword_Walk",
+          "phase": 0.75
+        },
+        {
+          "clip": "Sword_Walk",
+          "phase": 0.875
+        },
+        {
+          "clip": "Sword_Attack",
+          "phase": 0.0
+        },
+        {
+          "clip": "Sword_Attack",
+          "phase": 0.14285714285714285
+        },
+        {
+          "clip": "Sword_Attack",
+          "phase": 0.2857142857142857
+        },
+        {
+          "clip": "Sword_Attack",
+          "phase": 0.42857142857142855
+        },
+        {
+          "clip": "Sword_Attack",
+          "phase": 0.5714285714285714
+        },
+        {
+          "clip": "Sword_Attack",
+          "phase": 0.7142857142857143
+        },
+        {
+          "clip": "Sword_Attack",
+          "phase": 0.8571428571428571
+        },
+        {
+          "clip": "Sword_Attack",
+          "phase": 1.0
+        },
+        {
+          "clip": "Sword_Run",
+          "phase": 0.0
+        },
+        {
+          "clip": "Sword_Run",
+          "phase": 0.25
+        },
+        {
+          "clip": "Sword_Run",
+          "phase": 0.5
+        },
+        {
+          "clip": "Sword_Run",
+          "phase": 0.75
+        }
+      ]
+    },
+    "IconSword": {
+      "first": 275,
+      "count": 1,
+      "source": "Combat/Icons/Sword_256.png"
+    },
+    "PlayerSpear": {
+      "first": 276,
+      "count": 88,
+      "source": "Combat\\Player_Spear.glb",
+      "render_scale": 1.0,
+      "frames": [
+        {
+          "clip": "Spear_Idle",
+          "phase": 0.0
+        },
+        {
+          "clip": "Spear_Idle",
+          "phase": 0.5
+        },
+        {
+          "clip": "Spear_Walk",
+          "phase": 0.0
+        },
+        {
+          "clip": "Spear_Walk",
+          "phase": 0.125
+        },
+        {
+          "clip": "Spear_Walk",
+          "phase": 0.25
+        },
+        {
+          "clip": "Spear_Walk",
+          "phase": 0.375
+        },
+        {
+          "clip": "Spear_Walk",
+          "phase": 0.5
+        },
+        {
+          "clip": "Spear_Walk",
+          "phase": 0.625
+        },
+        {
+          "clip": "Spear_Walk",
+          "phase": 0.75
+        },
+        {
+          "clip": "Spear_Walk",
+          "phase": 0.875
+        },
+        {
+          "clip": "Spear_Attack",
+          "phase": 0.0
+        },
+        {
+          "clip": "Spear_Attack",
+          "phase": 0.14285714285714285
+        },
+        {
+          "clip": "Spear_Attack",
+          "phase": 0.2857142857142857
+        },
+        {
+          "clip": "Spear_Attack",
+          "phase": 0.42857142857142855
+        },
+        {
+          "clip": "Spear_Attack",
+          "phase": 0.5714285714285714
+        },
+        {
+          "clip": "Spear_Attack",
+          "phase": 0.7142857142857143
+        },
+        {
+          "clip": "Spear_Attack",
+          "phase": 0.8571428571428571
+        },
+        {
+          "clip": "Spear_Attack",
+          "phase": 1.0
+        },
+        {
+          "clip": "Spear_Run",
+          "phase": 0.0
+        },
+        {
+          "clip": "Spear_Run",
+          "phase": 0.25
+        },
+        {
+          "clip": "Spear_Run",
+          "phase": 0.5
+        },
+        {
+          "clip": "Spear_Run",
+          "phase": 0.75
+        }
+      ]
+    },
+    "IconSpear": {
+      "first": 364,
+      "count": 1,
+      "source": "Combat/Icons/Spear_256.png"
     }
   },
   "animation": {
@@ -643,9 +845,14 @@
       2.0
     ]
   },
-  "fingerprint": "70df59dc8842c3905ee5237e21c972d1064ff25ceed2b7f296db2d94ebe0e07d",
+  "fingerprint": "aa6b725dec012a832a9fe08375a940967d101ece7b553d5f1d0884fb5ca5c22e",
   "sha256": {
     "Characters\\Humanoid_TribalWarrior.glb": "16fab967c988114644985723bbd7f3925337fd3b003ecea2bc5986027050a14b",
+    "Combat\\Player_Spear.glb": "14130c90a147705df027a7804b25b1f151ccda60c5e17e89d026576ee1246366",
+    "Combat\\Player_Sword.glb": "7cfbd3048330989d45cc0882d66dbdce9ee615a3fb9acaddceffca0d5312b8be",
+    "Combat\\Spear_Weapon.glb": "4a89658428359d4fbc3214023285ed60f0599f4779829a6a9dc1f56413328f4b",
+    "Combat\\Sword_Weapon.glb": "7b6847a3e2c5e592a89414cb2d7b89dad02b727cc12035b6f08c725697a29a2d",
+    "Combat\\Weapon_Ground_Pickups.glb": "be8ed291adb9ee0403469d1d18b55b6242cfa747d4f97fa84686c15e0ee2e851",
     "Creatures\\Canine_WildDog.glb": "34c99ccb9751106e01c4d6e9295dfa8f68ddfbc7002e99413e519e336677b80a",
     "Creatures\\Cervid_ForestDeer.glb": "918b4663e4a976590f0946515d07976ba6d414a7f161476e45f1b37bfd264946",
     "Creatures\\Feline_Wildcat.glb": "2ce983b04c22c2c704ec9680603873f7fb00f8c53b8c75c888752c1924edb8d4",
@@ -662,6 +869,10 @@
     "StoryProps\\Story_Message_Marker.glb": "4c2bef39817a68b1e1dbd883806d19a08a9b1e391c066e9cb1630ef060d19345",
     "StoryProps\\Story_Messenger_Satchel.glb": "973c492ee12b98f57e85e241bc5aec8fd9d8c98e1b5c4950d7eef588b25a0f49",
     "StoryProps\\Story_Refugee_Tent.glb": "06558b6bc0428372d880cf251d7109619179af1036e40fc3637478f578328ee1",
-    "StoryProps\\Story_Supply_Bundle.glb": "a2a0e1c55dc52230de5529c74af81b6358e53e738622994612cdfe9e21fc3792"
+    "StoryProps\\Story_Supply_Bundle.glb": "a2a0e1c55dc52230de5529c74af81b6358e53e738622994612cdfe9e21fc3792",
+    "Combat\\combat_manifest.json": "7b3aa2ee62ce47864d3ec3654f741a27bb8f04a5acbf4fc7eabcb861daff97c2",
+    "Combat\\validation_report.json": "f8646d5b6a35228b325fa1b8843fb16ec13a17824b0c250a54b8495ed5dade8b",
+    "Combat\\Icons\\Spear_256.png": "8fded0dd0caddb908d4d2cb89bc90e4c87c8627ec9b3d67b1fe41db8646ed8e5",
+    "Combat\\Icons\\Sword_256.png": "ce3dc6f691a3733aedd74842e343358c4a4fc9738787558993eabdf5985afce9"
   }
 }

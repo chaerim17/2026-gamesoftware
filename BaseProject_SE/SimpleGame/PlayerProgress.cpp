@@ -1,6 +1,7 @@
-﻿#include "stdafx.h"
+#include "stdafx.h"
 #include "PlayerProgress.h"
 #include "GameStorage.h"
+#include "../Resource/Baked/AnimationLayout.h"
 #include <cstring>
 
 namespace
@@ -54,7 +55,7 @@ int PlayerProgress::MaxHealth() const
 
 int PlayerProgress::Attack() const
 {
-    return 18 + (Level() - 1) * 4 + strength * 2;
+    return 18 + (Level() - 1) * 4 + strength * 2 + (equippedWeapon == Weapon::Spear ? 4 : 0);
 }
 
 int PlayerProgress::Defense() const
@@ -156,4 +157,24 @@ bool PlayerProgress::Load()
     return true;
     */
     return false;
+}
+
+const char* PlayerProgress::WeaponName() const
+{
+    return equippedWeapon == Weapon::Sword ? "한손검" : "양손창";
+}
+
+float PlayerProgress::AttackReach() const
+{
+    return equippedWeapon == Weapon::Sword ? 2.2f : 3.5f;
+}
+
+float PlayerProgress::AttackDuration() const
+{
+    return ResourceAnimation::CombatAttackSeconds[static_cast<int>(equippedWeapon)];
+}
+
+float PlayerProgress::AttackHitTime() const
+{
+    return ResourceAnimation::CombatHitSeconds[static_cast<int>(equippedWeapon)];
 }

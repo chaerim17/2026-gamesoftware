@@ -7,6 +7,7 @@
 #include <iostream>
 #include <cmath>
 #include <cstdint>
+#include <algorithm>
 
 bool Renderer::LoadResourceAssets()
 {
@@ -15,9 +16,9 @@ bool Renderer::LoadResourceAssets()
     std::ifstream file(directory / "world-atlas.bin", std::ios::binary);
     uint32_t header[6] = {};
     file.read(reinterpret_cast<char*>(header), sizeof(header));
-    if (!file || header[0] != ResourceAnimation::Magic || header[1] != 4096 || header[2] != 2048 ||
-        header[3] != ResourceAnimation::Count || header[4] != ResourceAnimation::FingerprintLow ||
-        header[5] != ResourceAnimation::FingerprintHigh)
+    if (!file || header[0] != ResourceAnimation::Magic || header[1] != ResourceAnimation::AtlasWidth ||
+        header[2] != ResourceAnimation::AtlasHeight || header[3] != ResourceAnimation::Count ||
+        header[4] != ResourceAnimation::FingerprintLow || header[5] != ResourceAnimation::FingerprintHigh)
     {
         std::cerr
             << "Resource/Baked/world-atlas.bin이 없거나 형식이 다릅니다. 리소스를 변환하고 다시 빌드하세요.\n";
@@ -39,7 +40,8 @@ bool Renderer::LoadResourceAssets()
         return false;
     GLint maximum = 0;
     glGetIntegerv(GL_MAX_TEXTURE_SIZE, &maximum);
-    if (maximum < 4096)
+    if (maximum < static_cast<GLint>(ResourceAnimation::AtlasWidth) ||
+        maximum < static_cast<GLint>(ResourceAnimation::AtlasHeight))
     {
         std::cerr << "4096 크기의 리소스 아틀라스를 지원하지 않습니다.\n";
         return false;
@@ -55,7 +57,7 @@ bool Renderer::LoadResourceAssets()
         glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_CLAMP_TO_EDGE);
         glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_CLAMP_TO_EDGE);
     };
-    upload(resourceAtlas, 4096, 2048, pixels.data());
+    upload(resourceAtlas, ResourceAnimation::AtlasWidth, ResourceAnimation::AtlasHeight, pixels.data());
     pixels.resize(1024 * 128 * 4);
     std::ifstream terrain(directory / "terrain.rgba", std::ios::binary);
     terrain.read(reinterpret_cast<char*>(pixels.data()), pixels.size());
@@ -77,10 +79,14 @@ void Renderer::ResourceQuad(unsigned index, Point base, float scale, Color color
         {x + s.width * scale, y},
         {x + s.width * scale, y + s.height * scale},
         {x, y + s.height * scale},
-        {s.x / 4096.f, s.y / 2048.f},
-        {(s.x + s.w) / 4096.f, s.y / 2048.f},
-        {(s.x + s.w) / 4096.f, (s.y + s.h) / 2048.f},
-        {s.x / 4096.f, (s.y + s.h) / 2048.f},
+        {s.x / static_cast<float>(ResourceAnimation::AtlasWidth),
+            s.y / static_cast<float>(ResourceAnimation::AtlasHeight)},
+        {(s.x + s.w) / static_cast<float>(ResourceAnimation::AtlasWidth),
+            s.y / static_cast<float>(ResourceAnimation::AtlasHeight)},
+        {(s.x + s.w) / static_cast<float>(ResourceAnimation::AtlasWidth),
+            (s.y + s.h) / static_cast<float>(ResourceAnimation::AtlasHeight)},
+        {s.x / static_cast<float>(ResourceAnimation::AtlasWidth),
+            (s.y + s.h) / static_cast<float>(ResourceAnimation::AtlasHeight)},
         flash ? Material::ResourceFlash : Material::Resource,
         color);
 }
@@ -165,4 +171,45 @@ void Renderer::Model(ModelKind kind,
     if (kind == ModelKind::Rock && sprite < resourceSprites.size())
         scale *= 38.f / resourceSprites[sprite].width;
     ResourceQuad(sprite, base, scale, {flash > 0 ? flash : 1.f, 1, 1, opacity}, flash > 0);
+}
+
+void Renderer::ArmedCharacter(Point feet, int weapon, int direction, float steps, float attackAge, int motion)
+{
+    if (weapon < 0 || weapon > 1)
+    {
+        return;
+    }
+    unsigned offset = 0;
+    if (motion == 2)
+    {
+        offset = 10 + std::min(7u,
+                          static_cast<unsigned>(
+                              attackAge / ResourceAnimation::CombatAttackSeconds[weapon] * 7.f + .5f));
+    }
+    else if (motion == 3)
+    {
+        offset = 18 + static_cast<unsigned>(steps / ResourceAnimation::CombatRunStride[weapon] * 4) % 4;
+    }
+    else if (motion == 1)
+    {
+        offset = 2 + static_cast<unsigned>(steps / ResourceAnimation::CombatWalkStride[weapon] * 8) % 8;
+    }
+    else
+    {
+        offset = static_cast<unsigned>(clock / ResourceAnimation::CombatIdleSeconds[weapon] * 2) % 2;
+    }
+    unsigned first = weapon == 0 ? ResourceAnimation::PlayerSword : ResourceAnimation::PlayerSpear;
+    ResourceQuad(first + (direction % 4) * 22 + offset, feet, 1, {1.08f, 1.05f, .96f});
+}
+
+void Renderer::EquipmentIcon(int weapon, Point topLeft, float size)
+{
+    if (weapon < 0 || weapon > 1)
+    {
+        return;
+    }
+    ResourceQuad(weapon == 0 ? ResourceAnimation::IconSword : ResourceAnimation::IconSpear,
+        topLeft,
+        size / 192.f,
+        {1, 1, 1});
 }

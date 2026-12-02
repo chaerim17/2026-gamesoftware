@@ -213,6 +213,8 @@ class LevelOne
     void DrawJourney(Renderer& renderer);
     void RestartWorld();
     void StartAttack();
+    void EquipWeapon(int slot);
+    bool WeaponHits(Point target) const;
     void ResolveAttack();
     void UpdateEnemies(float dt);
     void Defeat(Enemy& enemy);
@@ -245,10 +247,10 @@ class LevelOne
     std::mt19937 random;
     Panel panel = Panel::None;
     int health = 100;
-    int facing = 0;
+    int facing = 0, attackFacing = 0;
     float clock = 0;
     float steps = 0;
-    float attackAge = 1;
+    float attackAge = 10;
     float attackCooldown = 0;
     float immunity = 0;
     float pathTimer = 0;

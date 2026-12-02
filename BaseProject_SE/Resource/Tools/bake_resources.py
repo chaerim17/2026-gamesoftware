@@ -11,8 +11,9 @@ parser.add_argument('--source',type=Path,required=True)
 parser.add_argument('--output',type=Path,required=True)
 parser.add_argument('--reuse-base',action='store_true',help='Reuse validated base atlas frames; rebake story props only')
 args=parser.parse_args();args.output.mkdir(parents=True,exist_ok=True)
+ATLAS_W=4096; ATLAS_H=4096
 SIZE=192; SS=2; ANCHOR=np.array([96,144])*SS
-records=[];atlas=Image.new('RGBA',(4096,2048));manifest={'format':2,'source':'Resource/Blender GLB','assets':{}}
+records=[];atlas=Image.new('RGBA',(ATLAS_W,ATLAS_H));manifest={'format':2,'source':'Resource/Blender GLB','assets':{}}
 
 def matrix(t,r,s):
  x,y,z,w=r;r=np.array([[1-2*(y*y+z*z),2*(x*y-z*w),2*(x*z+y*w)], [2*(x*y+z*w),1-2*(x*x+z*z),2*(y*z-x*w)],[2*(x*z-y*w),2*(y*z+x*w),1-2*(x*x+y*y)]])
@@ -35,7 +36,7 @@ class Glb:
   self.data[i]=result;return result
  def geometry(self,select,clip,phase):
   trs=[[np.array(n.get('translation',[0,0,0]),float),np.array(n.get('rotation',[0,0,0,1]),float),np.array(n.get('scale',[1,1,1]),float)] for n in self.g['nodes']]
-  action=next((a for key,a in self.anim.items() if key.endswith('_'+clip)),None)
+  action=next((a for key,a in self.anim.items() if key==clip or key.endswith('_'+clip)),None)
   if action is None: raise RuntimeError(f'Missing clip {clip} in {self.path.name}')
   if action:
    duration=max(float(self.accessor(s['input'])[-1,0]) for s in action['samplers']);begin=min(float(self.accessor(s['input'])[0,0]) for s in action['samplers']);time=begin+phase*(duration-begin)
@@ -93,8 +94,8 @@ def draw(parts,origin,angle,scale,tint=(1,1,1)):
  image[...,:3]=np.where(image[...,:3]<=.0031308,image[...,:3]*12.92,1.055*np.maximum(image[...,:3],0)**(1/2.4)-.055)
  return Image.fromarray(np.uint8(np.clip(image,0,1)*255)).resize((SIZE,SIZE),Image.Resampling.LANCZOS)
 
-def bake(name,source,select,scale,frames,angles,tint=(1,1,1),max_width=None):
- asset=Glb(source);reference=asset.geometry(select,'Idle',0);allv=np.concatenate([x[0] for x in reference]);origin=(allv.min(axis=0)+allv.max(axis=0))*.5;origin[1]=allv[:,1].min();start=len(records)
+def bake(name,source,select,scale,frames,angles,tint=(1,1,1),max_width=None,body_anchor=False):
+ asset=Glb(source);reference=asset.geometry((lambda n:select(n) and not n.endswith('_Weapon')) if body_anchor else select,frames[0][0],0);allv=np.concatenate([x[0] for x in reference]);origin=(allv.min(axis=0)+allv.max(axis=0))*.5;origin[1]=allv[:,1].min();start=len(records)
  poses={(clip,phase):asset.geometry(select,clip,phase) for clip,phase in frames}
  fit=1.0
  for angle in angles:
@@ -130,10 +131,10 @@ if args.reuse_base:
    raise RuntimeError('Base source changed; run a full bake: '+source)
  raw=(args.output/'world-atlas.bin').read_bytes()
  magic,w,h,count,_=struct.unpack_from('<IIIIQ',raw)
- if (magic,w,h)!=(0x32544152,4096,2048) or count<177 or len(raw)!=24+count*32+w*h*4:
+ if magic!=0x32544152 or w!=ATLAS_W or h not in (2048,ATLAS_H) or count<177 or len(raw)!=24+count*32+w*h*4:
   raise RuntimeError('Invalid base atlas; run a full bake')
  records.extend(struct.unpack_from('<IIIIffff',raw,24+i*32) for i in range(177))
- atlas=Image.frombytes('RGBA',(w,h),raw[24+count*32:])
+ atlas.paste(Image.frombytes('RGBA',(w,h),raw[24+count*32:]),(0,0))
  manifest['assets'].update(base_assets)
 else:
  bake('human','Humanoid_TribalWarrior',lambda n:True,1,human,[math.pi/4,-math.pi/4,3*math.pi/4,5*math.pi/4])
@@ -164,8 +165,19 @@ for name,source,width in story_props:
  angle=math.pi/4 if name=='StoryTent' else 0
  bake(name,source,lambda n:True,1,[('Idle',0)],[angle],max_width=width)
 assert len(records)==177+len(story_props)
-assert len(records)<=21*(2048//SIZE)
-source_hashes={str(f.relative_to(args.source)):hashlib.sha256(f.read_bytes()).hexdigest() for f in args.source.rglob('*.glb')}
+combat=json.loads((args.source/'Combat/combat_manifest.json').read_text(encoding='utf-8-sig'))
+combat_names=[]
+for weapon in ('Sword','Spear'):
+ frames=[(weapon+'_Idle',i/2) for i in range(2)]+[(weapon+'_Walk',i/8) for i in range(8)]+[(weapon+'_Attack',i/7) for i in range(8)]+[(weapon+'_Run',i/4) for i in range(4)]
+ name='Player'+weapon;combat_names.append(name)
+ bake(name,'Player_'+weapon,lambda n:True,1,frames,[math.pi/4,-math.pi/4,3*math.pi/4,5*math.pi/4],body_anchor=True)
+ name='Icon'+weapon;combat_names.append(name)
+ icon=Image.open(args.source/'Combat/Icons'/(weapon+'_256.png')).convert('RGBA').resize((SIZE,SIZE),Image.Resampling.LANCZOS)
+ x,y=(len(records)%21)*SIZE,(len(records)//21)*SIZE;atlas.paste(icon,(x,y));records.append((x,y,SIZE,SIZE,0.,0.,float(SIZE),float(SIZE)))
+ manifest['assets'][name]={'first':len(records)-1,'count':1,'source':'Combat/Icons/'+weapon+'_256.png'}
+assert len(records)<=21*(ATLAS_H//SIZE)
+input_files=list(args.source.rglob('*.glb'))+list((args.source/'Combat').glob('*.json'))+list((args.source/'Combat/Icons').glob('*.png'))
+source_hashes={str(f.relative_to(args.source)):hashlib.sha256(f.read_bytes()).hexdigest() for f in input_files}
 fingerprint=hashlib.sha256((json.dumps(source_hashes,sort_keys=True)+Path(__file__).read_text(encoding='utf-8-sig')).encode()).hexdigest()
 identity=int(fingerprint[:16],16)
 meta=json.loads((args.source/'Metadata/animation_manifest.json').read_text(encoding='utf-8-sig'))
@@ -180,15 +192,27 @@ for asset_id in ids:
 manifest['animation']={'walk_stride_metres':walk,'run_stride_metres':run,'idle_seconds':idle}
 manifest['fingerprint']=fingerprint
 header='#pragma once\n#include <cstdint>\nnamespace ResourceAnimation\n{\n'
+header+=f'constexpr unsigned AtlasWidth={ATLAS_W}, AtlasHeight={ATLAS_H};\n'
 header+=f'constexpr std::uint32_t Magic=0x32544152, Count={len(records)}, FingerprintLow=0x{identity&0xffffffff:08x}u, FingerprintHigh=0x{identity>>32:08x}u;\n'
 header+=f'constexpr const char* BuildId="{fingerprint[:16]}";\n'
 for name,values in [('WalkStride',walk),('RunStride',run),('IdleSeconds',idle)]:
  header+='constexpr float '+name+'[]={'+','.join(f'{v:.8f}f' for v in values)+'};\n'
 for name,source,width in story_props:
  header+=f'constexpr unsigned {name}={manifest["assets"][name]["first"]};\n'
-header+='}\n'
+for name in combat_names:
+ header+=f'constexpr unsigned {name}={manifest["assets"][name]["first"]};\n'
+for prefix,clip_suffix in [('CombatIdleSeconds','Idle'),('CombatWalkStride','Walk'),('CombatRunStride','Run'),('CombatAttackSeconds','Attack')]:
+ values=[]
+ for weapon in ('Sword','Spear'):
+  clip=next(c for c in combat['clips'] if c['name']==weapon+'_'+clip_suffix)
+  value=clip['duration_seconds']
+  if 'Stride' in prefix:value*=clip['speed_mps']
+  values.append(value)
+ header+='constexpr float '+prefix+'[]={'+','.join(f'{v:.8f}f' for v in values)+'};\n'
+header+='constexpr float CombatHitSeconds[]={'+','.join(f"{(next(e['frame'] for e in next(c for c in combat['clips'] if c['name']==weapon+'_Attack')['events'] if e['name']=='Hit_Peak')-1)/30:.8f}f" for weapon in ('Sword','Spear'))+'};\n'
+header+='}\n' 
 with (args.output/'world-atlas.bin.tmp').open('wb') as f:
- f.write(struct.pack('<IIIIQ',0x32544152,4096,2048,len(records),identity))
+ f.write(struct.pack('<IIIIQ',0x32544152,ATLAS_W,ATLAS_H,len(records),identity))
  for record in records:f.write(struct.pack('<IIIIffff',*record))
  f.write(atlas.tobytes())
 (args.output/'world-atlas.bin.tmp').replace(args.output/'world-atlas.bin')
@@ -197,6 +221,6 @@ atlas.save(args.output/'world-atlas.png')
 terrain=Image.new('RGBA',(1024,128))
 for i,name in enumerate(['grass','soil','stone','wood','thatch','bark','cloth_sand','leather']):terrain.paste(Image.open(args.source/'Textures'/(name+'_basecolor.png')).convert('RGBA').resize((128,128)),(i*128,0))
 (args.output/'terrain.rgba').write_bytes(terrain.tobytes())
-manifest['sha256']={str(f.relative_to(args.source)):hashlib.sha256(f.read_bytes()).hexdigest() for f in args.source.rglob('*.glb')}
+manifest['sha256']=source_hashes
 (args.output/'manifest.json').write_text(json.dumps(manifest,ensure_ascii=False,indent=2),encoding='utf-8')
 print('BAKE_COMPLETE',len(records),flush=True)
