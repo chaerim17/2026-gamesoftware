@@ -4,6 +4,16 @@
 #include <cmath>
 #include <cstring>
 
+namespace
+{
+    bool NpcBodiesOverlap(Point a, Point b)
+    {
+        float x = ((a.x - b.x) - (a.y - b.y)) * 28 / 58;
+        float y = ((a.x - b.x) + (a.y - b.y)) * 15 / 84;
+        return x * x + y * y < 1;
+    }
+}
+
 void LevelOne::PlaceNpcs()
 {
     npcs.clear();
@@ -525,26 +535,8 @@ void LevelOne::UpdateNpcs(float dt)
             Point next = n.routeIndex < n.route.size() ? n.route[n.routeIndex] : n.position;
             Point direction = Normalize({next.x - n.position.x, next.y - n.position.y});
             float speed = n.action == "도주·안전 확보" ? 2.1f : n.communityRole >= 0 ? 2.4f : 1.2f;
-            // 주변 사람과 간격을 유지하며 지형 경로를 따라감.
-            Point avoid = {};
-            for (size_t j = 0; j < npcs.size(); ++j)
-            {
-                if (j == i || npcs[j].health <= 0)
-                    continue;
-                float distance = Distance(n.position, npcs[j].position);
-                if (distance > .01f && distance < 1.1f)
-                {
-                    avoid.x += (n.position.x - npcs[j].position.x) / distance * (1.1f - distance);
-                    avoid.y += (n.position.y - npcs[j].position.y) / distance * (1.1f - distance);
-                }
-            }
-            Point steered = Normalize({direction.x + avoid.x * 1.5f, direction.y + avoid.y * 1.5f});
+            // 경유점 도착을 방해하는 역방향 밀어내기 없이 경로를 먼저 따라감.
             float step = std::min(Distance(n.position, next), dt * speed);
-            Point candidate = {n.position.x + steered.x * step, n.position.y + steered.y * step};
-            if (map.CanOccupy(candidate))
-            {
-                direction = steered;
-            }
             Point old = n.position, x = {n.position.x + direction.x * step, n.position.y};
             if (map.CanOccupy(x))
                 n.position = x;
@@ -1138,15 +1130,15 @@ Point LevelOne::NpcMeetingPoint(int npc, int target) const
     for (int slot = 0; slot < 12; ++slot)
     {
         float angle = static_cast<float>((slot + npc * 5) % 12) * 6.2831853f / 12;
-        Point point = {center.x + std::cos(angle) * 1.6f, center.y + std::sin(angle) * 1.6f};
+        Point point = {center.x + std::cos(angle) * 1.95f, center.y + std::sin(angle) * 1.95f};
         if (!map.CanOccupy(point) || !map.ClearLine(point, center))
             continue;
         bool occupied = false;
         for (size_t j = 0; j < npcs.size(); ++j)
         {
             if (static_cast<int>(j) != npc && npcs[j].health > 0 &&
-                (Distance(npcs[j].position, point) < .8f ||
-                    (npcs[j].targetNpc == target && Distance(npcs[j].target, point) < .8f)))
+                (NpcBodiesOverlap(npcs[j].position, point) ||
+                    (npcs[j].targetNpc == target && NpcBodiesOverlap(npcs[j].target, point))))
                 occupied = true;
         }
         if (!occupied)
@@ -1278,7 +1270,7 @@ void LevelOne::InitializeNpcDaily()
                     bool crowded = false;
                     for (Point other : reserved)
                     {
-                        if (Distance(point, other) < 3.2f)
+                        if (Distance(point, other) < 3.2f || NpcBodiesOverlap(point, other))
                         {
                             crowded = true;
                             break;
@@ -1374,7 +1366,8 @@ Point LevelOne::NpcSpacePoint(int index, Point center, float radius) const
         {
             if (static_cast<int>(j) == index || npcs[j].health <= 0)
                 continue;
-            score += std::max(0.f, 2.f - Distance(point, npcs[j].position)) * 10;
+            if (NpcBodiesOverlap(point, npcs[j].position))
+                score += 100;
         }
         if (score < bestScore)
         {
@@ -1387,44 +1380,93 @@ Point LevelOne::NpcSpacePoint(int index, Point center, float radius) const
 
 void LevelOne::SeparateNpcs(float dt)
 {
-    std::vector<Point> pushes(npcs.size());
-    for (size_t i = 0; i < npcs.size(); ++i)
-    {
-        if (npcs[i].health <= 0)
-            continue;
-        for (size_t j = i + 1; j < npcs.size(); ++j)
-        {
-            if (npcs[j].health <= 0)
-                continue;
-            float distance = Distance(npcs[i].position, npcs[j].position);
-            if (distance >= 1.35f)
-                continue;
-            Point direction;
-            if (distance > .001f)
-                direction = Normalize(
-                    {npcs[i].position.x - npcs[j].position.x, npcs[i].position.y - npcs[j].position.y});
-            else
-            {
-                float angle = static_cast<float>((i * 13 + j * 7) % 16) * 6.2831853f / 16;
-                direction = {std::cos(angle), std::sin(angle)};
-            }
-            float amount = (1.35f - distance) * .5f;
-            pushes[i].x += direction.x * amount;
-            pushes[i].y += direction.y * amount;
-            pushes[j].x -= direction.x * amount;
-            pushes[j].y -= direction.y * amount;
-        }
-    }
     for (size_t i = 0; i < npcs.size(); ++i)
     {
         auto& n = npcs[i];
-        float distance = Distance({}, pushes[i]);
-        if (distance < .001f)
+        if (n.health <= 0)
             continue;
-        float step = std::min(distance, dt * 1.8f);
-        Point direction = Normalize(pushes[i]);
-        Point next = {n.position.x + direction.x * step, n.position.y + direction.y * step};
-        if (map.CanOccupy(next) && map.ClearLine(n.position, next))
-            n.position = next;
+        n.navigationAge += dt;
+        if (n.navigationAge >= 4)
+        {
+            bool interacting = n.targetNpc >= 0 && Distance(n.position, npcs[n.targetNpc].position) < 2.2f;
+            bool fighting =
+                n.targetEnemy >= 0 && Distance(n.position, enemies[n.targetEnemy].position) < 2.2f;
+            if (!interacting && !fighting && Distance(n.position, n.target) > 1 &&
+                Distance(n.position, n.navigationSample) < .6f)
+            {
+                n.route.clear();
+                n.timer = 0;
+                ++n.stalledRoutes;
+                SetNpcTarget(n, n.target);
+                if (n.stalledRoutes >= 3 && n.communityRole < 0 && !IsHometownActor(static_cast<int>(i)) &&
+                    static_cast<int>(i) != caravan.merchant)
+                {
+                    if (n.targetNpc >= 0)
+                        FinishNpcContact(static_cast<int>(i));
+                    else if (n.dailyReady && n.travelVillage < 0 && n.targetEnemy < 0)
+                    {
+                        n.dailyStop = (n.dailyStop + 1) % 4;
+                        n.routinePhase = 0;
+                        SetNpcRoutine(static_cast<int>(i));
+                    }
+                    n.stalledRoutes = 0;
+                }
+            }
+            else
+                n.stalledRoutes = 0;
+            n.navigationAge = 0;
+            n.navigationSample = n.position;
+        }
+        // 걷는 사람을 밀어내지 않고 멈춘 일반 주민의 목적지를 빈 자리로 바꿈.
+        if (n.walking || !n.dailyReady || n.communityRole >= 0 || IsHometownActor(static_cast<int>(i)) ||
+            n.targetNpc >= 0 || n.targetEnemy >= 0 || Distance(n.position, n.target) > 1)
+            continue;
+        bool crowded = false;
+        for (size_t j = 0; j < npcs.size(); ++j)
+        {
+            if (j != i && npcs[j].health > 0 && !npcs[j].walking &&
+                NpcBodiesOverlap(n.position, npcs[j].position))
+            {
+                crowded = true;
+                break;
+            }
+        }
+        if (!crowded)
+            continue;
+        Point best = n.position;
+        float bestScore = 1000000;
+        for (float radius : {2.f, 3.f, 4.f})
+        {
+            for (int slot = 0; slot < 16; ++slot)
+            {
+                float angle = static_cast<float>((slot + i * 7) % 16) * 6.2831853f / 16;
+                Point point = {
+                    n.position.x + std::cos(angle) * radius, n.position.y + std::sin(angle) * radius};
+                if (!map.CanOccupy(point) || !map.ClearLine(n.position, point))
+                    continue;
+                float score = radius;
+                for (size_t j = 0; j < npcs.size(); ++j)
+                {
+                    if (j == i || npcs[j].health <= 0)
+                        continue;
+                    if (NpcBodiesOverlap(point, npcs[j].position) ||
+                        (!npcs[j].walking && NpcBodiesOverlap(point, npcs[j].target)))
+                        score += 100;
+                }
+                if (score < bestScore)
+                {
+                    best = point;
+                    bestScore = score;
+                }
+            }
+        }
+        if (bestScore < 100)
+        {
+            n.dailySpots[n.dailyStop] = best;
+            n.routinePhase = 0;
+            n.route.clear();
+            SetNpcTarget(n, best);
+            n.timer = 0;
+        }
     }
 }

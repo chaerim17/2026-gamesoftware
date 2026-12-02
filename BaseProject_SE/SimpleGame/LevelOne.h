@@ -58,6 +58,9 @@ class LevelOne
         std::array<Point, 4> dailySpots{};
         int dailyStop = 0, dailyVariant = 0;
         bool dailyReady = false;
+        Point navigationSample = {};
+        float navigationAge = 0;
+        int stalledRoutes = 0;
         bool walking = false;
         std::vector<Point> route;
         size_t routeIndex = 0;
