@@ -55,6 +55,9 @@ class LevelOne
         float gait = 0, timer = 0;
         float nextSocial = 0, routineUntil = 0, contactUntil = 0;
         int lastContact = -2, routinePhase = 0;
+        std::array<Point, 4> dailySpots{};
+        int dailyStop = 0, dailyVariant = 0;
+        bool dailyReady = false;
         bool walking = false;
         std::vector<Point> route;
         size_t routeIndex = 0;
@@ -96,6 +99,9 @@ class LevelOne
     void PlaceNpcs();
     void UpdateNpcs(float dt);
     void SetNpcRoutine(int npc);
+    void InitializeNpcDaily();
+    void SeparateNpcs(float dt);
+    Point NpcSpacePoint(int npc, Point center, float radius) const;
     void FinishNpcContact(int npc);
     Point NpcMeetingPoint(int npc, int target) const;
     std::array<int, 10> namedNpcs{};

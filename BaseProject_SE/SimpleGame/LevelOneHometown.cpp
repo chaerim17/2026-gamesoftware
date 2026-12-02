@@ -255,7 +255,7 @@ bool LevelOne::PlanHometownVisitor(int index)
     n.action = role == 3 ? "고향에 식량 전달" : "다친 전령을 찾아 기다림";
     n.reason = role == 3 ? "나린에게 가기 전 남아 있는 사람도 살려야 한다."
                          : "전령을 살려야 가족의 소식도 들을 수 있다.";
-    SetNpcTarget(n, sees ? t.position : t.home);
+    SetNpcTarget(n, sees ? NpcMeetingPoint(index, partner) : t.home);
     return true;
 }
 
@@ -397,7 +397,7 @@ void LevelOne::UpdateHometown(float dt)
                                                : "전언보다 다친 전령의 목숨을 먼저 지킨다.";
         if (!danger && npcs[patientIndex].health > 0 && npcs[patientIndex].health < 70)
         {
-            MoveHometownNpc(hometown.actors[1], npcs[patientIndex].position, dt);
+            MoveHometownNpc(hometown.actors[1], NpcMeetingPoint(hometown.actors[1], patientIndex), dt);
             if (near(hometown.actors[1], patientIndex) && healer.supplies > 0 &&
                 healer.relations[patientIndex] >= -10)
             {
@@ -421,11 +421,14 @@ void LevelOne::UpdateHometown(float dt)
         else
         {
             hometown.care = 0;
+            healer.action = "자기 치료터로 돌아가 약초 정리";
+            MoveHometownNpc(hometown.actors[1], healer.home, dt);
         }
     }
     if (guard.health > 0 && !blocked[2])
     {
-        Point target = courier.health > 0 && courier.health < 70 ? courier.position : healer.position;
+        Point protectedPoint = courier.health > 0 && courier.health < 70 ? courier.position : healer.position;
+        Point target = NpcSpacePoint(hometown.actors[2], protectedPoint, 4.f);
         guard.action = "부상자와 치료사 곁을 경계";
         guard.reason = "떠날 사람과 남을 사람 모두 지켜야 한다.";
         for (const auto& e : enemies)
@@ -486,8 +489,9 @@ void LevelOne::UpdateHometown(float dt)
     }
     if (courier.health > 0 && !blocked[3])
     {
-        courier.action =
-            courier.health < 70 ? "다친 다리를 치료받으며 전언을 지킴" : "레나에게 가족 전언 전달 준비";
+        courier.action = (hometown.flags & Letter) ? "자기 거처에서 다음 여정 준비"
+                         : courier.health < 70     ? "다친 다리를 치료받으며 전언을 지킴"
+                                                   : "레나에게 가족 전언 전달 준비";
         courier.reason = "불확실한 생사를 단정하지 않고 직접 들은 이동 소식만 전한다.";
         if (courier.health >= 70 && lena >= 0 && !(hometown.flags & Letter) &&
             near(hometown.actors[3], lena) && courier.relations[lena] >= -10 &&

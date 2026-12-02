@@ -293,6 +293,12 @@ void LevelOne::UpdateNpcs(float dt)
     while (!moodEvents.empty() && clock - moodEvents.front().time > 60)
         moodEvents.pop_front();
     std::vector<int> approaching(npcs.size(), 0);
+    std::vector<int> hunting(enemies.size(), 0);
+    for (const auto& npc : npcs)
+    {
+        if (npc.health > 0 && npc.targetEnemy >= 0 && npc.targetEnemy < static_cast<int>(enemies.size()))
+            ++hunting[npc.targetEnemy];
+    }
     for (const auto& npc : npcs)
     {
         if (npc.health > 0 && npc.targetNpc >= 0 && npc.targetNpc < static_cast<int>(npcs.size()))
@@ -302,6 +308,7 @@ void LevelOne::UpdateNpcs(float dt)
     {
         auto& n = npcs[i];
         int reservedContact = n.targetNpc;
+        int reservedEnemy = n.targetEnemy;
         if (IsStoryActor(static_cast<int>(i)) || IsHometownActor(static_cast<int>(i)))
         {
             continue;
@@ -416,7 +423,13 @@ void LevelOne::UpdateNpcs(float dt)
                 {
                     const auto& e = enemies[j];
                     float d = Distance(n.position, e.position);
-                    if (fighter && n.service != 9 && !e.dead && d < range &&
+                    bool hunt = n.service == 3 && (n.dailyStop == 1 || n.dailyStop == 2) && n.supplies < 10;
+                    Point huntingArea = n.dailyReady ? n.dailySpots[n.dailyStop] : n.home;
+                    hunt = hunt && Distance(e.position, huntingArea) < 14;
+                    bool protect = (n.service == 2 || n.service == 4 || n.service == 8) && d < 7 &&
+                                   Distance(e.position, huntingArea) < 10;
+                    int assigned = hunting[j] - (reservedEnemy == static_cast<int>(j) ? 1 : 0);
+                    if ((hunt || protect) && assigned < 2 && !e.dead && d < range &&
                         map.ClearLine(n.position, e.position))
                     {
                         range = d;
@@ -439,7 +452,8 @@ void LevelOne::UpdateNpcs(float dt)
                         if (i == j || t.health <= 0 ||
                             (n.communityRole < 0 &&
                                 (clock < n.nextSocial ||
-                                    (n.service != 10 && n.routinePhase != 2 && n.contactUntil <= clock))))
+                                    (n.service != 10 && !(n.dailyStop == 3 && n.routinePhase == 1) &&
+                                        n.contactUntil <= clock))))
                             continue;
                         if (n.contactUntil > clock && n.lastContact >= 0 &&
                             n.lastContact != static_cast<int>(j))
@@ -448,7 +462,7 @@ void LevelOne::UpdateNpcs(float dt)
                         if (separation > 12 || !map.ClearLine(n.position, t.position))
                             continue;
                         int waiting = approaching[j] - (reservedContact == static_cast<int>(j) ? 1 : 0);
-                        if (waiting >= 2 || t.targetNpc == static_cast<int>(i))
+                        if (waiting >= 1 || t.targetNpc == static_cast<int>(i))
                             continue;
                         if (n.service == 8 && t.village != n.village)
                             continue;
@@ -658,6 +672,10 @@ void LevelOne::UpdateNpcs(float dt)
                 }
             }
         }
+        if (reservedEnemy >= 0 && reservedEnemy < static_cast<int>(hunting.size()))
+            --hunting[reservedEnemy];
+        if (n.targetEnemy >= 0 && n.targetEnemy < static_cast<int>(hunting.size()))
+            ++hunting[n.targetEnemy];
         if (reservedContact >= 0 && reservedContact < static_cast<int>(approaching.size()))
             --approaching[reservedContact];
         if (n.targetNpc >= 0 && n.targetNpc < static_cast<int>(approaching.size()))
@@ -878,6 +896,10 @@ bool LevelOne::PlanCommunityNpc(int index)
     {
         return false;
     }
+    bool settled =
+        (role == 3 && n.communityStage > 0) || (role == 6 && n.communityStage >= 2) ||
+        (role == 5 && n.communityStage >= 2) || (role == 8 && n.communityStage >= 2) ||
+        (role == 1 && n.communityStage > 0 && namedNpcs[5] >= 0 && npcs[namedNpcs[5]].health >= 90);
     if (role == 2 || role == 3 || role == 8)
     {
         float nearest = 10;
@@ -885,7 +907,10 @@ bool LevelOne::PlanCommunityNpc(int index)
         {
             const auto& enemy = enemies[j];
             float distance = Distance(n.position, enemy.position);
-            if (!enemy.dead && distance < nearest && map.ClearLine(n.position, enemy.position))
+            if (!enemy.dead && distance < nearest && map.ClearLine(n.position, enemy.position) &&
+                (role != 3 || n.supplies < 10) &&
+                (!settled ||
+                    Distance(enemy.position, n.dailyReady ? n.dailySpots[n.dailyStop] : n.home) < 14))
             {
                 nearest = distance;
                 n.targetEnemy = static_cast<int>(j);
@@ -898,6 +923,15 @@ bool LevelOne::PlanCommunityNpc(int index)
             SetNpcTarget(n, enemies[n.targetEnemy].position);
             return true;
         }
+    }
+    if (settled)
+    {
+        n.personalGoal = role == 3   ? "나린에게 식량을 전달했으니 자기 사냥터를 돌며 다음 식량을 마련한다."
+                         : role == 6 ? "확인한 가족 전언을 정리하며 다음 여정을 준비한다."
+                         : role == 1 ? "치료를 마쳤으니 자기 치료터와 약초 채집터를 돌본다."
+                                     : "동료와 맡은 일을 마쳤으니 거처와 작업 구역을 돌본다.";
+        SetNpcRoutine(index);
+        return true;
     }
     if (PlanHometownVisitor(index))
     {
@@ -978,7 +1012,7 @@ bool LevelOne::PlanCommunityNpc(int index)
         {
             meeting = npcs[namedNpcs[5]].home;
         }
-        SetNpcTarget(n, sees ? t.position : meeting);
+        SetNpcTarget(n, sees ? NpcMeetingPoint(index, target) : meeting);
     }
     return true;
 }
@@ -1133,7 +1167,8 @@ void LevelOne::FinishNpcContact(int index)
     n.timer = 0;
     n.action = "용건을 마치고 일터로 복귀";
     n.reason = "대면을 마쳤으므로 자기 일과를 계속한다.";
-    SetNpcTarget(n, n.home);
+    n.dailyStop = 0;
+    SetNpcTarget(n, n.dailyReady ? n.dailySpots[0] : n.home);
 }
 
 void LevelOne::SetNpcRoutine(int index)
@@ -1141,49 +1176,255 @@ void LevelOne::SetNpcRoutine(int index)
     auto& n = npcs[index];
     n.targetNpc = -2;
     n.contactUntil = 0;
-    if (n.routinePhase == 0)
+    Point destination = n.dailyReady ? n.dailySpots[n.dailyStop] : n.home;
+    const char* duties[][3] = {{"개인 판매대에서 상품 진열", "비축품 분류", "교환품 점검"},
+        {"개인 채집터에서 약초 채집", "치료 약초 손질", "약초 건조"},
+        {"담당 외곽 구역 순찰", "담당 길목 경계", "집 사이 골목 순찰"},
+        {"마을 밖 짐승 발자국 추적", "개인 사냥 구역에서 사냥감 탐색", "숲 가장자리 정찰"},
+        {"개인 훈련터에서 무기 손질", "담당 외곽 경계", "마을 진입로 안전 확인"},
+        {"식량 선별", "밭의 수확물 운반", "생활 물자 손질"},
+        {"가족에게 남길 전언 정리", "자기 거처에서 행인 기다림", "여행 짐 꾸리기"},
+        {"교환 물품 검수", "자기 작업터에서 교역 장부 정리", "정착 조건 정리"},
+        {"개인 작업 구역에서 밭 돌보기", "물길 주변 정리", "개인 채집터에서 땔감 수집"},
+        {"은신처 점검", "담당 길목 동향 관찰", "야영 장비 정비"},
+        {"전달할 소식 분류", "다음 마을로 갈 준비", "여행 기록 정리"}};
+    n.action = n.dailyStop == 0   ? "개인 거처에서 식사·휴식"
+               : n.dailyStop == 3 ? "자기 휴식터에서 쉬며 필요한 용건 확인"
+                                  : duties[std::clamp(n.service, 0, 10)][n.dailyVariant];
+    n.reason = "동료를 상시 따라다니지 않고 배정받은 생활 장소를 순서대로 오간다.";
+    if (n.routinePhase != 1)
     {
-        n.action = "일터로 복귀";
-        n.reason = "다른 주민에게 계속 머물지 않고 맡은 자리로 돌아간다.";
-        SetNpcTarget(n, n.home);
-        if (Distance(n.position, n.home) <= 1)
+        n.action = "개인 생활 동선으로 이동 · " + n.action;
+        SetNpcTarget(n, destination);
+        if (Distance(n.position, destination) < 1)
         {
             n.routinePhase = 1;
-            n.routineUntil = clock + 8 + index % 7;
+            n.routineUntil = clock + 12 + (index * 7 + n.dailyStop * 3) % 17;
         }
         return;
     }
-    if (n.routinePhase == 1)
-    {
-        const char* work[] = {"판매 물자 정리",
-            "약초 손질",
-            "담당 구역 경계",
-            "사냥 도구 손질",
-            "장비 점검",
-            "생활 물자 정리",
-            "가족 전언 정리",
-            "교역 장부 정리",
-            "밭과 물길 돌보기",
-            "은신처에서 휴식",
-            "전달할 소식 정리"};
-        n.action = work[std::clamp(n.service, 0, 10)];
-        n.reason = "자기 일터에서 일하며 다음 용건을 준비한다.";
-        SetNpcTarget(n, n.home);
-        if (clock >= n.routineUntil)
-        {
-            n.routinePhase = 2;
-            n.routineUntil = clock + 10 + index % 5;
-            float angle = static_cast<float>(index * 7 + static_cast<int>(clock / 20)) * 1.256637f;
-            Point point = {n.home.x + std::cos(angle) * 3, n.home.y + std::sin(angle) * 3};
-            SetNpcTarget(n, map.CanOccupy(point) ? point : n.home);
-        }
-        return;
-    }
-    n.action = n.service == 2 || n.service == 4 || n.service == 8 ? "담당 구역 순찰" : "일터 주변 산책·휴식";
-    n.reason = "마을 안에서 짧게 움직인 뒤 일터로 돌아간다.";
-    if (clock >= n.routineUntil)
+    SetNpcTarget(n, destination);
+    if (Distance(n.position, destination) > 2)
     {
         n.routinePhase = 0;
-        SetNpcTarget(n, n.home);
+        return;
+    }
+    if (clock < n.routineUntil)
+        return;
+    // 실제 장소에 도착해 작업 시간을 마쳤을 때만 소량의 생활 물자를 얻음.
+    if (n.dailyStop == 2 && (n.service == 1 || n.service == 5 || n.service == 8))
+        n.supplies += n.supplies < 10 ? 1 : 0;
+    if (n.dailyStop == 0 && n.supplies > 0 && n.hunger > 10)
+    {
+        --n.supplies;
+        n.hunger = 0;
+    }
+    n.dailyStop = (n.dailyStop + 1) % 4;
+    n.routinePhase = 0;
+    SetNpcTarget(n, n.dailyReady ? n.dailySpots[n.dailyStop] : n.home);
+}
+
+void LevelOne::InitializeNpcDaily()
+{
+    std::vector<Point> reserved;
+    for (size_t i = 0; i < npcs.size(); ++i)
+    {
+        auto& n = npcs[i];
+        n.dailyVariant = static_cast<int>(i) % 3;
+        n.dailySpots.fill(n.home);
+        if (IsStoryActor(static_cast<int>(i)) || IsHometownActor(static_cast<int>(i)) || n.village < 0 ||
+            n.service == 10)
+            continue;
+        Point center = map.Villages()[n.village].center;
+        float baseAngle = static_cast<float>(i * 37 % 101) * 6.2831853f / 101;
+        for (int stop = 0; stop < 4; ++stop)
+        {
+            float angle = baseAngle + stop * .83f;
+            float radius = stop == 0 ? 9.f : stop == 3 ? 15.f : 13.f + static_cast<float>(i % 4) * 3;
+            if (n.service == 3 && (stop == 1 || stop == 2))
+                radius = 25.f + static_cast<float>(i % 3) * 5;
+            else if ((n.service == 2 || n.service == 4) && stop != 0)
+                radius = 20.f + static_cast<float>(i % 3) * 3;
+            Point desired = {center.x + std::cos(angle) * radius, center.y + std::sin(angle) * radius};
+            if (n.service == 3 && (stop == 1 || stop == 2))
+            {
+                float bestHunt = 1000000;
+                for (const auto& enemy : enemies)
+                {
+                    if (enemy.caravanWolf || enemy.towerGuard >= 0 || enemy.villageThreat >= 0 ||
+                        Distance(enemy.home, center) > 60 || Distance(enemy.home, center) < 16)
+                        continue;
+                    float score = Distance(enemy.home, desired);
+                    for (Point other : reserved)
+                        score += std::max(0.f, 8 - Distance(other, enemy.home)) * 3;
+                    if (score < bestHunt)
+                    {
+                        bestHunt = score;
+                        desired = enemy.home;
+                    }
+                }
+            }
+            Point best = n.home;
+            float bestScore = 1000000;
+            for (int y = -9; y <= 9; ++y)
+                for (int x = -9; x <= 9; ++x)
+                {
+                    int cell = map.Index({desired.x + x, desired.y + y});
+                    if (cell < 0 || cell >= LevelMap::Count || !map.Open(cell))
+                        continue;
+                    Point point = map.Center(cell);
+                    if (!map.CanOccupy(point) || Distance(point, center) > (n.service == 3 ? 65.f : 43.f))
+                        continue;
+                    bool crowded = false;
+                    for (Point other : reserved)
+                    {
+                        if (Distance(point, other) < 3.2f)
+                        {
+                            crowded = true;
+                            break;
+                        }
+                    }
+                    for (const auto& building : map.Buildings())
+                    {
+                        if (Distance(point, building.position) < 3)
+                            crowded = true;
+                    }
+                    for (Point site : storySites)
+                    {
+                        if (Distance(point, site) < 3)
+                            crowded = true;
+                    }
+                    if (crowded)
+                        continue;
+                    float score = Distance(point, desired);
+                    if (score < bestScore)
+                    {
+                        bestScore = score;
+                        best = point;
+                    }
+                }
+            n.dailySpots[stop] = best;
+            reserved.push_back(best);
+        }
+        if (n.communityRole >= 0)
+        {
+            n.dailyReady = true;
+            n.dailyStop = 0;
+            continue;
+        }
+        const char* profiles[][3] = {{"노점 상인", "비축품 상인", "교환 상인"},
+            {"약초 채집가", "약초 치료사", "약초 건조인"},
+            {"외곽 파수꾼", "길목 경비", "골목 경비"},
+            {"발자국 사냥꾼", "숲 사냥꾼", "길잡이 사냥꾼"},
+            {"훈련 전사", "외곽 수비 전사", "길목 수비 전사"},
+            {"식량 담당 주민", "수확물 운반 주민", "생활 물자 담당 주민"},
+            {"전언을 기다리는 주민", "가족을 찾는 주민", "여행을 준비하는 주민"},
+            {"물품 교섭인", "교역 장부 담당", "정착 협의 담당"},
+            {"밭지기", "물길지기", "땔감 수집가"},
+            {"은신처 감시자", "길목 감시자", "야영 정찰자"},
+            {"마을 전령", "여행 전령", "소식 기록자"}};
+        const char* names[] = {"다온",
+            "루엔",
+            "미르",
+            "하린",
+            "오르",
+            "누리",
+            "아온",
+            "에린",
+            "로안",
+            "사빈",
+            "테오",
+            "리온",
+            "모아",
+            "유라",
+            "바론",
+            "시온",
+            "아린",
+            "루카",
+            "나엘",
+            "이안"};
+        n.role = profiles[std::clamp(n.service, 0, 10)][n.dailyVariant];
+        n.name = std::string(map.Villages()[n.village].name) + " · " + n.role + " " + names[i % 20];
+        const char* traits[] = {"부지런함·혼자 일하기 선호", "신중함·독립적", "사교적·휴식 중시"};
+        n.personality = traits[n.dailyVariant];
+        n.dailyReady = true;
+        // 시작부터 개인 작업터에 분산하고 개인별로 서로 다른 순서와 체류 시간을 사용함.
+        n.dailyStop = 1 + static_cast<int>(i % 2);
+        n.position = n.target = n.dailySpots[n.dailyStop];
+        n.routinePhase = 1;
+        n.routineUntil = clock + 5 + static_cast<float>(i * 11 % 23);
+        n.nextSocial = clock + 20 + static_cast<float>(i % 19);
+        n.route.clear();
+        n.personalGoal = std::string(n.goal) + " · 개인 거처와 작업터·채집터·휴식터를 오간다.";
+    }
+}
+
+Point LevelOne::NpcSpacePoint(int index, Point center, float radius) const
+{
+    float bestScore = 1000000;
+    Point best = npcs[index].position;
+    for (int slot = 0; slot < 16; ++slot)
+    {
+        float angle = static_cast<float>((slot + index * 7) % 16) * 6.2831853f / 16;
+        Point point = {center.x + std::cos(angle) * radius, center.y + std::sin(angle) * radius};
+        if (!map.CanOccupy(point) || !map.ClearLine(point, center))
+            continue;
+        float score = Distance(point, npcs[index].position) * .05f;
+        for (size_t j = 0; j < npcs.size(); ++j)
+        {
+            if (static_cast<int>(j) == index || npcs[j].health <= 0)
+                continue;
+            score += std::max(0.f, 2.f - Distance(point, npcs[j].position)) * 10;
+        }
+        if (score < bestScore)
+        {
+            best = point;
+            bestScore = score;
+        }
+    }
+    return best;
+}
+
+void LevelOne::SeparateNpcs(float dt)
+{
+    std::vector<Point> pushes(npcs.size());
+    for (size_t i = 0; i < npcs.size(); ++i)
+    {
+        if (npcs[i].health <= 0)
+            continue;
+        for (size_t j = i + 1; j < npcs.size(); ++j)
+        {
+            if (npcs[j].health <= 0)
+                continue;
+            float distance = Distance(npcs[i].position, npcs[j].position);
+            if (distance >= 1.35f)
+                continue;
+            Point direction;
+            if (distance > .001f)
+                direction = Normalize(
+                    {npcs[i].position.x - npcs[j].position.x, npcs[i].position.y - npcs[j].position.y});
+            else
+            {
+                float angle = static_cast<float>((i * 13 + j * 7) % 16) * 6.2831853f / 16;
+                direction = {std::cos(angle), std::sin(angle)};
+            }
+            float amount = (1.35f - distance) * .5f;
+            pushes[i].x += direction.x * amount;
+            pushes[i].y += direction.y * amount;
+            pushes[j].x -= direction.x * amount;
+            pushes[j].y -= direction.y * amount;
+        }
+    }
+    for (size_t i = 0; i < npcs.size(); ++i)
+    {
+        auto& n = npcs[i];
+        float distance = Distance({}, pushes[i]);
+        if (distance < .001f)
+            continue;
+        float step = std::min(distance, dt * 1.8f);
+        Point direction = Normalize(pushes[i]);
+        Point next = {n.position.x + direction.x * step, n.position.y + direction.y * step};
+        if (map.CanOccupy(next) && map.ClearLine(n.position, next))
+            n.position = next;
     }
 }

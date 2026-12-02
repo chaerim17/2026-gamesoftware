@@ -543,7 +543,16 @@ void LevelOne::DrawWorld(Renderer& r)
             {
                 r.Model(ModelKind::StoryBaggage, {p.x + 11, p.y + 3}, .45f);
             }
-            r.Text(p.x - 35, p.y - 80, npc.name, {.9f, .85f, .67f}, 1.f);
+            bool major =
+                npc.communityRole >= 0 || IsHometownActor(item.index) || item.index == caravan.merchant;
+            if (major || Distance(player, npc.position) < 11)
+            {
+                std::string label = npc.name;
+                size_t separator = label.find(" · ");
+                if (!major && separator != std::string::npos)
+                    label = label.substr(separator + std::string(" · ").size());
+                r.Text(p.x - 35, p.y - 80, label, {.9f, .85f, .67f}, .9f);
+            }
             if ((IsStoryActor(item.index) || IsHometownActor(item.index)) &&
                 Distance(player, npc.position) < 9)
             {

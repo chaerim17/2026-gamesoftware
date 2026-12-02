@@ -182,6 +182,7 @@ void LevelOne::RestartWorld()
     BeginNpcStory();
     BeginCommunity();
     BeginHometown();
+    InitializeNpcDaily();
     dodgeTime = dodgeCooldown = 0;
 }
 
@@ -873,6 +874,7 @@ void LevelOne::Update(float dt)
     UpdateNpcStory(dt);
     UpdateCaravan(dt);
     UpdateCommunity();
+    SeparateNpcs(dt);
     UpdateWarriorCamp(dt);
     UpdateVillageActivities();
     UpdateExploration(dt);
