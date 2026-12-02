@@ -219,6 +219,10 @@ void LevelOne::SetNpcTarget(Npc& npc, Point target)
 
 void LevelOne::NpcEvent(const char* type, int actor, int target, Point position, const std::string& text)
 {
+    if (std::string(type) == "robbery" && actor >= 0 && actor == supplyStory.actors[2])
+    {
+        npcAftermath.robbed = true;
+    }
     WorldEvent event = {nextWorldEvent++, actor, target, clock, type, text, position};
     worldEvents.push_back(event);
     int village = map.VillageAt(position);
@@ -891,6 +895,7 @@ bool LevelOne::PlanCommunityNpc(int index)
     bool settled =
         (role == 3 && n.communityStage > 0) || (role == 6 && n.communityStage >= 2) ||
         (role == 5 && n.communityStage >= 2) || (role == 8 && n.communityStage >= 2) ||
+        (role == 7 && npcAftermath.agreementReported) ||
         (role == 1 && n.communityStage > 0 && namedNpcs[5] >= 0 && npcs[namedNpcs[5]].health >= 90);
     if (role == 2 || role == 3 || role == 8)
     {
@@ -915,6 +920,10 @@ bool LevelOne::PlanCommunityNpc(int index)
             SetNpcTarget(n, enemies[n.targetEnemy].position);
             return true;
         }
+    }
+    if (PlanNpcAftermath(index))
+    {
+        return true;
     }
     if (settled)
     {

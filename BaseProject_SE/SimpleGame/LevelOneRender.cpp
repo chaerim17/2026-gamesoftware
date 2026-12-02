@@ -1076,7 +1076,7 @@ void LevelOne::DrawPanels(Renderer& r)
         r.Text(150, 210, panel == Panel::Story ? storyTitle : "불씨를 따라 · 여정 기록", Gold, 2.f);
         if (panel == Panel::Story)
         {
-            r.Text(150, 270, storyText, Cream, 1.45f, 970);
+            r.Text(150, 270, storyText, Cream, npcRelationshipPanel ? 1.05f : 1.45f, 970);
             r.Text(150, 620, choosingRoute ? "1 / 2 경로 선택 · Esc 닫기" : "E 또는 Esc 닫기", Gold, 1.3f);
         }
         else

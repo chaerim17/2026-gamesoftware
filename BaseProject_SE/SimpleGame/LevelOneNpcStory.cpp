@@ -1,4 +1,4 @@
-#include "stdafx.h"
+﻿#include "stdafx.h"
 #include "LevelOne.h"
 #include <algorithm>
 #include <cmath>
@@ -572,7 +572,11 @@ void LevelOne::UpdateNpcStory(float dt)
         RememberStory(0, 7);
     }
     // Gaar knows his scouting location, not the merchant's unseen world position.
-    if (gaar.health > 0)
+    bool endedNow = story.phase == SupplyPhase::Completed || story.phase == SupplyPhase::Failed ||
+                    story.phase == SupplyPhase::Robbed;
+    bool returningLoot = endedNow && npcAftermath.robbed && story.appeased && !npcAftermath.restitution &&
+                         gaar.health >= 30 && gaar.supplies > 1 && taren.health > 0;
+    if (gaar.health > 0 && !returningLoot)
     {
         bool seesMerchant = maro.health > 0 && Distance(gaar.position, maro.position) < 12 &&
                             map.ClearLine(gaar.position, maro.position);

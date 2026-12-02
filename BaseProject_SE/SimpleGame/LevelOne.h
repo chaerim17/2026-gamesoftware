@@ -128,6 +128,20 @@ class LevelOne
     void HometownAction(int action);
     std::string HometownDescription() const;
     void HometownEvent(unsigned flag, int actor, int target, const std::string& text);
+
+    struct NpcAftermath
+    {
+        bool doanReport = false, complaint = false, restitution = false;
+        bool familyVisit = false, valleyReport = false, agreementReported = false;
+        bool robbed = false, escortReleased = false;
+        std::array<bool, 10> questReports{};
+    } npcAftermath;
+
+    bool PlanNpcAftermath(int npc);
+    void UpdateNpcAftermath(float dt);
+    bool InteractNpcAftermath(int npc);
+    void NpcRelationshipEvent(int actor, int target, const std::string& text, int trust);
+    bool npcRelationshipPanel = false;
     bool doanDelivered = false;
     void UpdateCommunity();
     void BeginCommunity();

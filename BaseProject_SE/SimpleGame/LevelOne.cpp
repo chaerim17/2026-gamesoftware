@@ -181,6 +181,8 @@ void LevelOne::RestartWorld()
     BeginExploration();
     BeginNpcStory();
     BeginCommunity();
+    npcAftermath = NpcAftermath{};
+    npcRelationshipPanel = false;
     BeginHometown();
     InitializeNpcDaily();
     dodgeTime = dodgeCooldown = 0;
@@ -259,6 +261,7 @@ void LevelOne::KeyDown(unsigned char raw)
         else if (key == 27 || key == 'e')
         {
             choosingRoute = false;
+            npcRelationshipPanel = false;
             panel = Panel::None;
             ClearInput();
         }
@@ -662,6 +665,10 @@ void LevelOne::Interact()
         {
             return;
         }
+        if (InteractNpcAftermath(nearNpc))
+        {
+            return;
+        }
         auto& npc = npcs[nearNpc];
         auto relation = npc.relations.find(-1);
         if (relation != npc.relations.end() && relation->second < -10)
@@ -874,6 +881,7 @@ void LevelOne::Update(float dt)
     UpdateNpcStory(dt);
     UpdateCaravan(dt);
     UpdateCommunity();
+    UpdateNpcAftermath(dt);
     SeparateNpcs(dt);
     UpdateWarriorCamp(dt);
     UpdateVillageActivities();
