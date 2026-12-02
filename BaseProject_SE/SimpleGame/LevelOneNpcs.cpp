@@ -1,7 +1,8 @@
-#include "stdafx.h"
+﻿#include "stdafx.h"
 #include "LevelOne.h"
 #include <algorithm>
 #include <cmath>
+#include <cstring>
 
 void LevelOne::PlaceNpcs()
 {
@@ -315,7 +316,8 @@ void LevelOne::UpdateNpcs(float dt)
         n.cooldown = std::max(0.f, n.cooldown - dt);
         n.hunger = std::min(100.f, n.hunger + dt * .5f);
         bool fighter = n.service == 2 || n.service == 3 || n.service == 4 || n.service == 8 || n.service == 9;
-        if (n.hunger > 20 && n.supplies > 0)
+        if (n.hunger > 20 &&
+            n.supplies > (n.communityRole >= 0 && !IsStoryActor(static_cast<int>(i)) ? 3 : 0))
         {
             --n.supplies;
             n.hunger = 0;
@@ -371,6 +373,10 @@ void LevelOne::UpdateNpcs(float dt)
                 n.action = "적대 인물 대응";
                 n.reason = "공격 경험 또는 직접 목격한 피해";
                 SetNpcTarget(n, hostile == -1 ? player : npcs[hostile].position);
+            }
+            else if (PlanCommunityNpc(static_cast<int>(i)))
+            {
+                // Named relationships choose a physical meeting before ordinary work.
             }
             else if (n.service == 10 && n.courierStay <= 0)
             {
@@ -481,7 +487,7 @@ void LevelOne::UpdateNpcs(float dt)
                 ++n.routeIndex;
             Point next = n.routeIndex < n.route.size() ? n.route[n.routeIndex] : n.position;
             Point direction = Normalize({next.x - n.position.x, next.y - n.position.y});
-            float speed = n.action == "도주·안전 확보" ? 2.1f : 1.2f;
+            float speed = n.action == "도주·안전 확보" ? 2.1f : n.communityRole >= 0 ? 2.4f : 1.2f;
             Point old = n.position, x = {n.position.x + direction.x * dt * speed, n.position.y};
             if (map.CanOccupy(x))
                 n.position = x;
@@ -542,6 +548,9 @@ void LevelOne::UpdateNpcs(float dt)
                     auto relation = n.relations.find(target);
                     if (relation != n.relations.end() && relation->second < -10 && fighter)
                         HurtNpc(target, static_cast<int>(i), 14);
+                    else if (CommunityContact(static_cast<int>(i), target))
+                    {
+                    }
                     else if (n.service == 9)
                     {
                         int stolen = std::min(4, t.coins);
@@ -659,4 +668,377 @@ void LevelOne::ShareRumor(int carrier, int receiver)
     target.knowledgeSource = source.name + "의 전언";
     target.knowledgeVillage = map.VillageAt(target.position);
     target.knowledgeTravel = 0;
+}
+
+void LevelOne::BeginCommunity()
+{
+    namedNpcs.fill(-1);
+    const char* names[] = {"상인 마로",
+        "성직자 엘라",
+        "경비 아델",
+        "사냥꾼 라크",
+        "전사 타렌",
+        "난민 나린",
+        "귀환을 기다린 레나",
+        "협상자 세온",
+        "터전지기 하단",
+        "산적 가르"};
+    for (size_t i = 0; i < npcs.size(); ++i)
+    {
+        for (int role = 0; role < 10; ++role)
+        {
+            if (npcs[i].name == names[role])
+            {
+                namedNpcs[role] = static_cast<int>(i);
+                npcs[i].communityRole = role;
+            }
+        }
+    }
+    const auto& data = progress.communityData;
+    doanDelivered = data[0] == 1 && data[127] == 1;
+    bool valid = data[0] == 1;
+    int record = 0;
+    for (int role : {1, 2, 3, 5, 6, 7, 8})
+    {
+        int base = 1 + record++ * 18;
+        float x, y, hunger;
+        std::memcpy(&x, &data[base + 3], 4);
+        std::memcpy(&y, &data[base + 4], 4);
+        std::memcpy(&hunger, &data[base + 6], 4);
+        valid = valid && namedNpcs[role] >= 0 && data[base] <= 100 && data[base + 1] <= 100 &&
+                data[base + 2] <= 100000 && data[base + 5] <= 2 && std::isfinite(x) && std::isfinite(y) &&
+                std::fabs(x) < 256 && std::fabs(y) < 240 && std::isfinite(hunger) && hunger >= 0 &&
+                hunger <= 100;
+        for (int j = 7; j < 18; ++j)
+        {
+            valid = valid && data[base + j] <= 200;
+        }
+    }
+    record = 0;
+    for (int role : {1, 2, 3, 5, 6, 7, 8})
+    {
+        int base = 1 + record++ * 18;
+        if (namedNpcs[role] < 0)
+        {
+            continue;
+        }
+        auto& n = npcs[namedNpcs[role]];
+        n.personalGoal = n.goal;
+        if (valid)
+        {
+            n.health = data[base];
+            n.supplies = data[base + 1];
+            n.coins = data[base + 2];
+            Point position;
+            std::memcpy(&position.x, &data[base + 3], 4);
+            std::memcpy(&position.y, &data[base + 4], 4);
+            if (map.CanOccupy(position))
+            {
+                n.position = n.target = position;
+            }
+            n.communityStage = data[base + 5];
+            std::memcpy(&n.hunger, &data[base + 6], 4);
+            n.relations[-1] = static_cast<int>(data[base + 7]) - 100;
+            for (int j = 0; j < 10; ++j)
+            {
+                if (namedNpcs[j] >= 0)
+                {
+                    n.relations[namedNpcs[j]] = static_cast<int>(data[base + 8 + j]) - 100;
+                }
+            }
+        }
+        n.personalMemory = "아직 맡은 일을 마치지 못했다.";
+        if (n.communityStage > 0)
+        {
+            switch (role)
+            {
+                case 1:
+                    n.personalMemory = "나린을 직접 치료했다.";
+                    break;
+                case 2:
+                    n.personalMemory = "엘라를 직접 따라잡아 치료 여정의 호위를 맡았다.";
+                    break;
+                case 3:
+                    n.personalMemory = "나린에게 사냥 식량을 건넸다.";
+                    break;
+                case 5:
+                    n.personalMemory = n.communityStage == 2 ? "세온에게 하단과의 정착 합의 소식을 들었다."
+                                                             : "엘라에게 치료 물자를 나누었다.";
+                    break;
+                case 6:
+                    n.personalMemory = n.communityStage == 1
+                                           ? "라크에게 가족의 피난 목격담을 들었다."
+                                           : "나린에게 가족의 계곡행 전언을 확인했다. 생사는 아직 모른다.";
+                    break;
+                case 7:
+                    n.personalMemory = n.communityStage == 1
+                                           ? "나린에게 공동 물자 두 개를 받았다."
+                                           : "하단에게 물자를 건네고 공동 정착 약속을 맺었다.";
+                    break;
+                case 8:
+                    n.personalMemory = "세온의 물자를 받고 피난민과 터전을 함께 돌보기로 했다.";
+                    break;
+            }
+        }
+    }
+}
+
+void LevelOne::SnapshotCommunity()
+{
+    auto& data = progress.communityData;
+    data.fill(0);
+    data[0] = 1;
+    data[127] = doanDelivered ? 1u : 0u;
+    int record = 0;
+    for (int role : {1, 2, 3, 5, 6, 7, 8})
+    {
+        int base = 1 + record++ * 18;
+        if (namedNpcs[role] < 0)
+        {
+            data[0] = 0;
+            continue;
+        }
+        const auto& n = npcs[namedNpcs[role]];
+        data[base] = n.health;
+        data[base + 1] = n.supplies;
+        data[base + 2] = n.coins;
+        std::memcpy(&data[base + 3], &n.position.x, 4);
+        std::memcpy(&data[base + 4], &n.position.y, 4);
+        data[base + 5] = n.communityStage;
+        std::memcpy(&data[base + 6], &n.hunger, 4);
+        auto relation = [&](int target)
+        {
+            auto it = n.relations.find(target);
+            return std::clamp(it == n.relations.end() ? 0 : it->second, -100, 100) + 100;
+        };
+        data[base + 7] = relation(-1);
+        for (int j = 0; j < 10; ++j)
+        {
+            data[base + 8 + j] = namedNpcs[j] < 0 ? 100 : relation(namedNpcs[j]);
+        }
+    }
+}
+
+bool LevelOne::PlanCommunityNpc(int index)
+{
+    auto& n = npcs[index];
+    int role = n.communityRole, partner = -1;
+    if (role < 0 || role == 0 || role == 4 || role == 9)
+    {
+        return false;
+    }
+    if (role == 2 || role == 3 || role == 8)
+    {
+        float nearest = 10;
+        for (size_t j = 0; j < enemies.size(); ++j)
+        {
+            const auto& enemy = enemies[j];
+            float distance = Distance(n.position, enemy.position);
+            if (!enemy.dead && distance < nearest && map.ClearLine(n.position, enemy.position))
+            {
+                nearest = distance;
+                n.targetEnemy = static_cast<int>(j);
+            }
+        }
+        if (n.targetEnemy >= 0)
+        {
+            n.action = role == 3 ? "사냥·공동 식량 확보" : "동료 주변의 맹수 저지";
+            n.reason = "함께할 사람을 지키기 위해 직접 발견한 위협에 대응한다.";
+            SetNpcTarget(n, enemies[n.targetEnemy].position);
+            return true;
+        }
+    }
+    if (role == 1 && n.supplies <= 3 && supplyStory.campStock > 0 && Distance(n.position, map.Camp()) < 8)
+    {
+        int taken = std::min(2, supplyStory.campStock);
+        supplyStory.campStock -= taken;
+        n.supplies += taken;
+    }
+    switch (role)
+    {
+        case 1:
+            partner = 5;
+            n.personalGoal = "나린을 치료하고 피난민을 위한 약초를 확보한다.";
+            break;
+        case 2:
+            partner = 1;
+            n.personalGoal = "치료하러 떠난 엘라를 곁에서 지킨다.";
+            break;
+        case 3:
+            n.personalGoal = "사냥한 식량을 나린에게 가져다준다.";
+            if (n.supplies < 3 && n.communityStage == 0)
+            {
+                return false;
+            }
+            partner = 5;
+            break;
+        case 5:
+            partner = 1;
+            n.personalGoal = "엘라에게 약초를 나누고 세온의 정착 협상을 준비한다.";
+            break;
+        case 6:
+            partner = n.communityStage == 0 ? 3 : 5;
+            n.personalGoal = n.communityStage < 2 ? "라크의 목격담을 나린에게 직접 확인한다."
+                                                  : "나린 곁에 머물며 가족 소식을 기다린다.";
+            break;
+        case 7:
+            partner = n.communityStage == 0 ? 5 : 8;
+            n.personalGoal = n.communityStage < 2 ? "나린의 물자로 하단과 정착 조건을 협의한다."
+                                                  : "하단과 맺은 약속을 나린에게 직접 전한다.";
+            if (n.communityStage == 2)
+            {
+                partner = 5;
+            }
+            break;
+        case 8:
+            n.personalGoal = "계곡을 지키며 세온이 약속한 공동 물자를 기다린다.";
+            n.action = n.communityStage == 2 ? "합의한 정착지 경계" : "협상 상대를 기다리며 경계";
+            n.reason = "물자를 직접 받아야 정착 약속을 받아들인다.";
+            SetNpcTarget(n, n.home);
+            return true;
+    }
+    int target = partner < 0 ? -1 : namedNpcs[partner];
+    if (target < 0)
+    {
+        return false;
+    }
+    const auto& t = npcs[target];
+    bool sees = Distance(n.position, t.position) < 12 && map.ClearLine(n.position, t.position);
+    // 먼 곳에서는 상대의 실시간 위치 대신 미리 알고 있는 약속 장소로 감.
+    n.targetNpc = sees ? target : -2;
+    n.travelVillage = -1;
+    n.action = sees ? "동료와 대면·약속 이행" : "동료의 거처로 이동";
+    n.reason = t.name + "과 직접 만나 맡은 일을 해결한다.";
+    if (sees && t.health <= 0)
+    {
+        n.targetNpc = -2;
+        n.action = "동료를 잃고 귀환";
+        n.personalMemory = t.name + "의 죽음을 직접 확인했다.";
+        SetNpcTarget(n, n.home);
+    }
+    else
+    {
+        Point meeting = role == 5 ? n.home : t.home;
+        if ((role == 2 || (role == 6 && n.communityStage == 0)) && namedNpcs[5] >= 0)
+        {
+            meeting = npcs[namedNpcs[5]].home;
+        }
+        SetNpcTarget(n, sees ? t.position : meeting);
+    }
+    return true;
+}
+
+bool LevelOne::CommunityContact(int index, int target)
+{
+    auto& n = npcs[index];
+    auto& t = npcs[target];
+    int role = n.communityRole;
+    if (role < 0 || role == 0 || role == 4 || role == 9)
+    {
+        return false;
+    }
+    bool changed = false;
+    if (role == 2 && t.communityRole == 1 && n.communityStage == 0)
+    {
+        n.personalMemory = "엘라를 직접 따라잡아 치료 여정의 호위를 맡았다.";
+        changed = true;
+    }
+    else if (role == 1 && t.communityRole == 5 && t.health < 90 && n.supplies > 0)
+    {
+        --n.supplies;
+        t.health = std::min(100, t.health + 20);
+        changed = true;
+        n.personalMemory = "나린을 직접 치료했다. 부족한 약초는 함께 마련한다.";
+    }
+    else if (role == 5 && t.communityRole == 1)
+    {
+        if (n.communityStage == 0 && n.supplies > 1 && t.supplies < 99)
+        {
+            --n.supplies;
+            ++t.supplies;
+            changed = true;
+            n.personalMemory = "엘라에게 공동 보급을 나누어 치료를 부탁했다.";
+        }
+    }
+    else if (role == 3 && t.communityRole == 5 && n.communityStage == 0 && n.supplies >= 3 &&
+             t.supplies <= 98)
+    {
+        n.supplies -= 2;
+        t.supplies += 2;
+        changed = true;
+        n.personalMemory = "나린에게 사냥 식량을 건네고 레나에게 전할 목격담을 정리했다.";
+    }
+    else if (role == 6 && ((n.communityStage == 0 && t.communityRole == 3) ||
+                              (n.communityStage == 1 && t.communityRole == 5)))
+    {
+        changed = true;
+        n.personalMemory =
+            n.communityStage == 0
+                ? "라크에게 가족이 피난민 무리와 함께 이동했다는 목격담을 들었다."
+                : "나린에게 가족이 이곳을 거쳐 계곡으로 향했다는 전언을 확인했다. 생사는 아직 모른다.";
+    }
+    else if (role == 7 && n.communityStage == 0 && t.communityRole == 5 && t.supplies >= 3 &&
+             n.supplies <= 98)
+    {
+        t.supplies -= 2;
+        n.supplies += 2;
+        changed = true;
+        n.personalMemory = "나린에게 정착 협상에 쓸 공동 물자 두 개를 받았다.";
+    }
+    else if (role == 7 && n.communityStage == 1 && t.communityRole == 8 && n.supplies >= 2 &&
+             t.supplies <= 98)
+    {
+        n.supplies -= 2;
+        t.supplies += 2;
+        t.communityStage = 2;
+        t.personalMemory = "세온이 약속한 물자를 직접 전달했다. 피난민과 터전을 함께 돌보기로 했다.";
+        changed = true;
+        n.personalMemory = "하단에게 물자를 건네고 공동 정착 약속을 맺었다. 나린에게 돌아가 알린다.";
+    }
+    else if (role == 7 && n.communityStage == 2 && t.communityRole == 5 && t.communityStage < 2)
+    {
+        t.communityStage = 2;
+        t.personalMemory = "세온에게 하단과의 정착 합의 소식을 직접 들었다.";
+        n.personalMemory = "나린에게 합의를 전했다. 하단의 터전을 함께 지킬 약속이 남았다.";
+        changed = true;
+    }
+    if (changed)
+    {
+        n.communityStage = std::min(2, n.communityStage + 1);
+        n.relations[target] = std::min(100, n.relations[target] + 8);
+        t.relations[index] = std::min(100, t.relations[index] + 8);
+        n.timer = 0;
+        n.cooldown = 10;
+        NpcEvent("cooperation", index, target, n.position, n.name + ": " + n.personalMemory);
+        Save();
+    }
+    ShareRumor(index, target);
+    ShareRumor(target, index);
+    return true;
+}
+
+void LevelOne::UpdateCommunity()
+{
+    if (doanDelivered || caravan.stage != CaravanStage::Arrived || caravan.merchant < 0 || namedNpcs[0] < 0)
+    {
+        return;
+    }
+    auto& doan = npcs[caravan.merchant];
+    auto& maro = npcs[namedNpcs[0]];
+    if (doan.health <= 0 || maro.health <= 0 || doan.supplies < 2 || maro.supplies > 98 ||
+        Distance(doan.position, maro.position) > 4.f || !map.ClearLine(doan.position, maro.position))
+    {
+        return;
+    }
+    doan.supplies -= 2;
+    maro.supplies += 2;
+    doanDelivered = true;
+    doan.personalMemory = "구한 짐수레의 물자를 마로에게 직접 건넸다.";
+    doan.line = "마로에게 물자를 넘겼소. 당신이 열어 준 길 덕분이오.";
+    NpcEvent("cooperation",
+        caravan.merchant,
+        namedNpcs[0],
+        doan.position,
+        "도안이 짐수레 물자를 마로에게 전달하여 교역 재고를 보탰다.");
+    Save();
 }

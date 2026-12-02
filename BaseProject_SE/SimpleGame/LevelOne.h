@@ -1,4 +1,4 @@
-#pragma once
+﻿#pragma once
 #include "LevelMap.h"
 #include "PlayerProgress.h"
 #include <array>
@@ -51,6 +51,7 @@ class LevelOne
         int service = 0, direction = 0;
         int village = -1;
         int travelVillage = -1, journeyStep = 0;
+        int communityRole = -1, communityStage = 0;
         float gait = 0, timer = 0;
         bool walking = false;
         std::vector<Point> route;
@@ -92,6 +93,13 @@ class LevelOne
     bool RespawnEnemy(Enemy& enemy);
     void PlaceNpcs();
     void UpdateNpcs(float dt);
+    std::array<int, 10> namedNpcs{};
+    bool doanDelivered = false;
+    void UpdateCommunity();
+    void BeginCommunity();
+    void SnapshotCommunity();
+    bool PlanCommunityNpc(int index);
+    bool CommunityContact(int index, int target);
     int NearestNpc() const;
 
     enum class WolfAttack

@@ -1,4 +1,4 @@
-#include "stdafx.h"
+﻿#include "stdafx.h"
 #include "LevelOne.h"
 #include <algorithm>
 #include <cmath>
@@ -47,6 +47,7 @@ void LevelOne::Save()
     progress.savedHealth = health > 0 ? health : progress.MaxHealth();
     progress.hasWorldSnapshot = true;
     SnapshotNpcStory();
+    SnapshotCommunity();
     saveFailed = !progress.Save();
     if (!saveFailed)
     {
@@ -178,6 +179,7 @@ void LevelOne::RestartWorld()
     BeginVillageActivities();
     BeginExploration();
     BeginNpcStory();
+    BeginCommunity();
     dodgeTime = dodgeCooldown = 0;
 }
 
@@ -682,14 +684,16 @@ void LevelOne::Interact()
             }
             if (health >= progress.MaxHealth())
             {
-                Notice(std::string(npc.name) + ": 이미 건강합니다.");
+                Notice(std::string(npc.name) + ": 이미 건강합니다. / " + npc.personalGoal + " / " +
+                       npc.personalMemory);
                 return;
             }
             --npc.supplies;
             health = progress.MaxHealth();
             Save();
             NpcEvent("heal", nearNpc, -1, npc.position, std::string(npc.name) + "이 플레이어 치료");
-            Notice(std::string(npc.name) + ": 상처를 치료했습니다.");
+            Notice(std::string(npc.name) + ": 상처를 치료했습니다. / " + npc.personalGoal + " / " +
+                   npc.personalMemory);
         }
         else if (npc.service == 4)
         {
@@ -699,7 +703,8 @@ void LevelOne::Interact()
         }
         else
         {
-            Notice(std::string(npc.name) + ": " + npc.line + " / " + npc.action +
+            Notice(std::string(npc.name) + ": " + npc.line + " / " + npc.personalGoal + " / " +
+                   npc.personalMemory + " / " + npc.action +
                    (npc.memory.empty() ? "" : " / " + npc.knowledgeSource + ": " + npc.memory));
         }
         return;
@@ -850,6 +855,7 @@ void LevelOne::Update(float dt)
     UpdateNpcs(dt);
     UpdateNpcStory(dt);
     UpdateCaravan(dt);
+    UpdateCommunity();
     UpdateWarriorCamp(dt);
     UpdateVillageActivities();
     UpdateExploration(dt);

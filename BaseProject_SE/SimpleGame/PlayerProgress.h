@@ -1,4 +1,4 @@
-#pragma once
+﻿#pragma once
 #include <array>
 #include <cstdint>
 
@@ -27,6 +27,7 @@ class PlayerProgress
     unsigned discoveredLandmarks = 0, towerGuardMask = 0;
     bool lookoutShortcut = false, restCampEnabled = false, herbCacheHarvested = false;
     std::array<uint32_t, 48> npcStoryData{};
+    std::array<uint32_t, 128> communityData{};
     bool MapCellExplored(int x, int y) const;
     bool RevealMap(float x, float y, float radius);
     int HerbHealing() const;
