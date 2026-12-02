@@ -94,8 +94,8 @@ def draw(parts,origin,angle,scale,tint=(1,1,1)):
  image[...,:3]=np.where(image[...,:3]<=.0031308,image[...,:3]*12.92,1.055*np.maximum(image[...,:3],0)**(1/2.4)-.055)
  return Image.fromarray(np.uint8(np.clip(image,0,1)*255)).resize((SIZE,SIZE),Image.Resampling.LANCZOS)
 
-def bake(name,source,select,scale,frames,angles,tint=(1,1,1),max_width=None,body_anchor=False):
- asset=Glb(source);reference=asset.geometry((lambda n:select(n) and not n.endswith('_Weapon')) if body_anchor else select,frames[0][0],0);allv=np.concatenate([x[0] for x in reference]);origin=(allv.min(axis=0)+allv.max(axis=0))*.5;origin[1]=allv[:,1].min();start=len(records)
+def bake(name,source,select,scale,frames,angles,tint=(1,1,1),max_width=None,body_anchor=False,fixed_origin=None):
+ asset=Glb(source);reference=asset.geometry((lambda n:select(n) and not n.endswith('_Weapon')) if body_anchor else select,frames[0][0],0);allv=np.concatenate([x[0] for x in reference]);origin=(allv.min(axis=0)+allv.max(axis=0))*.5;origin[1]=allv[:,1].min();origin=np.array(fixed_origin,float) if fixed_origin is not None else origin;start=len(records)
  poses={(clip,phase):asset.geometry(select,clip,phase) for clip,phase in frames}
  fit=1.0
  for angle in angles:
@@ -106,8 +106,8 @@ def bake(name,source,select,scale,frames,angles,tint=(1,1,1),max_width=None,body
    if max_width is not None:fit=min(fit,max_width/max(float(np.ptp(xy[:,0])),1e-6))
    for axis,anchor in [(0,96),(1,144)]:
     lo,hi=xy[:,axis].min(),xy[:,axis].max()
-    if lo<0:fit=min(fit,(anchor-4)/(-lo))
-    if hi>0:fit=min(fit,(SIZE-anchor-4)/hi)
+    if lo<0:fit=min(fit,(anchor-(8 if fixed_origin is not None else 4))/(-lo))
+    if hi>0:fit=min(fit,(SIZE-anchor-(8 if fixed_origin is not None else 4))/hi)
  scale*=fit
  for angle in angles:
   for clip,phase in frames:
@@ -190,8 +190,13 @@ for weapon in ('Sword','Spear'):
 for weapon in ('Sword','Spear'):
  name='Ground'+weapon;combat_names.append(name)
  bake(name,'Weapon_Ground_Pickups',lambda n,w=weapon:n==w+'_Weapon',1,[(None,0)],[0],max_width=72)
+tower_meta=json.loads((args.source/'Watchtower/watchtower_manifest.json').read_text(encoding='utf-8-sig'))
+bake('Watchtower','Watchtower_Ruined',lambda n:True,1,[(None,0)],[0],fixed_origin=[0,0,0])
+combat_names.append('Watchtower')
+bake('ClimbPlayer','Climb_Player',lambda n:True,1,[('HUM_Ladder_Climb',i/8) for i in range(8)],[0],fixed_origin=[0,0,0])
+combat_names.append('ClimbPlayer')
 assert len(records)<=21*(ATLAS_H//SIZE)
-input_files=list(args.source.rglob('*.glb'))+list((args.source/'Combat').glob('*.json'))+list((args.source/'Combat/Icons').glob('*.png'))
+input_files=list(args.source.rglob('*.glb'))+list((args.source/'Combat').glob('*.json'))+list((args.source/'Combat/Icons').glob('*.png'))+list((args.source/'Watchtower').glob('*.json'))
 source_hashes={str(f.relative_to(args.source)):hashlib.sha256(f.read_bytes()).hexdigest() for f in input_files}
 fingerprint=hashlib.sha256((json.dumps(source_hashes,sort_keys=True)+Path(__file__).read_text(encoding='utf-8-sig')).encode()).hexdigest()
 identity=int(fingerprint[:16],16)
@@ -225,6 +230,10 @@ for prefix,clip_suffix in [('CombatIdleSeconds','Idle'),('CombatWalkStride','Wal
   values.append(value)
  header+='constexpr float '+prefix+'[]={'+','.join(f'{v:.8f}f' for v in values)+'};\n'
 header+='constexpr float CombatHitSeconds[]={'+','.join(f"{(next(e['frame'] for e in next(c for c in combat['clips'] if c['name']==weapon+'_Attack')['events'] if e['name']=='Hit_Peak')-1)/30:.8f}f" for weapon in ('Sword','Spear'))+'};\n'
+header+=f'constexpr float WatchtowerScale={manifest["assets"]["Watchtower"]["render_scale"]:.8f}f, ClimbScale={manifest["assets"]["ClimbPlayer"]["render_scale"]:.8f}f;\n'
+header+=f'constexpr float WatchtowerDeckHeight={tower_meta["deck_top_m"]*40:.8f}f, ClimbSeconds={tower_meta["climb_clip"]["duration_seconds"]:.8f}f, ClimbPixelsPerSecond={tower_meta["climb_clip"]["speed_mps"]*40:.8f}f;\n'
+header+=f'constexpr float WatchtowerEntranceX={tower_meta["climb_placement"]["character_world_x"]:.8f}f, WatchtowerEntranceY={-tower_meta["climb_placement"]["character_world_y"]:.8f}f;\n'
+header+=f'constexpr float WatchtowerRopeX={tower_meta["descent_rope"]["top"][0]:.8f}f, WatchtowerRopeY={-tower_meta["descent_rope"]["top"][1]:.8f}f, WatchtowerRopeHeight={tower_meta["descent_rope"]["top"][2]*40:.8f}f;\n'
 header+='}\n' 
 with (args.output/'world-atlas.bin.tmp').open('wb') as f:
  f.write(struct.pack('<IIIIQ',0x32544152,ATLAS_W,ATLAS_H,len(records),identity))

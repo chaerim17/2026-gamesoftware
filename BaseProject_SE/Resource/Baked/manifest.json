@@ -847,6 +847,58 @@
           "phase": 0
         }
       ]
+    },
+    "Watchtower": {
+      "first": 367,
+      "count": 1,
+      "source": "Watchtower\\Watchtower_Ruined.glb",
+      "render_scale": 0.6281682792785866,
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ]
+    },
+    "ClimbPlayer": {
+      "first": 368,
+      "count": 8,
+      "source": "Watchtower\\Climb_Player.glb",
+      "render_scale": 1.0,
+      "frames": [
+        {
+          "clip": "HUM_Ladder_Climb",
+          "phase": 0.0
+        },
+        {
+          "clip": "HUM_Ladder_Climb",
+          "phase": 0.125
+        },
+        {
+          "clip": "HUM_Ladder_Climb",
+          "phase": 0.25
+        },
+        {
+          "clip": "HUM_Ladder_Climb",
+          "phase": 0.375
+        },
+        {
+          "clip": "HUM_Ladder_Climb",
+          "phase": 0.5
+        },
+        {
+          "clip": "HUM_Ladder_Climb",
+          "phase": 0.625
+        },
+        {
+          "clip": "HUM_Ladder_Climb",
+          "phase": 0.75
+        },
+        {
+          "clip": "HUM_Ladder_Climb",
+          "phase": 0.875
+        }
+      ]
     }
   },
   "animation": {
@@ -869,7 +921,7 @@
       2.0
     ]
   },
-  "fingerprint": "47b0ed64355e35b34011a356f3adc36ba6a9cc3b0e1be4fdefc82f83e6bbf437",
+  "fingerprint": "3d6ec6cf3e9f5f4484a4802af2fb4e44986c7fa06d0d07d58c128ef549b76df9",
   "sha256": {
     "Characters\\Humanoid_TribalWarrior.glb": "16fab967c988114644985723bbd7f3925337fd3b003ecea2bc5986027050a14b",
     "Combat\\Player_Spear.glb": "14130c90a147705df027a7804b25b1f151ccda60c5e17e89d026576ee1246366",
@@ -894,9 +946,13 @@
     "StoryProps\\Story_Messenger_Satchel.glb": "973c492ee12b98f57e85e241bc5aec8fd9d8c98e1b5c4950d7eef588b25a0f49",
     "StoryProps\\Story_Refugee_Tent.glb": "06558b6bc0428372d880cf251d7109619179af1036e40fc3637478f578328ee1",
     "StoryProps\\Story_Supply_Bundle.glb": "a2a0e1c55dc52230de5529c74af81b6358e53e738622994612cdfe9e21fc3792",
+    "Watchtower\\Climb_Player.glb": "f5527119ae78d220aa667f0b52a13a621ba6476d023743508ef21fe37fd834e3",
+    "Watchtower\\Watchtower_Ruined.glb": "72bd8beb172f797f83a3c39e5f440c49b7fce16f67a908054c37ced935b8ba6d",
     "Combat\\combat_manifest.json": "7b3aa2ee62ce47864d3ec3654f741a27bb8f04a5acbf4fc7eabcb861daff97c2",
     "Combat\\validation_report.json": "f8646d5b6a35228b325fa1b8843fb16ec13a17824b0c250a54b8495ed5dade8b",
     "Combat\\Icons\\Spear_256.png": "8fded0dd0caddb908d4d2cb89bc90e4c87c8627ec9b3d67b1fe41db8646ed8e5",
-    "Combat\\Icons\\Sword_256.png": "ce3dc6f691a3733aedd74842e343358c4a4fc9738787558993eabdf5985afce9"
+    "Combat\\Icons\\Sword_256.png": "ce3dc6f691a3733aedd74842e343358c4a4fc9738787558993eabdf5985afce9",
+    "Watchtower\\validation_report.json": "5142411fd4792ed69f60094e1c91b42c5b8ad1567d14fe0d16fea40e650ab698",
+    "Watchtower\\watchtower_manifest.json": "fef53bb5ab2af0bf68918141401bd9faf05d478ab2c9d0cc870038c743039b52"
   }
 }

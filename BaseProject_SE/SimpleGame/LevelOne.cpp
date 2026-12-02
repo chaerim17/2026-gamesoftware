@@ -46,10 +46,13 @@ void LevelOne::Save()
     progress.savedY = checkpoint.y;
     progress.savedHealth = health > 0 ? health : progress.MaxHealth();
     progress.hasWorldSnapshot = true;
+    SnapshotNpcStory();
     saveFailed = !progress.Save();
     if (!saveFailed)
     {
         explorationDirty = false;
+        explorationSaveTimer = 0;
+        storySaveTimer = 0;
     }
 }
 
@@ -174,6 +177,7 @@ void LevelOne::RestartWorld()
     BeginWarriorCamp();
     BeginVillageActivities();
     BeginExploration();
+    BeginNpcStory();
     dodgeTime = dodgeCooldown = 0;
 }
 
@@ -198,6 +202,20 @@ void LevelOne::KeyDown(unsigned char raw)
     }
 
     keys[key] = true;
+
+    if (panel == Panel::NpcPlan)
+    {
+        if (key >= '1' && key <= '4')
+        {
+            NpcStoryAction(key - '0');
+        }
+        else if (key == 27 || key == 'e')
+        {
+            panel = Panel::None;
+            ClearInput();
+        }
+        return;
+    }
 
     if (panel == Panel::Village)
     {
@@ -621,6 +639,10 @@ void LevelOne::Interact()
     int nearNpc = NearestNpc();
     if (nearNpc >= 0)
     {
+        if (InteractNpcStory(nearNpc))
+        {
+            return;
+        }
         auto& npc = npcs[nearNpc];
         auto relation = npc.relations.find(-1);
         if (relation != npc.relations.end() && relation->second < -10)
@@ -826,6 +848,7 @@ void LevelOne::Update(float dt)
 
     UpdateEnemies(dt);
     UpdateNpcs(dt);
+    UpdateNpcStory(dt);
     UpdateCaravan(dt);
     UpdateWarriorCamp(dt);
     UpdateVillageActivities();

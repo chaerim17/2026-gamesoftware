@@ -60,6 +60,7 @@ enum class ModelKind
     StoryTent,
     GroundSword,
     GroundSpear,
+    Watchtower,
     Count
 };
 
@@ -115,6 +116,7 @@ class Renderer
     void Character(Point feet, int appearance, int direction, float frame, int motion = 1);
     void ArmedCharacter(Point feet, int weapon, int direction, float steps, float attackAge, int motion);
     void EquipmentIcon(int weapon, Point topLeft, float size);
+    void ClimbingCharacter(Point feet, float ascentPixels);
     void Text(
         float x, float y, const std::string& utf8, Color color, float scale = 2.f, float maxWidth = 0.f);
     float TextWidth(const std::string& utf8, float scale = 2.f);

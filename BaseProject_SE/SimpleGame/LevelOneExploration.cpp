@@ -1,5 +1,6 @@
 #include "stdafx.h"
 #include "LevelOne.h"
+#include "../Resource/Baked/AnimationLayout.h"
 #include <algorithm>
 #include <cmath>
 
@@ -137,20 +138,10 @@ void LevelOne::BeginExploration()
     if (landmarks[0].placed)
     {
         Point site = landmarks[0].position;
-        Point desired = {site.x + forward.x * 8, site.y + forward.y * 8};
-        float best = 1000000;
-        landmarks[0].exit = landmarks[0].entrance;
-        for (int cell : map.OpenCells())
-        {
-            Point point = map.Center(cell);
-            float score = Distance(point, desired);
-            if (score < best && map.CanOccupy(point) && Distance(point, site) > 6 &&
-                Distance(point, site) < 12 && map.VillageAt(point) < 0)
-            {
-                landmarks[0].exit = point;
-                best = score;
-            }
-        }
+        landmarks[0].entrance = {
+            site.x + ResourceAnimation::WatchtowerEntranceX, site.y + ResourceAnimation::WatchtowerEntranceY};
+        landmarks[0].exit = {
+            site.x + ResourceAnimation::WatchtowerRopeX, site.y + ResourceAnimation::WatchtowerRopeY};
         map.ClearTrailScenery({landmarks[0].exit});
         map.PlaceLandmarkObstacle(site);
         for (int guard = 0; guard < 2; ++guard)
@@ -256,8 +247,9 @@ bool LevelOne::UpdateLookoutMovement(float dt)
     }
     if (lookoutDirection > 0)
     {
-        lookoutElevation = std::min(170.f, lookoutElevation + dt * 70.f);
-        if (lookoutElevation == 170)
+        lookoutElevation = std::min(ResourceAnimation::WatchtowerDeckHeight,
+            lookoutElevation + dt * ResourceAnimation::ClimbPixelsPerSecond * 1.5f);
+        if (lookoutElevation == ResourceAnimation::WatchtowerDeckHeight)
         {
             lookoutDirection = 0;
             progress.lookoutShortcut = true;
@@ -278,10 +270,10 @@ bool LevelOne::UpdateLookoutMovement(float dt)
     else
     {
         lookoutTravel = std::min(1.f, lookoutTravel + dt * .7f);
-        Point start = landmarks[0].entrance, finish = landmarks[0].exit;
+        Point start = landmarks[0].exit, finish = landmarks[0].exit;
         player = {
             start.x + (finish.x - start.x) * lookoutTravel, start.y + (finish.y - start.y) * lookoutTravel};
-        lookoutElevation = 170 * (1 - lookoutTravel);
+        lookoutElevation = ResourceAnimation::WatchtowerRopeHeight * (1 - lookoutTravel);
         if (lookoutTravel == 1)
         {
             lookoutDirection = 0;
@@ -331,6 +323,8 @@ bool LevelOne::InteractExploration()
         {
             lookoutDirection = -1;
             lookoutTravel = 0;
+            player = landmarks[0].exit;
+            lookoutElevation = ResourceAnimation::WatchtowerRopeHeight;
         }
         else
         {
@@ -372,46 +366,5 @@ bool LevelOne::InteractExploration()
 
 void LevelOne::DrawLookout(Renderer& r)
 {
-    const auto& tower = landmarks[0];
-    Point p = Project(tower.position);
-    Point top = {p.x, p.y - 170};
-    r.Quad({p.x - 28, p.y - 14},
-        {p.x, p.y + 16},
-        {top.x, top.y + 16},
-        {top.x - 28, top.y - 14},
-        {.29f, .28f, .25f});
-    r.Quad({p.x, p.y + 16},
-        {p.x + 28, p.y - 14},
-        {top.x + 28, top.y - 14},
-        {top.x, top.y + 16},
-        {.39f, .38f, .32f});
-    for (int course = 1; course < 9; ++course)
-    {
-        float y = p.y - course * 18;
-        r.Line({p.x - 26, y - 12}, {p.x, y + 15}, 1, {.17f, .18f, .17f});
-        r.Line({p.x, y + 15}, {p.x + 26, y - 12}, 1, {.23f, .23f, .2f});
-    }
-    r.Quad({top.x - 34, top.y},
-        {top.x, top.y - 20},
-        {top.x + 34, top.y},
-        {top.x, top.y + 20},
-        {.52f, .48f, .37f});
-    for (int post : {-1, 1})
-    {
-        r.Rect(top.x + post * 25 - 5, top.y - 24, 10, 29, {.4f, .39f, .33f});
-    }
-    Point base = Project(tower.entrance);
-    for (int side : {-1, 1})
-    {
-        r.Line({base.x + side * 7, base.y}, {base.x + side * 7, base.y - 170}, 3, {.5f, .35f, .19f});
-    }
-    for (int rung = 1; rung < 14; ++rung)
-    {
-        float y = base.y - rung * 12;
-        r.Line({base.x - 7, y}, {base.x + 7, y}, 2, {.67f, .49f, .27f});
-    }
-    if (progress.lookoutShortcut)
-    {
-        r.Line(Project(tower.entrance, 170), Project(tower.exit, 5), 2, {.65f, .51f, .29f});
-    }
+    r.Model(ModelKind::Watchtower, Project(landmarks[0].position));
 }

@@ -244,6 +244,33 @@ void LevelOne::HurtNpc(int target, int actor, int damage)
 {
     if (target < 0 || target >= static_cast<int>(npcs.size()) || npcs[target].health <= 0)
         return;
+    if (actor == -1 && IsStoryActor(target))
+    {
+        int role = -1;
+        for (int i = 0; i < 3; ++i)
+        {
+            if (supplyStory.actors[i] == target)
+            {
+                role = i;
+            }
+        }
+        RememberStory(role, 4);
+        if (role == 2)
+        {
+            int merchant = supplyStory.actors[0];
+            if (merchant >= 0 && npcs[merchant].health > 0 &&
+                Distance(player, npcs[merchant].position) < 15 &&
+                map.ClearLine(player, npcs[merchant].position))
+            {
+                supplyStory.helped = true;
+            }
+        }
+        else
+        {
+            supplyStory.broken = true;
+            supplyStory.helped = false;
+        }
+    }
     auto& n = npcs[target];
     n.health = std::max(0, n.health - std::max(1, damage));
     n.relations[actor] -= 25;
@@ -267,6 +294,10 @@ void LevelOne::UpdateNpcs(float dt)
     for (size_t i = 0; i < npcs.size(); ++i)
     {
         auto& n = npcs[i];
+        if (IsStoryActor(static_cast<int>(i)))
+        {
+            continue;
+        }
         if (static_cast<int>(i) == caravan.merchant && caravan.stage != CaravanStage::Absent)
         {
             continue;

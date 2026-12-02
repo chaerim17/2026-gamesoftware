@@ -234,14 +234,21 @@ void LevelOne::VillageAction(int action)
     {
         if (village == 0)
         {
-            if (progress.herbs < 1 || health >= progress.MaxHealth())
+            if ((progress.herbs < 1 && supplyStory.campStock <= 0) || health >= progress.MaxHealth())
             {
                 Notice("치료하려면 약초 1개와 치료할 상처가 필요합니다.");
                 return;
             }
-            --progress.herbs;
+            if (supplyStory.campStock > 0)
+            {
+                --supplyStory.campStock;
+            }
+            else
+            {
+                --progress.herbs;
+            }
             health = progress.MaxHealth();
-            Notice("불씨 약초소에서 완전히 회복했습니다.");
+            Notice("불씨 약초소에서 회복했습니다. 공동 보급이 있으면 먼저 사용합니다.");
         }
         else if (village == 2)
         {
@@ -301,6 +308,7 @@ void LevelOne::VillageAction(int action)
     if (village == 0)
     {
         progress.herbs -= 3;
+        supplyStory.campStock = std::min(30, supplyStory.campStock + 3);
     }
     else if (village == 2)
     {

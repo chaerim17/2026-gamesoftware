@@ -1,4 +1,4 @@
-﻿#include "stdafx.h"
+#include "stdafx.h"
 #include "Monitor.h"
 #include "GameStorage.h"
 #include "Tutorial.h"
@@ -285,7 +285,8 @@ std::string LevelOne::MonitorJson() const
             << ",\"state\":" << Monitor::Quote(n.health > 0 ? n.action : "사망")
             << ",\"alive\":" << (n.health > 0 ? "true" : "false")
             << ",\"reason\":" << Monitor::Quote(n.reason) << ",\"role\":" << Monitor::Quote(n.role)
-            << ",\"personality\":" << Monitor::Quote(n.personality) << ",\"goal\":" << Monitor::Quote(n.goal)
+            << ",\"personality\":" << Monitor::Quote(n.personality)
+            << ",\"goal\":" << Monitor::Quote(n.personalGoal.empty() ? std::string(n.goal) : n.personalGoal)
             << ",\"dialogue\":" << Monitor::Quote(n.line) << ",\"health\":" << n.health
             << ",\"supplies\":" << n.supplies << ",\"coins\":" << n.coins << ",\"hunger\":" << n.hunger
             << ",\"x\":" << n.position.x << ",\"y\":" << n.position.y << ",\"target_x\":" << n.target.x
@@ -296,6 +297,7 @@ std::string LevelOne::MonitorJson() const
             << ",\"target_enemy_id\":"
             << (n.targetEnemy < 0 ? "null" : Monitor::Quote("enemy_" + std::to_string(n.targetEnemy)))
             << ",\"known_event_id\":" << n.knownEvent << ",\"memory\":" << Monitor::Quote(n.memory)
+            << ",\"personal_memory\":" << Monitor::Quote(n.personalMemory)
             << ",\"knowledge_source\":" << Monitor::Quote(n.knowledgeSource)
             << ",\"knowledge_time_seconds\":" << n.knowledgeTime
             << ",\"knowledge_type\":" << Monitor::Quote(n.memoryType)

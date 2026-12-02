@@ -503,8 +503,34 @@ void LevelOne::DrawWorld(Renderer& r)
                 r.Text(p.x - 30, p.y - 30, std::string(npc.name) + " 사망", {.75f, .55f, .45f}, .8f);
                 continue;
             }
-            r.Character(p, 1 + item.index % 5, npc.direction, npc.gait, npc.walking ? 1 : 0);
+            int storyFighter = item.index == supplyStory.actors[1]   ? 1
+                               : item.index == supplyStory.actors[2] ? 2
+                                                                     : -1;
+            if (storyFighter >= 0)
+            {
+                float age = supplyStory.attackAges[storyFighter];
+                r.ArmedCharacter(p,
+                    0,
+                    age < 1.2f ? supplyStory.attackFaces[storyFighter] : npc.direction,
+                    npc.gait,
+                    age,
+                    age < 1.2f    ? 2
+                    : npc.walking ? 3
+                                  : 0);
+            }
+            else
+            {
+                r.Character(p, 1 + item.index % 5, npc.direction, npc.gait, npc.walking ? 1 : 0);
+            }
+            if (item.index == supplyStory.actors[0] && supplyStory.cargo > 0)
+            {
+                r.Model(ModelKind::StoryBaggage, {p.x + 11, p.y + 3}, .45f);
+            }
             r.Text(p.x - 35, p.y - 80, npc.name, {.9f, .85f, .67f}, 1.f);
+            if (IsStoryActor(item.index) && Distance(player, npc.position) < 9)
+            {
+                r.Text(p.x - 70, p.y - 105, npc.action, {.96f, .78f, .48f}, .9f);
+            }
             if (npc.health < 100)
                 Bar(r, p.x - 20, p.y - 56, 40, 4, npc.health / 100.f, {.85f, .3f, .2f});
         }
@@ -512,14 +538,22 @@ void LevelOne::DrawWorld(Renderer& r)
         {
             if (immunity == 0 || static_cast<int>(clock * 18) % 2 == 0 || health == 0)
             {
-                r.ArmedCharacter(Project(player, lookoutElevation),
-                    static_cast<int>(progress.equippedWeapon),
-                    attackAge < progress.AttackDuration() ? attackFacing : facing,
-                    steps,
-                    attackAge,
-                    attackAge < progress.AttackDuration() ? 2
-                    : moving                              ? 3
-                                                          : 0);
+                if (lookoutDirection != 0)
+                {
+                    r.ClimbingCharacter(
+                        Project(player, lookoutElevation), lookoutDirection > 0 ? lookoutElevation : 0);
+                }
+                else
+                {
+                    r.ArmedCharacter(Project(player, lookoutElevation),
+                        static_cast<int>(progress.equippedWeapon),
+                        attackAge < progress.AttackDuration() ? attackFacing : facing,
+                        steps,
+                        attackAge,
+                        attackAge < progress.AttackDuration() ? 2
+                        : moving                              ? 3
+                                                              : 0);
+                }
             }
         }
         else
@@ -906,6 +940,38 @@ void LevelOne::DrawPanels(Renderer& r)
         return;
     }
 
+    if (panel == Panel::NpcPlan && selectedStoryActor >= 0 && selectedStoryActor < 3)
+    {
+        r.Rect(0, 0, 1280, 800, {.025f, .045f, .045f, .85f});
+        r.Rect(100, 160, 1080, 540, Ink);
+        r.Text(130, 180, "이 사람의 사정과 약속", Gold, 2.f);
+        r.Text(130, 240, NpcStoryDescription(selectedStoryActor), Cream, 1.3f, 1000);
+        r.Text(130,
+            435,
+            selectedStoryActor == 2 ? "1 통행과 식량 이야기 듣기" : "1 보급 행렬 호위를 약속하기",
+            Gold,
+            1.3f);
+        r.Text(130, 475, "2 약초 2개를 나누기 · 상대 물자 +2 / 회복 / 신뢰 +15", Cream, 1.2f);
+        r.Text(130, 510, "3 지금 들은 계획을 J에 기록 · E 또는 Esc 닫기", Cream, 1.2f);
+        if (selectedStoryActor == 0)
+        {
+            r.Text(130, 540, "4 거래 · 가죽 2개 → 약초 1개 (운송 물자는 제외)", Cream, 1.2f);
+        }
+        if (noticeTimer > 0)
+        {
+            r.Text(130, 585, notice, Gold, 1.1f, 1000);
+        }
+        if (supplyStory.broken)
+        {
+            r.Text(130,
+                655,
+                "행렬에서 지키지 못한 약속이나 공격의 기록이 남아 있습니다.",
+                {.94f, .65f, .45f},
+                1.1f);
+        }
+        return;
+    }
+
     if (panel == Panel::Village && selectedVillage >= 0 && selectedVillage < 5)
     {
         int village = selectedVillage;
@@ -922,7 +988,7 @@ void LevelOne::DrawPanels(Renderer& r)
                                                 : "1 조건 확인 / 재료 제출 / 보상 받기",
             Cream,
             1.4f);
-        const char* service = village == 0   ? "2 약초 1개로 완전 회복"
+        const char* service = village == 0   ? "2 공동 보급 1개 또는 약초 1개로 완전 회복"
                               : village == 2 ? "2 가죽 1개 → 약초 1개"
                               : village == 3 ? "2 가죽 3개 → 고철 1개"
                                              : "2 다른 마을 특산품 안내";
@@ -934,6 +1000,15 @@ void LevelOne::DrawPanels(Renderer& r)
                 std::to_string(progress.HerbHealing()),
             Cream,
             1.3f);
+        if (village == 0)
+        {
+            r.Text(130,
+                605,
+                "캠프 공동 보급 " + std::to_string(supplyStory.campStock) +
+                    "개 · 마로의 행렬이 도착하면 늘어납니다.",
+                Cream,
+                1.1f);
+        }
         if (noticeTimer > 0)
         {
             r.Text(130, 550, notice, Gold, 1.1f, 1000);

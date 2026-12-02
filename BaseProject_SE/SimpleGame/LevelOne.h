@@ -34,6 +34,7 @@ class LevelOne
         std::string action = "대기";
         std::string reason;
         std::string memory;
+        std::string personalGoal, personalMemory;
         std::string memoryType;
         std::string knowledgeSource;
         int knownEvent = 0;
@@ -149,7 +150,8 @@ class LevelOne
         Complete,
         Journal,
         Story,
-        Village
+        Village,
+        NpcPlan
     };
 
     enum class JourneyStage
@@ -216,6 +218,45 @@ class LevelOne
     std::string VillageTitle(int village) const;
     std::string VillageDescription(int village) const;
     std::string VillageQuestStatus(int village) const;
+
+    enum class SupplyPhase
+    {
+        Preparing,
+        Assembling,
+        Travelling,
+        Returning,
+        Completed,
+        Robbed,
+        Failed
+    };
+
+    struct SupplyStory
+    {
+        std::array<int, 3> actors = {-1, -1, -1};
+        std::array<int, 3> memories{};
+        std::array<float, 3> attackAges = {10, 10, 10};
+        std::array<int, 3> attackFaces{};
+        SupplyPhase phase = SupplyPhase::Preparing;
+        Point ambush = {}, hideout = {};
+        float timer = 0, banditTimer = 0, escortDistance = 0, awayTime = 0, riskWait = 0;
+        int cargo = 0, campStock = 0, banditState = 0, deposit = 0;
+        bool promised = false, helped = false, broken = false, appeased = false;
+        bool rewarded = false, known = false, delivered = false, reserved = false;
+    } supplyStory;
+
+    int selectedStoryActor = -1;
+    float storySaveTimer = 0;
+    bool IsStoryActor(int npc) const;
+    void BeginNpcStory();
+    void UpdateNpcStory(float dt);
+    void MoveStoryActor(int actor, Point target, float speed, float dt);
+    void RememberStory(int actor, int memory);
+    void MarkStoryAttack(int actor, Point target);
+    void SetSupplyPhase(SupplyPhase phase, const std::string& reason);
+    void SnapshotNpcStory();
+    bool InteractNpcStory(int npc);
+    void NpcStoryAction(int action);
+    std::string NpcStoryDescription(int actor) const;
 
     struct Landmark
     {

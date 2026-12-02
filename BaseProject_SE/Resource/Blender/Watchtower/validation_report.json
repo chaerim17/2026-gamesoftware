@@ -1,0 +1,17 @@
+{
+  "errors": [],
+  "height_m": 4.492499828338623,
+  "base_min_z_m": 0.0,
+  "base_origin_centered": true,
+  "Watchtower_Ruined.glb": {
+    "roundtrip": true,
+    "mesh_count": 325
+  },
+  "Climb_Player.glb": {
+    "roundtrip": true,
+    "mesh_count": 88
+  },
+  "climb_root_motion_m": 0,
+  "climb_loop_seam": 3.429011054889572e-18,
+  "bind_signature_matches": true
+}

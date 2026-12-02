@@ -142,33 +142,41 @@ bool PlayerProgress::Save() const
         herbCacheHarvested ? 1u : 0u};
     static_assert(sizeof(values) == 148, "Progress save layout changed.");
     static_assert(sizeof(values) + sizeof(exploredMap) == 628, "Exploration save layout changed.");
+    static_assert(
+        sizeof(values) + sizeof(exploredMap) + sizeof(npcStoryData) == 820, "NPC story save layout changed.");
     static_assert(sizeof(float) == sizeof(uint32_t), "Position storage requires 32-bit floats.");
     std::memcpy(&values[17], &savedX, sizeof(savedX));
     std::memcpy(&values[18], &savedY, sizeof(savedY));
-    std::vector<unsigned char> bytes(sizeof(values) + exploredMap.size());
+    std::vector<unsigned char> bytes(sizeof(values) + exploredMap.size() + sizeof(npcStoryData));
     std::memcpy(bytes.data(), values, sizeof(values));
     std::memcpy(bytes.data() + sizeof(values), exploredMap.data(), exploredMap.size());
-    return GameStorage::Write(L"progress.save", 4, bytes);
+    std::memcpy(
+        bytes.data() + sizeof(values) + exploredMap.size(), npcStoryData.data(), sizeof(npcStoryData));
+    return GameStorage::Write(L"progress.save", 5, bytes);
 }
 
 bool PlayerProgress::Load()
 {
     std::vector<unsigned char> bytes;
     bool legacy = false;
-    if (!GameStorage::Read(L"progress.save", 4, 628, bytes) || bytes.size() != 628)
+    if (!GameStorage::Read(L"progress.save", 5, 820, bytes) || bytes.size() != 820)
     {
         bytes.clear();
-        if (!GameStorage::Read(L"progress.save", 3, 128, bytes) || bytes.size() != 128)
+        if (!GameStorage::Read(L"progress.save", 4, 628, bytes) || bytes.size() != 628)
         {
             bytes.clear();
-            if (!GameStorage::Read(L"progress.save", 2, 84, bytes) || bytes.size() != 84)
+            if (!GameStorage::Read(L"progress.save", 3, 128, bytes) || bytes.size() != 128)
             {
                 bytes.clear();
-                if (!GameStorage::Read(L"progress.save", 1, 32, bytes) || bytes.size() != 32)
+                if (!GameStorage::Read(L"progress.save", 2, 84, bytes) || bytes.size() != 84)
                 {
-                    return false;
+                    bytes.clear();
+                    if (!GameStorage::Read(L"progress.save", 1, 32, bytes) || bytes.size() != 32)
+                    {
+                        return false;
+                    }
+                    legacy = true;
                 }
-                legacy = true;
             }
         }
     }
@@ -214,10 +222,14 @@ bool PlayerProgress::Load()
     candidate.lookoutShortcut = values[34] != 0;
     candidate.restCampEnabled = values[35] != 0;
     candidate.herbCacheHarvested = values[36] != 0;
-    if (bytes.size() == 628)
+    if (bytes.size() >= 628)
     {
         std::memcpy(
             candidate.exploredMap.data(), bytes.data() + sizeof(values), candidate.exploredMap.size());
+    }
+    if (bytes.size() == 820)
+    {
+        std::memcpy(candidate.npcStoryData.data(), bytes.data() + 628, sizeof(candidate.npcStoryData));
     }
     if (!legacy)
     {

@@ -1,5 +1,6 @@
 #pragma once
 #include <array>
+#include <cstdint>
 
 class PlayerProgress
 {
@@ -25,6 +26,7 @@ class PlayerProgress
     std::array<unsigned char, MapColumns * MapRows / 8> exploredMap{};
     unsigned discoveredLandmarks = 0, towerGuardMask = 0;
     bool lookoutShortcut = false, restCampEnabled = false, herbCacheHarvested = false;
+    std::array<uint32_t, 48> npcStoryData{};
     bool MapCellExplored(int x, int y) const;
     bool RevealMap(float x, float y, float radius);
     int HerbHealing() const;

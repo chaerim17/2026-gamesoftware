@@ -6,7 +6,7 @@
 bool LevelOne::CanMoveActor(Point position, bool ignoreGuard) const
 {
     return map.CanOccupy(position) &&
-           (!landmarks[0].placed || Distance(position, landmarks[0].position) > .65f) &&
+           (!landmarks[0].placed || Distance(position, landmarks[0].position) > .9f) &&
            (caravan.stage == CaravanStage::Absent || Distance(position, caravan.cart) > 1.f) &&
            (ignoreGuard || !warriorCamp.placed || warriorCamp.health <= 0 ||
                Distance(position, warriorCamp.guard) > .6f);

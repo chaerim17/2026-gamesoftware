@@ -172,6 +172,11 @@ void Renderer::Model(ModelKind kind,
         sprite = ResourceAnimation::GroundSword;
     else if (kind == ModelKind::GroundSpear)
         sprite = ResourceAnimation::GroundSpear;
+    else if (kind == ModelKind::Watchtower)
+    {
+        sprite = ResourceAnimation::Watchtower;
+        scale /= ResourceAnimation::WatchtowerScale;
+    }
     if (kind == ModelKind::Rock && sprite < resourceSprites.size())
         scale *= 38.f / resourceSprites[sprite].width;
     Color tint(flash > 0 ? flash : 1.f, 1, 1, opacity);
@@ -228,4 +233,14 @@ void Renderer::EquipmentIcon(int weapon, Point topLeft, float size)
         topLeft,
         size / 192.f,
         {1, 1, 1});
+}
+
+void Renderer::ClimbingCharacter(Point feet, float ascentPixels)
+{
+    float cyclePixels = ResourceAnimation::ClimbPixelsPerSecond * ResourceAnimation::ClimbSeconds;
+    unsigned frame = static_cast<unsigned>(ascentPixels / cyclePixels * 8) % 8;
+    ResourceQuad(ResourceAnimation::ClimbPlayer + frame,
+        feet,
+        1.f / ResourceAnimation::ClimbScale,
+        {1.08f, 1.05f, .96f});
 }
