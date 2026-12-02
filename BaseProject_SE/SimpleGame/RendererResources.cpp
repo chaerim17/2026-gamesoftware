@@ -174,7 +174,19 @@ void Renderer::Model(ModelKind kind,
         sprite = ResourceAnimation::GroundSpear;
     if (kind == ModelKind::Rock && sprite < resourceSprites.size())
         scale *= 38.f / resourceSprites[sprite].width;
-    ResourceQuad(sprite, base, scale, {flash > 0 ? flash : 1.f, 1, 1, opacity}, flash > 0);
+    Color tint(flash > 0 ? flash : 1.f, 1, 1, opacity);
+    if (kind == ModelKind::Pine && variant >= 1 && variant <= 5)
+    {
+        const Color trees[] = {{.86f, 1.04f, .79f},
+            {1.02f, .76f, .58f},
+            {1.12f, 1.02f, .81f},
+            {1.12f, .90f, .72f},
+            {.85f, .98f, 1.05f}};
+        tint.r *= trees[variant - 1].r;
+        tint.g *= trees[variant - 1].g;
+        tint.b *= trees[variant - 1].b;
+    }
+    ResourceQuad(sprite, base, scale, tint, flash > 0);
 }
 
 void Renderer::ArmedCharacter(Point feet, int weapon, int direction, float steps, float attackAge, int motion)

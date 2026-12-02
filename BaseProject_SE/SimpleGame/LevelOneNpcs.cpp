@@ -488,8 +488,8 @@ void LevelOne::UpdateNpcs(float dt)
                     }
                 }
             }
-            else if (n.targetNpc == -1 && fighter && health > 0 && Distance(n.position, player) < 2 &&
-                     map.ClearLine(n.position, player))
+            else if (n.targetNpc == -1 && fighter && health > 0 && !PlayerOnLookout() &&
+                     Distance(n.position, player) < 2 && map.ClearLine(n.position, player))
             {
                 if (immunity <= 0)
                 {
@@ -575,7 +575,7 @@ void LevelOne::UpdateNpcs(float dt)
         for (auto& e : enemies)
         {
             if (!e.dead && !e.caravanWolf && e.villageThreat != 3 && e.villageThreat != 4 &&
-                e.cooldown <= 0 && Distance(e.position, n.position) < 1.5f &&
+                e.towerGuard < 0 && e.cooldown <= 0 && Distance(e.position, n.position) < 1.5f &&
                 map.ClearLine(e.position, n.position))
             {
                 e.cooldown = 1.5f;

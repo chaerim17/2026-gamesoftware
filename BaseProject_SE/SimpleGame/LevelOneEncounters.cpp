@@ -6,6 +6,7 @@
 bool LevelOne::CanMoveActor(Point position, bool ignoreGuard) const
 {
     return map.CanOccupy(position) &&
+           (!landmarks[0].placed || Distance(position, landmarks[0].position) > .65f) &&
            (caravan.stage == CaravanStage::Absent || Distance(position, caravan.cart) > 1.f) &&
            (ignoreGuard || !warriorCamp.placed || warriorCamp.health <= 0 ||
                Distance(position, warriorCamp.guard) > .6f);
@@ -52,7 +53,8 @@ Point LevelOne::MoveCombatActor(Point position, Point direction, float distance,
 
 void LevelOne::StartDodge()
 {
-    if (health <= 0 || panel != Panel::None || dodgeCooldown > 0)
+    if (health <= 0 || panel != Panel::None || dodgeCooldown > 0 || lookoutElevation > 0 ||
+        lookoutDirection != 0)
     {
         return;
     }
@@ -274,7 +276,9 @@ void LevelOne::UpdateCaravanWolf(Enemy& enemy, float dt)
         Point direction = Normalize({target.x - enemy.position.x, target.y - enemy.position.y});
         Point old = enemy.position;
         enemy.position = MoveCombatActor(old, direction, std::min(Distance(old, target), dt * 2.7f));
-        if (Distance(old, enemy.position) < .001f && Distance(old, caravan.cart) < 2.5f)
+        if (Distance(old, enemy.position) < .001f &&
+            (Distance(old, caravan.cart) < 2.5f ||
+                (landmarks[0].placed && Distance(old, landmarks[0].position) < 2.2f)))
         {
             Point side = Normalize({direction.x - direction.y, direction.y + direction.x});
             enemy.position = MoveCombatActor(old, side, dt * 2.7f);

@@ -113,6 +113,7 @@ class LevelOne
         int facing = 1;
         bool dead = false;
         bool caravanWolf = false;
+        int towerGuard = -1;
         int villageThreat = -1;
         bool villageCredited = false;
         int maxHealth = 0;
@@ -215,6 +216,27 @@ class LevelOne
     std::string VillageTitle(int village) const;
     std::string VillageDescription(int village) const;
     std::string VillageQuestStatus(int village) const;
+
+    struct Landmark
+    {
+        Point position = {}, entrance = {}, exit = {};
+        bool placed = false;
+    };
+
+    std::array<Landmark, 3> landmarks{};
+    float lookoutElevation = 0, lookoutTravel = 0, explorationSaveTimer = 0;
+    int lookoutDirection = 0, lastMapCell = -1;
+    bool explorationDirty = false;
+    void BeginExploration();
+    void UpdateExploration(float dt);
+    bool UpdateLookoutMovement(float dt);
+    bool PlayerOnLookout() const;
+    bool InteractExploration();
+    int NearbyLandmark() const;
+    bool MapExplored(Point position) const;
+    Point RespawnPoint() const;
+    Color RegionGroundColor(Point position, Color base) const;
+    void DrawLookout(Renderer& renderer);
 
     enum class GuardState
     {

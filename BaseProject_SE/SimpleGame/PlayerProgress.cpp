@@ -4,6 +4,7 @@
 #include "../Resource/Baked/AnimationLayout.h"
 #include <cstring>
 #include <cmath>
+#include <algorithm>
 
 namespace
 {
@@ -133,35 +134,46 @@ bool PlayerProgress::Save() const
         static_cast<uint32_t>(townKills[2]),
         static_cast<uint32_t>(townKills[3]),
         static_cast<uint32_t>(townKills[4]),
-        static_cast<uint32_t>(salvage)};
-    static_assert(sizeof(values) == 128, "Progress save layout changed.");
+        static_cast<uint32_t>(salvage),
+        discoveredLandmarks,
+        towerGuardMask,
+        lookoutShortcut ? 1u : 0u,
+        restCampEnabled ? 1u : 0u,
+        herbCacheHarvested ? 1u : 0u};
+    static_assert(sizeof(values) == 148, "Progress save layout changed.");
+    static_assert(sizeof(values) + sizeof(exploredMap) == 628, "Exploration save layout changed.");
     static_assert(sizeof(float) == sizeof(uint32_t), "Position storage requires 32-bit floats.");
     std::memcpy(&values[17], &savedX, sizeof(savedX));
     std::memcpy(&values[18], &savedY, sizeof(savedY));
-    std::vector<unsigned char> bytes(sizeof(values));
+    std::vector<unsigned char> bytes(sizeof(values) + exploredMap.size());
     std::memcpy(bytes.data(), values, sizeof(values));
-    return GameStorage::Write(L"progress.save", 3, bytes);
+    std::memcpy(bytes.data() + sizeof(values), exploredMap.data(), exploredMap.size());
+    return GameStorage::Write(L"progress.save", 4, bytes);
 }
 
 bool PlayerProgress::Load()
 {
     std::vector<unsigned char> bytes;
     bool legacy = false;
-    if (!GameStorage::Read(L"progress.save", 3, 128, bytes) || bytes.size() != 128)
+    if (!GameStorage::Read(L"progress.save", 4, 628, bytes) || bytes.size() != 628)
     {
         bytes.clear();
-        if (!GameStorage::Read(L"progress.save", 2, 84, bytes) || bytes.size() != 84)
+        if (!GameStorage::Read(L"progress.save", 3, 128, bytes) || bytes.size() != 128)
         {
             bytes.clear();
-            if (!GameStorage::Read(L"progress.save", 1, 32, bytes) || bytes.size() != 32)
+            if (!GameStorage::Read(L"progress.save", 2, 84, bytes) || bytes.size() != 84)
             {
-                return false;
+                bytes.clear();
+                if (!GameStorage::Read(L"progress.save", 1, 32, bytes) || bytes.size() != 32)
+                {
+                    return false;
+                }
+                legacy = true;
             }
-            legacy = true;
         }
     }
-    uint32_t values[32] = {};
-    std::memcpy(values, bytes.data(), bytes.size());
+    uint32_t values[37] = {};
+    std::memcpy(values, bytes.data(), std::min(bytes.size(), sizeof(values)));
     if (values[0] > 10000000 || values[1] > 147 || values[2] > 147 || values[3] > 147 || values[4] > 999 ||
         values[5] > 999999 || values[6] > 999999 || values[7] > 999999 || values[8] > 1 || values[9] > 1 ||
         values[10] > 1 || values[11] > 1 || values[12] > 1 || values[13] > 5 || values[14] > 2 ||
@@ -193,6 +205,20 @@ bool PlayerProgress::Load()
         return false;
     }
     candidate.salvage = values[31];
+    if (values[32] > 7 || values[33] > 3 || values[34] > 1 || values[35] > 1 || values[36] > 1)
+    {
+        return false;
+    }
+    candidate.discoveredLandmarks = values[32];
+    candidate.towerGuardMask = values[33];
+    candidate.lookoutShortcut = values[34] != 0;
+    candidate.restCampEnabled = values[35] != 0;
+    candidate.herbCacheHarvested = values[36] != 0;
+    if (bytes.size() == 628)
+    {
+        std::memcpy(
+            candidate.exploredMap.data(), bytes.data() + sizeof(values), candidate.exploredMap.size());
+    }
     if (!legacy)
     {
         candidate.equippedWeapon = static_cast<Weapon>(values[8]);
@@ -259,4 +285,41 @@ int PlayerProgress::HerbHealing() const
 int PlayerProgress::WildlifeBonus() const
 {
     return townStates[1] == 3 ? 2 : 0;
+}
+
+bool PlayerProgress::MapCellExplored(int x, int y) const
+{
+    if (x < 0 || x >= MapColumns || y < 0 || y >= MapRows)
+    {
+        return false;
+    }
+    int bit = y * MapColumns + x;
+    return (exploredMap[bit / 8] & (1u << (bit % 8))) != 0;
+}
+
+bool PlayerProgress::RevealMap(float x, float y, float radius)
+{
+    bool changed = false;
+    int left = std::max(0, static_cast<int>((x + 256 - radius) / 8));
+    int right = std::min(MapColumns - 1, static_cast<int>((x + 256 + radius) / 8));
+    int top = std::max(0, static_cast<int>((y + 240 - radius) / 8));
+    int bottom = std::min(MapRows - 1, static_cast<int>((y + 240 + radius) / 8));
+    for (int row = top; row <= bottom; ++row)
+    {
+        for (int col = left; col <= right; ++col)
+        {
+            float dx = col * 8 - 252.f - x, dy = row * 8 - 236.f - y;
+            if (dx * dx + dy * dy > radius * radius)
+            {
+                continue;
+            }
+            int bit = row * MapColumns + col;
+            if (!MapCellExplored(col, row))
+            {
+                exploredMap[bit / 8] |= static_cast<unsigned char>(1u << (bit % 8));
+                changed = true;
+            }
+        }
+    }
+    return changed;
 }

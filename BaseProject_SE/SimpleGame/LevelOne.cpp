@@ -41,15 +41,16 @@ void LevelOne::Save()
         progress.savedClueMask |= clues[i] ? 1 << i : 0;
     }
     progress.savedRouteInvestigated = routeInvestigated;
-    Point checkpoint = health > 0 ? player
-                       : journeyStage == JourneyStage::Ruins || journeyStage == JourneyStage::Witness
-                           ? storySites[0]
-                           : map.Camp();
+    Point checkpoint = health > 0 ? player : RespawnPoint();
     progress.savedX = checkpoint.x;
     progress.savedY = checkpoint.y;
     progress.savedHealth = health > 0 ? health : progress.MaxHealth();
     progress.hasWorldSnapshot = true;
     saveFailed = !progress.Save();
+    if (!saveFailed)
+    {
+        explorationDirty = false;
+    }
 }
 
 void LevelOne::Notice(const std::string& text)
@@ -106,6 +107,9 @@ void LevelOne::RestartWorld()
     random.seed(LevelMap::LayoutSeed);
     map.LoadFixedWorld();
     warriorCamp = WarriorCamp{};
+    landmarks = {};
+    lookoutElevation = 0;
+    lookoutDirection = 0;
     clock = steps = 0;
     aim = attackAim = {1, 1};
     facing = 0;
@@ -169,6 +173,7 @@ void LevelOne::RestartWorld()
     BeginCaravan();
     BeginWarriorCamp();
     BeginVillageActivities();
+    BeginExploration();
     dodgeTime = dodgeCooldown = 0;
 }
 
@@ -348,7 +353,8 @@ void LevelOne::AttackAt(Point canvas)
 
 void LevelOne::StartAttack()
 {
-    if (health <= 0 || panel != Panel::None || attackCooldown > 0 || dodgeTime > 0)
+    if (health <= 0 || panel != Panel::None || attackCooldown > 0 || dodgeTime > 0 || lookoutElevation > 0 ||
+        lookoutDirection != 0)
     {
         return;
     }
@@ -368,6 +374,10 @@ void LevelOne::Defeat(Enemy& enemy)
     }
 
     enemy.dead = true;
+    if (enemy.towerGuard >= 0)
+    {
+        progress.towerGuardMask |= 1u << enemy.towerGuard;
+    }
     enemy.respawn = 2;
     int amount = enemy.villageThreat == 4 ? 150 : enemy.kind ? 55 : 35;
     int previousMaximum = progress.MaxHealth();
@@ -453,7 +463,7 @@ void LevelOne::UpdateEnemies(float dt)
 
         if (enemy.dead)
         {
-            if (enemy.caravanWolf || enemy.villageThreat >= 0)
+            if (enemy.caravanWolf || enemy.villageThreat >= 0 || enemy.towerGuard >= 0)
             {
                 continue;
             }
@@ -468,7 +478,12 @@ void LevelOne::UpdateEnemies(float dt)
             continue;
         }
 
-        if (enemy.caravanWolf || enemy.villageThreat == 3 || enemy.villageThreat == 4)
+        if (PlayerOnLookout())
+        {
+            continue;
+        }
+        if (enemy.caravanWolf || enemy.villageThreat == 3 || enemy.villageThreat == 4 ||
+            enemy.towerGuard >= 0)
         {
             UpdateCaravanWolf(enemy, dt);
             if (health <= 0)
@@ -543,6 +558,10 @@ bool LevelOne::GoalReady() const
 
 void LevelOne::Interact()
 {
+    if (InteractExploration())
+    {
+        return;
+    }
     if (InteractWarriorCamp())
     {
         return;
@@ -699,8 +718,9 @@ void LevelOne::Heal()
 
 void LevelOne::Respawn()
 {
-    player = journeyStage == JourneyStage::Ruins || journeyStage == JourneyStage::Witness ? storySites[0]
-                                                                                          : storySites[5];
+    player = RespawnPoint();
+    lookoutElevation = 0;
+    lookoutDirection = 0;
     camera = player;
     health = progress.MaxHealth();
     dodgeTime = dodgeCooldown = 0;
@@ -734,7 +754,11 @@ void LevelOne::Update(float dt)
     float sx = (keys['d'] ? 1.f : 0.f) - (keys['a'] ? 1.f : 0.f);
     float sy = (keys['s'] ? 1.f : 0.f) - (keys['w'] ? 1.f : 0.f);
 
-    if (dodgeTime > 0)
+    if (UpdateLookoutMovement(dt))
+    {
+        moving = false;
+    }
+    else if (dodgeTime > 0)
     {
         float duration = std::min(dt, dodgeTime);
         Point old = player;
@@ -805,6 +829,7 @@ void LevelOne::Update(float dt)
     UpdateCaravan(dt);
     UpdateWarriorCamp(dt);
     UpdateVillageActivities();
+    UpdateExploration(dt);
     UpdateBypassTrail();
     float blend = 1 - std::exp(-dt * 6);
     camera.x += (player.x - camera.x) * blend;
@@ -835,6 +860,9 @@ bool LevelOne::RespawnEnemy(Enemy& enemy)
         if (caravan.stage != CaravanStage::Absent && Distance(point, caravan.site) < 18)
             continue;
         if (warriorCamp.placed && Distance(point, warriorCamp.site) < 14)
+            continue;
+        if ((landmarks[0].placed && Distance(point, landmarks[0].position) < 12) ||
+            (landmarks[1].placed && Distance(point, landmarks[1].position) < 6))
             continue;
         if (Distance(point, enemy.position) < 12 || Distance(point, player) < 10)
             continue;
@@ -1271,7 +1299,7 @@ void LevelOne::EquipWeapon(int slot)
     {
         return;
     }
-    if (attackAge < progress.AttackDuration() || dodgeTime > 0)
+    if (attackAge < progress.AttackDuration() || dodgeTime > 0 || lookoutDirection != 0)
     {
         Notice("공격이나 회피가 끝난 뒤 무기를 교체하세요.");
         return;

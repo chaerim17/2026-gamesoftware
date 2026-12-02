@@ -148,7 +148,7 @@ void LevelOne::UpdateWarriorCamp(float dt)
     camp.attackAge += dt;
     camp.pathTimer -= dt;
     float distance = Distance(player, camp.guard);
-    bool retreat = health <= 0 || distance > 14 || Distance(camp.guard, camp.site) > 12;
+    bool retreat = health <= 0 || PlayerOnLookout() || distance > 14 || Distance(camp.guard, camp.site) > 12;
     if (retreat)
     {
         camp.state = GuardState::Returning;

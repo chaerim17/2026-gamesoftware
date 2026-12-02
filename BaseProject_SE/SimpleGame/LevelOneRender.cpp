@@ -56,13 +56,17 @@ void LevelOne::DrawWorld(Renderer& r)
             Color color = ground == LevelMap::Tile::Water  ? Color(.14f, .36f, .37f)
                           : ground == LevelMap::Tile::Dirt ? Color(.44f, .36f, .24f)
                                                            : Color(.27f, .33f, .20f);
+            if (ground != LevelMap::Tile::Water)
+            {
+                color = RegionGroundColor(center, color);
+            }
             r.SurfaceQuad(Project(a), Project(b), Project(c), Project(d), a, b, c, d, material, color);
 
             if (tile == LevelMap::Tile::Grass && ground == LevelMap::Tile::Grass && i % 37 == 0)
                 items.push_back({center.x + center.y, 8, i});
             if (tile == LevelMap::Tile::Tree || tile == LevelMap::Tile::Rock)
             {
-                bool foundation = false;
+                bool foundation = landmarks[0].placed && i == map.Index(landmarks[0].position);
                 for (const auto& building : map.Buildings())
                 {
                     int cell = map.Index(building.position);
@@ -78,7 +82,9 @@ void LevelOne::DrawWorld(Renderer& r)
 
     for (const auto& enemy : enemies)
     {
-        if (enemy.dead || !(enemy.caravanWolf || enemy.villageThreat == 3 || enemy.villageThreat == 4) ||
+        if (enemy.dead ||
+            !(enemy.caravanWolf || enemy.villageThreat == 3 || enemy.villageThreat == 4 ||
+                enemy.towerGuard >= 0) ||
             enemy.attack != WolfAttack::Windup || !Visible(enemy.position))
         {
             continue;
@@ -232,6 +238,13 @@ void LevelOne::DrawWorld(Renderer& r)
             items.push_back({activity.facility.x + activity.facility.y, 17, village});
         }
     }
+    for (int i = 0; i < 3; ++i)
+    {
+        if (landmarks[i].placed && Visible(landmarks[i].position, i == 0 ? 350.f : 200.f))
+        {
+            items.push_back({landmarks[i].position.x + landmarks[i].position.y, 18 + i, i});
+        }
+    }
     items.push_back({player.x + player.y, 4, 0});
     items.push_back({map.Camp().x + map.Camp().y, 5, 0});
     std::stable_sort(items.begin(),
@@ -243,7 +256,27 @@ void LevelOne::DrawWorld(Renderer& r)
 
     for (const DrawItem& item : items)
     {
-        if (item.type == 17)
+        if (item.type == 18)
+        {
+            DrawLookout(r);
+        }
+        else if (item.type == 19)
+        {
+            Point p = Project(landmarks[1].position);
+            r.Model(ModelKind::StoryTent, {p.x - 25, p.y - 12}, .6f);
+            r.Model(ModelKind::Camp, p, .7f);
+            r.Flame(p, .5f);
+        }
+        else if (item.type == 20)
+        {
+            Point p = Project(landmarks[2].position);
+            r.Model(ModelKind::Pine, p, 1.35f);
+            if (!progress.herbCacheHarvested)
+            {
+                r.Model(ModelKind::StorySupplies, {p.x + 24, p.y + 6}, .6f);
+            }
+        }
+        else if (item.type == 17)
         {
             int village = item.index;
             Point p = Project(villageActivities[village].facility);
@@ -366,7 +399,12 @@ void LevelOne::DrawWorld(Renderer& r)
             r.Model(item.type == 0 ? ModelKind::Pine : ModelKind::Rock,
                 p,
                 item.type == 0 ? .68f : .8f,
-                item.type == 0 ? (occludes ? .30f : .72f) : 1.f);
+                item.type == 0 ? (occludes ? .30f : .72f) : 1.f,
+                0,
+                1,
+                0,
+                -1,
+                item.type == 0 ? map.RegionAt(center) + 1 : 0);
         }
         else if (item.type == 2)
         {
@@ -379,14 +417,16 @@ void LevelOne::DrawWorld(Renderer& r)
                 enemy.gait,
                 enemy.facing,
                 enemy.flash > 0 ? .65f : 0,
-                (enemy.caravanWolf || enemy.villageThreat == 3 || enemy.villageThreat == 4)
+                (enemy.caravanWolf || enemy.villageThreat == 3 || enemy.villageThreat == 4 ||
+                    enemy.towerGuard >= 0)
                     ? (enemy.attack == WolfAttack::Charge    ? 2
                           : enemy.attack == WolfAttack::Hunt ? 1
                                                              : 0)
                 : enemy.cooldown > .75f && Distance(player, enemy.position) < 2 ? 2
                 : Distance(player, enemy.position) < 10                         ? 1
                                                                                 : 0);
-            if (enemy.caravanWolf || enemy.villageThreat == 3 || enemy.villageThreat == 4)
+            if (enemy.caravanWolf || enemy.villageThreat == 3 || enemy.villageThreat == 4 ||
+                enemy.towerGuard >= 0)
             {
                 if (enemy.attack == WolfAttack::Windup)
                 {
@@ -472,7 +512,7 @@ void LevelOne::DrawWorld(Renderer& r)
         {
             if (immunity == 0 || static_cast<int>(clock * 18) % 2 == 0 || health == 0)
             {
-                r.ArmedCharacter(Project(player),
+                r.ArmedCharacter(Project(player, lookoutElevation),
                     static_cast<int>(progress.equippedWeapon),
                     attackAge < progress.AttackDuration() ? attackFacing : facing,
                     steps,
@@ -610,47 +650,66 @@ void LevelOne::DrawWorld(Renderer& r)
 void LevelOne::DrawMap(Renderer& r)
 {
     r.Rect(1040, 24, 216, 214, Ink);
-    r.Text(1054, 34, "여정의 월드 지도", Cream, 1.5f);
+    r.Text(1054, 34, "여정의 탐험 지도", Cream, 1.5f);
     auto position = [](Point p)
     {
         return Point{1147 + (p.x - p.y) * .16875f, 140 + (p.x + p.y) * .10375f};
     };
-
     for (int y = 0; y < LevelMap::Height; y += 8)
+    {
         for (int x = 0; x < LevelMap::Width; x += 8)
         {
-            int i = y * LevelMap::Width + x;
-            if (i % 2 != 0)
-            {
-                continue;
-            }
-
-            Point p = position(map.Center(i));
-            Color color = map.At(i) == LevelMap::Tile::Water ? Color(.18f, .40f, .43f)
-                          : map.Open(i)                      ? Color(.39f, .43f, .28f)
-                                                             : Color(.20f, .29f, .21f);
+            int cell = y * LevelMap::Width + x;
+            Point center = map.Center(cell);
+            Point p = position(center);
+            bool known = progress.MapCellExplored(x / 8, y / 8);
+            Color color = !known                                  ? Color(.055f, .07f, .07f)
+                          : map.At(cell) == LevelMap::Tile::Water ? Color(.18f, .40f, .43f)
+                          : map.Open(cell) ? RegionGroundColor(center, {.39f, .43f, .28f})
+                                           : Color(.20f, .29f, .21f);
             r.Rect(p.x, p.y, 1.8f, 1.5f, color);
         }
-
+    }
     for (const Enemy& enemy : enemies)
     {
-        if (!enemy.dead)
+        float distance = Distance(player, enemy.position);
+        if (enemy.dead || distance > 12 || !MapExplored(enemy.position) ||
+            !map.ClearLine(player, enemy.position))
+        {
+            continue;
+        }
+        bool clear = true;
+        for (float t = .5f; t < distance; t += .5f)
+        {
+            Point point = {player.x + (enemy.position.x - player.x) * t / distance,
+                player.y + (enemy.position.y - player.y) * t / distance};
+            int cell = map.Index(point);
+            if (cell >= 0 && map.At(cell) == LevelMap::Tile::Tree)
+            {
+                clear = false;
+                break;
+            }
+        }
+        if (clear)
         {
             Point p = position(enemy.position);
             r.Ellipse(p.x, p.y, 2, 2, {.88f, .34f, .23f}, 6);
         }
     }
-
     for (size_t i = 0; i < map.Villages().size(); ++i)
     {
         const auto& village = map.Villages()[i];
-        Point p = position(village.center);
-        r.Rect(p.x - 3, p.y - 3, 6, 6, village.ruined ? Color(.6f, .5f, .4f) : Gold);
-        r.Text(p.x + 4, p.y - 4, std::to_string(i + 1), Cream, .9f);
+        if (MapExplored(village.center))
+        {
+            Point p = position(village.center);
+            r.Rect(p.x - 3, p.y - 3, 6, 6, village.ruined ? Color(.6f, .5f, .4f) : Gold);
+            r.Text(p.x + 4, p.y - 4, std::to_string(i + 1), Cream, .9f);
+        }
     }
     for (int village : {1, 3, 4})
     {
-        if (villageActivities[village].placed && progress.townStates[village] == 1)
+        if (villageActivities[village].placed && progress.townStates[village] == 1 &&
+            MapExplored(villageActivities[village].spawns[0]))
         {
             Point p = position(villageActivities[village].spawns[0]);
             r.Ellipse(p.x, p.y, 4, 4, {1.f, .6f, .2f}, 8);
@@ -663,26 +722,39 @@ void LevelOne::DrawMap(Renderer& r)
     {
         for (size_t i = 1; i < journeyRoute.size(); ++i)
         {
-            r.Line(position(journeyRoute[i - 1]), position(journeyRoute[i]), 1, Gold);
+            if (MapExplored(journeyRoute[i - 1]) && MapExplored(journeyRoute[i]))
+            {
+                r.Line(position(journeyRoute[i - 1]), position(journeyRoute[i]), 1, Gold);
+            }
         }
     }
-    if (!hideBypassGuide)
+    if (!hideBypassGuide && MapExplored(JourneyTarget()))
     {
         Point target = position(JourneyTarget());
         r.Ellipse(target.x, target.y, 5, 5, {1, .85f, .3f}, 8);
         r.Text(target.x + 5, target.y - 10, "목표", Gold, .9f);
     }
-    Point camp = position(map.Camp());
+    for (int i = 0; i < 3; ++i)
+    {
+        if (landmarks[i].placed && (progress.discoveredLandmarks & (1u << i)) != 0)
+        {
+            Point p = position(landmarks[i].position);
+            r.Rect(p.x - 2, p.y - 2, 4, 4, {.65f, .85f, 1});
+            const char* labels[] = {"탑", "쉼터", "고목"};
+            r.Text(p.x + 3, p.y, labels[i], Cream, .8f);
+        }
+    }
     Point hero = position(player);
-    r.Ellipse(camp.x, camp.y, 4, 4, Gold, 8);
     r.Ellipse(hero.x, hero.y, 3, 3, Cream, 8);
-    r.Text(1054, 207, "금색 거점 / 붉은색 짐승", Cream, 1.1f);
+    r.Text(1054, 207, "발견한 지형 / 가까운 적만 표시", Cream, 1.f);
 }
 
 void LevelOne::DrawHud(Renderer& r)
 {
     int region = map.VillageAt(player);
-    r.Text(40, 700, region < 0 ? "마을 사이의 야생" : map.Villages()[region].name, Cream, 1.4f);
+    const char* wildRegions[] = {"불씨 숲길", "그을린 고향 숲", "교역 초원", "갈림길 황야", "계곡 돌길"};
+    r.Text(
+        40, 700, region < 0 ? wildRegions[map.RegionAt(player)] : map.Villages()[region].name, Cream, 1.4f);
     r.Rect(24, 24, 700, 150, Ink);
     r.Text(44, 32, "첫 레벨 · 불씨를 따라가는 여정", Gold, 2.2f);
     r.Text(44, 73, JourneyObjective(), Cream, 1.25f);
@@ -783,15 +855,26 @@ void LevelOne::DrawHud(Renderer& r)
     {
         r.Text(40, 307, "전사 야영지 · 정면 방패를 피해 측면이나 공격 후 빈틈 노리기", Gold, 1.1f);
     }
+    int nearLandmark = NearbyLandmark();
+    if (nearLandmark >= 0 && panel == Panel::None && health > 0)
+    {
+        const char* prompt = nearLandmark == 0   ? (lookoutDirection != 0     ? "이동 중..."
+                                                       : lookoutElevation > 0 ? "[E] 밧줄 지름길로 내려가기"
+                                                                              : "[E] 감시탑 사다리 오르기")
+                             : nearLandmark == 1 ? "[E] 휴식 · 부활 거점으로 지정"
+                                                 : "[E] 고목 주변 약초 채집";
+        r.Rect(390, 644, 500, 40, Ink);
+        r.Text(410, 650, prompt, Gold, 1.4f);
+    }
     int nearFacility = NearbyVillageFacility();
-    if (!nearWeapon && nearFacility >= 0 && panel == Panel::None && health > 0)
+    if (nearLandmark < 0 && !nearWeapon && nearFacility >= 0 && panel == Panel::None && health > 0)
     {
         r.Rect(390, 644, 500, 40, Ink);
         r.Text(410, 650, "[E] " + VillageTitle(nearFacility), Gold, 1.4f);
     }
     int nearNpc = NearestNpc();
-    if (nearFacility < 0 && !nearWeapon && panel == Panel::None && health > 0 && NearbyStorySite() < 0 &&
-        (nearLoot || nearNpc >= 0 || Distance(player, map.Camp()) < 2))
+    if (nearLandmark < 0 && nearFacility < 0 && !nearWeapon && panel == Panel::None && health > 0 &&
+        NearbyStorySite() < 0 && (nearLoot || nearNpc >= 0 || Distance(player, map.Camp()) < 2))
     {
         std::string prompt = nearLoot       ? "[E] 아이템 획득"
                              : nearNpc >= 0 ? "[E] " + std::string(npcs[nearNpc].name) + " 상호작용"

@@ -57,8 +57,10 @@ class LevelMap
     const std::vector<Village>& Villages() const;
     const std::vector<Building>& Buildings() const;
     int VillageAt(Point position) const;
+    int RegionAt(Point position) const;
     void LoadFixedWorld();
     void ClearTrailScenery(const std::vector<Point>& trail);
+    void PlaceLandmarkObstacle(Point position);
     bool Open(int index) const;
     bool CanOccupy(Point position) const;
     bool ClearLine(Point from, Point to) const;

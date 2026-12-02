@@ -21,6 +21,12 @@ class PlayerProgress
     std::array<int, 5> townStates{};
     std::array<int, 5> townKills{};
     int salvage = 0;
+    static constexpr int MapColumns = 64, MapRows = 60;
+    std::array<unsigned char, MapColumns * MapRows / 8> exploredMap{};
+    unsigned discoveredLandmarks = 0, towerGuardMask = 0;
+    bool lookoutShortcut = false, restCampEnabled = false, herbCacheHarvested = false;
+    bool MapCellExplored(int x, int y) const;
+    bool RevealMap(float x, float y, float radius);
     int HerbHealing() const;
     int WildlifeBonus() const;
     bool OwnsWeapon(Weapon weapon) const;

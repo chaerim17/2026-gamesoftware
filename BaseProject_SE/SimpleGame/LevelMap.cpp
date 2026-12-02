@@ -684,3 +684,31 @@ void LevelMap::ClearTrailScenery(const std::vector<Point>& trail)
         }
     }
 }
+
+int LevelMap::RegionAt(Point position) const
+{
+    int region = 0;
+    float best = 100000000;
+    for (size_t i = 0; i < villages.size(); ++i)
+    {
+        float dx = position.x - villages[i].center.x, dy = position.y - villages[i].center.y;
+        float distance = dx * dx + dy * dy;
+        if (distance < best)
+        {
+            best = distance;
+            region = static_cast<int>(i);
+        }
+    }
+    return region;
+}
+
+void LevelMap::PlaceLandmarkObstacle(Point position)
+{
+    int cell = Index(position);
+    if (cell < 0 || cells[cell] == Tile::Water)
+    {
+        return;
+    }
+    cells[cell] = Tile::Rock;
+    openCells.erase(std::remove(openCells.begin(), openCells.end(), cell), openCells.end());
+}
