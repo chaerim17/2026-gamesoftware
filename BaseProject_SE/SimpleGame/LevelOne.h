@@ -51,6 +51,7 @@ class LevelOne
         int service = 0, direction = 0;
         int village = -1;
         int travelVillage = -1, journeyStep = 0;
+        int courierPreviousVillage = -1;
         int communityRole = -1, communityStage = 0;
         float gait = 0, timer = 0;
         float nextSocial = 0, routineUntil = 0, contactUntil = 0;

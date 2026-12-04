@@ -10,8 +10,18 @@ class LevelMap
     static constexpr int Width = 512;
     static constexpr int Height = 480;
     static constexpr int Count = Width * Height;
-    // Fixed world layout v1. Keep stable until an intentional map redesign.
+    // 마을 중심은 고정된 비대칭 배치. 지형 시드는 유지하고 마을 위치만 의도적으로 재구성함.
     static constexpr uint32_t LayoutSeed = 20261123u;
+    static constexpr std::array<Point, 5> SettlementCenters = {Point{-91.5f, 41.5f},
+        Point{-153.5f, 151.5f},
+        Point{13.5f, -24.5f},
+        Point{137.5f, 102.5f},
+        Point{116.5f, -148.5f}};
+    static constexpr std::array<std::array<int, 2>, 5> SettlementLinks = {std::array<int, 2>{1, 0},
+        std::array<int, 2>{0, 2},
+        std::array<int, 2>{2, 3},
+        std::array<int, 2>{2, 4},
+        std::array<int, 2>{0, 3}};
 
     enum class Tile
     {
@@ -65,6 +75,7 @@ class LevelMap
     const std::vector<Building>& Buildings() const;
     int VillageAt(Point position) const;
     bool ContainsVillage(int village, Point position) const;
+    std::vector<int> AdjacentVillages(int village) const;
     bool IsStructure(int cell) const;
     Point Workplace(int village, int service = -1) const;
     int RegionAt(Point position) const;

@@ -33,7 +33,7 @@ Point LevelMap::Center(int index) const
 
 Point LevelMap::Camp() const
 {
-    return {-170.5f, 56.5f};
+    return SettlementCenters[0];
 }
 
 LevelMap::Tile LevelMap::At(int index) const
@@ -274,20 +274,25 @@ void LevelMap::LoadFixedWorld()
         }
     }
 
-    // Five settlements follow a roughly 180-unit-radius pentagon around the world center.
+    // 중심 교역 거점과 멀리 떨어진 고향·계곡, 곁가지 정착지로 비대칭 배치함.
     villages = {{"refugee_camp", "불씨 피난민 캠프", "부족의 불씨·재회·약초소·회복법", Camp(), false, 23},
-        {"homeland_ruins", "고향 재건 마을", "폐허 조사·사냥 부적·고철 수급", {.5f, 180.5f}, false, 24},
-        {"road_market", "길목 교역마을 (임시)", "교역·무기 보강·특별 교환", {-105.5f, -145.5f}, false, 28},
+        {"homeland_ruins",
+            "고향 재건 마을",
+            "폐허 조사·사냥 부적·고철 수급",
+            SettlementCenters[1],
+            false,
+            24},
+        {"road_market", "길목 교역마을 (임시)", "교역·무기 보강·특별 교환", SettlementCenters[2], false, 28},
         {"other_refugees",
             "갈림길 정착지 (임시)",
             "피난민 생활·늑대 토벌·방어구 보강",
-            {106.5f, -145.5f},
+            SettlementCenters[3],
             false,
             25},
         {"first_fire_village",
             "첫 불의 계곡 주민 마을",
             "기존 주민의 터전·포식자 토벌·수호 매듭",
-            {171.5f, 56.5f},
+            SettlementCenters[4],
             false,
             26}};
     // Water may not occupy a settlement plot. Roads are planned against the water below.
@@ -366,10 +371,9 @@ void LevelMap::LoadFixedWorld()
     ConnectVillagePaths();
     const auto& buildingFootprint = structures;
     // 마을 간 도로를 만들지 않음. 고립된 마을이 있을 때만 흙길 없이 최소 보행 연결을 복구함.
-    const int journey[] = {1, 0, 2, 3, 4, 1};
-    for (size_t link = 0; link + 1 < sizeof(journey) / sizeof(journey[0]); ++link)
+    for (const auto& link : SettlementLinks)
     {
-        int first = Index(villages[journey[link]].center), last = Index(villages[journey[link + 1]].center);
+        int first = Index(villages[link[0]].center), last = Index(villages[link[1]].center);
         if (Distances(first)[last] >= 0)
             continue;
         std::vector<int> cost(Count, std::numeric_limits<int>::max()), parent(Count, -1);
@@ -458,6 +462,19 @@ int LevelMap::VillageAt(Point position) const
         if (ContainsVillage(static_cast<int>(i), position))
             return static_cast<int>(i);
     return -1;
+}
+
+std::vector<int> LevelMap::AdjacentVillages(int village) const
+{
+    std::vector<int> adjacent;
+    for (const auto& link : SettlementLinks)
+    {
+        if (link[0] == village)
+            adjacent.push_back(link[1]);
+        else if (link[1] == village)
+            adjacent.push_back(link[0]);
+    }
+    return adjacent;
 }
 
 std::vector<Point> LevelMap::FindPath(Point from, Point target) const

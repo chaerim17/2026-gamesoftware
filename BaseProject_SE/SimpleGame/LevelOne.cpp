@@ -134,13 +134,12 @@ void LevelOne::RestartWorld()
     flow = map.LocalDistances(flowTarget, EnemyPathRadius);
 
     monsterSpawns.clear();
-    const int journey[] = {1, 0, 2, 3, 4};
-    for (int link = 0; link < 4; ++link)
+    for (const auto& link : LevelMap::SettlementLinks)
     {
-        Point from = map.Villages()[journey[link]].center, to = map.Villages()[journey[link + 1]].center;
+        Point from = map.Villages()[link[0]].center, to = map.Villages()[link[1]].center;
         Point direction = Normalize({to.x - from.x, to.y - from.y});
         float distance = Distance(from, to);
-        for (int along = 11; along < static_cast<int>(distance) - 10; ++along)
+        for (int along = 11; along < static_cast<int>(distance) - 10; along += 3)
             for (int side : {-12, -9, -6, -3, 3, 6, 9, 12})
             {
                 Point point = {from.x + direction.x * along - direction.y * side,
@@ -148,6 +147,18 @@ void LevelOne::RestartWorld()
                 if (map.VillageAt(point) < 0 && map.CanOccupy(point))
                     monsterSpawns.push_back(point);
             }
+    }
+    // 이동 축 밖의 야생 공간에도 후보를 두어 위험 지역이 선이나 고리로만 보이지 않게 함.
+    for (int sample = 0; sample < 2400; ++sample)
+    {
+        Point point = map.Center(static_cast<int>(random() % LevelMap::Count));
+        if (map.VillageAt(point) >= 0 || !map.CanOccupy(point))
+            continue;
+        bool clear = true;
+        for (const auto& village : map.Villages())
+            clear = clear && Distance(point, village.center) > village.radius + 6;
+        if (clear)
+            monsterSpawns.push_back(point);
     }
     std::shuffle(monsterSpawns.begin(), monsterSpawns.end(), random);
     for (Point position : monsterSpawns)

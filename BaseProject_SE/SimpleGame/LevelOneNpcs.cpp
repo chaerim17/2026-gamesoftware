@@ -437,8 +437,7 @@ void LevelOne::UpdateNpcs(float dt)
             }
             else if (n.service == 10 && n.courierStay <= 0)
             {
-                const int journey[] = {1, 0, 2, 3, 4};
-                int current = map.VillageAt(n.position), stop = 0;
+                int current = map.VillageAt(n.position);
                 if (current < 0)
                 {
                     float nearestVillage = 1000000;
@@ -452,16 +451,16 @@ void LevelOne::UpdateNpcs(float dt)
                         }
                     }
                 }
-                for (int j = 0; j < 5; ++j)
-                    if (journey[j] == current)
-                        stop = j;
-                // Shuttle to an adjacent settlement; return from the end of the route.
-                if (stop == 4)
-                    n.journeyStep = -1;
-                if (stop == 0)
-                    n.journeyStep = 1;
-                int direction = n.journeyStep < 0 ? -1 : 1;
-                n.travelVillage = journey[stop + direction];
+                auto adjacent = map.AdjacentVillages(current);
+                if (adjacent.size() > 1)
+                    adjacent.erase(std::remove(adjacent.begin(), adjacent.end(), n.courierPreviousVillage),
+                        adjacent.end());
+                if (adjacent.empty())
+                    continue;
+                size_t next = (i + static_cast<size_t>(n.rumorsDelivered) + static_cast<size_t>(clock / 45)) %
+                              adjacent.size();
+                n.travelVillage = adjacent[next];
+                n.courierPreviousVillage = current;
                 n.courierStay = 8;
                 n.action = "소문 운반·마을 간 이동";
                 n.reason = "근접 대면 전달을 위해 다음 마을로 출발";
@@ -696,9 +695,15 @@ void LevelOne::UpdateNpcs(float dt)
                             target,
                             t.position,
                             std::string(n.name) + "이 " + t.name + "에게 북쪽으로 피난한 가족의 행방을 질문");
-                        const int journey[] = {1, 0, 2, 3, 4};
-                        n.journeyStep = (n.journeyStep + 1) % 5;
-                        n.travelVillage = journey[n.journeyStep];
+                        int current = map.VillageAt(n.position);
+                        if (current < 0)
+                            current = n.village;
+                        auto adjacent = map.AdjacentVillages(current);
+                        if (!adjacent.empty())
+                        {
+                            n.journeyStep = (n.journeyStep + 1) % static_cast<int>(adjacent.size());
+                            n.travelVillage = adjacent[n.journeyStep];
+                        }
                         n.timer = 0;
                         n.cooldown = 15;
                     }
