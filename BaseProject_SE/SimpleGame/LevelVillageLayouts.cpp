@@ -3,6 +3,9 @@
 #include "../Resource/Baked/AnimationLayout.h"
 #include <algorithm>
 #include <cmath>
+#include <functional>
+#include <limits>
+#include <queue>
 
 bool LevelMap::ContainsVillage(int village, Point position) const
 {
@@ -160,6 +163,18 @@ void LevelMap::BuildVillageLayouts()
         valleyRoad.push_back({static_cast<float>(x), .022f * x * x - 6});
     path(4, valleyRoad, 1.6f);
     path(4, {{0, -6}, {-1, 1}, {2, 12}}, 1.5f);
+    // 마을 밖에서는 다른 마을까지 잇지 않고 가까운 숲·들판까지만 진입로를 뻗음.
+    path(0, {{-19, -7}, {-24, -9}, {-28, -13}}, 1.4f);
+    path(0, {{19, 10}, {23, 14}, {26, 17}}, 1.3f);
+    path(1, {{-22, -5}, {-27, -8}, {-30, -8}}, 1.4f);
+    path(1, {{19, 12}, {23, 17}, {26, 18}}, 1.3f);
+    path(2, {{-25, std::sin(-25.f * .12f) * 2.5f}, {-30, -3}, {-34, -5}}, 1.8f);
+    path(2, {{25, std::sin(25.f * .12f) * 2.5f}, {30, 3}, {34, 6}}, 1.8f);
+    path(3, {{-21, 9}, {-25, 11}, {-29, 15}}, 1.3f);
+    path(3, {{20, 12}, {24, 15}, {27, 20}}, 1.3f);
+    path(3, {{-3, -20}, {-6, -25}, {-9, -28}}, 1.3f);
+    path(4, {{-22, .022f * 22 * 22 - 6}, {-27, 9}, {-30, 13}}, 1.3f);
+    path(4, {{22, .022f * 22 * 22 - 6}, {26, 9}, {29, 14}}, 1.3f);
     auto mark = [&](Point center, Point half, bool openFront, int facing)
     {
         int cell = Index(center);
@@ -330,4 +345,173 @@ void LevelMap::BuildVillageLayouts()
     prop(4, ModelKind::VillageStoneEnd, 16, 13);
     prop(4, ModelKind::VillageStoneGap, 19, 13);
     prop(4, ModelKind::VillageGrainBench, 1, 9, 0, true);
+}
+
+void LevelMap::ConnectVillagePaths()
+{
+    for (size_t village = 0; village < villages.size(); ++village)
+    {
+        int root = Index(villages[village].center);
+        int cx = root % Width, cy = root / Width;
+        // 탐색 범위를 마을 주변으로 한정해 다른 마을까지 도로가 이어지지 않게 함.
+        int left = std::max(1, cx - 48), right = std::min(Width - 2, cx + 48);
+        int top = std::max(1, cy - 48), bottom = std::min(Height - 2, cy + 48);
+        int localWidth = right - left + 1, localHeight = bottom - top + 1;
+        auto local = [&](int cell)
+        {
+            return (cell / Width - top) * localWidth + cell % Width - left;
+        };
+        auto world = [&](int cell)
+        {
+            return (top + cell / localWidth) * Width + left + cell % localWidth;
+        };
+        auto allowed = [&](int cell)
+        {
+            int x = cell % Width, y = cell / Width;
+            return cell >= 0 && cell < Count && x >= left && x <= right && y >= top && y <= bottom &&
+                   !structures[cell] && cells[cell] != Tile::Water;
+        };
+        std::vector<bool> connected(localWidth * localHeight, false);
+        auto collect = [&]()
+        {
+            std::fill(connected.begin(), connected.end(), false);
+            std::queue<int> pending;
+            if (!allowed(root))
+                return;
+            dirtSurface[root] = true;
+            pending.push(root);
+            connected[local(root)] = true;
+            while (!pending.empty())
+            {
+                int cell = pending.front();
+                pending.pop();
+                for (int next : {cell - 1, cell + 1, cell - Width, cell + Width})
+                {
+                    if (!allowed(next) ||
+                        std::abs(next % Width - cell % Width) + std::abs(next / Width - cell / Width) != 1 ||
+                        connected[local(next)] || !Open(next) || !dirtSurface[next])
+                        continue;
+                    connected[local(next)] = true;
+                    pending.push(next);
+                }
+            }
+        };
+        auto connect = [&](int start)
+        {
+            if (!allowed(start) || connected[local(start)])
+                return;
+            int size = localWidth * localHeight;
+            std::vector<int> cost(size, std::numeric_limits<int>::max()), parent(size, -1);
+            using Entry = std::pair<int, int>;
+            std::priority_queue<Entry, std::vector<Entry>, std::greater<Entry>> pending;
+            int first = local(start), goal = -1;
+            cost[first] = 0;
+            parent[first] = first;
+            pending.push({0, first});
+            while (!pending.empty())
+            {
+                auto entry = pending.top();
+                pending.pop();
+                int cell = world(entry.second);
+                if (entry.first != cost[entry.second])
+                    continue;
+                if (connected[entry.second])
+                {
+                    goal = entry.second;
+                    break;
+                }
+                for (int next : {cell - 1, cell + 1, cell - Width, cell + Width})
+                {
+                    if (!allowed(next) ||
+                        std::abs(next % Width - cell % Width) + std::abs(next / Width - cell / Width) != 1)
+                        continue;
+                    int index = local(next);
+                    int price = dirtSurface[next]           ? 6
+                                : cells[next] == Tile::Rock ? 35
+                                : cells[next] == Tile::Tree ? 19
+                                                            : 13;
+                    if (entry.first + price >= cost[index])
+                        continue;
+                    cost[index] = entry.first + price;
+                    parent[index] = entry.second;
+                    pending.push({cost[index], index});
+                }
+            }
+            if (goal < 0)
+                return;
+            for (int index = goal;; index = parent[index])
+            {
+                int cell = world(index);
+                // 입구 연결길은 약 세 칸 폭으로 칠하되 구조물과 물은 건드리지 않음.
+                for (int dy = -1; dy <= 1; ++dy)
+                    for (int dx = -1; dx <= 1; ++dx)
+                    {
+                        if (dx * dx + dy * dy > 1)
+                            continue;
+                        int next = cell + dy * Width + dx;
+                        if (!allowed(next))
+                            continue;
+                        dirtSurface[next] = true;
+                        cells[next] = Tile::Grass;
+                    }
+                if (index == first)
+                    break;
+            }
+            collect();
+        };
+        collect();
+        auto entrance = [&](Point position, float halfDepth, int facing)
+        {
+            float direction = facing == 0 ? 1.f : -1.f;
+            int best = -1;
+            float score = 1000000;
+            Point threshold = {position.x, position.y + direction * (halfDepth + .65f)};
+            // 입구에 가구 등이 있으면 건물 앞쪽에서 빈 접근 지점을 찾음.
+            for (float outward : {0.f, .5f, 1.f})
+                for (float sideways : {0.f, -.5f, .5f, -1.f, 1.f})
+                {
+                    int cell = Index({threshold.x + sideways, threshold.y + direction * outward});
+                    if (cell < 0 || !allowed(cell))
+                        continue;
+                    Point point = Center(cell);
+                    float distance = std::hypot(point.x - threshold.x, point.y - threshold.y);
+                    if (distance < score)
+                    {
+                        best = cell;
+                        score = distance;
+                    }
+                }
+            if (best >= 0)
+                connect(best);
+        };
+        for (const auto& building : buildings)
+            if (building.village == static_cast<int>(village))
+                entrance(building.position, building.halfSize.y, building.facing);
+        // 가판대·작업대·밭도 연결하되 울타리와 물 지형은 통과하지 않음.
+        for (const auto& prop : props)
+        {
+            if (RegionAt(prop.position) != static_cast<int>(village))
+                continue;
+            bool workplace =
+                prop.kind == ModelKind::VillageStallSmall || prop.kind == ModelKind::VillageStallWide ||
+                prop.kind == ModelKind::VillageStallCorner || prop.kind == ModelKind::VillageHerbBench ||
+                prop.kind == ModelKind::VillageWoodBench || prop.kind == ModelKind::VillageGrainBench ||
+                prop.kind == ModelKind::VillageFieldEmpty || prop.kind == ModelKind::VillageFieldYoung ||
+                prop.kind == ModelKind::VillageFieldMature;
+            if (!workplace)
+                continue;
+            unsigned index =
+                static_cast<unsigned>(prop.kind) - static_cast<unsigned>(ModelKind::VillageHomeA);
+            float depth = ResourceAnimation::VillageHalfY[index] * prop.scale;
+            entrance(prop.position, depth, 0);
+        }
+        // 건물 배치 때문에 끊어진 기존 내부 길과 외곽 진입로도 같은 마을 길망으로 합침.
+        for (int y = top; y <= bottom; ++y)
+            for (int x = left; x <= right; ++x)
+            {
+                int cell = y * Width + x;
+                if (allowed(cell) && dirtSurface[cell] && !connected[local(cell)])
+                    connect(cell);
+            }
+    }
 }

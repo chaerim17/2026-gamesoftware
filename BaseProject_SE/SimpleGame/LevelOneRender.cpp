@@ -2,6 +2,7 @@
 #include "LevelOne.h"
 #include <algorithm>
 #include <cmath>
+#include <cstdio>
 
 namespace
 {
@@ -846,7 +847,7 @@ void LevelOne::DrawHud(Renderer& r)
     r.Rect(24, 750, 1232, 34, Ink);
     r.Text(40,
         754,
-        "WASD 이동   클릭/Space 공격   1 검 / 2 창   V 회피   E 상호작용   J 여정   I 가방   C 능력치   F 회복",
+        "WASD 이동   클릭/Space 공격   1 검 / 2 창   V 회피   E 상호작용   J 여정   M 전체 지도   I 가방   C 능력치   F 회복",
         Cream,
         1.25f);
     r.Text(40,
@@ -970,6 +971,12 @@ void LevelOne::DrawPanels(Renderer& r)
 {
     if (panel == Panel::None && health > 0)
     {
+        return;
+    }
+
+    if (panel == Panel::WorldMap)
+    {
+        DrawWorldMap(r);
         return;
     }
 
@@ -1286,7 +1293,7 @@ void LevelOne::DrawPanels(Renderer& r)
         r.Text(310, 247, "여정 안내", Gold, 2.5f);
         r.Text(310,
             304,
-            "WASD 이동 · 마우스 왼쪽 클릭 방향으로 무기 공격\nSpace 바라보는 방향으로 연속 공격 · V 이동 방향으로 회피\nE 전리품 획득 / 캠프 회복 · F 약초 사용\n1 검 / 2 창 교체 · C 능력치 · I 가방과 장비\nTab 지도 · P 후처리 · Esc 일시정지\n\nJ 여정 기록 · 금빛 표식에서 E 조사 · 전령의 짐에서 1/2 경로 선택\nH 또는 Esc 닫기",
+            "WASD 이동 · 마우스 왼쪽 클릭 방향으로 무기 공격\nSpace 바라보는 방향으로 연속 공격 · V 이동 방향으로 회피\nE 전리품 획득 / 캠프 회복 · F 약초 사용\n1 검 / 2 창 교체 · C 능력치 · I 가방과 장비\nTab 미니맵 · M 전체 지도 · P 후처리 · Esc 일시정지\n\nJ 여정 기록 · 금빛 표식에서 E 조사 · 전령의 짐에서 1/2 경로 선택\nH 또는 Esc 닫기",
             Cream,
             1.5f);
     }
@@ -1295,6 +1302,13 @@ void LevelOne::DrawPanels(Renderer& r)
 void LevelOne::Render(Renderer& r)
 {
     r.Begin(clock, effects);
+    if (panel == Panel::WorldMap)
+    {
+        r.FinishWorld();
+        DrawWorldMap(r);
+        r.End();
+        return;
+    }
     DrawWorld(r);
     r.FinishWorld();
     DrawHud(r);
@@ -1322,4 +1336,91 @@ void LevelOne::DrawJourney(Renderer& r)
         r.Rect(445, 644, 390, 40, Ink);
         r.Text(465, 650, "[E] 흔적 조사 / 여정 진행", Gold, 1.5f);
     }
+}
+
+void LevelOne::DrawWorldMap(Renderer& r)
+{
+    constexpr float left = 70, top = 106, scale = 1.25f;
+    auto position = [=](Point p)
+    {
+        return Point{
+            left + (p.x + LevelMap::Width * .5f) * scale, top + (p.y + LevelMap::Height * .5f) * scale};
+    };
+    r.Rect(0, 0, 1280, 800, {.025f, .04f, .04f, .98f});
+    r.Text(45, 25, "개발용 전체 월드 지도", Gold, 1.9f);
+    r.Text(45, 66, "미발견 지역도 표시 · 지도에서 위쪽은 Y-, 오른쪽은 X+ · M 또는 Esc 닫기", Cream, 1.05f);
+    r.Rect(left - 4, top - 4, LevelMap::Width * scale + 8, LevelMap::Height * scale + 8, Ink);
+    for (int y = 0; y < LevelMap::Height; y += 2)
+        for (int x = 0; x < LevelMap::Width; x += 2)
+        {
+            int cell = y * LevelMap::Width + x;
+            auto ground = map.GroundAt(cell);
+            Color color = ground == LevelMap::Tile::Water        ? Color(.16f, .39f, .47f)
+                          : ground == LevelMap::Tile::Dirt       ? Color(.62f, .48f, .29f)
+                          : map.At(cell) == LevelMap::Tile::Rock ? Color(.24f, .26f, .25f)
+                          : map.At(cell) == LevelMap::Tile::Tree ? Color(.15f, .27f, .17f)
+                                                                 : Color(.29f, .39f, .23f);
+            r.Rect(left + x * scale, top + y * scale, scale * 2 + .1f, scale * 2 + .1f, color);
+        }
+    for (const auto& building : map.Buildings())
+    {
+        Point p = position(building.position);
+        r.Rect(p.x - building.halfSize.x * scale,
+            p.y - building.halfSize.y * scale,
+            std::max(2.f, building.halfSize.x * scale * 2),
+            std::max(2.f, building.halfSize.y * scale * 2),
+            {.73f, .57f, .37f});
+    }
+    for (const auto& enemy : enemies)
+        if (!enemy.dead)
+        {
+            Point p = position(enemy.position);
+            r.Ellipse(p.x, p.y, 1.8f, 1.8f, {.9f, .32f, .25f}, 6);
+        }
+    for (const auto& npc : npcs)
+        if (npc.health > 0)
+        {
+            Point p = position(npc.position);
+            r.Ellipse(p.x, p.y, 1.5f, 1.5f, {.35f, .72f, 1.f}, 6);
+        }
+    const int order[] = {0, 1, 2, 3, 4};
+    r.Text(760, 113, "마을과 탐험 지점", Gold, 1.4f);
+    for (int i = 0; i < 5; ++i)
+    {
+        const auto& village = map.Villages()[order[i]];
+        Point p = position(village.center);
+        r.Ellipse(p.x, p.y, 5, 5, Gold, 10);
+        r.Text(p.x + 7, p.y - 10, std::to_string(i + 1), Cream, 1.f);
+        r.Text(760, 155.f + i * 35, std::to_string(i + 1) + " " + village.name, Cream, 1.1f, 470);
+    }
+    for (int i = 0; i < 3; ++i)
+        if (landmarks[i].placed)
+        {
+            Point p = position(landmarks[i].position);
+            r.Rect(p.x - 2.5f, p.y - 2.5f, 5, 5, {.76f, .62f, .95f});
+        }
+    Point hero = position(player);
+    r.Ellipse(hero.x, hero.y, 8, 8, {.04f, .05f, .04f}, 14);
+    r.Ellipse(hero.x, hero.y, 6, 6, Cream, 14);
+    r.Ellipse(hero.x, hero.y, 3.5f, 3.5f, {1.f, .65f, .12f}, 12);
+    Point direction = Normalize(aim);
+    r.Line(hero, {hero.x + direction.x * 15, hero.y + direction.y * 15}, 3, Gold);
+    r.Text(hero.x + 10, hero.y - 22, "현재 위치", Gold, 1.f);
+    r.Text(760, 365, "현재 위치", Gold, 1.5f);
+    char coordinates[96];
+    std::snprintf(coordinates,
+        sizeof(coordinates),
+        "X %.1f / Y %.1f",
+        static_cast<double>(player.x),
+        static_cast<double>(player.y));
+    r.Text(760, 407, coordinates, Cream, 1.2f);
+    int village = map.VillageAt(player);
+    r.Text(760, 447, village >= 0 ? map.Villages()[village].name : "마을 바깥 탐험 지역", Cream, 1.1f);
+    r.Text(760,
+        510,
+        "금색·흰색: 내 위치와 바라보는 방향\n파란 점: 살아 있는 NPC\n붉은 점: 살아 있는 적\n보라색: 감시탑·쉼터·고목\n갈색: 마을 길과 건물",
+        Cream,
+        1.05f,
+        470);
+    r.Text(45, 750, "지도 표시만 전체 공개합니다. 탐험 기록과 저장 상태는 바꾸지 않습니다.", Cream, 1.f);
 }

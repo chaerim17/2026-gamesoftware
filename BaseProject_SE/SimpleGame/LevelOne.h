@@ -320,7 +320,8 @@ class LevelOne
         MarketStory,
         SettlementStory,
         ValleyStory,
-        VillageLinks
+        VillageLinks,
+        WorldMap
     };
 
     enum class JourneyStage
@@ -515,6 +516,7 @@ class LevelOne
     void DrawWorld(Renderer& renderer);
     void DrawHud(Renderer& renderer);
     void DrawMap(Renderer& renderer);
+    void DrawWorldMap(Renderer& renderer);
     void DrawPanels(Renderer& renderer);
 
     LevelMap map;
@@ -528,6 +530,7 @@ class LevelOne
     std::array<bool, 256> keys{};
     std::mt19937 random;
     Panel panel = Panel::None;
+    Panel mapReturnPanel = Panel::None;
     int health = 100;
     int facing = 0, attackFacing = 0;
     float clock = 0;

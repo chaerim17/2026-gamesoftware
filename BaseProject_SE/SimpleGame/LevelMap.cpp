@@ -363,17 +363,15 @@ void LevelMap::LoadFixedWorld()
 
     const auto waterCount = std::count(cells.begin(), cells.end(), Tile::Water);
     BuildVillageLayouts();
-    auto paint = [&](int x, int y)
-    {
-        if (x > 0 && x < Width - 1 && y > 0 && y < Height - 1 && cells[y * Width + x] != Tile::Water)
-            dirtSurface[y * Width + x] = true;
-    };
+    ConnectVillagePaths();
     const auto& buildingFootprint = structures;
-    // The story roads form a loop between the five settlements. Never cut water or buildings.
+    // 마을 간 도로를 만들지 않음. 고립된 마을이 있을 때만 흙길 없이 최소 보행 연결을 복구함.
     const int journey[] = {1, 0, 2, 3, 4, 1};
     for (size_t link = 0; link + 1 < sizeof(journey) / sizeof(journey[0]); ++link)
     {
         int first = Index(villages[journey[link]].center), last = Index(villages[journey[link + 1]].center);
+        if (Distances(first)[last] >= 0)
+            continue;
         std::vector<int> cost(Count, std::numeric_limits<int>::max()), parent(Count, -1);
         auto heuristic = [&](int cell)
         {
@@ -418,21 +416,9 @@ void LevelMap::LoadFixedWorld()
             continue;
         for (int cell = last;; cell = parent[cell])
         {
-            for (int dy = -2; dy <= 2; ++dy)
-                for (int dx = -2; dx <= 2; ++dx)
-                {
-                    int x = cell % Width + dx, y = cell / Width + dy;
-                    if (x <= 0 || x >= Width - 1 || y <= 0 || y >= Height - 1)
-                        continue;
-
-                    int index = y * Width + x;
-                    if (buildingFootprint[index] || cells[index] == Tile::Water)
-                        continue;
-
-                    paint(x, y);
-                    if (cells[index] == Tile::Rock)
-                        cells[index] = Tile::Grass;
-                }
+            // 길 표시는 남기지 않고 필요한 장애물 한 칸만 열어 이동 가능성만 유지함.
+            if (!buildingFootprint[cell] && cells[cell] == Tile::Rock)
+                cells[cell] = Tile::Grass;
             if (cell == first)
                 break;
         }

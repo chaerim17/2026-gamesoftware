@@ -88,6 +88,7 @@ class LevelMap
 
   private:
     void BuildVillageLayouts();
+    void ConnectVillagePaths();
     std::vector<bool> structures;
     std::array<Tile, Count> cells{};
     std::vector<bool> dirtSurface;

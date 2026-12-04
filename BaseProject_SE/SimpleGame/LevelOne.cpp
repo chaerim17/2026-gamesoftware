@@ -215,6 +215,23 @@ void LevelOne::KeyDown(unsigned char raw)
 
     keys[key] = true;
 
+    if (panel == Panel::WorldMap)
+    {
+        if (key == 'm' || key == 27)
+        {
+            panel = mapReturnPanel;
+            ClearInput();
+        }
+        return;
+    }
+    if (key == 'm')
+    {
+        mapReturnPanel = panel;
+        panel = Panel::WorldMap;
+        ClearInput();
+        return;
+    }
+
     if (panel == Panel::VillageLinks)
     {
         if (key >= '1' && key <= '3')
