@@ -191,6 +191,27 @@ class LevelOne
     void SettlementStoryAction(int action);
     std::string SettlementStoryDescription() const;
 
+    struct ValleyStory
+    {
+        std::array<int, 4> actors = {-1, -1, -1, -1};
+        int selected = -1, priority = 1, materials = 2, reserve = 2;
+        int workKind = 0, seeds = 0, harvest = 0;
+        float work = 0, farming = 0, rest = 0, cooperation = 0;
+        Point field = {}, waterWork = {}, restSpot = {};
+        bool water = false, shelter = false, reserveGiven = false, loan = false, repaid = false;
+        bool rested = false, welcomed = false, hadanBriefed = false, helped = false, promised = false,
+             rewarded = false;
+    } valleyStory;
+
+    void BeginValleyStory();
+    bool IsValleyActor(int npc) const;
+    bool PlanValleyNpc(int npc);
+    bool ValleyContact(int npc, int target);
+    void UpdateValleyStory(float dt);
+    bool InteractValleyStory(int npc);
+    void ValleyStoryAction(int action);
+    std::string ValleyStoryDescription() const;
+
     struct NpcAftermath
     {
         bool doanReport = false, complaint = false, restitution = false;
@@ -274,7 +295,8 @@ class LevelOne
         Hometown,
         CampStory,
         MarketStory,
-        SettlementStory
+        SettlementStory,
+        ValleyStory
     };
 
     enum class JourneyStage

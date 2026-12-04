@@ -43,6 +43,7 @@
     <ClCompile Include="LevelOneWarriorCamp.cpp" />
     <ClCompile Include="LevelOneVillages.cpp" />
     <ClCompile Include="LevelOneExploration.cpp" />
+    <ClCompile Include="LevelOneValleyStory.cpp" />
     <ClCompile Include="LevelOneSettlementStory.cpp" />
     <ClCompile Include="LevelOneMarketStory.cpp" />
     <ClCompile Include="LevelOneCampStory.cpp" />

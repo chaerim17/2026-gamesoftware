@@ -188,6 +188,7 @@ void LevelOne::RestartWorld()
     BeginCampStory();
     BeginMarketStory();
     BeginSettlementStory();
+    BeginValleyStory();
     dodgeTime = dodgeCooldown = 0;
 }
 
@@ -213,6 +214,17 @@ void LevelOne::KeyDown(unsigned char raw)
 
     keys[key] = true;
 
+    if (panel == Panel::ValleyStory)
+    {
+        if (key >= '1' && key <= '6')
+            ValleyStoryAction(key - '0');
+        else if (key == 27 || key == 'e')
+        {
+            panel = Panel::None;
+            ClearInput();
+        }
+        return;
+    }
     if (panel == Panel::SettlementStory)
     {
         if (key >= '1' && key <= '6')
@@ -701,8 +713,9 @@ void LevelOne::Interact()
     int nearNpc = NearestNpc();
     if (nearNpc >= 0)
     {
-        if (InteractSettlementStory(nearNpc) || InteractMarketStory(nearNpc) || InteractCampStory(nearNpc) ||
-            InteractHometown(nearNpc) || InteractNpcStory(nearNpc))
+        if (InteractValleyStory(nearNpc) || InteractSettlementStory(nearNpc) ||
+            InteractMarketStory(nearNpc) || InteractCampStory(nearNpc) || InteractHometown(nearNpc) ||
+            InteractNpcStory(nearNpc))
         {
             return;
         }
@@ -926,6 +939,7 @@ void LevelOne::Update(float dt)
     UpdateCampStory(dt);
     UpdateMarketStory(dt);
     UpdateSettlementStory(dt);
+    UpdateValleyStory(dt);
     SeparateNpcs(dt);
     UpdateWarriorCamp(dt);
     UpdateVillageActivities();

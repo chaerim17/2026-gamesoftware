@@ -545,7 +545,7 @@ void LevelOne::DrawWorld(Renderer& r)
             }
             bool major = npc.communityRole >= 0 || IsHometownActor(item.index) || IsCampActor(item.index) ||
                          IsMarketActor(item.index) || IsSettlementActor(item.index) ||
-                         item.index == caravan.merchant;
+                         IsValleyActor(item.index) || item.index == caravan.merchant;
             if (major || Distance(player, npc.position) < 11)
             {
                 std::string label = npc.name;
@@ -555,7 +555,8 @@ void LevelOne::DrawWorld(Renderer& r)
                 r.Text(p.x - 35, p.y - 80, label, {.9f, .85f, .67f}, .9f);
             }
             if ((IsStoryActor(item.index) || IsHometownActor(item.index) || IsCampActor(item.index) ||
-                    IsMarketActor(item.index) || IsSettlementActor(item.index)) &&
+                    IsMarketActor(item.index) || IsSettlementActor(item.index) ||
+                    IsValleyActor(item.index)) &&
                 Distance(player, npc.position) < 9)
             {
                 r.Text(p.x - 70, p.y - 105, npc.action, {.96f, .78f, .48f}, .9f);
@@ -966,6 +967,23 @@ void LevelOne::DrawPanels(Renderer& r)
 {
     if (panel == Panel::None && health > 0)
     {
+        return;
+    }
+
+    if (panel == Panel::ValleyStory)
+    {
+        r.Rect(0, 0, 1280, 800, {.025f, .045f, .045f, .85f});
+        r.Rect(90, 70, 1100, 670, Ink);
+        r.Text(120, 90, "같은 물을 나누는 약속 · 첫 불의 계곡 주민 마을", Gold, 1.7f);
+        r.Text(120, 145, ValleyStoryDescription(), Cream, 1.0f, 1020);
+        r.Text(120, 445, "에론에게 직접 부탁: 1 공동 물길 먼저 / 2 피난민 쉼터 먼저", Gold, 1.1f);
+        r.Text(120, 480, "3 에론에게 고철 2개 지원 · 보수 자재 확보", Cream, 1.1f);
+        r.Text(120, 515, "4 미나에게 약초 1개 사용 · 생명력 회복", Cream, 1.1f);
+        r.Text(120, 550, "5 미나의 밭일 돕기 약속 · 실제 작업 중 가까이서 10초 함께 있기", Cream, 1.05f);
+        r.Text(120, 585, "6 J에 사정 기록 / 보수·상환·이웃 인정을 도왔다면 보상 확인", Cream, 1.05f);
+        r.Text(120, 620, "E 또는 Esc 닫기 · 빌린 씨앗과 수확물은 실제로 나누고 돌려줍니다.", Cream, 1.f);
+        if (noticeTimer > 0)
+            r.Text(120, 670, notice, Gold, 1.f, 1020);
         return;
     }
 
