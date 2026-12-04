@@ -37,7 +37,9 @@ void LevelOne::BeginCampStory()
             n.personalGoal = goals[role];
             n.line = "한 솥의 몫은 치료할 사람과 식량을 구할 사람 사이에서 나눠야 해요.";
             n.personalMemory = "오늘 남은 식량으로 캠프를 버텨야 한다.";
-            n.home = n.position = n.target = n.dailySpots[0];
+            n.home = n.position = n.target =
+                NpcSpacePoint(static_cast<int>(i), map.Workplace(0, n.service), 1.8f);
+            n.dailySpots[0] = n.home;
             n.route.clear();
             n.targetNpc = -2;
             n.targetEnemy = -1;

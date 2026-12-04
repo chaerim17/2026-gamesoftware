@@ -1,4 +1,4 @@
-#include "stdafx.h"
+﻿#include "stdafx.h"
 #include "LevelOne.h"
 #include <algorithm>
 
@@ -59,7 +59,7 @@ void LevelOne::BeginVillageActivities()
     {
         auto& activity = villageActivities[village];
         Point center = map.Villages()[village].center;
-        Point desired = {center.x - 3, center.y + 3};
+        Point desired = map.Workplace(village);
         float best = 1000000;
         for (int cell : map.OpenCells())
         {

@@ -1,0 +1,300 @@
+{
+  "assets": [
+    {
+      "id": "Home_Repaired_House",
+      "module_count": 8,
+      "native_meshes": 90,
+      "root_origin_zero": true,
+      "water_separate": true,
+      "roundtrips": [
+        {
+          "file": "Home_Repaired_House.glb",
+          "mesh_count": 74,
+          "ok": true
+        },
+        {
+          "file": "Home_Repaired_House_Variant_B.glb",
+          "mesh_count": 65,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "Home_Carpenter_Workshop",
+      "module_count": 5,
+      "native_meshes": 34,
+      "root_origin_zero": true,
+      "water_separate": true,
+      "roundtrips": [
+        {
+          "file": "Home_Carpenter_Workshop.glb",
+          "mesh_count": 34,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "Home_Ruin_Wall_Kit",
+      "module_count": 4,
+      "native_meshes": 16,
+      "root_origin_zero": true,
+      "water_separate": true,
+      "roundtrips": [
+        {
+          "file": "Home_Ruin_Wall_Kit.glb",
+          "mesh_count": 16,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "Camp_Clinic_Tent",
+      "module_count": 5,
+      "native_meshes": 44,
+      "root_origin_zero": true,
+      "water_separate": true,
+      "roundtrips": [
+        {
+          "file": "Camp_Clinic_Tent.glb",
+          "mesh_count": 44,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "Camp_Distribution_Awning",
+      "module_count": 5,
+      "native_meshes": 31,
+      "root_origin_zero": true,
+      "water_separate": true,
+      "roundtrips": [
+        {
+          "file": "Camp_Distribution_Awning.glb",
+          "mesh_count": 31,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "Camp_Communal_Kitchen",
+      "module_count": 5,
+      "native_meshes": 55,
+      "root_origin_zero": true,
+      "water_separate": true,
+      "roundtrips": [
+        {
+          "file": "Camp_Communal_Kitchen.glb",
+          "mesh_count": 55,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "Market_Open_Forge",
+      "module_count": 6,
+      "native_meshes": 76,
+      "root_origin_zero": true,
+      "water_separate": true,
+      "roundtrips": [
+        {
+          "file": "Market_Open_Forge.glb",
+          "mesh_count": 76,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "Market_Stall_Kit",
+      "module_count": 6,
+      "native_meshes": 56,
+      "root_origin_zero": true,
+      "water_separate": true,
+      "roundtrips": [
+        {
+          "file": "Market_Stall_Kit.glb",
+          "mesh_count": 56,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "Market_Caravan_Depot",
+      "module_count": 6,
+      "native_meshes": 59,
+      "root_origin_zero": true,
+      "water_separate": true,
+      "roundtrips": [
+        {
+          "file": "Market_Caravan_Depot.glb",
+          "mesh_count": 59,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "Settlement_Patchwork_House",
+      "module_count": 7,
+      "native_meshes": 70,
+      "root_origin_zero": true,
+      "water_separate": true,
+      "roundtrips": [
+        {
+          "file": "Settlement_Patchwork_House.glb",
+          "mesh_count": 54,
+          "ok": true
+        },
+        {
+          "file": "Settlement_Patchwork_House_Variant_B.glb",
+          "mesh_count": 45,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "Settlement_Leather_Workshop",
+      "module_count": 5,
+      "native_meshes": 37,
+      "root_origin_zero": true,
+      "water_separate": true,
+      "roundtrips": [
+        {
+          "file": "Settlement_Leather_Workshop.glb",
+          "mesh_count": 37,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "Settlement_Guard_Post",
+      "module_count": 5,
+      "native_meshes": 27,
+      "root_origin_zero": true,
+      "water_separate": true,
+      "roundtrips": [
+        {
+          "file": "Settlement_Guard_Post.glb",
+          "mesh_count": 27,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "Valley_Stone_Timber_House",
+      "module_count": 6,
+      "native_meshes": 166,
+      "root_origin_zero": true,
+      "water_separate": true,
+      "roundtrips": [
+        {
+          "file": "Valley_Stone_Timber_House.glb",
+          "mesh_count": 150,
+          "ok": true
+        },
+        {
+          "file": "Valley_Stone_Timber_House_Variant_B.glb",
+          "mesh_count": 141,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "Valley_Seed_Granary",
+      "module_count": 6,
+      "native_meshes": 66,
+      "root_origin_zero": true,
+      "water_separate": true,
+      "roundtrips": [
+        {
+          "file": "Valley_Seed_Granary.glb",
+          "mesh_count": 66,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "Valley_Water_Channel_Kit",
+      "module_count": 6,
+      "native_meshes": 131,
+      "root_origin_zero": true,
+      "water_separate": true,
+      "roundtrips": [
+        {
+          "file": "Valley_Water_Channel_Kit.glb",
+          "mesh_count": 131,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "Village_Wood_Fence_Kit",
+      "module_count": 6,
+      "native_meshes": 28,
+      "root_origin_zero": true,
+      "water_separate": true,
+      "roundtrips": [
+        {
+          "file": "Village_Wood_Fence_Kit.glb",
+          "mesh_count": 28,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "Village_Low_Stone_Wall_Kit",
+      "module_count": 5,
+      "native_meshes": 43,
+      "root_origin_zero": true,
+      "water_separate": true,
+      "roundtrips": [
+        {
+          "file": "Village_Low_Stone_Wall_Kit.glb",
+          "mesh_count": 43,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "Village_Cloth_Partition_Kit",
+      "module_count": 4,
+      "native_meshes": 20,
+      "root_origin_zero": true,
+      "water_separate": true,
+      "roundtrips": [
+        {
+          "file": "Village_Cloth_Partition_Kit.glb",
+          "mesh_count": 20,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "Village_Workstation_Kit",
+      "module_count": 4,
+      "native_meshes": 86,
+      "root_origin_zero": true,
+      "water_separate": true,
+      "roundtrips": [
+        {
+          "file": "Village_Workstation_Kit.glb",
+          "mesh_count": 86,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "Village_Field_Plot_Kit",
+      "module_count": 4,
+      "native_meshes": 183,
+      "root_origin_zero": true,
+      "water_separate": true,
+      "roundtrips": [
+        {
+          "file": "Village_Field_Plot_Kit.glb",
+          "mesh_count": 183,
+          "ok": true
+        }
+      ]
+    }
+  ],
+  "errors": []
+}

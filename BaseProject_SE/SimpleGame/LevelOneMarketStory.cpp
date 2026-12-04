@@ -31,7 +31,9 @@ void LevelOne::BeginMarketStory()
             n.personalGoal = goals[role];
             n.personalMemory = "대장간의 한정된 재료로 두 주문을 끝내야 한다.";
             n.line = "치료소도 급하지만 길을 지킬 장비도 필요하지. 어느 약속을 먼저 지킬까?";
-            n.home = n.position = n.target = n.dailySpots[0];
+            n.home = n.position = n.target =
+                NpcSpacePoint(static_cast<int>(i), map.Workplace(2, n.service), 1.8f);
+            n.dailySpots[0] = n.home;
             n.route.clear();
             n.targetNpc = -2;
             n.targetEnemy = -1;

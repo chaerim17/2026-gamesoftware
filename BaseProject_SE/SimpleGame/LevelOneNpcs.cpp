@@ -120,8 +120,9 @@ void LevelOne::PlaceNpcs()
     {
         if (slots[village].empty())
             return;
-        Point desired = {map.Villages()[village].center.x + seed.offset.x,
-            map.Villages()[village].center.y + seed.offset.y};
+        Point anchor = major ? map.Workplace(village, seed.service) : map.Villages()[village].center;
+        Point desired = {
+            anchor.x + seed.offset.x * (major ? .2f : 1.f), anchor.y + seed.offset.y * (major ? .2f : 1.f)};
         auto best = std::min_element(slots[village].begin(),
             slots[village].end(),
             [&](Point a, Point b)

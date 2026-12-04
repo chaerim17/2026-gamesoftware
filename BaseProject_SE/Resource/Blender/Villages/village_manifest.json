@@ -1,0 +1,647 @@
+[
+  {
+    "id": "Home_Repaired_House",
+    "name_ko": "고향 수리된 집",
+    "blend": "Home_Repaired_House.blend",
+    "glb": "Home_Repaired_House.glb",
+    "modules": [
+      "Base",
+      "House_Walls",
+      "Reused_Burned_Wall",
+      "Visible_Repair_Bracing",
+      "Door_Frame",
+      "Roof_Gable",
+      "Roof_Low_Shed",
+      "LeanTo_Addition"
+    ],
+    "mesh_count": 90,
+    "default_triangles": 1848,
+    "variant_B": "Home_Repaired_House_Variant_B.glb",
+    "variant_rule": "A = gable roof; B = alternate roof and attached lean-to",
+    "water_objects": [],
+    "bounds": [
+      [
+        -1.7754685878753662,
+        -1.8499997854232788,
+        -0.009999997913837433
+      ],
+      [
+        1.7665619850158691,
+        1.8499997854232788,
+        3.205000162124634
+      ]
+    ],
+    "animation": false
+  },
+  {
+    "id": "Home_Carpenter_Workshop",
+    "name_ko": "고향 목공 작업장",
+    "blend": "Home_Carpenter_Workshop.blend",
+    "glb": "Home_Carpenter_Workshop.glb",
+    "modules": [
+      "Base",
+      "Workshop_Shelter",
+      "Carpentry_Bench",
+      "Lumber_Trestles",
+      "Frame_Under_Repair"
+    ],
+    "mesh_count": 34,
+    "default_triangles": 1228,
+    "variant_B": null,
+    "variant_rule": null,
+    "water_objects": [],
+    "bounds": [
+      [
+        -2.009999990463257,
+        -1.2999999523162842,
+        0.0
+      ],
+      [
+        2.009999990463257,
+        1.899999976158142,
+        2.6050000190734863
+      ]
+    ],
+    "animation": false
+  },
+  {
+    "id": "Home_Ruin_Wall_Kit",
+    "name_ko": "고향 폐허 벽 키트",
+    "blend": "Home_Ruin_Wall_Kit.blend",
+    "glb": "Home_Ruin_Wall_Kit.glb",
+    "modules": [
+      "Base",
+      "Collapsed_Wall",
+      "Standing_Door_Frame",
+      "Foundation_Stones"
+    ],
+    "mesh_count": 16,
+    "default_triangles": 344,
+    "variant_B": null,
+    "variant_rule": null,
+    "water_objects": [],
+    "bounds": [
+      [
+        -1.9954686164855957,
+        -0.11908960342407227,
+        -0.009999997913837433
+      ],
+      [
+        2.7154688835144043,
+        0.11908960342407227,
+        2.0
+      ]
+    ],
+    "animation": false
+  },
+  {
+    "id": "Camp_Clinic_Tent",
+    "name_ko": "캠프 치료 천막",
+    "blend": "Camp_Clinic_Tent.blend",
+    "glb": "Camp_Clinic_Tent.glb",
+    "modules": [
+      "Base",
+      "Wide_Clinic_Canvas",
+      "Clinic_Beds",
+      "Herb_Shelf",
+      "Bandage_Worktable"
+    ],
+    "mesh_count": 44,
+    "default_triangles": 2612,
+    "variant_B": null,
+    "variant_rule": null,
+    "water_objects": [],
+    "bounds": [
+      [
+        -2.259999990463257,
+        -1.7000000476837158,
+        0.0
+      ],
+      [
+        2.259999990463257,
+        1.7000000476837158,
+        2.555000066757202
+      ]
+    ],
+    "animation": false
+  },
+  {
+    "id": "Camp_Distribution_Awning",
+    "name_ko": "캠프 배급소",
+    "blend": "Camp_Distribution_Awning.blend",
+    "glb": "Camp_Distribution_Awning.glb",
+    "modules": [
+      "Base",
+      "Distribution_Canopy",
+      "Serving_Counter",
+      "Grain_Sacks",
+      "Serving_Bowls"
+    ],
+    "mesh_count": 31,
+    "default_triangles": 1816,
+    "variant_B": null,
+    "variant_rule": null,
+    "water_objects": [],
+    "bounds": [
+      [
+        -2.009999990463257,
+        -1.2999999523162842,
+        -0.008599996566772461
+      ],
+      [
+        2.009999990463257,
+        1.7000000476837158,
+        2.505000114440918
+      ]
+    ],
+    "animation": false
+  },
+  {
+    "id": "Camp_Communal_Kitchen",
+    "name_ko": "캠프 공동 취사장",
+    "blend": "Camp_Communal_Kitchen.blend",
+    "glb": "Camp_Communal_Kitchen.glb",
+    "modules": [
+      "Base",
+      "Kitchen_Canopy",
+      "Cold_Communal_Hearth",
+      "Cooking_Table",
+      "Firewood_Rack"
+    ],
+    "mesh_count": 55,
+    "default_triangles": 2280,
+    "variant_B": null,
+    "variant_rule": null,
+    "water_objects": [],
+    "bounds": [
+      [
+        -2.109999895095825,
+        -1.2000000476837158,
+        -0.009999997913837433
+      ],
+      [
+        2.109999895095825,
+        2.0,
+        2.6549999713897705
+      ]
+    ],
+    "animation": false
+  },
+  {
+    "id": "Market_Open_Forge",
+    "name_ko": "교역 열린 대장간",
+    "blend": "Market_Open_Forge.blend",
+    "glb": "Market_Open_Forge.glb",
+    "modules": [
+      "Base",
+      "Forge_Open_Roof",
+      "Forge_Stone_Hearth",
+      "Anvil_Station",
+      "Quench_Tub",
+      "Tool_Hanging_Rack"
+    ],
+    "mesh_count": 76,
+    "default_triangles": 2200,
+    "variant_B": null,
+    "variant_rule": null,
+    "water_objects": [],
+    "bounds": [
+      [
+        -2.259999990463257,
+        -1.5,
+        -0.009999997913837433
+      ],
+      [
+        2.259999990463257,
+        2.0,
+        2.705000162124634
+      ]
+    ],
+    "animation": false
+  },
+  {
+    "id": "Market_Stall_Kit",
+    "name_ko": "교역 가판대 키트",
+    "blend": "Market_Stall_Kit.blend",
+    "glb": "Market_Stall_Kit.glb",
+    "modules": [
+      "Base",
+      "Narrow_Counter",
+      "Wide_Counter",
+      "Wide_Canopy",
+      "Corner_Counter",
+      "Corner_Canopy"
+    ],
+    "mesh_count": 56,
+    "default_triangles": 2088,
+    "variant_B": null,
+    "variant_rule": null,
+    "water_objects": [],
+    "bounds": [
+      [
+        -2.674999952316284,
+        -0.949999988079071,
+        0.0
+      ],
+      [
+        3.384999990463257,
+        1.5499999523162842,
+        2.255000114440918
+      ]
+    ],
+    "animation": false
+  },
+  {
+    "id": "Market_Caravan_Depot",
+    "name_ko": "교역 수레 창고",
+    "blend": "Market_Caravan_Depot.blend",
+    "glb": "Market_Caravan_Depot.glb",
+    "modules": [
+      "Base",
+      "Depot_Frame",
+      "Depot_Roof",
+      "Loading_Deck",
+      "Storage_Shelves",
+      "Unloading_Crates"
+    ],
+    "mesh_count": 59,
+    "default_triangles": 1772,
+    "variant_B": null,
+    "variant_rule": null,
+    "water_objects": [],
+    "bounds": [
+      [
+        -2.3625175952911377,
+        -2.0250003337860107,
+        0.0
+      ],
+      [
+        2.3625175952911377,
+        2.0250003337860107,
+        3.6550002098083496
+      ]
+    ],
+    "animation": false
+  },
+  {
+    "id": "Settlement_Patchwork_House",
+    "name_ko": "정착지 임시 주택",
+    "blend": "Settlement_Patchwork_House.blend",
+    "glb": "Settlement_Patchwork_House.glb",
+    "modules": [
+      "Base",
+      "House_Walls",
+      "Patchwork_Siding",
+      "Door_Frame",
+      "Roof_Gable",
+      "Roof_Low_Shed",
+      "LeanTo_Addition"
+    ],
+    "mesh_count": 70,
+    "default_triangles": 1448,
+    "variant_B": "Settlement_Patchwork_House_Variant_B.glb",
+    "variant_rule": "A = gable roof; B = alternate roof and attached lean-to",
+    "water_objects": [],
+    "bounds": [
+      [
+        -1.7665619850158691,
+        -1.8499997854232788,
+        0.0
+      ],
+      [
+        1.7665619850158691,
+        1.8499997854232788,
+        3.205000162124634
+      ]
+    ],
+    "animation": false
+  },
+  {
+    "id": "Settlement_Leather_Workshop",
+    "name_ko": "정착지 가죽 작업장",
+    "blend": "Settlement_Leather_Workshop.blend",
+    "glb": "Settlement_Leather_Workshop.glb",
+    "modules": [
+      "Base",
+      "Leather_Awning",
+      "Hide_Drying_Frame",
+      "Leather_Workbench",
+      "Sewing_Seat"
+    ],
+    "mesh_count": 37,
+    "default_triangles": 1324,
+    "variant_B": null,
+    "variant_rule": null,
+    "water_objects": [],
+    "bounds": [
+      [
+        -1.909999966621399,
+        -1.0499999523162842,
+        0.0
+      ],
+      [
+        1.909999966621399,
+        1.9500000476837158,
+        2.505000114440918
+      ]
+    ],
+    "animation": false
+  },
+  {
+    "id": "Settlement_Guard_Post",
+    "name_ko": "정착지 낮은 초소",
+    "blend": "Settlement_Guard_Post.blend",
+    "glb": "Settlement_Guard_Post.glb",
+    "modules": [
+      "Base",
+      "Low_Guard_Platform",
+      "Guard_Shade",
+      "Waist_High_Back_Barrier",
+      "Weapon_Rack"
+    ],
+    "mesh_count": 27,
+    "default_triangles": 1000,
+    "variant_B": null,
+    "variant_rule": null,
+    "water_objects": [],
+    "bounds": [
+      [
+        -1.2000000476837158,
+        -0.8999999761581421,
+        0.0
+      ],
+      [
+        1.2000000476837158,
+        1.100000023841858,
+        1.9500000476837158
+      ]
+    ],
+    "animation": false
+  },
+  {
+    "id": "Valley_Stone_Timber_House",
+    "name_ko": "계곡 돌·목재 주택",
+    "blend": "Valley_Stone_Timber_House.blend",
+    "glb": "Valley_Stone_Timber_House.glb",
+    "modules": [
+      "Base",
+      "House_Walls",
+      "Door_Frame",
+      "Roof_Gable",
+      "Roof_Low_Shed",
+      "LeanTo_Addition"
+    ],
+    "mesh_count": 166,
+    "default_triangles": 3208,
+    "variant_B": "Valley_Stone_Timber_House_Variant_B.glb",
+    "variant_rule": "A = gable roof; B = alternate roof and attached lean-to",
+    "water_objects": [],
+    "bounds": [
+      [
+        -1.7665619850158691,
+        -1.8499997854232788,
+        -0.009999997913837433
+      ],
+      [
+        1.7665619850158691,
+        1.8499997854232788,
+        3.205000162124634
+      ]
+    ],
+    "animation": false
+  },
+  {
+    "id": "Valley_Seed_Granary",
+    "name_ko": "계곡 씨앗 창고",
+    "blend": "Valley_Seed_Granary.blend",
+    "glb": "Valley_Seed_Granary.glb",
+    "modules": [
+      "Base",
+      "Raised_Granary_Base",
+      "Granary_Walls",
+      "Granary_Roof",
+      "Access_Steps",
+      "Seed_Storage_Jars"
+    ],
+    "mesh_count": 66,
+    "default_triangles": 2608,
+    "variant_B": null,
+    "variant_rule": null,
+    "water_objects": [],
+    "bounds": [
+      [
+        -1.7636313438415527,
+        -2.325000047683716,
+        -0.009999997913837433
+      ],
+      [
+        1.7636313438415527,
+        1.6500002145767212,
+        2.9950003623962402
+      ]
+    ],
+    "animation": false
+  },
+  {
+    "id": "Valley_Water_Channel_Kit",
+    "name_ko": "계곡 수로 키트",
+    "blend": "Valley_Water_Channel_Kit.blend",
+    "glb": "Valley_Water_Channel_Kit.glb",
+    "modules": [
+      "Base",
+      "Straight",
+      "Curve",
+      "Branch_T_Main",
+      "Branch_T_Arm",
+      "Sluice"
+    ],
+    "mesh_count": 131,
+    "default_triangles": 4308,
+    "variant_B": null,
+    "variant_rule": null,
+    "water_objects": [
+      "Water_Surface",
+      "Water_Surface.001",
+      "Water_Surface.002",
+      "Water_Surface.003",
+      "Water_Surface.004",
+      "Water_Surface.005",
+      "Water_Surface.006",
+      "Water_Surface.007",
+      "Water_Surface.008",
+      "Water_Surface.009",
+      "Water_Surface.010",
+      "Water_Surface.011",
+      "Water_Surface.012",
+      "Water_Surface.013",
+      "Water_Surface.014",
+      "Water_Surface.015"
+    ],
+    "bounds": [
+      [
+        -3.825000047683716,
+        -0.006540291011333466,
+        0.0
+      ],
+      [
+        6.664999961853027,
+        1.9950000047683716,
+        1.1719999313354492
+      ]
+    ],
+    "animation": false
+  },
+  {
+    "id": "Village_Wood_Fence_Kit",
+    "name_ko": "공통 목재 울타리",
+    "blend": "Village_Wood_Fence_Kit.blend",
+    "glb": "Village_Wood_Fence_Kit.glb",
+    "modules": [
+      "Base",
+      "Straight",
+      "Short",
+      "Gate",
+      "Broken",
+      "Corner"
+    ],
+    "mesh_count": 28,
+    "default_triangles": 848,
+    "variant_B": null,
+    "variant_rule": null,
+    "water_objects": [],
+    "bounds": [
+      [
+        -3.4650001525878906,
+        -0.08299999684095383,
+        0.0
+      ],
+      [
+        5.465000152587891,
+        3.315000057220459,
+        1.0800000429153442
+      ]
+    ],
+    "animation": false
+  },
+  {
+    "id": "Village_Low_Stone_Wall_Kit",
+    "name_ko": "공통 낮은 돌담",
+    "blend": "Village_Low_Stone_Wall_Kit.blend",
+    "glb": "Village_Low_Stone_Wall_Kit.glb",
+    "modules": [
+      "Base",
+      "Straight_Stone_Wall",
+      "Curved_Stone_Wall",
+      "Wall_End",
+      "Wall_Gap"
+    ],
+    "mesh_count": 43,
+    "default_triangles": 860,
+    "variant_B": null,
+    "variant_rule": null,
+    "water_objects": [],
+    "bounds": [
+      [
+        -2.9954686164855957,
+        -0.13610239326953888,
+        -0.009999997913837433
+      ],
+      [
+        5.895468711853027,
+        1.6361024379730225,
+        0.6399999856948853
+      ]
+    ],
+    "animation": false
+  },
+  {
+    "id": "Village_Cloth_Partition_Kit",
+    "name_ko": "공통 천 가림막",
+    "blend": "Village_Cloth_Partition_Kit.blend",
+    "glb": "Village_Cloth_Partition_Kit.glb",
+    "modules": [
+      "Base",
+      "Cloth_Partition",
+      "Laundry_Line",
+      "Connecting_Canopy"
+    ],
+    "mesh_count": 20,
+    "default_triangles": 580,
+    "variant_B": null,
+    "variant_rule": null,
+    "water_objects": [],
+    "bounds": [
+      [
+        -3.8450000286102295,
+        -1.2999999523162842,
+        0.0
+      ],
+      [
+        4.210000038146973,
+        1.2999999523162842,
+        2.055000066757202
+      ]
+    ],
+    "animation": false
+  },
+  {
+    "id": "Village_Workstation_Kit",
+    "name_ko": "공통 작업대",
+    "blend": "Village_Workstation_Kit.blend",
+    "glb": "Village_Workstation_Kit.glb",
+    "modules": [
+      "Base",
+      "Herb_Workstation",
+      "Wood_Workstation",
+      "Grain_Workstation"
+    ],
+    "mesh_count": 86,
+    "default_triangles": 2248,
+    "variant_B": null,
+    "variant_rule": null,
+    "water_objects": [],
+    "bounds": [
+      [
+        -2.620000123977661,
+        -0.3709999918937683,
+        0.0
+      ],
+      [
+        2.5999999046325684,
+        0.3709999918937683,
+        1.649999976158142
+      ]
+    ],
+    "animation": false
+  },
+  {
+    "id": "Village_Field_Plot_Kit",
+    "name_ko": "공통 밭 모듈",
+    "blend": "Village_Field_Plot_Kit.blend",
+    "glb": "Village_Field_Plot_Kit.glb",
+    "modules": [
+      "Base",
+      "Empty_Plot",
+      "Young_Plot",
+      "Mature_Plot"
+    ],
+    "mesh_count": 183,
+    "default_triangles": 3252,
+    "variant_B": null,
+    "variant_rule": null,
+    "water_objects": [],
+    "bounds": [
+      [
+        -3.700000047683716,
+        -0.8500000238418579,
+        0.0
+      ],
+      [
+        3.700000047683716,
+        0.8500000238418579,
+        0.6549999713897705
+      ]
+    ],
+    "animation": false
+  }
+]

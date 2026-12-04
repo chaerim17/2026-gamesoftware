@@ -1,4 +1,4 @@
-#include "stdafx.h"
+﻿#include "stdafx.h"
 #include "Renderer.h"
 #include "../Resource/Baked/AnimationLayout.h"
 #include "GameStorage.h"
@@ -176,6 +176,13 @@ void Renderer::Model(ModelKind kind,
     {
         sprite = ResourceAnimation::Watchtower;
         scale /= ResourceAnimation::WatchtowerScale;
+    }
+    if (kind >= ModelKind::VillageHomeA && kind <= ModelKind::VillageFieldMature)
+    {
+        unsigned index = static_cast<unsigned>(kind) - static_cast<unsigned>(ModelKind::VillageHomeA);
+        sprite = ResourceAnimation::VillageFirst[index] +
+                 static_cast<unsigned>(std::max(0, facing)) % ResourceAnimation::VillageFrames[index];
+        scale /= ResourceAnimation::VillageScales[index];
     }
     if (kind == ModelKind::Rock && sprite < resourceSprites.size())
         scale *= 38.f / resourceSprites[sprite].width;

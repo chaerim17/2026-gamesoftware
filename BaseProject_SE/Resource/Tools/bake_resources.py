@@ -94,8 +94,22 @@ def draw(parts,origin,angle,scale,tint=(1,1,1)):
  image[...,:3]=np.where(image[...,:3]<=.0031308,image[...,:3]*12.92,1.055*np.maximum(image[...,:3],0)**(1/2.4)-.055)
  return Image.fromarray(np.uint8(np.clip(image,0,1)*255)).resize((SIZE,SIZE),Image.Resampling.LANCZOS)
 
-def bake(name,source,select,scale,frames,angles,tint=(1,1,1),max_width=None,body_anchor=False,fixed_origin=None):
- asset=Glb(source);reference=asset.geometry((lambda n:select(n) and not n.endswith('_Weapon')) if body_anchor else select,frames[0][0],0);allv=np.concatenate([x[0] for x in reference]);origin=(allv.min(axis=0)+allv.max(axis=0))*.5;origin[1]=allv[:,1].min();origin=np.array(fixed_origin,float) if fixed_origin is not None else origin;start=len(records)
+def bake(name,source,select,scale,frames,angles,tint=(1,1,1),max_width=None,body_anchor=False,fixed_origin=None,modules=None):
+ asset=Glb(source)
+ if modules:
+  roots=[i for i,n in enumerate(asset.g['nodes']) if n.get('name') in modules]
+  if len(roots)!=len(modules):raise RuntimeError('Missing village module: '+source+' '+str(modules))
+  chosen=set()
+  def descend(i):
+   chosen.add(asset.g['nodes'][i].get('name',''))
+   for child in asset.g['nodes'][i].get('children',[]):descend(child)
+  for root in roots:descend(root)
+  select=lambda n:n in chosen
+  def node_world(i):
+   n=asset.g['nodes'][i];local=np.array(n['matrix']).reshape(4,4).T if 'matrix' in n else matrix(n.get('translation',[0,0,0]),n.get('rotation',[0,0,0,1]),n.get('scale',[1,1,1]))
+   return node_world(asset.parent[i])@local if i in asset.parent else local
+  fixed_origin=node_world(roots[0])[:3,3]
+ reference=asset.geometry((lambda n:select(n) and not n.endswith('_Weapon')) if body_anchor else select,frames[0][0],0);allv=np.concatenate([x[0] for x in reference]);origin=(allv.min(axis=0)+allv.max(axis=0))*.5;origin[1]=allv[:,1].min();origin=np.array(fixed_origin,float) if fixed_origin is not None else origin;start=len(records)
  poses={(clip,phase):asset.geometry(select,clip,phase) for clip,phase in frames}
  fit=1.0
  for angle in angles:
@@ -117,7 +131,7 @@ def bake(name,source,select,scale,frames,angles,tint=(1,1,1),max_width=None,body
    x,y=(len(records)%21)*SIZE,(len(records)//21)*SIZE;atlas.paste(im,(x,y));left,top,right,bottom=box
    records.append((x+left,y+top,right-left,bottom-top,float(left-96),float(top-144),float(right-left),float(bottom-top)))
  im.save(args.output/(name+'-preview.png'))
- manifest['assets'][name]={'first':start,'count':len(records)-start,'source':str(asset.path.relative_to(args.source)), 'render_scale':scale, 'frames':[{'clip':c,'phase':f} for c,f in frames]}
+ manifest['assets'][name]={'first':start,'count':len(records)-start,'source':str(asset.path.relative_to(args.source)), 'render_scale':scale, 'bounds':[(allv.min(axis=0)-origin).tolist(),(allv.max(axis=0)-origin).tolist()], 'frames':[{'clip':c,'phase':f} for c,f in frames]}
  print(name,start,len(records)-start,flush=True)
 
 human=[('Idle',i/2) for i in range(2)]+[('Walk',i/8) for i in range(8)]+[('Attack',i/4) for i in range(4)]+[('Run',i/4) for i in range(4)]
@@ -195,10 +209,13 @@ bake('Watchtower','Watchtower_Ruined',lambda n:True,1,[(None,0)],[0],fixed_origi
 combat_names.append('Watchtower')
 bake('ClimbPlayer','Climb_Player',lambda n:True,1,[('HUM_Ladder_Climb',i/8) for i in range(8)],[0],fixed_origin=[0,0,0])
 combat_names.append('ClimbPlayer')
+village_assets=json.loads((Path(__file__).parent/'village_assets.json').read_text(encoding='utf-8'))
+for item in village_assets:
+ bake(item['name'],item['source'],lambda n:True,1,[(None,0)],[math.radians(a) for a in item['angles']],fixed_origin=[0,0,0],modules=item['modules'])
 assert len(records)<=21*(ATLAS_H//SIZE)
-input_files=list(args.source.rglob('*.glb'))+list((args.source/'Combat').glob('*.json'))+list((args.source/'Combat/Icons').glob('*.png'))+list((args.source/'Watchtower').glob('*.json'))
+input_files=list(args.source.rglob('*.glb'))+list((args.source/'Combat').glob('*.json'))+list((args.source/'Combat/Icons').glob('*.png'))+list((args.source/'Watchtower').glob('*.json'))+list((args.source/'Villages').glob('*.json'))
 source_hashes={str(f.relative_to(args.source)):hashlib.sha256(f.read_bytes()).hexdigest() for f in input_files}
-fingerprint=hashlib.sha256((json.dumps(source_hashes,sort_keys=True)+Path(__file__).read_text(encoding='utf-8-sig')).encode()).hexdigest()
+fingerprint=hashlib.sha256((json.dumps(source_hashes,sort_keys=True)+Path(__file__).read_text(encoding='utf-8-sig')+(Path(__file__).parent/'village_assets.json').read_text(encoding='utf-8')).encode()).hexdigest()
 identity=int(fingerprint[:16],16)
 meta=json.loads((args.source/'Metadata/animation_manifest.json').read_text(encoding='utf-8-sig'))
 ids=['Humanoid_TribalWarrior','Feline_Wildcat','Canine_WildDog','Cervid_ForestDeer']
@@ -234,6 +251,14 @@ header+=f'constexpr float WatchtowerScale={manifest["assets"]["Watchtower"]["ren
 header+=f'constexpr float WatchtowerDeckHeight={tower_meta["deck_top_m"]*40:.8f}f, ClimbSeconds={tower_meta["climb_clip"]["duration_seconds"]:.8f}f, ClimbPixelsPerSecond={tower_meta["climb_clip"]["speed_mps"]*40:.8f}f;\n'
 header+=f'constexpr float WatchtowerEntranceX={tower_meta["climb_placement"]["character_world_x"]:.8f}f, WatchtowerEntranceY={-tower_meta["climb_placement"]["character_world_y"]:.8f}f;\n'
 header+=f'constexpr float WatchtowerRopeX={tower_meta["descent_rope"]["top"][0]:.8f}f, WatchtowerRopeY={-tower_meta["descent_rope"]["top"][1]:.8f}f, WatchtowerRopeHeight={tower_meta["descent_rope"]["top"][2]*40:.8f}f;\n'
+for label,values in [
+ ('VillageFirst',[manifest['assets'][v['name']]['first'] for v in village_assets]),
+ ('VillageFrames',[len(v['angles']) for v in village_assets])]:
+ header+='constexpr unsigned '+label+'[]={'+','.join(str(v) for v in values)+'};\n'
+for label,values in [('VillageScales',[manifest['assets'][v['name']]['render_scale'] for v in village_assets]),
+ ('VillageHalfX',[max(abs(manifest['assets'][v['name']]['bounds'][0][0]),abs(manifest['assets'][v['name']]['bounds'][1][0])) for v in village_assets]),
+ ('VillageHalfY',[max(abs(manifest['assets'][v['name']]['bounds'][0][2]),abs(manifest['assets'][v['name']]['bounds'][1][2])) for v in village_assets])]:
+ header+='constexpr float '+label+'[]={'+','.join(f'{v:.8f}f' for v in values)+'};\n'
 header+='}\n' 
 with (args.output/'world-atlas.bin.tmp').open('wb') as f:
  f.write(struct.pack('<IIIIQ',0x32544152,ATLAS_W,ATLAS_H,len(records),identity))

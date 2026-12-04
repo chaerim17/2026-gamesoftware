@@ -30,7 +30,9 @@ void LevelOne::BeginSettlementStory()
             n.role = names[role];
             n.personalGoal = goals[role];
             n.personalMemory = "시아가 자재를 구하러 나간 뒤 돌아오지 않았다.";
-            n.home = n.position = n.target = n.dailySpots[0];
+            n.home = n.position = n.target =
+                NpcSpacePoint(static_cast<int>(i), map.Workplace(3, n.service), 1.8f);
+            n.dailySpots[0] = n.home;
             n.route.clear();
             n.targetNpc = -2;
             n.targetEnemy = -1;

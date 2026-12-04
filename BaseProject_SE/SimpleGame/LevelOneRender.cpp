@@ -67,14 +67,7 @@ void LevelOne::DrawWorld(Renderer& r)
             if (tile == LevelMap::Tile::Tree || tile == LevelMap::Tile::Rock)
             {
                 bool foundation = landmarks[0].placed && i == map.Index(landmarks[0].position);
-                for (const auto& building : map.Buildings())
-                {
-                    int cell = map.Index(building.position);
-                    foundation = foundation || i == cell || i == cell + 1 || i == cell + LevelMap::Width ||
-                                 i == cell + LevelMap::Width + 1;
-                }
-                for (const auto& prop : map.Props())
-                    foundation = foundation || i == map.Index(prop.position);
+                foundation = foundation || map.IsStructure(i);
                 if (!foundation)
                     items.push_back({center.x + center.y, tile == LevelMap::Tile::Tree ? 0 : 1, i});
             }
@@ -263,7 +256,7 @@ void LevelOne::DrawWorld(Renderer& r)
         if (item.type == 21)
         {
             Point p = Project(hometown.worksite);
-            r.Model((hometown.flags & 8) ? ModelKind::StoryTent : ModelKind::StorySupplies, p, .45f);
+            r.Model((hometown.flags & 8) ? ModelKind::VillageWoodBench : ModelKind::VillageRuinBase, p, .45f);
             if (Distance(player, hometown.worksite) < 10)
             {
                 r.Text(p.x - 55,
@@ -492,22 +485,21 @@ void LevelOne::DrawWorld(Renderer& r)
         else if (item.type == 9)
         {
             const auto& prop = map.Props()[item.index];
-            r.Model(prop.kind, Project(prop.position), prop.scale);
+            r.Model(prop.kind, Project(prop.position), prop.scale, 1, 0, prop.facing);
         }
         else if (item.type == 7)
         {
             const auto& building = map.Buildings()[item.index];
-            r.Model((building.ruined || map.Villages()[building.village].ruined) ? ModelKind::StoryBurnedHouse
-                    : (building.village == 0 || building.village == 3)           ? ModelKind::StoryTent
-                                                                                 : ModelKind::Cabin,
-                Project(building.position),
-                1.f,
-                1,
+            Point p = Project(building.position);
+            Point hero = Project(player);
+            float width = (building.halfSize.x + building.halfSize.y) * 28;
+            bool coversHero = hero.y < p.y && hero.y > p.y - 155 && std::fabs(hero.x - p.x) < width * .55f;
+            r.Model(building.ruined ? ModelKind::StoryBurnedHouse : building.kind,
+                p,
+                building.scale,
+                coversHero ? .45f : 1.f,
                 0,
-                1,
-                0,
-                0,
-                building.village % 4);
+                building.facing);
         }
         else if (item.type == 6)
         {

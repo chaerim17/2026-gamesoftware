@@ -1,4 +1,4 @@
-#pragma once
+﻿#pragma once
 #include "Renderer.h"
 #include <array>
 #include <vector>
@@ -37,6 +37,11 @@ class LevelMap
         Point position;
         int village;
         bool ruined = false;
+        ModelKind kind = ModelKind::Cabin;
+        Point halfSize = {1, 1};
+        float scale = .9f;
+        int facing = 0;
+        bool openFront = false;
     };
 
     struct Prop
@@ -44,6 +49,8 @@ class LevelMap
         Point position;
         ModelKind kind;
         float scale;
+        int facing = 0;
+        bool solid = false;
     };
 
     struct LocalDistanceField
@@ -57,6 +64,9 @@ class LevelMap
     const std::vector<Village>& Villages() const;
     const std::vector<Building>& Buildings() const;
     int VillageAt(Point position) const;
+    bool ContainsVillage(int village, Point position) const;
+    bool IsStructure(int cell) const;
+    Point Workplace(int village, int service = -1) const;
     int RegionAt(Point position) const;
     void LoadFixedWorld();
     void ClearTrailScenery(const std::vector<Point>& trail);
@@ -77,6 +87,8 @@ class LevelMap
     bool IsConnected() const;
 
   private:
+    void BuildVillageLayouts();
+    std::vector<bool> structures;
     std::array<Tile, Count> cells{};
     std::vector<bool> dirtSurface;
     std::vector<int> openCells;

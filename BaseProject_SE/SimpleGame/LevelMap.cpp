@@ -1,4 +1,4 @@
-#include "stdafx.h"
+﻿#include "stdafx.h"
 #include "LevelMap.h"
 #include <random>
 #include <queue>
@@ -275,19 +275,21 @@ void LevelMap::LoadFixedWorld()
     }
 
     // Five settlements follow a roughly 180-unit-radius pentagon around the world center.
-    villages = {{"refugee_camp", "불씨 피난민 캠프", "부족의 불씨·재회·약초소·회복법", Camp(), false, 17},
-        {"homeland_ruins", "고향 재건 마을", "폐허 조사·사냥 부적·고철 수급", {.5f, 180.5f}, false, 17},
-        {"road_market", "길목 교역마을 (임시)", "교역·무기 보강·특별 교환", {-105.5f, -145.5f}, false},
+    villages = {{"refugee_camp", "불씨 피난민 캠프", "부족의 불씨·재회·약초소·회복법", Camp(), false, 23},
+        {"homeland_ruins", "고향 재건 마을", "폐허 조사·사냥 부적·고철 수급", {.5f, 180.5f}, false, 24},
+        {"road_market", "길목 교역마을 (임시)", "교역·무기 보강·특별 교환", {-105.5f, -145.5f}, false, 28},
         {"other_refugees",
             "갈림길 정착지 (임시)",
             "피난민 생활·늑대 토벌·방어구 보강",
             {106.5f, -145.5f},
-            false},
+            false,
+            25},
         {"first_fire_village",
             "첫 불의 계곡 주민 마을",
             "기존 주민의 터전·포식자 토벌·수호 매듭",
             {171.5f, 56.5f},
-            false}};
+            false,
+            26}};
     // Water may not occupy a settlement plot. Roads are planned against the water below.
     auto settlementsReachable = [&]()
     {
@@ -353,85 +355,20 @@ void LevelMap::LoadFixedWorld()
     {
         for (int x = Index(Camp()) % Width - 4; x <= Index(Camp()) % Width + 4; ++x)
         {
-            if (cells[y * Width + x] != Tile::Water)
+            int dx = x - Index(Camp()) % Width, dy = y - Index(Camp()) / Width;
+            if (dx * dx + dy * dy <= 16 && cells[y * Width + x] != Tile::Water)
                 dirtSurface[y * Width + x] = true;
         }
     }
 
     const auto waterCount = std::count(cells.begin(), cells.end(), Tile::Water);
-    buildings.clear();
+    BuildVillageLayouts();
     auto paint = [&](int x, int y)
     {
         if (x > 0 && x < Width - 1 && y > 0 && y < Height - 1 && cells[y * Width + x] != Tile::Water)
             dirtSurface[y * Width + x] = true;
     };
-    // All settlements have clear plazas and three-cell-wide land routes.
-    for (const auto& village : villages)
-    {
-        int cx = Index(village.center) % Width, cy = Index(village.center) / Width;
-        int radius = village.radius - 1;
-        for (int y = cy - radius; y <= cy + radius; ++y)
-            for (int x = cx - radius; x <= cx + radius; ++x)
-            {
-                int dx = std::abs(x - cx), dy = std::abs(y - cy);
-                if (village.radius > 8 && dx > 2 && dy > 2 && (dx > 5 || dy > 5))
-                    cells[y * Width + x] = Tile::Grass;
-
-                paint(x, y);
-            }
-    }
-    for (size_t i = 0; i < villages.size(); ++i)
-    {
-        const auto& village = villages[i];
-        std::vector<Point> plots = {{-5.f, -5.f}, {4.f, -5.f}, {-5.f, 4.f}, {4.f, 4.f}};
-        if (village.radius > 8)
-        {
-            plots = {{-12.f, -12.f},
-                {-6.f, -12.f},
-                {5.f, -12.f},
-                {11.f, -12.f},
-                {-12.f, 10.f},
-                {-6.f, 10.f},
-                {5.f, 10.f},
-                {11.f, 10.f}};
-        }
-        for (Point offset : plots)
-        {
-            Point position = {village.center.x + offset.x, village.center.y + offset.y};
-            int cell = Index(position);
-            buildings.push_back({position, static_cast<int>(i)});
-            // Visual cabins occupy the same two-by-two base in collision data.
-            cells[cell] = cells[cell + 1] = cells[cell + Width] = cells[cell + Width + 1] = Tile::Rock;
-            if (i == 1 && offset.x == -12.f && offset.y == -12.f)
-                buildings.back().ruined = true;
-        }
-    }
-
-    props.clear();
-    for (const auto& village : villages)
-    {
-        const ModelKind kinds[] = {ModelKind::Table, ModelKind::Stool, ModelKind::Supply};
-        for (int i = 0; i < 3; ++i)
-        {
-            Point position = {village.center.x - 2 + i * 2, village.center.y - 3};
-            ModelKind kind = village.ruined ? ModelKind::Rock : kinds[i];
-            if (VillageAt(village.center) == 1 && i == 2)
-            {
-                kind = ModelKind::StoryFenceCart;
-            }
-            props.push_back({position, kind, i == 1 ? .9f : 1.f});
-            cells[Index(position)] = Tile::Rock;
-        }
-    }
-    std::vector<bool> buildingFootprint(Count, false);
-    for (const auto& building : buildings)
-    {
-        int cell = Index(building.position);
-        buildingFootprint[cell] = buildingFootprint[cell + 1] = buildingFootprint[cell + Width] =
-            buildingFootprint[cell + Width + 1] = true;
-    }
-    for (const auto& prop : props)
-        buildingFootprint[Index(prop.position)] = true;
+    const auto& buildingFootprint = structures;
     // The story roads form a loop between the five settlements. Never cut water or buildings.
     const int journey[] = {1, 0, 2, 3, 4, 1};
     for (size_t link = 0; link + 1 < sizeof(journey) / sizeof(journey[0]); ++link)
@@ -532,12 +469,8 @@ const std::vector<LevelMap::Building>& LevelMap::Buildings() const
 int LevelMap::VillageAt(Point position) const
 {
     for (size_t i = 0; i < villages.size(); ++i)
-    {
-        const auto& village = villages[i];
-        if (std::fabs(position.x - village.center.x) <= village.radius &&
-            std::fabs(position.y - village.center.y) <= village.radius)
+        if (ContainsVillage(static_cast<int>(i), position))
             return static_cast<int>(i);
-    }
     return -1;
 }
 
@@ -615,27 +548,7 @@ const std::vector<LevelMap::Prop>& LevelMap::Props() const
 
 void LevelMap::ClearTrailScenery(const std::vector<Point>& trail)
 {
-    std::vector<bool> protectedCells(Count, false);
-    for (const auto& building : buildings)
-    {
-        int cell = Index(building.position);
-        for (int offset : {0, 1, Width, Width + 1})
-        {
-            if (cell >= 0 && cell + offset < Count)
-            {
-                protectedCells[cell + offset] = true;
-            }
-        }
-    }
-    for (const auto& prop : props)
-    {
-        int cell = Index(prop.position);
-        if (cell >= 0)
-        {
-            protectedCells[cell] = true;
-        }
-    }
-
+    std::vector<bool> protectedCells = structures;
     std::vector<int> opened;
     for (Point point : trail)
     {

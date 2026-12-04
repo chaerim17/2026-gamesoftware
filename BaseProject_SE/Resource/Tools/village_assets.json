@@ -1,0 +1,423 @@
+[
+  {
+    "name": "VillageHomeA",
+    "source": "Home_Repaired_House",
+    "modules": [],
+    "angles": [
+      0,
+      180
+    ]
+  },
+  {
+    "name": "VillageHomeB",
+    "source": "Home_Repaired_House_Variant_B",
+    "modules": [],
+    "angles": [
+      0,
+      180
+    ]
+  },
+  {
+    "name": "VillageCarpenter",
+    "source": "Home_Carpenter_Workshop",
+    "modules": [],
+    "angles": [
+      0,
+      180
+    ]
+  },
+  {
+    "name": "VillageClinic",
+    "source": "Camp_Clinic_Tent",
+    "modules": [],
+    "angles": [
+      0,
+      180
+    ]
+  },
+  {
+    "name": "VillageDistribution",
+    "source": "Camp_Distribution_Awning",
+    "modules": [],
+    "angles": [
+      0,
+      180
+    ]
+  },
+  {
+    "name": "VillageKitchen",
+    "source": "Camp_Communal_Kitchen",
+    "modules": [],
+    "angles": [
+      0,
+      180
+    ]
+  },
+  {
+    "name": "VillageForge",
+    "source": "Market_Open_Forge",
+    "modules": [],
+    "angles": [
+      0,
+      180
+    ]
+  },
+  {
+    "name": "VillageDepot",
+    "source": "Market_Caravan_Depot",
+    "modules": [],
+    "angles": [
+      0,
+      180
+    ]
+  },
+  {
+    "name": "VillagePatchA",
+    "source": "Settlement_Patchwork_House",
+    "modules": [],
+    "angles": [
+      0,
+      180
+    ]
+  },
+  {
+    "name": "VillagePatchB",
+    "source": "Settlement_Patchwork_House_Variant_B",
+    "modules": [],
+    "angles": [
+      0,
+      180
+    ]
+  },
+  {
+    "name": "VillageLeather",
+    "source": "Settlement_Leather_Workshop",
+    "modules": [],
+    "angles": [
+      0,
+      180
+    ]
+  },
+  {
+    "name": "VillageGuardPost",
+    "source": "Settlement_Guard_Post",
+    "modules": [],
+    "angles": [
+      0,
+      180
+    ]
+  },
+  {
+    "name": "VillageStoneA",
+    "source": "Valley_Stone_Timber_House",
+    "modules": [],
+    "angles": [
+      0,
+      180
+    ]
+  },
+  {
+    "name": "VillageStoneB",
+    "source": "Valley_Stone_Timber_House_Variant_B",
+    "modules": [],
+    "angles": [
+      0,
+      180
+    ]
+  },
+  {
+    "name": "VillageGranary",
+    "source": "Valley_Seed_Granary",
+    "modules": [],
+    "angles": [
+      0,
+      180
+    ]
+  },
+  {
+    "name": "VillageRuinWall",
+    "source": "Home_Ruin_Wall_Kit",
+    "modules": [
+      "Collapsed_Wall"
+    ],
+    "angles": [
+      0
+    ]
+  },
+  {
+    "name": "VillageRuinDoor",
+    "source": "Home_Ruin_Wall_Kit",
+    "modules": [
+      "Standing_Door_Frame"
+    ],
+    "angles": [
+      0
+    ]
+  },
+  {
+    "name": "VillageRuinBase",
+    "source": "Home_Ruin_Wall_Kit",
+    "modules": [
+      "Foundation_Stones"
+    ],
+    "angles": [
+      0
+    ]
+  },
+  {
+    "name": "VillageStallSmall",
+    "source": "Market_Stall_Kit",
+    "modules": [
+      "Narrow_Counter"
+    ],
+    "angles": [
+      0
+    ]
+  },
+  {
+    "name": "VillageStallWide",
+    "source": "Market_Stall_Kit",
+    "modules": [
+      "Wide_Counter",
+      "Wide_Canopy"
+    ],
+    "angles": [
+      0
+    ]
+  },
+  {
+    "name": "VillageStallCorner",
+    "source": "Market_Stall_Kit",
+    "modules": [
+      "Corner_Counter",
+      "Corner_Canopy"
+    ],
+    "angles": [
+      0
+    ]
+  },
+  {
+    "name": "VillageChannel",
+    "source": "Valley_Water_Channel_Kit",
+    "modules": [
+      "Straight"
+    ],
+    "angles": [
+      0,
+      90
+    ]
+  },
+  {
+    "name": "VillageChannelCurve",
+    "source": "Valley_Water_Channel_Kit",
+    "modules": [
+      "Curve"
+    ],
+    "angles": [
+      0
+    ]
+  },
+  {
+    "name": "VillageChannelBranch",
+    "source": "Valley_Water_Channel_Kit",
+    "modules": [
+      "Branch_T_Main",
+      "Branch_T_Arm"
+    ],
+    "angles": [
+      0
+    ]
+  },
+  {
+    "name": "VillageSluice",
+    "source": "Valley_Water_Channel_Kit",
+    "modules": [
+      "Sluice"
+    ],
+    "angles": [
+      0
+    ]
+  },
+  {
+    "name": "VillageFence",
+    "source": "Village_Wood_Fence_Kit",
+    "modules": [
+      "Straight"
+    ],
+    "angles": [
+      0,
+      90
+    ]
+  },
+  {
+    "name": "VillageFenceShort",
+    "source": "Village_Wood_Fence_Kit",
+    "modules": [
+      "Short"
+    ],
+    "angles": [
+      0
+    ]
+  },
+  {
+    "name": "VillageGate",
+    "source": "Village_Wood_Fence_Kit",
+    "modules": [
+      "Gate"
+    ],
+    "angles": [
+      0
+    ]
+  },
+  {
+    "name": "VillageFenceBroken",
+    "source": "Village_Wood_Fence_Kit",
+    "modules": [
+      "Broken"
+    ],
+    "angles": [
+      0
+    ]
+  },
+  {
+    "name": "VillageFenceCorner",
+    "source": "Village_Wood_Fence_Kit",
+    "modules": [
+      "Corner"
+    ],
+    "angles": [
+      0
+    ]
+  },
+  {
+    "name": "VillageStoneWall",
+    "source": "Village_Low_Stone_Wall_Kit",
+    "modules": [
+      "Straight_Stone_Wall"
+    ],
+    "angles": [
+      0,
+      90
+    ]
+  },
+  {
+    "name": "VillageStoneCurve",
+    "source": "Village_Low_Stone_Wall_Kit",
+    "modules": [
+      "Curved_Stone_Wall"
+    ],
+    "angles": [
+      0
+    ]
+  },
+  {
+    "name": "VillageStoneEnd",
+    "source": "Village_Low_Stone_Wall_Kit",
+    "modules": [
+      "Wall_End"
+    ],
+    "angles": [
+      0
+    ]
+  },
+  {
+    "name": "VillageStoneGap",
+    "source": "Village_Low_Stone_Wall_Kit",
+    "modules": [
+      "Wall_Gap"
+    ],
+    "angles": [
+      0
+    ]
+  },
+  {
+    "name": "VillagePartition",
+    "source": "Village_Cloth_Partition_Kit",
+    "modules": [
+      "Cloth_Partition"
+    ],
+    "angles": [
+      0
+    ]
+  },
+  {
+    "name": "VillageLaundry",
+    "source": "Village_Cloth_Partition_Kit",
+    "modules": [
+      "Laundry_Line"
+    ],
+    "angles": [
+      0
+    ]
+  },
+  {
+    "name": "VillageCanopy",
+    "source": "Village_Cloth_Partition_Kit",
+    "modules": [
+      "Connecting_Canopy"
+    ],
+    "angles": [
+      0
+    ]
+  },
+  {
+    "name": "VillageHerbBench",
+    "source": "Village_Workstation_Kit",
+    "modules": [
+      "Herb_Workstation"
+    ],
+    "angles": [
+      0
+    ]
+  },
+  {
+    "name": "VillageWoodBench",
+    "source": "Village_Workstation_Kit",
+    "modules": [
+      "Wood_Workstation"
+    ],
+    "angles": [
+      0
+    ]
+  },
+  {
+    "name": "VillageGrainBench",
+    "source": "Village_Workstation_Kit",
+    "modules": [
+      "Grain_Workstation"
+    ],
+    "angles": [
+      0
+    ]
+  },
+  {
+    "name": "VillageFieldEmpty",
+    "source": "Village_Field_Plot_Kit",
+    "modules": [
+      "Empty_Plot"
+    ],
+    "angles": [
+      0
+    ]
+  },
+  {
+    "name": "VillageFieldYoung",
+    "source": "Village_Field_Plot_Kit",
+    "modules": [
+      "Young_Plot"
+    ],
+    "angles": [
+      0
+    ]
+  },
+  {
+    "name": "VillageFieldMature",
+    "source": "Village_Field_Plot_Kit",
+    "modules": [
+      "Mature_Plot"
+    ],
+    "angles": [
+      0
+    ]
+  }
+]

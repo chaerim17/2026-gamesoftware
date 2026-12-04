@@ -27,13 +27,20 @@ void LevelOne::BeginVillageLinks()
     for (int route = 0; route < 5; ++route)
     {
         auto& link = villageLinks[route];
-        for (size_t i = 0; i < npcs.size(); ++i)
+        for (int service : {10, 7})
         {
-            if (npcs[i].village == origins[route] && npcs[i].service == 10)
+            for (size_t i = 0; i < npcs.size(); ++i)
             {
-                link.courier = static_cast<int>(i);
+                int index = static_cast<int>(i);
+                if (npcs[i].village != origins[route] || npcs[i].service != service ||
+                    npcs[i].communityRole >= 0 || IsHometownActor(index) || IsCampActor(index) ||
+                    IsMarketActor(index) || IsSettlementActor(index) || IsValleyActor(index))
+                    continue;
+                link.courier = index;
                 auto& n = npcs[i];
                 n.name = names[route];
+                n.role = "마을 전령";
+                n.service = 10;
                 n.personalGoal = LinkNames[route];
                 n.travelVillage = -1;
                 n.targetNpc = -2;
@@ -41,6 +48,8 @@ void LevelOne::BeginVillageLinks()
                 link.previous = n.position;
                 break;
             }
+            if (link.courier >= 0)
+                break;
         }
     }
     villageLinks[0].sender = hometown.actors[0];

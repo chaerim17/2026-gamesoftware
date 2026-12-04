@@ -59,6 +59,8 @@ void LevelOne::BeginHometown()
             n.personalMemory = "불탄 고향에 남아 서로 의지하고 있다.";
             n.health = actor == 0 ? 45 : actor == 3 ? 35 : 100;
             n.supplies = actor == 0 ? 1 : actor == 1 ? 2 : 3;
+            n.home = n.position = n.target =
+                NpcSpacePoint(static_cast<int>(i), map.Workplace(1, n.service), 1.8f);
             n.travelVillage = -1;
             n.route.clear();
             break;

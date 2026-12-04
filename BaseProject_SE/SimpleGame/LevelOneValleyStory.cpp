@@ -30,7 +30,9 @@ void LevelOne::BeginValleyStory()
             n.role = names[role];
             n.personalGoal = goals[role];
             n.personalMemory = "같은 물과 씨앗을 나눌 조건을 서로 확인하고 있다.";
-            n.home = n.position = n.target = n.dailySpots[0];
+            n.home = n.position = n.target =
+                NpcSpacePoint(static_cast<int>(i), map.Workplace(4, n.service), 1.8f);
+            n.dailySpots[0] = n.home;
             n.route.clear();
             n.targetNpc = -2;
             n.targetEnemy = -1;
@@ -43,7 +45,7 @@ void LevelOne::BeginValleyStory()
     if (std::find(valleyStory.actors.begin(), valleyStory.actors.end(), -1) == valleyStory.actors.end())
     {
         int builder = valleyStory.actors[2], newcomer = valleyStory.actors[3];
-        valleyStory.field = npcs[newcomer].dailySpots[2];
+        valleyStory.field = map.Workplace(4, 3);
         valleyStory.waterWork = NpcSpacePoint(builder, npcs[valleyStory.actors[0]].home, 3.f);
         valleyStory.restSpot = NpcSpacePoint(newcomer, npcs[builder].home, 3.f);
     }
