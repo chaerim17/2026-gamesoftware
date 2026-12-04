@@ -185,6 +185,7 @@ void LevelOne::RestartWorld()
     npcRelationshipPanel = false;
     BeginHometown();
     InitializeNpcDaily();
+    BeginCampStory();
     dodgeTime = dodgeCooldown = 0;
 }
 
@@ -210,6 +211,17 @@ void LevelOne::KeyDown(unsigned char raw)
 
     keys[key] = true;
 
+    if (panel == Panel::CampStory)
+    {
+        if (key >= '1' && key <= '6')
+            CampStoryAction(key - '0');
+        else if (key == 27 || key == 'e')
+        {
+            panel = Panel::None;
+            ClearInput();
+        }
+        return;
+    }
     if (panel == Panel::Hometown)
     {
         if (key >= '1' && key <= '6')
@@ -661,7 +673,7 @@ void LevelOne::Interact()
     int nearNpc = NearestNpc();
     if (nearNpc >= 0)
     {
-        if (InteractHometown(nearNpc) || InteractNpcStory(nearNpc))
+        if (InteractCampStory(nearNpc) || InteractHometown(nearNpc) || InteractNpcStory(nearNpc))
         {
             return;
         }
@@ -882,6 +894,7 @@ void LevelOne::Update(float dt)
     UpdateCaravan(dt);
     UpdateCommunity();
     UpdateNpcAftermath(dt);
+    UpdateCampStory(dt);
     SeparateNpcs(dt);
     UpdateWarriorCamp(dt);
     UpdateVillageActivities();

@@ -129,6 +129,26 @@ class LevelOne
     std::string HometownDescription() const;
     void HometownEvent(unsigned flag, int actor, int target, const std::string& text);
 
+    struct CampStory
+    {
+        std::array<int, 4> actors = {-1, -1, -1, -1};
+        unsigned flags = 0;
+        int priority = 1, selected = -1, carePatient = -1;
+        float care = 0, shortage = 0, escort = 0;
+        Point huntingGround = {}, lastScout = {};
+        bool ellaBriefed = false, seonBriefed = false, promised = false;
+    } campStory;
+
+    void BeginCampStory();
+    bool IsCampActor(int npc) const;
+    bool PlanCampNpc(int npc);
+    bool CampContact(int npc, int target);
+    void UpdateCampStory(float dt);
+    bool InteractCampStory(int npc);
+    void CampStoryAction(int action);
+    std::string CampStoryDescription() const;
+    void CampStoryEvent(unsigned flag, int actor, int target, const std::string& text);
+
     struct NpcAftermath
     {
         bool doanReport = false, complaint = false, restitution = false;
@@ -208,7 +228,8 @@ class LevelOne
         Story,
         Village,
         NpcPlan,
-        Hometown
+        Hometown,
+        CampStory
     };
 
     enum class JourneyStage
