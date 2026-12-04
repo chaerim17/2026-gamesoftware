@@ -349,6 +349,7 @@ void LevelOne::MarketStoryAction(int action)
     {
         progress.salvage -= 2;
         marketStory.metal += 2;
+        marketStory.directlySupported = true;
         marketStory.helped = true;
         npcs[broker].relations[-1] = std::min(100, npcs[broker].relations[-1] + 10);
         Notice("리바에게 고철 두 개를 건네 대장간 금속 재료를 보탰다.");
@@ -357,6 +358,7 @@ void LevelOne::MarketStoryAction(int action)
     {
         progress.hides -= 2;
         marketStory.leather += 2;
+        marketStory.directlySupported = true;
         marketStory.helped = true;
         npcs[broker].relations[-1] = std::min(100, npcs[broker].relations[-1] + 10);
         Notice("리바에게 제작에 쓸 가죽 두 개를 건넸다.");

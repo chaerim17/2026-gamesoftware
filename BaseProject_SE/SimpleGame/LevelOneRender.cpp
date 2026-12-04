@@ -545,7 +545,8 @@ void LevelOne::DrawWorld(Renderer& r)
             }
             bool major = npc.communityRole >= 0 || IsHometownActor(item.index) || IsCampActor(item.index) ||
                          IsMarketActor(item.index) || IsSettlementActor(item.index) ||
-                         IsValleyActor(item.index) || item.index == caravan.merchant;
+                         IsValleyActor(item.index) || IsVillageCourier(item.index) ||
+                         item.index == caravan.merchant;
             if (major || Distance(player, npc.position) < 11)
             {
                 std::string label = npc.name;
@@ -555,8 +556,8 @@ void LevelOne::DrawWorld(Renderer& r)
                 r.Text(p.x - 35, p.y - 80, label, {.9f, .85f, .67f}, .9f);
             }
             if ((IsStoryActor(item.index) || IsHometownActor(item.index) || IsCampActor(item.index) ||
-                    IsMarketActor(item.index) || IsSettlementActor(item.index) ||
-                    IsValleyActor(item.index)) &&
+                    IsMarketActor(item.index) || IsSettlementActor(item.index) || IsValleyActor(item.index) ||
+                    IsVillageCourier(item.index)) &&
                 Distance(player, npc.position) < 9)
             {
                 r.Text(p.x - 70, p.y - 105, npc.action, {.96f, .78f, .48f}, .9f);
@@ -899,6 +900,16 @@ void LevelOne::DrawHud(Renderer& r)
         }
     }
     DrawJourney(r);
+    if (playerVillageCargo >= 0)
+    {
+        const auto& link = villageLinks[playerVillageCargo];
+        if (link.receiver >= 0)
+            r.Text(40,
+                710,
+                "직접 운반 중 · 수령인: " + npcs[link.receiver].name + " · 가까이서 E로 전달",
+                Gold,
+                1.f);
+    }
 
     bool nearLoot = false;
 
@@ -967,6 +978,23 @@ void LevelOne::DrawPanels(Renderer& r)
 {
     if (panel == Panel::None && health > 0)
     {
+        return;
+    }
+
+    if (panel == Panel::VillageLinks)
+    {
+        r.Rect(0, 0, 1280, 800, {.025f, .045f, .045f, .85f});
+        r.Rect(90, 90, 1100, 630, Ink);
+        r.Text(120, 110, "다섯 마을을 잇는 약속", Gold, 1.8f);
+        r.Text(120, 170, VillageLinkDescription(), Cream, 1.05f, 1020);
+        r.Text(120, 440, "1 직접 들은 경위를 J에 기록 · 모든 회신을 도왔다면 보상 확인", Gold, 1.05f);
+        r.Text(120, 480, "2 이 전령의 운반에 동행 약속 · 실제 20칸 이상 함께 걷기", Cream, 1.05f);
+        r.Text(120, 520, "3 운반 중인 짐을 직접 넘겨받아 대신 전달 · 한 번에 한 운송", Cream, 1.05f);
+        r.Text(120, 560, "직접 운반: 수령인에게 E로 전달한 뒤 발신자에게 E로 회신", Cream, 1.05f);
+        r.Text(
+            120, 600, "E 또는 Esc 닫기 · 수령 전에는 물자나 다른 마을의 진행이 바뀌지 않습니다.", Cream, 1.f);
+        if (noticeTimer > 0)
+            r.Text(120, 650, notice, Gold, 1.f, 1020);
         return;
     }
 

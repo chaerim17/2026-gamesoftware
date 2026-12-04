@@ -158,7 +158,7 @@ class LevelOne
         Point lastCarrier = {};
         bool clinic = false, guard = false, bought = false, helped = false, rewarded = false,
              promised = false;
-        bool adelBriefed = false;
+        bool adelBriefed = false, directlySupported = false;
     } marketStory;
 
     void BeginMarketStory();
@@ -211,6 +211,29 @@ class LevelOne
     bool InteractValleyStory(int npc);
     void ValleyStoryAction(int action);
     std::string ValleyStoryDescription() const;
+
+    struct VillageLink
+    {
+        int courier = -1, sender = -1, receiver = -1;
+        int stage = 0, cargo = 0;
+        float waitUntil = 0, escorted = 0;
+        Point previous = {};
+        bool playerResponsible = false, known = false, promised = false;
+    };
+
+    std::array<VillageLink, 5> villageLinks{};
+    int selectedVillageLink = -1, playerVillageCargo = -1;
+    bool villageLinksHelped = false, villageLinksRewarded = false;
+    void BeginVillageLinks();
+    bool IsVillageCourier(int npc) const;
+    bool PlanVillageLink(int npc);
+    bool VillageLinkContact(int npc, int target);
+    bool DeliverVillageLink(int route, int actor);
+    void AcknowledgeVillageLink(int route, int actor);
+    void UpdateVillageLinks(float dt);
+    bool InteractVillageLink(int npc);
+    void VillageLinkAction(int action);
+    std::string VillageLinkDescription() const;
 
     struct NpcAftermath
     {
@@ -296,7 +319,8 @@ class LevelOne
         CampStory,
         MarketStory,
         SettlementStory,
-        ValleyStory
+        ValleyStory,
+        VillageLinks
     };
 
     enum class JourneyStage

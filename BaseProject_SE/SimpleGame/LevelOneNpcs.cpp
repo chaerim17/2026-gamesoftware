@@ -358,7 +358,8 @@ void LevelOne::UpdateNpcs(float dt)
         }
         if (n.communityRole < 0 && !IsCampActor(static_cast<int>(i)) && !IsMarketActor(static_cast<int>(i)) &&
             !IsSettlementActor(static_cast<int>(i)) && !IsValleyActor(static_cast<int>(i)) &&
-            n.targetNpc >= 0 && n.contactUntil > 0 && clock >= n.contactUntil)
+            !IsVillageCourier(static_cast<int>(i)) && n.targetNpc >= 0 && n.contactUntil > 0 &&
+            clock >= n.contactUntil)
         {
             FinishNpcContact(static_cast<int>(i));
         }
@@ -414,6 +415,9 @@ void LevelOne::UpdateNpcs(float dt)
                 n.reason = "공격 경험 또는 직접 목격한 피해";
                 SetNpcTarget(n, hostile == -1 ? player : npcs[hostile].position);
             }
+            else if (PlanVillageLink(static_cast<int>(i)))
+            {
+            }
             else if (PlanValleyNpc(static_cast<int>(i)))
             {
             }
@@ -434,6 +438,19 @@ void LevelOne::UpdateNpcs(float dt)
             {
                 const int journey[] = {1, 0, 2, 3, 4};
                 int current = map.VillageAt(n.position), stop = 0;
+                if (current < 0)
+                {
+                    float nearestVillage = 1000000;
+                    for (int village = 0; village < static_cast<int>(map.Villages().size()); ++village)
+                    {
+                        float distance = Distance(n.position, map.Villages()[village].center);
+                        if (distance < nearestVillage)
+                        {
+                            nearestVillage = distance;
+                            current = village;
+                        }
+                    }
+                }
                 for (int j = 0; j < 5; ++j)
                     if (journey[j] == current)
                         stop = j;
@@ -621,7 +638,8 @@ void LevelOne::UpdateNpcs(float dt)
                     auto relation = n.relations.find(target);
                     if (relation != n.relations.end() && relation->second < -10 && fighter)
                         HurtNpc(target, static_cast<int>(i), 14);
-                    else if (ValleyContact(static_cast<int>(i), target) ||
+                    else if (VillageLinkContact(static_cast<int>(i), target) ||
+                             ValleyContact(static_cast<int>(i), target) ||
                              SettlementContact(static_cast<int>(i), target) ||
                              MarketContact(static_cast<int>(i), target) ||
                              CampContact(static_cast<int>(i), target) ||
@@ -687,7 +705,7 @@ void LevelOne::UpdateNpcs(float dt)
                     ShareRumor(target, static_cast<int>(i));
                     if (n.communityRole < 0 && !IsCampActor(static_cast<int>(i)) &&
                         !IsMarketActor(static_cast<int>(i)) && !IsSettlementActor(static_cast<int>(i)) &&
-                        !IsValleyActor(static_cast<int>(i)) &&
+                        !IsValleyActor(static_cast<int>(i)) && !IsVillageCourier(static_cast<int>(i)) &&
                         (relation == n.relations.end() || relation->second >= -10))
                     {
                         FinishNpcContact(static_cast<int>(i));
@@ -1437,7 +1455,7 @@ void LevelOne::SeparateNpcs(float dt)
                 if (n.stalledRoutes >= 3 && n.communityRole < 0 && !IsHometownActor(static_cast<int>(i)) &&
                     !IsCampActor(static_cast<int>(i)) && !IsMarketActor(static_cast<int>(i)) &&
                     !IsSettlementActor(static_cast<int>(i)) && !IsValleyActor(static_cast<int>(i)) &&
-                    static_cast<int>(i) != caravan.merchant)
+                    !IsVillageCourier(static_cast<int>(i)) && static_cast<int>(i) != caravan.merchant)
                 {
                     if (n.targetNpc >= 0)
                         FinishNpcContact(static_cast<int>(i));
