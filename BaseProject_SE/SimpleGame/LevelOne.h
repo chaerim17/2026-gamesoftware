@@ -170,6 +170,27 @@ class LevelOne
     void MarketStoryAction(int action);
     std::string MarketStoryDescription() const;
 
+    struct SettlementStory
+    {
+        std::array<int, 4> actors = {-1, -1, -1, -1};
+        std::vector<int> wolves;
+        Point site = {}, lastSurvivor = {};
+        int selected = -1, priority = 1, materials = 0;
+        float repair = 0, escort = 0;
+        bool aided = false, returned = false, reunited = false, unloaded = false, repaired = false,
+             reported = false;
+        bool helped = false, rewarded = false, promised = false, tarenAdvice = false, agreement = false;
+    } settlementStory;
+
+    void BeginSettlementStory();
+    bool IsSettlementActor(int npc) const;
+    bool PlanSettlementNpc(int npc);
+    bool SettlementContact(int npc, int target);
+    void UpdateSettlementStory(float dt);
+    bool InteractSettlementStory(int npc);
+    void SettlementStoryAction(int action);
+    std::string SettlementStoryDescription() const;
+
     struct NpcAftermath
     {
         bool doanReport = false, complaint = false, restitution = false;
@@ -211,6 +232,7 @@ class LevelOne
         int facing = 1;
         bool dead = false;
         bool caravanWolf = false;
+        bool settlementWolf = false;
         int towerGuard = -1;
         int villageThreat = -1;
         bool villageCredited = false;
@@ -251,7 +273,8 @@ class LevelOne
         NpcPlan,
         Hometown,
         CampStory,
-        MarketStory
+        MarketStory,
+        SettlementStory
     };
 
     enum class JourneyStage

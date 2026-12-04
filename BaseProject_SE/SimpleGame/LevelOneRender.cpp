@@ -544,7 +544,8 @@ void LevelOne::DrawWorld(Renderer& r)
                 r.Model(ModelKind::StoryBaggage, {p.x + 11, p.y + 3}, .45f);
             }
             bool major = npc.communityRole >= 0 || IsHometownActor(item.index) || IsCampActor(item.index) ||
-                         IsMarketActor(item.index) || item.index == caravan.merchant;
+                         IsMarketActor(item.index) || IsSettlementActor(item.index) ||
+                         item.index == caravan.merchant;
             if (major || Distance(player, npc.position) < 11)
             {
                 std::string label = npc.name;
@@ -554,7 +555,7 @@ void LevelOne::DrawWorld(Renderer& r)
                 r.Text(p.x - 35, p.y - 80, label, {.9f, .85f, .67f}, .9f);
             }
             if ((IsStoryActor(item.index) || IsHometownActor(item.index) || IsCampActor(item.index) ||
-                    IsMarketActor(item.index)) &&
+                    IsMarketActor(item.index) || IsSettlementActor(item.index)) &&
                 Distance(player, npc.position) < 9)
             {
                 r.Text(p.x - 70, p.y - 105, npc.action, {.96f, .78f, .48f}, .9f);
@@ -965,6 +966,23 @@ void LevelOne::DrawPanels(Renderer& r)
 {
     if (panel == Panel::None && health > 0)
     {
+        return;
+    }
+
+    if (panel == Panel::SettlementStory)
+    {
+        r.Rect(0, 0, 1280, 800, {.025f, .045f, .045f, .85f});
+        r.Rect(90, 70, 1100, 670, Ink);
+        r.Text(120, 90, "돌아올 사람의 자리 · 갈림길 정착지", Gold, 1.8f);
+        r.Text(120, 145, SettlementStoryDescription(), Cream, 1.05f, 1020);
+        r.Text(120, 445, "에덴에게 직접 부탁: 1 부상자 응급 처치 먼저 / 2 늑대 길 정리 먼저", Gold, 1.05f);
+        r.Text(120, 480, "3 시아에게 약초 1개 사용 · 회복 후에도 실제 귀환 필요", Cream, 1.1f);
+        r.Text(120, 515, "4 코단에게 가죽 2개 지원 · 생환과 별도로 경계 보수 가능", Cream, 1.1f);
+        r.Text(120, 550, "5 시아의 귀환 동행 약속 · 실제로 15칸 이상 함께 걷기", Cream, 1.1f);
+        r.Text(120, 585, "6 J에 사정 기록 / 귀환·보수·소식 전달을 도왔다면 보상 확인", Cream, 1.05f);
+        r.Text(120, 620, "E 또는 Esc 닫기 · 가까운 늑대와 동행자 유무가 귀환에 영향을 줍니다.", Cream, 1.f);
+        if (noticeTimer > 0)
+            r.Text(120, 670, notice, Gold, 1.f, 1020);
         return;
     }
 

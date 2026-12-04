@@ -187,6 +187,7 @@ void LevelOne::RestartWorld()
     InitializeNpcDaily();
     BeginCampStory();
     BeginMarketStory();
+    BeginSettlementStory();
     dodgeTime = dodgeCooldown = 0;
 }
 
@@ -212,6 +213,17 @@ void LevelOne::KeyDown(unsigned char raw)
 
     keys[key] = true;
 
+    if (panel == Panel::SettlementStory)
+    {
+        if (key >= '1' && key <= '6')
+            SettlementStoryAction(key - '0');
+        else if (key == 27 || key == 'e')
+        {
+            panel = Panel::None;
+            ClearInput();
+        }
+        return;
+    }
     if (panel == Panel::MarketStory)
     {
         if (key >= '1' && key <= '6')
@@ -432,6 +444,9 @@ void LevelOne::StartAttack()
 
 void LevelOne::Defeat(Enemy& enemy)
 {
+    if (enemy.settlementWolf)
+        settlementStory.helped = true;
+
     if (enemy.dead)
     {
         return;
@@ -527,7 +542,8 @@ void LevelOne::UpdateEnemies(float dt)
 
         if (enemy.dead)
         {
-            if (enemy.caravanWolf || enemy.villageThreat >= 0 || enemy.towerGuard >= 0)
+            if (enemy.caravanWolf || enemy.settlementWolf || enemy.villageThreat >= 0 ||
+                enemy.towerGuard >= 0)
             {
                 continue;
             }
@@ -546,8 +562,8 @@ void LevelOne::UpdateEnemies(float dt)
         {
             continue;
         }
-        if (enemy.caravanWolf || enemy.villageThreat == 3 || enemy.villageThreat == 4 ||
-            enemy.towerGuard >= 0)
+        if (enemy.caravanWolf || enemy.settlementWolf || enemy.villageThreat == 3 ||
+            enemy.villageThreat == 4 || enemy.towerGuard >= 0)
         {
             UpdateCaravanWolf(enemy, dt);
             if (health <= 0)
@@ -685,8 +701,8 @@ void LevelOne::Interact()
     int nearNpc = NearestNpc();
     if (nearNpc >= 0)
     {
-        if (InteractMarketStory(nearNpc) || InteractCampStory(nearNpc) || InteractHometown(nearNpc) ||
-            InteractNpcStory(nearNpc))
+        if (InteractSettlementStory(nearNpc) || InteractMarketStory(nearNpc) || InteractCampStory(nearNpc) ||
+            InteractHometown(nearNpc) || InteractNpcStory(nearNpc))
         {
             return;
         }
@@ -909,6 +925,7 @@ void LevelOne::Update(float dt)
     UpdateNpcAftermath(dt);
     UpdateCampStory(dt);
     UpdateMarketStory(dt);
+    UpdateSettlementStory(dt);
     SeparateNpcs(dt);
     UpdateWarriorCamp(dt);
     UpdateVillageActivities();
@@ -934,6 +951,9 @@ void LevelOne::Update(float dt)
 
 bool LevelOne::RespawnEnemy(Enemy& enemy)
 {
+    if (enemy.settlementWolf)
+        return false;
+
     if (monsterSpawns.empty())
         return false;
     size_t start = random() % monsterSpawns.size();

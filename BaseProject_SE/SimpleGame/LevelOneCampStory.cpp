@@ -152,8 +152,9 @@ bool LevelOne::PlanCampNpc(int index)
             {
                 const auto& e = enemies[i];
                 float distance = Distance(n.position, e.position);
-                if (!e.dead && !e.caravanWolf && e.towerGuard < 0 && e.villageThreat < 0 &&
-                    distance < nearest && Distance(e.position, campStory.huntingGround) < 18 &&
+                if (!e.dead && !e.caravanWolf && !e.settlementWolf && e.towerGuard < 0 &&
+                    e.villageThreat < 0 && distance < nearest &&
+                    Distance(e.position, campStory.huntingGround) < 18 &&
                     map.ClearLine(n.position, e.position))
                 {
                     nearest = distance;

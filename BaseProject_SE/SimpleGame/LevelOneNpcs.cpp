@@ -347,7 +347,8 @@ void LevelOne::UpdateNpcs(float dt)
         n.hunger = std::min(100.f, n.hunger + dt * .5f);
         bool fighter = n.service == 2 || n.service == 3 || n.service == 4 || n.service == 8 || n.service == 9;
         if (n.hunger > 20 &&
-            n.supplies > (IsCampActor(static_cast<int>(i))                                ? 2
+            n.supplies > (IsSettlementActor(static_cast<int>(i))                          ? 1
+                             : IsCampActor(static_cast<int>(i))                           ? 2
                              : n.communityRole >= 0 && !IsStoryActor(static_cast<int>(i)) ? 3
                                                                                           : 0))
         {
@@ -355,7 +356,8 @@ void LevelOne::UpdateNpcs(float dt)
             n.hunger = 0;
         }
         if (n.communityRole < 0 && !IsCampActor(static_cast<int>(i)) && !IsMarketActor(static_cast<int>(i)) &&
-            n.targetNpc >= 0 && n.contactUntil > 0 && clock >= n.contactUntil)
+            !IsSettlementActor(static_cast<int>(i)) && n.targetNpc >= 0 && n.contactUntil > 0 &&
+            clock >= n.contactUntil)
         {
             FinishNpcContact(static_cast<int>(i));
         }
@@ -410,6 +412,9 @@ void LevelOne::UpdateNpcs(float dt)
                 n.action = "적대 인물 대응";
                 n.reason = "공격 경험 또는 직접 목격한 피해";
                 SetNpcTarget(n, hostile == -1 ? player : npcs[hostile].position);
+            }
+            else if (PlanSettlementNpc(static_cast<int>(i)))
+            {
             }
             else if (PlanMarketNpc(static_cast<int>(i)))
             {
@@ -612,7 +617,8 @@ void LevelOne::UpdateNpcs(float dt)
                     auto relation = n.relations.find(target);
                     if (relation != n.relations.end() && relation->second < -10 && fighter)
                         HurtNpc(target, static_cast<int>(i), 14);
-                    else if (MarketContact(static_cast<int>(i), target) ||
+                    else if (SettlementContact(static_cast<int>(i), target) ||
+                             MarketContact(static_cast<int>(i), target) ||
                              CampContact(static_cast<int>(i), target) ||
                              CommunityContact(static_cast<int>(i), target))
                     {
@@ -675,7 +681,7 @@ void LevelOne::UpdateNpcs(float dt)
                     ShareRumor(static_cast<int>(i), target);
                     ShareRumor(target, static_cast<int>(i));
                     if (n.communityRole < 0 && !IsCampActor(static_cast<int>(i)) &&
-                        !IsMarketActor(static_cast<int>(i)) &&
+                        !IsMarketActor(static_cast<int>(i)) && !IsSettlementActor(static_cast<int>(i)) &&
                         (relation == n.relations.end() || relation->second >= -10))
                     {
                         FinishNpcContact(static_cast<int>(i));
@@ -1424,7 +1430,7 @@ void LevelOne::SeparateNpcs(float dt)
                 SetNpcTarget(n, n.target);
                 if (n.stalledRoutes >= 3 && n.communityRole < 0 && !IsHometownActor(static_cast<int>(i)) &&
                     !IsCampActor(static_cast<int>(i)) && !IsMarketActor(static_cast<int>(i)) &&
-                    static_cast<int>(i) != caravan.merchant)
+                    !IsSettlementActor(static_cast<int>(i)) && static_cast<int>(i) != caravan.merchant)
                 {
                     if (n.targetNpc >= 0)
                         FinishNpcContact(static_cast<int>(i));
@@ -1444,8 +1450,9 @@ void LevelOne::SeparateNpcs(float dt)
         }
         // 걷는 사람을 밀어내지 않고 멈춘 일반 주민의 목적지를 빈 자리로 바꿈.
         if (n.walking || !n.dailyReady || n.communityRole >= 0 || IsHometownActor(static_cast<int>(i)) ||
-            IsCampActor(static_cast<int>(i)) || IsMarketActor(static_cast<int>(i)) || n.targetNpc >= 0 ||
-            n.targetEnemy >= 0 || Distance(n.position, n.target) > 1)
+            IsCampActor(static_cast<int>(i)) || IsMarketActor(static_cast<int>(i)) ||
+            IsSettlementActor(static_cast<int>(i)) || n.targetNpc >= 0 || n.targetEnemy >= 0 ||
+            Distance(n.position, n.target) > 1)
             continue;
         bool crowded = false;
         for (size_t j = 0; j < npcs.size(); ++j)
