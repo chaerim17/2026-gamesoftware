@@ -62,6 +62,11 @@ class LevelOne
         Point navigationSample = {};
         float navigationAge = 0;
         int stalledRoutes = 0;
+        int guardDuty = 0; // 1 출입구 고정 경계, 2 외곽 순찰
+        Point guardStation = {};
+        std::array<Point, 4> guardPatrol{};
+        int guardStep = 0;
+        float guardAttackAge = 10;
         bool walking = false;
         std::vector<Point> route;
         size_t routeIndex = 0;
@@ -101,6 +106,8 @@ class LevelOne
     std::vector<Point> monsterSpawns;
     bool RespawnEnemy(Enemy& enemy);
     void PlaceNpcs();
+    void PlaceVillageGuards();
+    bool PlanVillageGuard(int index, int hostile);
     void UpdateNpcs(float dt);
     void SetNpcRoutine(int npc);
     void InitializeNpcDaily();

@@ -1,0 +1,189 @@
+{
+  "assets": [
+    {
+      "id": "Village_Palisade_Kit",
+      "native_meshes": 185,
+      "glb_meshes": 185,
+      "hinge_modules": [],
+      "water_separate_count": 0,
+      "ok": true
+    },
+    {
+      "id": "Village_Entrance_Gate",
+      "native_meshes": 34,
+      "glb_meshes": 34,
+      "hinge_modules": [
+        "Gate_Leaf_Left",
+        "Gate_Leaf_Right"
+      ],
+      "water_separate_count": 0,
+      "ok": true
+    },
+    {
+      "id": "Village_Guard_Shelter",
+      "native_meshes": 27,
+      "glb_meshes": 27,
+      "hinge_modules": [],
+      "water_separate_count": 0,
+      "ok": true
+    },
+    {
+      "id": "Village_Guard_Equipment",
+      "native_meshes": 160,
+      "glb_meshes": 160,
+      "hinge_modules": [],
+      "water_separate_count": 0,
+      "ok": true
+    },
+    {
+      "id": "Village_Storage_Shed",
+      "native_meshes": 128,
+      "glb_meshes": 128,
+      "hinge_modules": [],
+      "water_separate_count": 0,
+      "ok": true
+    },
+    {
+      "id": "Village_Livestock_Pen_Kit",
+      "native_meshes": 51,
+      "glb_meshes": 51,
+      "hinge_modules": [
+        "Pen_Gate_Leaf"
+      ],
+      "water_separate_count": 1,
+      "ok": true
+    },
+    {
+      "id": "Village_Daily_Props_Kit",
+      "native_meshes": 243,
+      "glb_meshes": 243,
+      "hinge_modules": [],
+      "water_separate_count": 0,
+      "ok": true
+    },
+    {
+      "id": "Village_Communal_Table",
+      "native_meshes": 32,
+      "glb_meshes": 32,
+      "hinge_modules": [],
+      "water_separate_count": 0,
+      "ok": true
+    },
+    {
+      "id": "Home_House_Frame",
+      "native_meshes": 63,
+      "glb_meshes": 63,
+      "hinge_modules": [],
+      "water_separate_count": 0,
+      "ok": true
+    },
+    {
+      "id": "Home_Repair_Scaffolding",
+      "native_meshes": 34,
+      "glb_meshes": 34,
+      "hinge_modules": [],
+      "water_separate_count": 0,
+      "ok": true
+    },
+    {
+      "id": "Camp_Family_Tent",
+      "native_meshes": 117,
+      "glb_meshes": 117,
+      "hinge_modules": [],
+      "water_separate_count": 0,
+      "ok": true
+    },
+    {
+      "id": "Camp_Shared_Sleeping_Awning",
+      "native_meshes": 121,
+      "glb_meshes": 121,
+      "hinge_modules": [],
+      "water_separate_count": 0,
+      "ok": true
+    },
+    {
+      "id": "Market_Inn",
+      "native_meshes": 150,
+      "glb_meshes": 150,
+      "hinge_modules": [
+        "Inn_Door"
+      ],
+      "water_separate_count": 0,
+      "ok": true
+    },
+    {
+      "id": "Market_Trading_Scale_Counter",
+      "native_meshes": 98,
+      "glb_meshes": 98,
+      "hinge_modules": [],
+      "water_separate_count": 0,
+      "ok": true
+    },
+    {
+      "id": "Settlement_Communal_Well",
+      "native_meshes": 221,
+      "glb_meshes": 221,
+      "hinge_modules": [],
+      "water_separate_count": 1,
+      "ok": true
+    },
+    {
+      "id": "Settlement_Livestock_Barn",
+      "native_meshes": 197,
+      "glb_meshes": 197,
+      "hinge_modules": [
+        "Barn_Half_Gate"
+      ],
+      "water_separate_count": 0,
+      "ok": true
+    },
+    {
+      "id": "Valley_Grain_Drying_Rack",
+      "native_meshes": 137,
+      "glb_meshes": 137,
+      "hinge_modules": [],
+      "water_separate_count": 0,
+      "ok": true
+    },
+    {
+      "id": "Valley_Communal_Hall",
+      "native_meshes": 233,
+      "glb_meshes": 233,
+      "hinge_modules": [],
+      "water_separate_count": 0,
+      "ok": true
+    }
+  ],
+  "errors": [],
+  "character_fit_reference": {
+    "file": "C:\\Users\\latte\\Desktop\\겜소공\\2026-gamesoftware\\BaseProject_SE\\Resource\\Blender\\Characters\\Humanoid_TribalWarrior.blend",
+    "bones": {
+      "head": [
+        0.0,
+        0.0,
+        1.5800000429153442
+      ],
+      "chest": [
+        0.0,
+        0.0,
+        1.2999999523162842
+      ],
+      "spine": [
+        0.0,
+        0.0,
+        1.0800000429153442
+      ],
+      "hand.L": [
+        0.5099999904632568,
+        -0.004999999888241291,
+        0.9700000286102295
+      ],
+      "hand.R": [
+        -0.5099999904632568,
+        -0.004999999888241291,
+        0.9700000286102295
+      ]
+    },
+    "bind_height_m": 1.82
+  }
+}

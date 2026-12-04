@@ -68,6 +68,21 @@ bool LevelMap::CanOccupy(Point p) const
         }
     }
 
+    int cell = Index(p);
+    if (cell >= 0 && cell < static_cast<int>(barrierCells.size()))
+        for (int index : barrierCells[cell])
+        {
+            const auto& barrier = barrierCollisions[index];
+            float dx = p.x - barrier.center.x, dy = p.y - barrier.center.y;
+            float x = barrier.cosine * dx - barrier.sine * dy;
+            float y = barrier.sine * dx + barrier.cosine * dy;
+            float outsideX = std::max(0.f, std::fabs(x) - barrier.half.x);
+            float outsideY = std::max(0.f, std::fabs(y) - barrier.half.y);
+            // 발 위치만 통과시키지 않고 몸체 반경까지 회전된 방벽 외곽에서 띄움.
+            constexpr float bodyRadius = .55f;
+            if (outsideX * outsideX + outsideY * outsideY < bodyRadius * bodyRadius)
+                return false;
+        }
     return true;
 }
 
@@ -275,26 +290,26 @@ void LevelMap::LoadFixedWorld()
     }
 
     // 중심 교역 거점과 멀리 떨어진 고향·계곡, 곁가지 정착지로 비대칭 배치함.
-    villages = {{"refugee_camp", "불씨 피난민 캠프", "부족의 불씨·재회·약초소·회복법", Camp(), false, 23},
+    villages = {{"refugee_camp", "불씨 피난민 캠프", "부족의 불씨·재회·약초소·회복법", Camp(), false, 36},
         {"homeland_ruins",
             "고향 재건 마을",
             "폐허 조사·사냥 부적·고철 수급",
             SettlementCenters[1],
             false,
-            24},
-        {"road_market", "길목 교역마을 (임시)", "교역·무기 보강·특별 교환", SettlementCenters[2], false, 28},
+            37},
+        {"road_market", "길목 교역마을 (임시)", "교역·무기 보강·특별 교환", SettlementCenters[2], false, 46},
         {"other_refugees",
             "갈림길 정착지 (임시)",
             "피난민 생활·늑대 토벌·방어구 보강",
             SettlementCenters[3],
             false,
-            25},
+            40},
         {"first_fire_village",
             "첫 불의 계곡 주민 마을",
             "기존 주민의 터전·포식자 토벌·수호 매듭",
             SettlementCenters[4],
             false,
-            26}};
+            40}};
     // Water may not occupy a settlement plot. Roads are planned against the water below.
     auto settlementsReachable = [&]()
     {
@@ -354,6 +369,41 @@ void LevelMap::LoadFixedWorld()
         if (!settlementsReachable())
             for (const auto& entry : previous)
                 cells[entry.first] = entry.second;
+    }
+
+    // 고향과 갈림길 정착지 사이 황야의 고정 호수. 양쪽 마을에서 충분히 떨어뜨림.
+    Point lakeCenter = {(SettlementCenters[1].x + SettlementCenters[3].x) * .5f,
+        (SettlementCenters[1].y + SettlementCenters[3].y) * .5f};
+    constexpr float lakeRadiusX = 27.f, lakeRadiusY = 42.f;
+    for (int cell = 0; cell < Count; ++cell)
+    {
+        Point point = Center(cell);
+        float x = (point.x - lakeCenter.x) / lakeRadiusX;
+        float y = (point.y - lakeCenter.y) / lakeRadiusY;
+        if (std::fabs(x) > 1.3f || std::fabs(y) > 1.3f)
+            continue;
+        float angle = std::atan2(y, x);
+        float edge = 1.f + .10f * std::sin(angle * 3.f) + .06f * std::cos(angle * 5.f);
+        float radius = std::hypot(x, y);
+        if (radius > edge + .10f)
+            continue;
+        bool protectedPlot = false;
+        for (const auto& village : villages)
+            if (std::hypot(point.x - village.center.x, point.y - village.center.y) < village.radius + 12.f)
+                protectedPlot = true;
+        if (protectedPlot)
+            continue;
+        if (radius <= edge)
+        {
+            cells[cell] = Tile::Water;
+            dirtSurface[cell] = false;
+        }
+        else if (cells[cell] != Tile::Water)
+        {
+            // 호안은 좁은 잔디 공간으로 남기고 인공적인 순환 도로는 만들지 않음.
+            cells[cell] = Tile::Grass;
+            dirtSurface[cell] = false;
+        }
     }
 
     for (int y = Index(Camp()) / Width - 4; y <= Index(Camp()) / Width + 4; ++y)
@@ -627,4 +677,20 @@ void LevelMap::PlaceLandmarkObstacle(Point position)
     }
     cells[cell] = Tile::Rock;
     openCells.erase(std::remove(openCells.begin(), openCells.end(), cell), openCells.end());
+}
+
+void LevelMap::AddBarrierCollision(Point center, Point half, float angle)
+{
+    float cosine = std::cos(angle), sine = std::sin(angle);
+    int id = static_cast<int>(barrierCollisions.size());
+    barrierCollisions.push_back({center, half, cosine, sine});
+    float width = std::fabs(cosine) * half.x + std::fabs(sine) * half.y + .55f;
+    float depth = std::fabs(sine) * half.x + std::fabs(cosine) * half.y + .55f;
+    int left = std::max(0, static_cast<int>(std::floor(center.x - width + Width * .5f)));
+    int right = std::min(Width - 1, static_cast<int>(std::floor(center.x + width + Width * .5f)));
+    int top = std::max(0, static_cast<int>(std::floor(center.y - depth + Height * .5f)));
+    int bottom = std::min(Height - 1, static_cast<int>(std::floor(center.y + depth + Height * .5f)));
+    for (int y = top; y <= bottom; ++y)
+        for (int x = left; x <= right; ++x)
+            barrierCells[y * Width + x].push_back(id);
 }

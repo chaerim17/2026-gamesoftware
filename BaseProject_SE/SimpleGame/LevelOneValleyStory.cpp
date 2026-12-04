@@ -22,7 +22,7 @@ void LevelOne::BeginValleyStory()
         for (size_t i = 0; i < npcs.size(); ++i)
         {
             auto& n = npcs[i];
-            if (n.village != 4 || n.communityRole >= 0 || n.service != services[role] ||
+            if (n.guardDuty || n.village != 4 || n.communityRole >= 0 || n.service != services[role] ||
                 IsValleyActor(static_cast<int>(i)))
                 continue;
             valleyStory.actors[role] = static_cast<int>(i);

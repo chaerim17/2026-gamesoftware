@@ -1,0 +1,1566 @@
+{
+  "source_axes": "meters, Z-up, -Y forward",
+  "glb_position_conversion": "[x,y,z] -> [x,z,-y]",
+  "anchors": {
+    "Home_Rebuild_Yard": [
+      {
+        "name": "Work_Sawing",
+        "activity": "work",
+        "position": [
+          -1.649999976158142,
+          -1.5,
+          0.0
+        ],
+        "yaw_rad": -1.5707963705062866
+      },
+      {
+        "name": "Work_Carpentry",
+        "activity": "work",
+        "position": [
+          1.649999976158142,
+          -1.5,
+          0.0
+        ],
+        "yaw_rad": 1.5707963705062866
+      },
+      {
+        "name": "Entrance_Main",
+        "activity": "entrance",
+        "position": [
+          0.0,
+          -3.4000000953674316,
+          0.0
+        ],
+        "yaw_rad": 3.1415927410125732
+      },
+      {
+        "name": "Route_Alley_North",
+        "activity": "route",
+        "position": [
+          0.0,
+          0.699999988079071,
+          0.0
+        ],
+        "yaw_rad": 3.1415927410125732
+      },
+      {
+        "name": "Handoff_Main",
+        "activity": "handoff",
+        "position": [
+          0.0,
+          -2.4000000953674316,
+          0.0
+        ],
+        "yaw_rad": 0.0
+      }
+    ],
+    "Home_Repair_House_Kit": [
+      {
+        "name": "Entrance_Ruin_House",
+        "activity": "entrance",
+        "position": [
+          -2.549999952316284,
+          1.2000000476837158,
+          0.0
+        ],
+        "yaw_rad": 3.1415927410125732
+      },
+      {
+        "name": "Entrance_Braced_House",
+        "activity": "entrance",
+        "position": [
+          0.0,
+          1.2000000476837158,
+          0.0
+        ],
+        "yaw_rad": 3.1415927410125732
+      },
+      {
+        "name": "Entrance_Repaired_House",
+        "activity": "entrance",
+        "position": [
+          2.549999952316284,
+          1.2000000476837158,
+          0.0
+        ],
+        "yaw_rad": 3.1415927410125732
+      },
+      {
+        "name": "Work_Repair",
+        "activity": "work",
+        "position": [
+          -2.549999952316284,
+          1.100000023841858,
+          0.0
+        ],
+        "yaw_rad": 3.1415927410125732
+      },
+      {
+        "name": "Handoff_NewTimber",
+        "activity": "handoff",
+        "position": [
+          1.0,
+          -2.299999952316284,
+          0.0
+        ],
+        "yaw_rad": 0.0
+      },
+      {
+        "name": "Entrance_Main",
+        "activity": "entrance",
+        "position": [
+          0.0,
+          -3.4000000953674316,
+          0.0
+        ],
+        "yaw_rad": 3.1415927410125732
+      },
+      {
+        "name": "Route_Alley_North",
+        "activity": "route",
+        "position": [
+          0.0,
+          0.699999988079071,
+          0.0
+        ],
+        "yaw_rad": 3.1415927410125732
+      }
+    ],
+    "Home_Hunters_Yard": [
+      {
+        "name": "Work_Skinning",
+        "activity": "work",
+        "position": [
+          1.649999976158142,
+          -1.5,
+          0.0
+        ],
+        "yaw_rad": 1.5707963705062866
+      },
+      {
+        "name": "Work_Hide",
+        "activity": "work",
+        "position": [
+          -1.649999976158142,
+          -1.5,
+          0.0
+        ],
+        "yaw_rad": -1.5707963705062866
+      },
+      {
+        "name": "Entrance_Main",
+        "activity": "entrance",
+        "position": [
+          0.0,
+          -3.4000000953674316,
+          0.0
+        ],
+        "yaw_rad": 3.1415927410125732
+      },
+      {
+        "name": "Route_Alley_North",
+        "activity": "route",
+        "position": [
+          0.0,
+          0.699999988079071,
+          0.0
+        ],
+        "yaw_rad": 3.1415927410125732
+      },
+      {
+        "name": "Handoff_Main",
+        "activity": "handoff",
+        "position": [
+          0.0,
+          -2.4000000953674316,
+          0.0
+        ],
+        "yaw_rad": 0.0
+      }
+    ],
+    "Home_Domestic_Courtyard": [
+      {
+        "name": "Sit_Family_0",
+        "activity": "sit",
+        "position": [
+          0.0,
+          1.5499999523162842,
+          0.46000000834465027
+        ],
+        "yaw_rad": 3.1415927410125732
+      },
+      {
+        "name": "Sit_Family_1",
+        "activity": "sit",
+        "position": [
+          0.0,
+          3.1500000953674316,
+          0.46000000834465027
+        ],
+        "yaw_rad": 0.0
+      },
+      {
+        "name": "Work_Chop_Wood",
+        "activity": "work",
+        "position": [
+          -1.649999976158142,
+          -1.5,
+          0.0
+        ],
+        "yaw_rad": -1.5707963705062866
+      },
+      {
+        "name": "Work_Cook",
+        "activity": "work",
+        "position": [
+          1.649999976158142,
+          -1.5,
+          0.0
+        ],
+        "yaw_rad": 1.5707963705062866
+      },
+      {
+        "name": "Entrance_Main",
+        "activity": "entrance",
+        "position": [
+          0.0,
+          -3.4000000953674316,
+          0.0
+        ],
+        "yaw_rad": 3.1415927410125732
+      },
+      {
+        "name": "Route_Alley_North",
+        "activity": "route",
+        "position": [
+          0.0,
+          0.699999988079071,
+          0.0
+        ],
+        "yaw_rad": 3.1415927410125732
+      },
+      {
+        "name": "Handoff_Main",
+        "activity": "handoff",
+        "position": [
+          0.0,
+          -2.4000000953674316,
+          0.0
+        ],
+        "yaw_rad": 0.0
+      }
+    ],
+    "Home_Memory_Square": [
+      {
+        "name": "Work_Remember",
+        "activity": "work",
+        "position": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "yaw_rad": 3.1415927410125732
+      },
+      {
+        "name": "Entrance_Main",
+        "activity": "entrance",
+        "position": [
+          0.0,
+          -3.4000000953674316,
+          0.0
+        ],
+        "yaw_rad": 3.1415927410125732
+      },
+      {
+        "name": "Route_Alley_North",
+        "activity": "route",
+        "position": [
+          0.0,
+          0.699999988079071,
+          0.0
+        ],
+        "yaw_rad": 3.1415927410125732
+      },
+      {
+        "name": "Handoff_Main",
+        "activity": "handoff",
+        "position": [
+          0.0,
+          -2.4000000953674316,
+          0.0
+        ],
+        "yaw_rad": 0.0
+      }
+    ],
+    "Home_Plot_Boundary_Kit": [
+      {
+        "name": "Entrance_SmallGate",
+        "activity": "entrance",
+        "position": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "yaw_rad": 3.1415927410125732
+      },
+      {
+        "name": "Entrance_Main",
+        "activity": "entrance",
+        "position": [
+          0.0,
+          -3.4000000953674316,
+          0.0
+        ],
+        "yaw_rad": 3.1415927410125732
+      },
+      {
+        "name": "Route_Alley_North",
+        "activity": "route",
+        "position": [
+          0.0,
+          0.699999988079071,
+          0.0
+        ],
+        "yaw_rad": 3.1415927410125732
+      },
+      {
+        "name": "Handoff_Main",
+        "activity": "handoff",
+        "position": [
+          0.0,
+          -2.4000000953674316,
+          0.0
+        ],
+        "yaw_rad": 0.0
+      }
+    ],
+    "Camp_Triage_Station": [
+      {
+        "name": "Work_Treat_Stretcher",
+        "activity": "work",
+        "position": [
+          -1.649999976158142,
+          -1.5,
+          0.0
+        ],
+        "yaw_rad": -1.5707963705062866
+      },
+      {
+        "name": "Work_Treat_Mat",
+        "activity": "work",
+        "position": [
+          1.649999976158142,
+          -1.5,
+          0.0
+        ],
+        "yaw_rad": 1.5707963705062866
+      },
+      {
+        "name": "Handoff_Patient",
+        "activity": "handoff",
+        "position": [
+          0.0,
+          -2.4000000953674316,
+          0.0
+        ],
+        "yaw_rad": 0.0
+      },
+      {
+        "name": "Entrance_Main",
+        "activity": "entrance",
+        "position": [
+          0.0,
+          -3.4000000953674316,
+          0.0
+        ],
+        "yaw_rad": 3.1415927410125732
+      },
+      {
+        "name": "Route_Alley_North",
+        "activity": "route",
+        "position": [
+          0.0,
+          0.699999988079071,
+          0.0
+        ],
+        "yaw_rad": 3.1415927410125732
+      }
+    ],
+    "Camp_Ration_Queue_Kit": [
+      {
+        "name": "Work_Ration",
+        "activity": "work",
+        "position": [
+          -1.649999976158142,
+          1.600000023841858,
+          0.0
+        ],
+        "yaw_rad": -1.5707963705062866
+      },
+      {
+        "name": "Handoff_Ration",
+        "activity": "handoff",
+        "position": [
+          -1.399999976158142,
+          0.4000000059604645,
+          0.0
+        ],
+        "yaw_rad": 0.0
+      },
+      {
+        "name": "Work_Return_Dishes",
+        "activity": "work",
+        "position": [
+          1.649999976158142,
+          -1.5,
+          0.0
+        ],
+        "yaw_rad": 1.5707963705062866
+      },
+      {
+        "name": "Entrance_Main",
+        "activity": "entrance",
+        "position": [
+          0.0,
+          -3.4000000953674316,
+          0.0
+        ],
+        "yaw_rad": 3.1415927410125732
+      },
+      {
+        "name": "Route_Alley_North",
+        "activity": "route",
+        "position": [
+          0.0,
+          0.699999988079071,
+          0.0
+        ],
+        "yaw_rad": 3.1415927410125732
+      }
+    ],
+    "Camp_Communal_Hearth": [
+      {
+        "name": "Work_Prepare_Food",
+        "activity": "work",
+        "position": [
+          -1.649999976158142,
+          -1.5,
+          0.0
+        ],
+        "yaw_rad": -1.5707963705062866
+      },
+      {
+        "name": "Work_Cook",
+        "activity": "work",
+        "position": [
+          0.0,
+          1.149999976158142,
+          0.0
+        ],
+        "yaw_rad": 3.1415927410125732
+      },
+      {
+        "name": "Entrance_Main",
+        "activity": "entrance",
+        "position": [
+          0.0,
+          -3.4000000953674316,
+          0.0
+        ],
+        "yaw_rad": 3.1415927410125732
+      },
+      {
+        "name": "Route_Alley_North",
+        "activity": "route",
+        "position": [
+          0.0,
+          0.699999988079071,
+          0.0
+        ],
+        "yaw_rad": 3.1415927410125732
+      },
+      {
+        "name": "Handoff_Main",
+        "activity": "handoff",
+        "position": [
+          0.0,
+          -2.4000000953674316,
+          0.0
+        ],
+        "yaw_rad": 0.0
+      }
+    ],
+    "Camp_Missing_Persons_Board": [
+      {
+        "name": "Work_Read_Messages",
+        "activity": "work",
+        "position": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "yaw_rad": 3.1415927410125732
+      },
+      {
+        "name": "Handoff_Keepsake",
+        "activity": "handoff",
+        "position": [
+          -1.600000023841858,
+          -1.5,
+          0.0
+        ],
+        "yaw_rad": 0.0
+      },
+      {
+        "name": "Entrance_Main",
+        "activity": "entrance",
+        "position": [
+          0.0,
+          -3.4000000953674316,
+          0.0
+        ],
+        "yaw_rad": 3.1415927410125732
+      },
+      {
+        "name": "Route_Alley_North",
+        "activity": "route",
+        "position": [
+          0.0,
+          0.699999988079071,
+          0.0
+        ],
+        "yaw_rad": 3.1415927410125732
+      }
+    ],
+    "Camp_Refugee_Belongings": [
+      {
+        "name": "Handoff_Belongings",
+        "activity": "handoff",
+        "position": [
+          1.600000023841858,
+          -1.5,
+          0.0
+        ],
+        "yaw_rad": 0.0
+      },
+      {
+        "name": "Work_Sort_Clothes",
+        "activity": "work",
+        "position": [
+          -1.600000023841858,
+          -1.5,
+          0.0
+        ],
+        "yaw_rad": -1.5707963705062866
+      },
+      {
+        "name": "Entrance_Main",
+        "activity": "entrance",
+        "position": [
+          0.0,
+          -3.4000000953674316,
+          0.0
+        ],
+        "yaw_rad": 3.1415927410125732
+      },
+      {
+        "name": "Route_Alley_North",
+        "activity": "route",
+        "position": [
+          0.0,
+          0.699999988079071,
+          0.0
+        ],
+        "yaw_rad": 3.1415927410125732
+      }
+    ],
+    "Camp_Tent_Partition_Kit": [
+      {
+        "name": "Entrance_FamilyTent",
+        "activity": "entrance",
+        "position": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "yaw_rad": 3.1415927410125732
+      },
+      {
+        "name": "Entrance_Main",
+        "activity": "entrance",
+        "position": [
+          0.0,
+          -3.4000000953674316,
+          0.0
+        ],
+        "yaw_rad": 3.1415927410125732
+      },
+      {
+        "name": "Route_Alley_North",
+        "activity": "route",
+        "position": [
+          0.0,
+          0.699999988079071,
+          0.0
+        ],
+        "yaw_rad": 3.1415927410125732
+      },
+      {
+        "name": "Handoff_Main",
+        "activity": "handoff",
+        "position": [
+          0.0,
+          -2.4000000953674316,
+          0.0
+        ],
+        "yaw_rad": 0.0
+      }
+    ],
+    "Market_Arcade_Kit": [
+      {
+        "name": "Work_Sell",
+        "activity": "work",
+        "position": [
+          1.600000023841858,
+          -1.5,
+          0.0
+        ],
+        "yaw_rad": 1.5707963705062866
+      },
+      {
+        "name": "Handoff_Goods",
+        "activity": "handoff",
+        "position": [
+          1.5,
+          -0.6000000238418579,
+          0.0
+        ],
+        "yaw_rad": 0.0
+      },
+      {
+        "name": "Entrance_Main",
+        "activity": "entrance",
+        "position": [
+          0.0,
+          -3.4000000953674316,
+          0.0
+        ],
+        "yaw_rad": 3.1415927410125732
+      },
+      {
+        "name": "Route_Alley_North",
+        "activity": "route",
+        "position": [
+          0.0,
+          0.699999988079071,
+          0.0
+        ],
+        "yaw_rad": 3.1415927410125732
+      }
+    ],
+    "Market_Goods_Display": [
+      {
+        "name": "Work_Browse_Herbs",
+        "activity": "work",
+        "position": [
+          -1.600000023841858,
+          -1.5,
+          0.0
+        ],
+        "yaw_rad": -1.5707963705062866
+      },
+      {
+        "name": "Work_Browse_Leather",
+        "activity": "work",
+        "position": [
+          1.600000023841858,
+          -1.5,
+          0.0
+        ],
+        "yaw_rad": 1.5707963705062866
+      },
+      {
+        "name": "Work_Browse_Grain",
+        "activity": "work",
+        "position": [
+          -1.600000023841858,
+          1.600000023841858,
+          0.0
+        ],
+        "yaw_rad": -1.5707963705062866
+      },
+      {
+        "name": "Work_Browse_Tools",
+        "activity": "work",
+        "position": [
+          1.600000023841858,
+          1.600000023841858,
+          0.0
+        ],
+        "yaw_rad": 1.5707963705062866
+      },
+      {
+        "name": "Entrance_Main",
+        "activity": "entrance",
+        "position": [
+          0.0,
+          -3.4000000953674316,
+          0.0
+        ],
+        "yaw_rad": 3.1415927410125732
+      },
+      {
+        "name": "Route_Alley_North",
+        "activity": "route",
+        "position": [
+          0.0,
+          0.699999988079071,
+          0.0
+        ],
+        "yaw_rad": 3.1415927410125732
+      },
+      {
+        "name": "Handoff_Main",
+        "activity": "handoff",
+        "position": [
+          0.0,
+          -2.4000000953674316,
+          0.0
+        ],
+        "yaw_rad": 0.0
+      }
+    ],
+    "Market_Smith_Courtyard": [
+      {
+        "name": "Work_Forge",
+        "activity": "work",
+        "position": [
+          -1.600000023841858,
+          -1.5,
+          0.0
+        ],
+        "yaw_rad": -1.5707963705062866
+      },
+      {
+        "name": "Work_Sharpen",
+        "activity": "work",
+        "position": [
+          -1.600000023841858,
+          1.600000023841858,
+          0.0
+        ],
+        "yaw_rad": -1.5707963705062866
+      },
+      {
+        "name": "Entrance_Main",
+        "activity": "entrance",
+        "position": [
+          0.0,
+          -3.4000000953674316,
+          0.0
+        ],
+        "yaw_rad": 3.1415927410125732
+      },
+      {
+        "name": "Route_Alley_North",
+        "activity": "route",
+        "position": [
+          0.0,
+          0.699999988079071,
+          0.0
+        ],
+        "yaw_rad": 3.1415927410125732
+      },
+      {
+        "name": "Handoff_Main",
+        "activity": "handoff",
+        "position": [
+          0.0,
+          -2.4000000953674316,
+          0.0
+        ],
+        "yaw_rad": 0.0
+      }
+    ],
+    "Market_Caravan_Loading": [
+      {
+        "name": "Handoff_Cargo",
+        "activity": "handoff",
+        "position": [
+          -1.600000023841858,
+          -1.2999999523162842,
+          0.0
+        ],
+        "yaw_rad": 0.0
+      },
+      {
+        "name": "Work_Unload",
+        "activity": "work",
+        "position": [
+          0.0,
+          1.149999976158142,
+          0.0
+        ],
+        "yaw_rad": 3.1415927410125732
+      },
+      {
+        "name": "Entrance_Main",
+        "activity": "entrance",
+        "position": [
+          0.0,
+          -3.4000000953674316,
+          0.0
+        ],
+        "yaw_rad": 3.1415927410125732
+      },
+      {
+        "name": "Route_Alley_North",
+        "activity": "route",
+        "position": [
+          0.0,
+          0.699999988079071,
+          0.0
+        ],
+        "yaw_rad": 3.1415927410125732
+      }
+    ],
+    "Market_Inn_Courtyard": [
+      {
+        "name": "Sit_Traveller",
+        "activity": "sit",
+        "position": [
+          -2.299999952316284,
+          -1.5,
+          0.46000000834465027
+        ],
+        "yaw_rad": 0.0
+      },
+      {
+        "name": "Sit_Dining_0",
+        "activity": "sit",
+        "position": [
+          0.0,
+          1.649999976158142,
+          0.46000000834465027
+        ],
+        "yaw_rad": 3.1415927410125732
+      },
+      {
+        "name": "Sit_Dining_1",
+        "activity": "sit",
+        "position": [
+          0.0,
+          3.25,
+          0.46000000834465027
+        ],
+        "yaw_rad": 0.0
+      },
+      {
+        "name": "Handoff_Luggage",
+        "activity": "handoff",
+        "position": [
+          1.600000023841858,
+          -1.5,
+          0.0
+        ],
+        "yaw_rad": 0.0
+      },
+      {
+        "name": "Entrance_Main",
+        "activity": "entrance",
+        "position": [
+          0.0,
+          -3.4000000953674316,
+          0.0
+        ],
+        "yaw_rad": 3.1415927410125732
+      },
+      {
+        "name": "Route_Alley_North",
+        "activity": "route",
+        "position": [
+          0.0,
+          0.699999988079071,
+          0.0
+        ],
+        "yaw_rad": 3.1415927410125732
+      }
+    ],
+    "Market_Shopfront_Kit": [
+      {
+        "name": "Work_Shop_Sale",
+        "activity": "work",
+        "position": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "yaw_rad": 3.1415927410125732
+      },
+      {
+        "name": "Handoff_Shop",
+        "activity": "handoff",
+        "position": [
+          0.0,
+          1.25,
+          0.0
+        ],
+        "yaw_rad": 0.0
+      },
+      {
+        "name": "Entrance_Main",
+        "activity": "entrance",
+        "position": [
+          0.0,
+          -3.4000000953674316,
+          0.0
+        ],
+        "yaw_rad": 3.1415927410125732
+      },
+      {
+        "name": "Route_Alley_North",
+        "activity": "route",
+        "position": [
+          0.0,
+          0.699999988079071,
+          0.0
+        ],
+        "yaw_rad": 3.1415927410125732
+      }
+    ],
+    "Settlement_Allotment_Kit": [
+      {
+        "name": "Work_Garden",
+        "activity": "work",
+        "position": [
+          -1.600000023841858,
+          -1.5,
+          0.0
+        ],
+        "yaw_rad": -1.5707963705062866
+      },
+      {
+        "name": "Work_Seeds",
+        "activity": "work",
+        "position": [
+          1.600000023841858,
+          1.600000023841858,
+          0.0
+        ],
+        "yaw_rad": 1.5707963705062866
+      },
+      {
+        "name": "Entrance_Main",
+        "activity": "entrance",
+        "position": [
+          0.0,
+          -3.4000000953674316,
+          0.0
+        ],
+        "yaw_rad": 3.1415927410125732
+      },
+      {
+        "name": "Route_Alley_North",
+        "activity": "route",
+        "position": [
+          0.0,
+          0.699999988079071,
+          0.0
+        ],
+        "yaw_rad": 3.1415927410125732
+      },
+      {
+        "name": "Handoff_Main",
+        "activity": "handoff",
+        "position": [
+          0.0,
+          -2.4000000953674316,
+          0.0
+        ],
+        "yaw_rad": 0.0
+      }
+    ],
+    "Settlement_Water_Workyard": [
+      {
+        "name": "Work_Wash",
+        "activity": "work",
+        "position": [
+          -1.600000023841858,
+          -1.5,
+          0.0
+        ],
+        "yaw_rad": -1.5707963705062866
+      },
+      {
+        "name": "Work_Draw_Water",
+        "activity": "work",
+        "position": [
+          1.600000023841858,
+          1.600000023841858,
+          0.0
+        ],
+        "yaw_rad": 1.5707963705062866
+      },
+      {
+        "name": "Entrance_Main",
+        "activity": "entrance",
+        "position": [
+          0.0,
+          -3.4000000953674316,
+          0.0
+        ],
+        "yaw_rad": 3.1415927410125732
+      },
+      {
+        "name": "Route_Alley_North",
+        "activity": "route",
+        "position": [
+          0.0,
+          0.699999988079071,
+          0.0
+        ],
+        "yaw_rad": 3.1415927410125732
+      },
+      {
+        "name": "Handoff_Main",
+        "activity": "handoff",
+        "position": [
+          0.0,
+          -2.4000000953674316,
+          0.0
+        ],
+        "yaw_rad": 0.0
+      }
+    ],
+    "Settlement_Leather_Yard": [
+      {
+        "name": "Work_Tan",
+        "activity": "work",
+        "position": [
+          -1.600000023841858,
+          -1.5,
+          0.0
+        ],
+        "yaw_rad": -1.5707963705062866
+      },
+      {
+        "name": "Work_Cut",
+        "activity": "work",
+        "position": [
+          1.600000023841858,
+          1.600000023841858,
+          0.0
+        ],
+        "yaw_rad": 1.5707963705062866
+      },
+      {
+        "name": "Entrance_Main",
+        "activity": "entrance",
+        "position": [
+          0.0,
+          -3.4000000953674316,
+          0.0
+        ],
+        "yaw_rad": 3.1415927410125732
+      },
+      {
+        "name": "Route_Alley_North",
+        "activity": "route",
+        "position": [
+          0.0,
+          0.699999988079071,
+          0.0
+        ],
+        "yaw_rad": 3.1415927410125732
+      },
+      {
+        "name": "Handoff_Main",
+        "activity": "handoff",
+        "position": [
+          0.0,
+          -2.4000000953674316,
+          0.0
+        ],
+        "yaw_rad": 0.0
+      }
+    ],
+    "Settlement_Family_Plots": [
+      {
+        "name": "Entrance_FamilyPlot",
+        "activity": "entrance",
+        "position": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "yaw_rad": 3.1415927410125732
+      },
+      {
+        "name": "Handoff_FamilyGoods",
+        "activity": "handoff",
+        "position": [
+          1.600000023841858,
+          -1.5,
+          0.0
+        ],
+        "yaw_rad": 0.0
+      },
+      {
+        "name": "Entrance_Main",
+        "activity": "entrance",
+        "position": [
+          0.0,
+          -3.4000000953674316,
+          0.0
+        ],
+        "yaw_rad": 3.1415927410125732
+      },
+      {
+        "name": "Route_Alley_North",
+        "activity": "route",
+        "position": [
+          0.0,
+          0.699999988079071,
+          0.0
+        ],
+        "yaw_rad": 3.1415927410125732
+      }
+    ],
+    "Settlement_Watch_Yard": [
+      {
+        "name": "Work_Target_Practice",
+        "activity": "work",
+        "position": [
+          -1.600000023841858,
+          -1.5,
+          0.0
+        ],
+        "yaw_rad": -1.5707963705062866
+      },
+      {
+        "name": "Work_Repair_Equipment",
+        "activity": "work",
+        "position": [
+          -1.600000023841858,
+          1.600000023841858,
+          0.0
+        ],
+        "yaw_rad": -1.5707963705062866
+      },
+      {
+        "name": "Work_Ring_Bell",
+        "activity": "work",
+        "position": [
+          1.600000023841858,
+          1.600000023841858,
+          0.0
+        ],
+        "yaw_rad": 1.5707963705062866
+      },
+      {
+        "name": "Entrance_Main",
+        "activity": "entrance",
+        "position": [
+          0.0,
+          -3.4000000953674316,
+          0.0
+        ],
+        "yaw_rad": 3.1415927410125732
+      },
+      {
+        "name": "Route_Alley_North",
+        "activity": "route",
+        "position": [
+          0.0,
+          0.699999988079071,
+          0.0
+        ],
+        "yaw_rad": 3.1415927410125732
+      },
+      {
+        "name": "Handoff_Main",
+        "activity": "handoff",
+        "position": [
+          0.0,
+          -2.4000000953674316,
+          0.0
+        ],
+        "yaw_rad": 0.0
+      }
+    ],
+    "Settlement_House_Extensions": [
+      {
+        "name": "Entrance_Added_Room",
+        "activity": "entrance",
+        "position": [
+          0.0,
+          1.25,
+          0.0
+        ],
+        "yaw_rad": 3.1415927410125732
+      },
+      {
+        "name": "Work_Household",
+        "activity": "work",
+        "position": [
+          -1.600000023841858,
+          -1.5,
+          0.0
+        ],
+        "yaw_rad": -1.5707963705062866
+      },
+      {
+        "name": "Entrance_Main",
+        "activity": "entrance",
+        "position": [
+          0.0,
+          -3.4000000953674316,
+          0.0
+        ],
+        "yaw_rad": 3.1415927410125732
+      },
+      {
+        "name": "Route_Alley_North",
+        "activity": "route",
+        "position": [
+          0.0,
+          0.699999988079071,
+          0.0
+        ],
+        "yaw_rad": 3.1415927410125732
+      },
+      {
+        "name": "Handoff_Main",
+        "activity": "handoff",
+        "position": [
+          0.0,
+          -2.4000000953674316,
+          0.0
+        ],
+        "yaw_rad": 0.0
+      }
+    ],
+    "Valley_Threshing_Yard": [
+      {
+        "name": "Work_Thresh",
+        "activity": "work",
+        "position": [
+          0.0,
+          1.2000000476837158,
+          0.0
+        ],
+        "yaw_rad": 3.1415927410125732
+      },
+      {
+        "name": "Work_Winnow",
+        "activity": "work",
+        "position": [
+          1.600000023841858,
+          -1.5,
+          0.0
+        ],
+        "yaw_rad": 1.5707963705062866
+      },
+      {
+        "name": "Entrance_Main",
+        "activity": "entrance",
+        "position": [
+          0.0,
+          -3.4000000953674316,
+          0.0
+        ],
+        "yaw_rad": 3.1415927410125732
+      },
+      {
+        "name": "Route_Alley_North",
+        "activity": "route",
+        "position": [
+          0.0,
+          0.699999988079071,
+          0.0
+        ],
+        "yaw_rad": 3.1415927410125732
+      },
+      {
+        "name": "Handoff_Main",
+        "activity": "handoff",
+        "position": [
+          0.0,
+          -2.4000000953674316,
+          0.0
+        ],
+        "yaw_rad": 0.0
+      }
+    ],
+    "Valley_Grain_Mill": [
+      {
+        "name": "Sit_Miller",
+        "activity": "sit",
+        "position": [
+          2.299999952316284,
+          1.600000023841858,
+          0.46000000834465027
+        ],
+        "yaw_rad": 0.0
+      },
+      {
+        "name": "Work_Turn_Quern",
+        "activity": "work",
+        "position": [
+          -1.600000023841858,
+          -1.5,
+          0.0
+        ],
+        "yaw_rad": -1.5707963705062866
+      },
+      {
+        "name": "Work_Collect_Flour",
+        "activity": "work",
+        "position": [
+          1.600000023841858,
+          -1.5,
+          0.0
+        ],
+        "yaw_rad": 1.5707963705062866
+      },
+      {
+        "name": "Entrance_Main",
+        "activity": "entrance",
+        "position": [
+          0.0,
+          -3.4000000953674316,
+          0.0
+        ],
+        "yaw_rad": 3.1415927410125732
+      },
+      {
+        "name": "Route_Alley_North",
+        "activity": "route",
+        "position": [
+          0.0,
+          0.699999988079071,
+          0.0
+        ],
+        "yaw_rad": 3.1415927410125732
+      },
+      {
+        "name": "Handoff_Main",
+        "activity": "handoff",
+        "position": [
+          0.0,
+          -2.4000000953674316,
+          0.0
+        ],
+        "yaw_rad": 0.0
+      }
+    ],
+    "Valley_Terrace_Edges": [
+      {
+        "name": "Entrance_StairBottom",
+        "activity": "entrance",
+        "position": [
+          2.299999952316284,
+          0.550000011920929,
+          0.0
+        ],
+        "yaw_rad": 3.1415927410125732
+      },
+      {
+        "name": "Exit_StairTop",
+        "activity": "route",
+        "position": [
+          2.299999952316284,
+          2.4000000953674316,
+          0.7200000286102295
+        ],
+        "yaw_rad": 3.1415927410125732
+      },
+      {
+        "name": "Work_Boundary_Repair",
+        "activity": "work",
+        "position": [
+          -1.600000023841858,
+          -1.399999976158142,
+          0.0
+        ],
+        "yaw_rad": -1.5707963705062866
+      },
+      {
+        "name": "Entrance_Main",
+        "activity": "entrance",
+        "position": [
+          0.0,
+          -3.4000000953674316,
+          0.0
+        ],
+        "yaw_rad": 3.1415927410125732
+      },
+      {
+        "name": "Route_Alley_North",
+        "activity": "route",
+        "position": [
+          0.0,
+          0.699999988079071,
+          0.0
+        ],
+        "yaw_rad": 3.1415927410125732
+      },
+      {
+        "name": "Handoff_Main",
+        "activity": "handoff",
+        "position": [
+          0.0,
+          -2.4000000953674316,
+          0.0
+        ],
+        "yaw_rad": 0.0
+      }
+    ],
+    "Valley_First_Fire_Shrine": [
+      {
+        "name": "Work_Offer_Prayer",
+        "activity": "work",
+        "position": [
+          0.0,
+          1.25,
+          0.0
+        ],
+        "yaw_rad": 3.1415927410125732
+      },
+      {
+        "name": "Handoff_Offering",
+        "activity": "handoff",
+        "position": [
+          1.600000023841858,
+          -1.5,
+          0.0
+        ],
+        "yaw_rad": 0.0
+      },
+      {
+        "name": "Entrance_Main",
+        "activity": "entrance",
+        "position": [
+          0.0,
+          -3.4000000953674316,
+          0.0
+        ],
+        "yaw_rad": 3.1415927410125732
+      },
+      {
+        "name": "Route_Alley_North",
+        "activity": "route",
+        "position": [
+          0.0,
+          0.699999988079071,
+          0.0
+        ],
+        "yaw_rad": 3.1415927410125732
+      }
+    ],
+    "Valley_Stone_Courtyard": [
+      {
+        "name": "Sit_StoneBench",
+        "activity": "sit",
+        "position": [
+          -2.299999952316284,
+          -1.5,
+          0.49000000953674316
+        ],
+        "yaw_rad": 0.0
+      },
+      {
+        "name": "Work_Prepare_Herbs",
+        "activity": "work",
+        "position": [
+          1.600000023841858,
+          -1.5,
+          0.0
+        ],
+        "yaw_rad": 1.5707963705062866
+      },
+      {
+        "name": "Entrance_Main",
+        "activity": "entrance",
+        "position": [
+          0.0,
+          -3.4000000953674316,
+          0.0
+        ],
+        "yaw_rad": 3.1415927410125732
+      },
+      {
+        "name": "Route_Alley_North",
+        "activity": "route",
+        "position": [
+          0.0,
+          0.699999988079071,
+          0.0
+        ],
+        "yaw_rad": 3.1415927410125732
+      },
+      {
+        "name": "Handoff_Main",
+        "activity": "handoff",
+        "position": [
+          0.0,
+          -2.4000000953674316,
+          0.0
+        ],
+        "yaw_rad": 0.0
+      }
+    ],
+    "Valley_House_Extensions": [
+      {
+        "name": "Entrance_StonePorch",
+        "activity": "entrance",
+        "position": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "yaw_rad": 3.1415927410125732
+      },
+      {
+        "name": "Work_Store_Grain",
+        "activity": "work",
+        "position": [
+          -1.600000023841858,
+          1.600000023841858,
+          0.0
+        ],
+        "yaw_rad": -1.5707963705062866
+      },
+      {
+        "name": "Entrance_Main",
+        "activity": "entrance",
+        "position": [
+          0.0,
+          -3.4000000953674316,
+          0.0
+        ],
+        "yaw_rad": 3.1415927410125732
+      },
+      {
+        "name": "Route_Alley_North",
+        "activity": "route",
+        "position": [
+          0.0,
+          0.699999988079071,
+          0.0
+        ],
+        "yaw_rad": 3.1415927410125732
+      },
+      {
+        "name": "Handoff_Main",
+        "activity": "handoff",
+        "position": [
+          0.0,
+          -2.4000000953674316,
+          0.0
+        ],
+        "yaw_rad": 0.0
+      }
+    ]
+  }
+}

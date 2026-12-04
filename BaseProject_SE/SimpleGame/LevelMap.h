@@ -23,6 +23,19 @@ class LevelMap
         std::array<int, 2>{2, 4},
         std::array<int, 2>{0, 3}};
 
+    static constexpr std::array<float, 5> SettlementScale = {1.35f, 1.35f, 1.4f, 1.35f, 1.3f};
+
+    struct GateSite
+    {
+        Point position;
+        int village, facing;
+    };
+
+    const std::vector<GateSite>& Gates() const
+    {
+        return gates;
+    }
+
     enum class Tile
     {
         Grass,
@@ -61,7 +74,21 @@ class LevelMap
         float scale;
         int facing = 0;
         bool solid = false;
+        bool layoutOnly = false;
+        float elevation = 0;
     };
+
+    struct LifeSpot
+    {
+        Point position;
+        int village, service;
+        const char* activity;
+    };
+
+    const std::vector<LifeSpot>& LifeSpots() const
+    {
+        return lifeSpots;
+    }
 
     struct LocalDistanceField
     {
@@ -98,6 +125,15 @@ class LevelMap
     bool IsConnected() const;
 
   private:
+    struct BarrierCollision
+    {
+        Point center, half;
+        float cosine, sine;
+    };
+
+    void AddBarrierCollision(Point center, Point half, float angle);
+    std::vector<BarrierCollision> barrierCollisions;
+    std::vector<std::vector<int>> barrierCells;
     void BuildVillageLayouts();
     void ConnectVillagePaths();
     std::vector<bool> structures;
@@ -107,4 +143,6 @@ class LevelMap
     std::vector<Village> villages;
     std::vector<Building> buildings;
     std::vector<Prop> props;
+    std::vector<GateSite> gates;
+    std::vector<LifeSpot> lifeSpots;
 };

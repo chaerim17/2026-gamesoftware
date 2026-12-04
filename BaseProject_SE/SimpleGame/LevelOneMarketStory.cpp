@@ -22,7 +22,7 @@ void LevelOne::BeginMarketStory()
         for (size_t i = 0; i < npcs.size(); ++i)
         {
             auto& n = npcs[i];
-            if (n.village != 2 || n.communityRole >= 0 || n.service != services[role] ||
+            if (n.guardDuty || n.village != 2 || n.communityRole >= 0 || n.service != services[role] ||
                 IsMarketActor(static_cast<int>(i)))
                 continue;
             marketStory.actors[role] = static_cast<int>(i);

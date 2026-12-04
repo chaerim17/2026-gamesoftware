@@ -1,5 +1,5 @@
 {
-  "format": 2,
+  "format": 3,
   "source": "Resource/Blender GLB",
   "assets": {
     "human": {
@@ -524,6 +524,11 @@
           "clip": "Idle",
           "phase": 0
         }
+      ],
+      "origin": [
+        0.0,
+        -0.00299999862909317,
+        0.0
       ]
     },
     "StoryBaggage": {
@@ -548,6 +553,11 @@
           "clip": "Idle",
           "phase": 0
         }
+      ],
+      "origin": [
+        -0.04165339469909668,
+        0.0,
+        -0.06834667921066284
       ]
     },
     "StoryMarker": {
@@ -572,6 +582,11 @@
           "clip": "Idle",
           "phase": 0
         }
+      ],
+      "origin": [
+        0.15515893325209618,
+        -0.07125440239906311,
+        0.012557633221149445
       ]
     },
     "StorySatchel": {
@@ -596,6 +611,11 @@
           "clip": "Idle",
           "phase": 0
         }
+      ],
+      "origin": [
+        0.016002267599105835,
+        0.02576318383216858,
+        0.14352362602949142
       ]
     },
     "StorySupplies": {
@@ -620,6 +640,11 @@
           "clip": "Idle",
           "phase": 0
         }
+      ],
+      "origin": [
+        0.12430818378925323,
+        -0.009999997913837433,
+        -0.06478893011808395
       ]
     },
     "StoryCampsite": {
@@ -644,6 +669,11 @@
           "clip": "Idle",
           "phase": 0
         }
+      ],
+      "origin": [
+        0.04014727473258972,
+        -0.02920931950211525,
+        -0.02238216996192932
       ]
     },
     "StoryBrazier": {
@@ -668,6 +698,11 @@
           "clip": "Idle",
           "phase": 0
         }
+      ],
+      "origin": [
+        0.19500000774860382,
+        -0.0019453614950180054,
+        -0.020125366747379303
       ]
     },
     "StoryBurnedHouse": {
@@ -692,6 +727,11 @@
           "clip": "Idle",
           "phase": 0
         }
+      ],
+      "origin": [
+        0.0,
+        -0.019999995827674866,
+        0.02706587314605713
       ]
     },
     "StoryFenceCart": {
@@ -716,6 +756,11 @@
           "clip": "Idle",
           "phase": 0
         }
+      ],
+      "origin": [
+        0.20159143209457397,
+        -0.011811655014753342,
+        0.4093470871448517
       ]
     },
     "StoryTent": {
@@ -740,6 +785,11 @@
           "clip": "Idle",
           "phase": 0
         }
+      ],
+      "origin": [
+        0.043131232261657715,
+        -0.0023159608244895935,
+        0.0
       ]
     },
     "PlayerSword": {
@@ -966,6 +1016,11 @@
           "clip": null,
           "phase": 0
         }
+      ],
+      "origin": [
+        -0.1599999964237213,
+        0.0030000004917383194,
+        -0.3449999839067459
       ]
     },
     "GroundSpear": {
@@ -990,6 +1045,11 @@
           "clip": null,
           "phase": 0
         }
+      ],
+      "origin": [
+        0.18000000715255737,
+        0.005000004544854164,
+        -0.5
       ]
     },
     "Watchtower": {
@@ -1014,6 +1074,11 @@
           "clip": null,
           "phase": 0
         }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
       ]
     },
     "ClimbPlayer": {
@@ -1066,6 +1131,11 @@
           "clip": "HUM_Ladder_Climb",
           "phase": 0.875
         }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
       ]
     },
     "VillageHomeA": {
@@ -1090,6 +1160,11 @@
           "clip": null,
           "phase": 0
         }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
       ]
     },
     "VillageHomeB": {
@@ -1114,6 +1189,11 @@
           "clip": null,
           "phase": 0
         }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
       ]
     },
     "VillageCarpenter": {
@@ -1138,6 +1218,11 @@
           "clip": null,
           "phase": 0
         }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
       ]
     },
     "VillageClinic": {
@@ -1162,6 +1247,11 @@
           "clip": null,
           "phase": 0
         }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
       ]
     },
     "VillageDistribution": {
@@ -1186,6 +1276,11 @@
           "clip": null,
           "phase": 0
         }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
       ]
     },
     "VillageKitchen": {
@@ -1210,6 +1305,11 @@
           "clip": null,
           "phase": 0
         }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
       ]
     },
     "VillageForge": {
@@ -1234,6 +1334,11 @@
           "clip": null,
           "phase": 0
         }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
       ]
     },
     "VillageDepot": {
@@ -1258,6 +1363,11 @@
           "clip": null,
           "phase": 0
         }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
       ]
     },
     "VillagePatchA": {
@@ -1282,6 +1392,11 @@
           "clip": null,
           "phase": 0
         }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
       ]
     },
     "VillagePatchB": {
@@ -1306,6 +1421,11 @@
           "clip": null,
           "phase": 0
         }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
       ]
     },
     "VillageLeather": {
@@ -1330,6 +1450,11 @@
           "clip": null,
           "phase": 0
         }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
       ]
     },
     "VillageGuardPost": {
@@ -1354,6 +1479,11 @@
           "clip": null,
           "phase": 0
         }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
       ]
     },
     "VillageStoneA": {
@@ -1378,6 +1508,11 @@
           "clip": null,
           "phase": 0
         }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
       ]
     },
     "VillageStoneB": {
@@ -1402,6 +1537,11 @@
           "clip": null,
           "phase": 0
         }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
       ]
     },
     "VillageGranary": {
@@ -1426,6 +1566,11 @@
           "clip": null,
           "phase": 0
         }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
       ]
     },
     "VillageRuinWall": {
@@ -1450,6 +1595,11 @@
           "clip": null,
           "phase": 0
         }
+      ],
+      "origin": [
+        -2.0,
+        0.0,
+        0.0
       ]
     },
     "VillageRuinDoor": {
@@ -1474,6 +1624,11 @@
           "clip": null,
           "phase": 0
         }
+      ],
+      "origin": [
+        0.30000001192092896,
+        0.0,
+        0.0
       ]
     },
     "VillageRuinBase": {
@@ -1498,6 +1653,11 @@
           "clip": null,
           "phase": 0
         }
+      ],
+      "origin": [
+        1.7000000476837158,
+        0.0,
+        0.0
       ]
     },
     "VillageStallSmall": {
@@ -1522,6 +1682,11 @@
           "clip": null,
           "phase": 0
         }
+      ],
+      "origin": [
+        -2.0999999046325684,
+        0.0,
+        0.25
       ]
     },
     "VillageStallWide": {
@@ -1546,6 +1711,11 @@
           "clip": null,
           "phase": 0
         }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        -0.10000000149011612
       ]
     },
     "VillageStallCorner": {
@@ -1570,6 +1740,11 @@
           "clip": null,
           "phase": 0
         }
+      ],
+      "origin": [
+        2.450000047683716,
+        0.0,
+        -0.30000001192092896
       ]
     },
     "VillageChannel": {
@@ -1594,6 +1769,11 @@
           "clip": null,
           "phase": 0
         }
+      ],
+      "origin": [
+        -3.299999952316284,
+        0.0,
+        0.0
       ]
     },
     "VillageChannelCurve": {
@@ -1618,6 +1798,11 @@
           "clip": null,
           "phase": 0
         }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
       ]
     },
     "VillageChannelBranch": {
@@ -1642,6 +1827,11 @@
           "clip": null,
           "phase": 0
         }
+      ],
+      "origin": [
+        3.0999999046325684,
+        0.0,
+        -1.0
       ]
     },
     "VillageSluice": {
@@ -1666,6 +1856,11 @@
           "clip": null,
           "phase": 0
         }
+      ],
+      "origin": [
+        6.099999904632568,
+        0.0,
+        0.0
       ]
     },
     "VillageFence": {
@@ -1690,6 +1885,11 @@
           "clip": null,
           "phase": 0
         }
+      ],
+      "origin": [
+        -3.4000000953674316,
+        0.0,
+        0.0
       ]
     },
     "VillageFenceShort": {
@@ -1714,6 +1914,11 @@
           "clip": null,
           "phase": 0
         }
+      ],
+      "origin": [
+        -0.6000000238418579,
+        0.0,
+        0.0
       ]
     },
     "VillageGate": {
@@ -1738,6 +1943,11 @@
           "clip": null,
           "phase": 0
         }
+      ],
+      "origin": [
+        1.25,
+        0.0,
+        0.0
       ]
     },
     "VillageFenceBroken": {
@@ -1762,6 +1972,11 @@
           "clip": null,
           "phase": 0
         }
+      ],
+      "origin": [
+        3.700000047683716,
+        0.0,
+        0.0
       ]
     },
     "VillageFenceCorner": {
@@ -1786,6 +2001,11 @@
           "clip": null,
           "phase": 0
         }
+      ],
+      "origin": [
+        -0.20000000298023224,
+        0.0,
+        -1.7999999523162842
       ]
     },
     "VillageStoneWall": {
@@ -1810,6 +2030,11 @@
           "clip": null,
           "phase": 0
         }
+      ],
+      "origin": [
+        -3.0,
+        0.0,
+        0.0
       ]
     },
     "VillageStoneCurve": {
@@ -1834,6 +2059,11 @@
           "clip": null,
           "phase": 0
         }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
       ]
     },
     "VillageStoneEnd": {
@@ -1858,6 +2088,11 @@
           "clip": null,
           "phase": 0
         }
+      ],
+      "origin": [
+        2.4000000953674316,
+        0.0,
+        0.0
       ]
     },
     "VillageStoneGap": {
@@ -1882,6 +2117,11 @@
           "clip": null,
           "phase": 0
         }
+      ],
+      "origin": [
+        3.700000047683716,
+        0.0,
+        0.0
       ]
     },
     "VillagePartition": {
@@ -1906,6 +2146,11 @@
           "clip": null,
           "phase": 0
         }
+      ],
+      "origin": [
+        -2.799999952316284,
+        0.0,
+        0.0
       ]
     },
     "VillageLaundry": {
@@ -1930,6 +2175,11 @@
           "clip": null,
           "phase": 0
         }
+      ],
+      "origin": [
+        0.10000000149011612,
+        0.0,
+        0.0
       ]
     },
     "VillageCanopy": {
@@ -1954,6 +2204,11 @@
           "clip": null,
           "phase": 0
         }
+      ],
+      "origin": [
+        3.0,
+        0.0,
+        0.0
       ]
     },
     "VillageHerbBench": {
@@ -1978,6 +2233,11 @@
           "clip": null,
           "phase": 0
         }
+      ],
+      "origin": [
+        -2.0,
+        0.0,
+        0.0
       ]
     },
     "VillageWoodBench": {
@@ -2002,6 +2262,11 @@
           "clip": null,
           "phase": 0
         }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
       ]
     },
     "VillageGrainBench": {
@@ -2026,6 +2291,11 @@
           "clip": null,
           "phase": 0
         }
+      ],
+      "origin": [
+        2.0,
+        0.0,
+        0.0
       ]
     },
     "VillageFieldEmpty": {
@@ -2050,6 +2320,11 @@
           "clip": null,
           "phase": 0
         }
+      ],
+      "origin": [
+        -2.700000047683716,
+        0.0,
+        0.0
       ]
     },
     "VillageFieldYoung": {
@@ -2074,6 +2349,11 @@
           "clip": null,
           "phase": 0
         }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
       ]
     },
     "VillageFieldMature": {
@@ -2098,6 +2378,7287 @@
           "clip": null,
           "phase": 0
         }
+      ],
+      "origin": [
+        2.700000047683716,
+        0.0,
+        0.0
+      ]
+    },
+    "VillageGuardShelter": {
+      "first": 437,
+      "count": 2,
+      "source": "Villages\\Expansion\\Village_Guard_Shelter.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -1.2100000381469727,
+          0.0,
+          -1.0
+        ],
+        [
+          1.2100000381469727,
+          2.154999904334545,
+          1.0
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "VillageStorage": {
+      "first": 439,
+      "count": 2,
+      "source": "Villages\\Expansion\\Village_Storage_Shed.glb",
+      "render_scale": 0.8281038123471238,
+      "bounds": [
+        [
+          -1.9212758541107178,
+          -0.008599996566772461,
+          -1.6999998092651367
+        ],
+        [
+          1.9212758541107178,
+          2.8050000593066216,
+          1.6999998092651367
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "VillageDining": {
+      "first": 441,
+      "count": 2,
+      "source": "Villages\\Expansion\\Village_Communal_Table.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -1.7000000476837158,
+          0.0,
+          -1.0449999943375587
+        ],
+        [
+          1.7000000476837158,
+          1.1099999845027924,
+          1.0449999943375587
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "VillageHouseFrame": {
+      "first": 443,
+      "count": 2,
+      "source": "Villages\\Expansion\\Home_House_Frame.glb",
+      "render_scale": 0.7265709476198974,
+      "bounds": [
+        [
+          -1.9307446479797363,
+          -0.009999997913837433,
+          -2.000000238418579
+        ],
+        [
+          2.8250000402331352,
+          3.3300002738833427,
+          2.000000238418579
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "VillageScaffolding": {
+      "first": 445,
+      "count": 2,
+      "source": "Villages\\Expansion\\Home_Repair_Scaffolding.glb",
+      "render_scale": 0.7669446823441434,
+      "bounds": [
+        [
+          -1.75,
+          -0.010562539100646973,
+          -0.5149999856948853
+        ],
+        [
+          2.176999866962433,
+          2.799999952316284,
+          1.3354607224464417
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "VillageFamilyTent": {
+      "first": 447,
+      "count": 2,
+      "source": "Villages\\Expansion\\Camp_Family_Tent.glb",
+      "render_scale": 0.8458822838010832,
+      "bounds": [
+        [
+          -1.743000028654933,
+          0.0,
+          -1.3700001239776611
+        ],
+        [
+          2.0087855979800224,
+          2.005000237375498,
+          1.4229999762028456
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "VillageSleepingAwning": {
+      "first": 449,
+      "count": 2,
+      "source": "Villages\\Expansion\\Camp_Shared_Sleeping_Awning.glb",
+      "render_scale": 0.6460289963618456,
+      "bounds": [
+        [
+          -2.4100000858306885,
+          0.0,
+          -1.850000023841858
+        ],
+        [
+          2.4100000858306885,
+          2.404999904334545,
+          1.850000023841858
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "VillageInn": {
+      "first": 451,
+      "count": 2,
+      "source": "Villages\\Expansion\\Market_Inn.glb",
+      "render_scale": 0.5330367713079852,
+      "bounds": [
+        [
+          -2.493576765060425,
+          0.0,
+          -2.250000238418579
+        ],
+        [
+          2.493576765060425,
+          5.005000367760658,
+          3.424999952316284
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "VillageScaleCounter": {
+      "first": 453,
+      "count": 2,
+      "source": "Villages\\Expansion\\Market_Trading_Scale_Counter.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -1.25,
+          0.019999980926513672,
+          -0.396000012755394
+        ],
+        [
+          1.25,
+          1.6400001049041748,
+          0.396000012755394
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "VillageWell": {
+      "first": 455,
+      "count": 2,
+      "source": "Villages\\Expansion\\Settlement_Communal_Well.glb",
+      "render_scale": 0.9912535878024317,
+      "bounds": [
+        [
+          -1.3632054328918457,
+          -0.009999997913837433,
+          -1.0000001192092896
+        ],
+        [
+          1.399999976158142,
+          3.0550001487135887,
+          1.2888479009270668
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "VillageBarn": {
+      "first": 457,
+      "count": 2,
+      "source": "Villages\\Expansion\\Settlement_Livestock_Barn.glb",
+      "render_scale": 0.791246874579602,
+      "bounds": [
+        [
+          -1.8218293190002441,
+          0.0,
+          -1.9499998092651367
+        ],
+        [
+          1.8218293190002441,
+          2.6549999713897705,
+          1.9499998092651367
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "VillageDryingRack": {
+      "first": 459,
+      "count": 2,
+      "source": "Villages\\Expansion\\Valley_Grain_Drying_Rack.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -1.399999976158142,
+          0.0,
+          -0.06499999761581421
+        ],
+        [
+          1.399999976158142,
+          2.0,
+          1.3209999725222588
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "VillageHall": {
+      "first": 461,
+      "count": 2,
+      "source": "Villages\\Expansion\\Valley_Communal_Hall.glb",
+      "render_scale": 0.6318803791448379,
+      "bounds": [
+        [
+          -2.586775779724121,
+          -0.009999997913837433,
+          -2.1000001430511475
+        ],
+        [
+          2.586775779724121,
+          3.3250002786517143,
+          2.300000011920929
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "VillagePalisade": {
+      "first": 463,
+      "count": 8,
+      "source": "Villages\\Expansion\\Village_Palisade_Kit.glb",
+      "render_scale": 0.6971956221131996,
+      "bounds": [
+        [
+          -0.019999995827674866,
+          0.039999961853027344,
+          -0.2500000074505806
+        ],
+        [
+          2.8000000715255737,
+          2.7060983180999756,
+          0.13500000536441803
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        -4.0,
+        0.0,
+        0.0
+      ]
+    },
+    "VillagePalisadeCorner": {
+      "first": 471,
+      "count": 4,
+      "source": "Villages\\Expansion\\Village_Palisade_Kit.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -1.100000023841858,
+          0.039999961853027344,
+          -1.860000029206276
+        ],
+        [
+          1.860000029206276,
+          2.7028348445892334,
+          0.13500000536441803
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "VillagePalisadeEnd": {
+      "first": 475,
+      "count": 4,
+      "source": "Villages\\Expansion\\Village_Palisade_Kit.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.019999995827674866,
+          -0.024367094039916992,
+          -0.6866387128829956
+        ],
+        [
+          0.9400000721216202,
+          2.6883442401885986,
+          0.13500000536441803
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        3.0999999046325684,
+        0.0,
+        0.0
+      ]
+    },
+    "VillagePalisadeBroken": {
+      "first": 479,
+      "count": 4,
+      "source": "Villages\\Expansion\\Village_Palisade_Kit.glb",
+      "render_scale": 0.9606666536475598,
+      "bounds": [
+        [
+          -0.020000234246253967,
+          0.039999961853027344,
+          -0.2500000074505806
+        ],
+        [
+          2.8000000715255737,
+          2.6689038276672363,
+          0.9199637770652771
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        5.099999904632568,
+        0.0,
+        0.0
+      ]
+    },
+    "VillageEntryGate": {
+      "first": 483,
+      "count": 4,
+      "source": "Villages\\Expansion\\Village_Entrance_Gate.glb",
+      "render_scale": 0.827624085416224,
+      "bounds": [
+        [
+          -2.0039987564086914,
+          0.0,
+          -0.4249999523162842
+        ],
+        [
+          2.0039987564086914,
+          3.5350000336766243,
+          1.4601749441318261
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "VillagePenFence": {
+      "first": 487,
+      "count": 2,
+      "source": "Villages\\Expansion\\Village_Livestock_Pen_Kit.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.06499999761581421,
+          0.0,
+          -0.06499999761581421
+        ],
+        [
+          2.064999997615814,
+          1.0800000429153442,
+          0.06499999761581421
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        -3.0,
+        0.0,
+        0.0
+      ]
+    },
+    "VillagePenShort": {
+      "first": 489,
+      "count": 2,
+      "source": "Villages\\Expansion\\Village_Livestock_Pen_Kit.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.06499999761581421,
+          0.0,
+          -0.06499999761581421
+        ],
+        [
+          1.0649999976158142,
+          1.0800000429153442,
+          0.06499999761581421
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "VillagePenGate": {
+      "first": 491,
+      "count": 2,
+      "source": "Villages\\Expansion\\Village_Livestock_Pen_Kit.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.23226555042249797,
+          0.0,
+          -1.0724984684510073
+        ],
+        [
+          1.2200000956654549,
+          1.1200000047683716,
+          0.07000000029802322
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        2.0,
+        0.0,
+        0.0
+      ]
+    },
+    "VillageFeedingTrough": {
+      "first": 493,
+      "count": 1,
+      "source": "Villages\\Expansion\\Village_Livestock_Pen_Kit.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.7350000478327274,
+          0.0,
+          -0.3100000023841858
+        ],
+        [
+          0.7349999882280827,
+          0.4699999988079071,
+          0.3100000023841858
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        -1.0,
+        0.0,
+        2.0
+      ]
+    },
+    "VillageWaterTrough": {
+      "first": 494,
+      "count": 1,
+      "source": "Villages\\Expansion\\Village_Livestock_Pen_Kit.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.7349999882280827,
+          0.0,
+          -0.3100000023841858
+        ],
+        [
+          0.7350000478327274,
+          0.4699999988079071,
+          0.3100000023841858
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        1.2999999523162842,
+        0.0,
+        2.0
+      ]
+    },
+    "VillageLaundryRack": {
+      "first": 495,
+      "count": 1,
+      "source": "Villages\\Expansion\\Village_Daily_Props_Kit.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.949999988079071,
+          -0.008300185203552246,
+          -0.3891294151544571
+        ],
+        [
+          0.949999988079071,
+          1.6583001613616943,
+          0.3891293704509735
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        -2.0,
+        0.0,
+        0.0
+      ]
+    },
+    "VillageJarStand": {
+      "first": 496,
+      "count": 1,
+      "source": "Villages\\Expansion\\Village_Daily_Props_Kit.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.3499999940395355,
+          0.02000001072883606,
+          -0.34599998593330383
+        ],
+        [
+          0.3499999940395355,
+          1.1399999856948853,
+          0.34599998593330383
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.5,
+        0.0,
+        0.0
+      ]
+    },
+    "VillageWoodpile": {
+      "first": 497,
+      "count": 1,
+      "source": "Villages\\Expansion\\Village_Daily_Props_Kit.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.4750000163912773,
+          0.004999920725822449,
+          -0.4800000488758087
+        ],
+        [
+          0.47499989718198776,
+          0.7050000950694084,
+          0.49000003980472684
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        2.200000047683716,
+        0.0,
+        0.0
+      ]
+    },
+    "VillageCartWheel": {
+      "first": 498,
+      "count": 1,
+      "source": "Villages\\Expansion\\Village_Daily_Props_Kit.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.5446149930357933,
+          -0.014615021646022797,
+          -0.09000002592802048
+        ],
+        [
+          0.5446149930357933,
+          1.0746150687336922,
+          0.09000002592802048
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        -1.0,
+        0.0,
+        2.0
+      ]
+    },
+    "VillageBasket": {
+      "first": 499,
+      "count": 1,
+      "source": "Villages\\Expansion\\Village_Daily_Props_Kit.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.27876826003193855,
+          0.0,
+          -0.2787683233618736
+        ],
+        [
+          0.27876831963658333,
+          0.3820292204618454,
+          0.27876831591129303
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        1.0,
+        0.0,
+        2.0
+      ]
+    },
+    "VillageGuard": {
+      "first": 500,
+      "count": 88,
+      "source": "Combat\\Player_Spear.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.5214231477461017,
+          0.014001179694165441,
+          -1.43116454853672
+        ],
+        [
+          0.3210801967803259,
+          1.775000082254413,
+          0.7802309769502246
+        ]
+      ],
+      "frames": [
+        {
+          "clip": "Spear_Idle",
+          "phase": 0.0
+        },
+        {
+          "clip": "Spear_Idle",
+          "phase": 0.5
+        },
+        {
+          "clip": "Spear_Walk",
+          "phase": 0.0
+        },
+        {
+          "clip": "Spear_Walk",
+          "phase": 0.125
+        },
+        {
+          "clip": "Spear_Walk",
+          "phase": 0.25
+        },
+        {
+          "clip": "Spear_Walk",
+          "phase": 0.375
+        },
+        {
+          "clip": "Spear_Walk",
+          "phase": 0.5
+        },
+        {
+          "clip": "Spear_Walk",
+          "phase": 0.625
+        },
+        {
+          "clip": "Spear_Walk",
+          "phase": 0.75
+        },
+        {
+          "clip": "Spear_Walk",
+          "phase": 0.875
+        },
+        {
+          "clip": "Spear_Attack",
+          "phase": 0.0
+        },
+        {
+          "clip": "Spear_Attack",
+          "phase": 0.14285714285714285
+        },
+        {
+          "clip": "Spear_Attack",
+          "phase": 0.2857142857142857
+        },
+        {
+          "clip": "Spear_Attack",
+          "phase": 0.42857142857142855
+        },
+        {
+          "clip": "Spear_Attack",
+          "phase": 0.5714285714285714
+        },
+        {
+          "clip": "Spear_Attack",
+          "phase": 0.7142857142857143
+        },
+        {
+          "clip": "Spear_Attack",
+          "phase": 0.8571428571428571
+        },
+        {
+          "clip": "Spear_Attack",
+          "phase": 1.0
+        },
+        {
+          "clip": "Spear_Run",
+          "phase": 0.0
+        },
+        {
+          "clip": "Spear_Run",
+          "phase": 0.25
+        },
+        {
+          "clip": "Spear_Run",
+          "phase": 0.5
+        },
+        {
+          "clip": "Spear_Run",
+          "phase": 0.75
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "VillageLifeHomeRebuildYard": {
+      "first": 588,
+      "count": 2,
+      "source": "Villages\\LifeSets\\Home_Rebuild_Yard.glb",
+      "render_scale": 0.5319856349813952,
+      "bounds": [
+        [
+          -2.8749999403953552,
+          -0.019215285778045654,
+          -2.425000011920929
+        ],
+        [
+          2.9200000017881393,
+          1.649999976158142,
+          2.300000011920929
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "VillageLifeHomeRepairHouseKitRuin": {
+      "first": 590,
+      "count": 2,
+      "source": "Villages\\LifeSets\\Home_Repair_House_Kit.glb",
+      "render_scale": 0.829279696995542,
+      "bounds": [
+        [
+          -0.6538851410150528,
+          -0.07000000402331352,
+          -2.2351278215646744
+        ],
+        [
+          1.6538850218057632,
+          2.720856737345457,
+          0.18694880604743958
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        -3.049999952316284,
+        0.05000000074505806,
+        -2.0350000858306885
+      ]
+    },
+    "VillageLifeHomeRepairHouseKitBraced": {
+      "first": 592,
+      "count": 2,
+      "source": "Villages\\LifeSets\\Home_Repair_House_Kit.glb",
+      "render_scale": 0.829279696995542,
+      "bounds": [
+        [
+          -0.6538850218057632,
+          -0.07000000402331352,
+          -2.2351278215646744
+        ],
+        [
+          1.6764980107545853,
+          2.5299999229609966,
+          0.38546469807624817
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        -0.5,
+        0.05000000074505806,
+        -2.0350000858306885
+      ]
+    },
+    "VillageLifeHomeRepairHouseKitRepaired": {
+      "first": 594,
+      "count": 2,
+      "source": "Villages\\LifeSets\\Home_Repair_House_Kit.glb",
+      "render_scale": 0.8204423612552367,
+      "bounds": [
+        [
+          -0.6538850218057632,
+          -0.07000000402331352,
+          -2.3149999380111694
+        ],
+        [
+          1.6538851410150528,
+          3.0150001756846905,
+          0.6600000858306885
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        2.049999952316284,
+        0.05000000074505806,
+        -2.0350000858306885
+      ]
+    },
+    "VillageLifeHomeHuntersYard": {
+      "first": 596,
+      "count": 2,
+      "source": "Villages\\LifeSets\\Home_Hunters_Yard.glb",
+      "render_scale": 0.584743159690233,
+      "bounds": [
+        [
+          -2.924999877810478,
+          0.0,
+          -1.650000024586916
+        ],
+        [
+          2.899999976158142,
+          2.2000001668930054,
+          1.8959999531507492
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "VillageLifeHomeDomesticCourtyard": {
+      "first": 598,
+      "count": 2,
+      "source": "Villages\\LifeSets\\Home_Domestic_Courtyard.glb",
+      "render_scale": 0.5893840515874984,
+      "bounds": [
+        [
+          -2.9100000001490116,
+          -0.009999997913837433,
+          -3.355000115931034
+        ],
+        [
+          2.8752194941043854,
+          1.899999976158142,
+          2.0493007972836494
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "VillageLifeHomeMemorySquare": {
+      "first": 600,
+      "count": 2,
+      "source": "Villages\\LifeSets\\Home_Memory_Square.glb",
+      "render_scale": 0.62509768859464,
+      "bounds": [
+        [
+          -2.799999952316284,
+          -0.050000011920928955,
+          -2.9949999004602432
+        ],
+        [
+          2.63077125698328,
+          1.3499999642372131,
+          1.829657468944788
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "VillageLifeHomePlotBoundaryKit": {
+      "first": 602,
+      "count": 2,
+      "source": "Villages\\LifeSets\\Home_Plot_Boundary_Kit.glb",
+      "render_scale": 0.534196169875391,
+      "bounds": [
+        [
+          -2.965000092983246,
+          0.0,
+          -3.200523362011111
+        ],
+        [
+          3.465000092983246,
+          1.149999976158142,
+          1.5949999503791332
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "VillageLifeCampTriageStation": {
+      "first": 604,
+      "count": 2,
+      "source": "Villages\\LifeSets\\Camp_Triage_Station.glb",
+      "render_scale": 0.5267316387261878,
+      "bounds": [
+        [
+          -2.9350000955164433,
+          0.0,
+          -1.7950000166893005
+        ],
+        [
+          2.9200000017881393,
+          1.7000000476837158,
+          2.6000001430511475
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "VillageLifeCampRationQueueKit": {
+      "first": 606,
+      "count": 2,
+      "source": "Villages\\LifeSets\\Camp_Ration_Queue_Kit.glb",
+      "render_scale": 0.5908018669505363,
+      "bounds": [
+        [
+          -2.8949999064207077,
+          -0.008599996566772461,
+          -1.8699999898672104
+        ],
+        [
+          2.8749999403953552,
+          1.399999976158142,
+          2.5399999991059303
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "VillageLifeCampCommunalHearth": {
+      "first": 608,
+      "count": 2,
+      "source": "Villages\\LifeSets\\Camp_Communal_Hearth.glb",
+      "render_scale": 0.6372714187349946,
+      "bounds": [
+        [
+          -2.899999976158142,
+          -0.009999997913837433,
+          -3.243032820522785
+        ],
+        [
+          2.7299999594688416,
+          0.900000024586916,
+          1.9300000071525574
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "VillageLifeCampMissingPersonsBoard": {
+      "first": 610,
+      "count": 2,
+      "source": "Villages\\LifeSets\\Camp_Missing_Persons_Board.glb",
+      "render_scale": 0.693328296670993,
+      "bounds": [
+        [
+          -2.8949999064207077,
+          0.0,
+          -2.2550000473856926
+        ],
+        [
+          0.875,
+          2.0,
+          1.6949999928474426
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "VillageLifeCampRefugeeBelongings": {
+      "first": 612,
+      "count": 2,
+      "source": "Villages\\LifeSets\\Camp_Refugee_Belongings.glb",
+      "render_scale": 0.55795787883804,
+      "bounds": [
+        [
+          -2.6699999570846558,
+          -0.030000001192092896,
+          -2.2200000286102295
+        ],
+        [
+          2.7565077245235443,
+          0.5300000011920929,
+          1.8599999845027924
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "VillageLifeCampTentPartitionKit": {
+      "first": 614,
+      "count": 2,
+      "source": "Villages\\LifeSets\\Camp_Tent_Partition_Kit.glb",
+      "render_scale": 0.5744122770308586,
+      "bounds": [
+        [
+          -2.9350000955164433,
+          0.0,
+          -2.2350000962615013
+        ],
+        [
+          2.8749999403953552,
+          1.600000023841858,
+          2.329999951645732
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "VillageLifeMarketArcadeKit": {
+      "first": 616,
+      "count": 2,
+      "source": "Villages\\LifeSets\\Market_Arcade_Kit.glb",
+      "render_scale": 0.5335920405238835,
+      "bounds": [
+        [
+          -2.959999978542328,
+          0.0,
+          -3.1000000536441803
+        ],
+        [
+          2.959999978542328,
+          2.5299999713897705,
+          2.575000047683716
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "VillageLifeMarketGoodsDisplay": {
+      "first": 618,
+      "count": 2,
+      "source": "Villages\\LifeSets\\Market_Goods_Display.glb",
+      "render_scale": 0.5746622595208118,
+      "bounds": [
+        [
+          -2.8749999403953552,
+          0.019999980926513672,
+          -1.9960000962018967
+        ],
+        [
+          2.8749999403953552,
+          1.1999999731779099,
+          1.8959999531507492
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "VillageLifeMarketSmithCourtyard": {
+      "first": 620,
+      "count": 2,
+      "source": "Villages\\LifeSets\\Market_Smith_Courtyard.glb",
+      "render_scale": 0.6254437416610895,
+      "bounds": [
+        [
+          -2.7499999403953552,
+          0.0,
+          -1.9960000962018967
+        ],
+        [
+          2.899999976158142,
+          1.1899999976158142,
+          1.8799999952316284
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "VillageLifeMarketCaravanLoading": {
+      "first": 622,
+      "count": 2,
+      "source": "Villages\\LifeSets\\Market_Caravan_Loading.glb",
+      "render_scale": 0.685614577959254,
+      "bounds": [
+        [
+          -2.899999976158142,
+          -0.024615000933408737,
+          -3.700000047683716
+        ],
+        [
+          2.822658509016037,
+          1.4500000476837158,
+          1.6959999054670334
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "VillageLifeMarketInnCourtyard": {
+      "first": 624,
+      "count": 2,
+      "source": "Villages\\LifeSets\\Market_Inn_Courtyard.glb",
+      "render_scale": 0.5618766699131219,
+      "bounds": [
+        [
+          -3.0350000001490116,
+          0.0,
+          -3.4550000205636024
+        ],
+        [
+          2.8949999064207077,
+          1.2999999523162842,
+          1.7050000205636024
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "VillageLifeMarketShopfrontKit": {
+      "first": 626,
+      "count": 2,
+      "source": "Villages\\LifeSets\\Market_Shopfront_Kit.glb",
+      "render_scale": 0.5263364234891571,
+      "bounds": [
+        [
+          -2.959999978542328,
+          0.0,
+          -2.550000000745058
+        ],
+        [
+          2.9200000017881393,
+          2.3299999237060547,
+          1.6949999928474426
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "VillageLifeSettlementAllotmentKit": {
+      "first": 628,
+      "count": 2,
+      "source": "Villages\\LifeSets\\Settlement_Allotment_Kit.glb",
+      "render_scale": 0.49701586106751966,
+      "bounds": [
+        [
+          -2.9349998477846384,
+          0.0,
+          -2.4450000766664743
+        ],
+        [
+          2.9349998477846384,
+          1.25,
+          2.344999933615327
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "VillageLifeSettlementWaterWorkyard": {
+      "first": 630,
+      "count": 2,
+      "source": "Villages\\LifeSets\\Settlement_Water_Workyard.glb",
+      "render_scale": 0.5295207862039293,
+      "bounds": [
+        [
+          -2.849999964237213,
+          0.0,
+          -2.5
+        ],
+        [
+          2.945000097155571,
+          1.2999999523162842,
+          1.8959999531507492
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "VillageLifeSettlementLeatherYard": {
+      "first": 632,
+      "count": 2,
+      "source": "Villages\\LifeSets\\Settlement_Leather_Yard.glb",
+      "render_scale": 0.5830691469222736,
+      "bounds": [
+        [
+          -2.924999877810478,
+          -0.019215285778045654,
+          -1.9960000962018967
+        ],
+        [
+          2.899999976158142,
+          1.7999999523162842,
+          2.199999988079071
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "VillageLifeSettlementFamilyPlots": {
+      "first": 634,
+      "count": 2,
+      "source": "Villages\\LifeSets\\Settlement_Family_Plots.glb",
+      "render_scale": 0.518281581356485,
+      "bounds": [
+        [
+          -2.974999964237213,
+          -0.0054000020027160645,
+          -2.425000011920929
+        ],
+        [
+          2.959999978542328,
+          2.0799999237060547,
+          1.7586716376245022
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "VillageLifeSettlementWatchYard": {
+      "first": 636,
+      "count": 2,
+      "source": "Villages\\LifeSets\\Settlement_Watch_Yard.glb",
+      "render_scale": 0.5746622595208118,
+      "bounds": [
+        [
+          -2.8749999403953552,
+          -0.019215285778045654,
+          -1.9960000962018967
+        ],
+        [
+          2.849999964237213,
+          2.0,
+          2.3000001311302185
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "VillageLifeSettlementHouseExtensions": {
+      "first": 638,
+      "count": 2,
+      "source": "Villages\\LifeSets\\Settlement_House_Extensions.glb",
+      "render_scale": 0.4932490450666544,
+      "bounds": [
+        [
+          -2.959999978542328,
+          -0.020000003278255463,
+          -4.320128098130226
+        ],
+        [
+          2.9999999403953552,
+          2.5799999237060547,
+          2.200000047683716
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "VillageLifeValleyThreshingYard": {
+      "first": 640,
+      "count": 2,
+      "source": "Villages\\LifeSets\\Valley_Threshing_Yard.glb",
+      "render_scale": 0.5873188874989896,
+      "bounds": [
+        [
+          -2.6199691891670227,
+          -0.008599996566772461,
+          -3.399999976158142
+        ],
+        [
+          2.8749999403953552,
+          0.9599999934434891,
+          1.8959999531507492
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "VillageLifeValleyGrainMill": {
+      "first": 642,
+      "count": 2,
+      "source": "Villages\\LifeSets\\Valley_Grain_Mill.glb",
+      "render_scale": 0.5945205824044713,
+      "bounds": [
+        [
+          -2.7899999618530273,
+          0.0,
+          -1.830000028014183
+        ],
+        [
+          2.849999964237213,
+          1.0499999523162842,
+          1.9399999976158142
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "VillageLifeValleyTerraceEdges": {
+      "first": 644,
+      "count": 2,
+      "source": "Villages\\LifeSets\\Valley_Terrace_Edges.glb",
+      "render_scale": 0.555439845928592,
+      "bounds": [
+        [
+          -2.924999952316284,
+          -0.009999997913837433,
+          -2.1849999874830246
+        ],
+        [
+          2.899999976158142,
+          0.7200000286102295,
+          1.5871407687664032
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "VillageLifeValleyFirstFireShrine": {
+      "first": 646,
+      "count": 2,
+      "source": "Villages\\LifeSets\\Valley_First_Fire_Shrine.glb",
+      "render_scale": 0.6007846773715444,
+      "bounds": [
+        [
+          -2.9350000955164433,
+          -0.050000011920928955,
+          -3.0999999046325684
+        ],
+        [
+          2.9200000017881393,
+          1.7999999523162842,
+          1.6949999928474426
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "VillageLifeValleyStoneCourtyard": {
+      "first": 648,
+      "count": 2,
+      "source": "Villages\\LifeSets\\Valley_Stone_Courtyard.glb",
+      "render_scale": 0.5836317824369711,
+      "bounds": [
+        [
+          -2.899999976158142,
+          0.0,
+          -3.0249999165534973
+        ],
+        [
+          2.9936655536293983,
+          2.2799999713897705,
+          1.7300000041723251
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "VillageLifeValleyHouseExtensions": {
+      "first": 650,
+      "count": 2,
+      "source": "Villages\\LifeSets\\Valley_House_Extensions.glb",
+      "render_scale": 0.5035999746025154,
+      "bounds": [
+        [
+          -2.989214837551117,
+          -0.009999997913837433,
+          -3.3449998050928116
+        ],
+        [
+          1.0,
+          1.8999999910593033,
+          1.6190896034240723
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "VillagePartHomeRebuildYardSawTrestle": {
+      "first": 652,
+      "count": 1,
+      "source": "Villages\\LifeSets\\Home_Rebuild_Yard.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.574999988079071,
+          -0.019215285778045654,
+          -0.800000011920929
+        ],
+        [
+          0.574999988079071,
+          0.9650000259280205,
+          0.800000011920929
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        -2.299999952316284,
+        0.0,
+        1.5
+      ]
+    },
+    "VillagePartHomeRebuildYardSawingTable": {
+      "first": 653,
+      "count": 1,
+      "source": "Villages\\LifeSets\\Home_Rebuild_Yard.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.5899999737739563,
+          0.019999980926513672,
+          -0.44599997252225876
+        ],
+        [
+          0.5899999737739563,
+          1.2171187102794647,
+          0.44599997252225876
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        2.299999952316284,
+        0.0,
+        1.5
+      ]
+    },
+    "VillagePartHomeRebuildYardSquaredTimberStack": {
+      "first": 654,
+      "count": 1,
+      "source": "Villages\\LifeSets\\Home_Rebuild_Yard.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.4749999940395355,
+          0.0,
+          -0.824999988079071
+        ],
+        [
+          0.4749999940395355,
+          0.5400000065565109,
+          0.824999988079071
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        -2.299999952316284,
+        0.0,
+        -1.600000023841858
+      ]
+    },
+    "VillagePartHomeRebuildYardCarpenterToolRack": {
+      "first": 655,
+      "count": 1,
+      "source": "Villages\\LifeSets\\Home_Rebuild_Yard.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.6200000494718552,
+          0.0,
+          -0.04500000178813934
+        ],
+        [
+          0.6200000494718552,
+          1.649999976158142,
+          0.1574999950826168
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        2.299999952316284,
+        0.0,
+        -1.600000023841858
+      ]
+    },
+    "VillagePartHomeRepairHouseKitRuinHouseFoundation": {
+      "first": 656,
+      "count": 1,
+      "source": "Villages\\LifeSets\\Home_Repair_House_Kit.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -1.1538851410150528,
+          -0.020000003278255463,
+          -1.1701280027627945
+        ],
+        [
+          1.1538850218057632,
+          0.17999999970197678,
+          1.1701280027627945
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        -2.549999952316284,
+        0.0,
+        -3.0999999046325684
+      ]
+    },
+    "VillagePartHomeRepairHouseKitRuinHousePosts": {
+      "first": 657,
+      "count": 1,
+      "source": "Villages\\LifeSets\\Home_Repair_House_Kit.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -1.035000141710043,
+          0.07999992370605469,
+          -1.0599999986588955
+        ],
+        [
+          1.0350000225007534,
+          2.299999952316284,
+          1.0599999986588955
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        -2.549999952316284,
+        0.0,
+        -3.0999999046325684
+      ]
+    },
+    "VillagePartHomeRepairHouseKitRuinHouseWalls": {
+      "first": 658,
+      "count": 1,
+      "source": "Villages\\LifeSets\\Home_Repair_House_Kit.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -1.0250001437962055,
+          0.050000011920928955,
+          -1.0350000001490116
+        ],
+        [
+          1.025000024586916,
+          2.149999976158142,
+          1.050000000745058
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        -2.549999952316284,
+        0.0,
+        -3.0999999046325684
+      ]
+    },
+    "VillagePartHomeRepairHouseKitRuinHouseRoof": {
+      "first": 659,
+      "count": 1,
+      "source": "Villages\\LifeSets\\Home_Repair_House_Kit.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -1.1303605437278748,
+          0.11000000685453415,
+          -1.045000046491623
+        ],
+        [
+          0.696940732427864,
+          2.770856738090515,
+          1.045000046491623
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        -2.549999952316284,
+        0.0,
+        -3.0999999046325684
+      ]
+    },
+    "VillagePartHomeRepairHouseKitRuinHouseDoor": {
+      "first": 660,
+      "count": 1,
+      "source": "Villages\\LifeSets\\Home_Repair_House_Kit.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.034999996423721313,
+          0.0,
+          -0.05000000074505806
+        ],
+        [
+          1.0,
+          2.049999952316284,
+          0.18694880604743958
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        -3.049999952316284,
+        0.05000000074505806,
+        -2.0350000858306885
+      ]
+    },
+    "VillagePartHomeRepairHouseKitRuinHouseWindow": {
+      "first": 661,
+      "count": 1,
+      "source": "Villages\\LifeSets\\Home_Repair_House_Kit.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.027499999850988388,
+          -0.2549999952316284,
+          -0.2849999964237213
+        ],
+        [
+          0.07049996871501207,
+          0.2549999952316284,
+          0.2849999964237213
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        -1.5099999904632568,
+        1.5,
+        -3.299999952316284
+      ]
+    },
+    "VillagePartHomeRepairHouseKitBracedHouseFoundation": {
+      "first": 662,
+      "count": 1,
+      "source": "Villages\\LifeSets\\Home_Repair_House_Kit.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -1.1538850218057632,
+          -0.020000003278255463,
+          -1.1701280027627945
+        ],
+        [
+          1.1538850218057632,
+          0.17999999970197678,
+          1.1701280027627945
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        -3.0999999046325684
+      ]
+    },
+    "VillagePartHomeRepairHouseKitBracedHousePosts": {
+      "first": 663,
+      "count": 1,
+      "source": "Villages\\LifeSets\\Home_Repair_House_Kit.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -1.0350000225007534,
+          0.07999992370605469,
+          -1.0599999986588955
+        ],
+        [
+          1.0350000225007534,
+          2.299999952316284,
+          1.0599999986588955
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        -3.0999999046325684
+      ]
+    },
+    "VillagePartHomeRepairHouseKitBracedHouseWalls": {
+      "first": 664,
+      "count": 1,
+      "source": "Villages\\LifeSets\\Home_Repair_House_Kit.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -1.025000024586916,
+          0.04999995231628418,
+          -1.0350000001490116
+        ],
+        [
+          1.025000024586916,
+          2.25,
+          1.050000000745058
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        -3.0999999046325684
+      ]
+    },
+    "VillagePartHomeRepairHouseKitBracedHouseRoof": {
+      "first": 665,
+      "count": 1,
+      "source": "Villages\\LifeSets\\Home_Repair_House_Kit.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -1.0850000381469727,
+          2.180000066757202,
+          -1.100000023841858
+        ],
+        [
+          1.0850000381469727,
+          2.5799999237060547,
+          1.100000023841858
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        -3.0999999046325684
+      ]
+    },
+    "VillagePartHomeRepairHouseKitBracedHouseShoring": {
+      "first": 666,
+      "count": 1,
+      "source": "Villages\\LifeSets\\Home_Repair_House_Kit.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -1.0264980643987656,
+          0.08903586864471436,
+          0.9495355784893036
+        ],
+        [
+          1.1764980107545853,
+          2.21096408367157,
+          1.450464516878128
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        -3.0999999046325684
+      ]
+    },
+    "VillagePartHomeRepairHouseKitBracedHouseDoor": {
+      "first": 667,
+      "count": 1,
+      "source": "Villages\\LifeSets\\Home_Repair_House_Kit.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.034999996423721313,
+          0.0,
+          -0.05000000074505806
+        ],
+        [
+          1.0,
+          2.049999952316284,
+          0.18694880604743958
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        -0.5,
+        0.05000000074505806,
+        -2.0350000858306885
+      ]
+    },
+    "VillagePartHomeRepairHouseKitBracedHouseWindow": {
+      "first": 668,
+      "count": 1,
+      "source": "Villages\\LifeSets\\Home_Repair_House_Kit.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.027499999850988388,
+          -0.2549999952316284,
+          -0.2849999964237213
+        ],
+        [
+          0.07049996871501207,
+          0.2549999952316284,
+          0.2849999964237213
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        1.0399999618530273,
+        1.5,
+        -3.299999952316284
+      ]
+    },
+    "VillagePartHomeRepairHouseKitRepairedHouseFoundation": {
+      "first": 669,
+      "count": 1,
+      "source": "Villages\\LifeSets\\Home_Repair_House_Kit.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -1.1538850218057632,
+          -0.020000003278255463,
+          -1.1701280027627945
+        ],
+        [
+          1.1538851410150528,
+          0.17999999970197678,
+          1.1701280027627945
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        2.549999952316284,
+        0.0,
+        -3.0999999046325684
+      ]
+    },
+    "VillagePartHomeRepairHouseKitRepairedHousePosts": {
+      "first": 670,
+      "count": 1,
+      "source": "Villages\\LifeSets\\Home_Repair_House_Kit.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -1.0350000225007534,
+          0.07999992370605469,
+          -1.0599999986588955
+        ],
+        [
+          1.035000141710043,
+          2.299999952316284,
+          1.0599999986588955
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        2.549999952316284,
+        0.0,
+        -3.0999999046325684
+      ]
+    },
+    "VillagePartHomeRepairHouseKitRepairedHouseWalls": {
+      "first": 671,
+      "count": 1,
+      "source": "Villages\\LifeSets\\Home_Repair_House_Kit.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -1.025000024586916,
+          0.04999995231628418,
+          -1.0350000001490116
+        ],
+        [
+          1.0250001437962055,
+          2.25,
+          1.050000000745058
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        2.549999952316284,
+        0.0,
+        -3.0999999046325684
+      ]
+    },
+    "VillagePartHomeRepairHouseKitRepairedHouseRoof": {
+      "first": 672,
+      "count": 1,
+      "source": "Villages\\LifeSets\\Home_Repair_House_Kit.glb",
+      "render_scale": 0.9621507234641745,
+      "bounds": [
+        [
+          -1.1276862621307373,
+          2.279797315597534,
+          -1.2500001192092896
+        ],
+        [
+          1.1276862621307373,
+          3.0650001764297485,
+          1.2500001192092896
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        2.549999952316284,
+        0.0,
+        -3.0999999046325684
+      ]
+    },
+    "VillagePartHomeRepairHouseKitRepairedHousePorchPosts": {
+      "first": 673,
+      "count": 1,
+      "source": "Villages\\LifeSets\\Home_Repair_House_Kit.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.6899999752640724,
+          0.0,
+          0.23999997228384018
+        ],
+        [
+          0.6899998560547829,
+          2.200000047683716,
+          0.31999997049570084
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        2.549999952316284,
+        0.0,
+        -1.75
+      ]
+    },
+    "VillagePartHomeRepairHouseKitRepairedHousePorchRoof": {
+      "first": 674,
+      "count": 1,
+      "source": "Villages\\LifeSets\\Home_Repair_House_Kit.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.75,
+          2.0638620853424072,
+          -0.375
+        ],
+        [
+          0.75,
+          2.2850000858306885,
+          0.375
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        2.549999952316284,
+        0.0,
+        -1.75
+      ]
+    },
+    "VillagePartHomeRepairHouseKitRepairedHouseDoor": {
+      "first": 675,
+      "count": 1,
+      "source": "Villages\\LifeSets\\Home_Repair_House_Kit.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.034999996423721313,
+          0.0,
+          -0.05000000074505806
+        ],
+        [
+          1.0,
+          2.049999952316284,
+          0.18694880604743958
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        2.049999952316284,
+        0.05000000074505806,
+        -2.0350000858306885
+      ]
+    },
+    "VillagePartHomeRepairHouseKitRepairedHouseWindow": {
+      "first": 676,
+      "count": 1,
+      "source": "Villages\\LifeSets\\Home_Repair_House_Kit.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.027499999850988388,
+          -0.2549999952316284,
+          -0.2849999964237213
+        ],
+        [
+          0.07050008792430162,
+          0.2549999952316284,
+          0.2849999964237213
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        3.5899999141693115,
+        1.5,
+        -3.299999952316284
+      ]
+    },
+    "VillagePartHomeHuntersYardHideDryingFrame": {
+      "first": 677,
+      "count": 1,
+      "source": "Villages\\LifeSets\\Home_Hunters_Yard.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.624999925494194,
+          0.0,
+          -0.04500000178813934
+        ],
+        [
+          0.624999925494194,
+          1.7999999523162842,
+          0.04500000178813934
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        -2.299999952316284,
+        0.0,
+        1.5
+      ]
+    },
+    "VillagePartHomeHuntersYardGameDressingTable": {
+      "first": 678,
+      "count": 1,
+      "source": "Villages\\LifeSets\\Home_Hunters_Yard.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.6000000238418579,
+          0.019999980926513672,
+          -0.3959999531507492
+        ],
+        [
+          0.6000000238418579,
+          0.8780000135302544,
+          0.3959999531507492
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        2.299999952316284,
+        0.0,
+        1.5
+      ]
+    },
+    "VillagePartHomeHuntersYardSpearStand": {
+      "first": 679,
+      "count": 1,
+      "source": "Villages\\LifeSets\\Home_Hunters_Yard.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.6000000238418579,
+          0.0,
+          -0.05000000074505806
+        ],
+        [
+          0.6000000238418579,
+          2.2000001668930054,
+          0.11499994248151779
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        -2.299999952316284,
+        0.0,
+        -1.600000023841858
+      ]
+    },
+    "VillagePartHomeHuntersYardPackCarryFrame": {
+      "first": 680,
+      "count": 1,
+      "source": "Villages\\LifeSets\\Home_Hunters_Yard.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.32499998807907104,
+          0.10000002384185791,
+          -0.029999999329447746
+        ],
+        [
+          0.32499998807907104,
+          1.0499999523162842,
+          0.32499997317790985
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        2.299999952316284,
+        0.0,
+        -1.600000023841858
+      ]
+    },
+    "VillagePartHomeDomesticCourtyardFamilyTable": {
+      "first": 681,
+      "count": 1,
+      "source": "Villages\\LifeSets\\Home_Domestic_Courtyard.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.8999999761581421,
+          0.019999980926513672,
+          -0.3709999993443489
+        ],
+        [
+          0.8999999761581421,
+          0.7525000274181366,
+          0.3709999993443489
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        -2.3499999046325684
+      ]
+    },
+    "VillagePartHomeDomesticCourtyardTableBowl0": {
+      "first": 682,
+      "count": 1,
+      "source": "Villages\\LifeSets\\Home_Domestic_Courtyard.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.10999999940395355,
+          0.0,
+          -0.10999999940395355
+        ],
+        [
+          0.10999999940395355,
+          0.05999999865889549,
+          0.10999999940395355
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        -0.5,
+        0.7699999809265137,
+        -2.3499999046325684
+      ]
+    },
+    "VillagePartHomeDomesticCourtyardTableBowl1": {
+      "first": 683,
+      "count": 1,
+      "source": "Villages\\LifeSets\\Home_Domestic_Courtyard.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.10999999940395355,
+          0.0,
+          -0.10999999940395355
+        ],
+        [
+          0.10999999940395355,
+          0.05999999865889549,
+          0.10999999940395355
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.5,
+        0.7699999809265137,
+        -2.3499999046325684
+      ]
+    },
+    "VillagePartHomeDomesticCourtyardFamilyBench0": {
+      "first": 684,
+      "count": 1,
+      "source": "Villages\\LifeSets\\Home_Domestic_Courtyard.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.875,
+          0.0,
+          -0.20500002056360245
+        ],
+        [
+          0.875,
+          0.48249998688697815,
+          0.20500002056360245
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        -1.5499999523162842
+      ]
+    },
+    "VillagePartHomeDomesticCourtyardFamilyBench1": {
+      "first": 685,
+      "count": 1,
+      "source": "Villages\\LifeSets\\Home_Domestic_Courtyard.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.875,
+          0.0,
+          -0.20500002056360245
+        ],
+        [
+          0.875,
+          0.48249998688697815,
+          0.20500002056360245
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        -3.1500000953674316
+      ]
+    },
+    "VillagePartHomeDomesticCourtyardChoppingBlock": {
+      "first": 686,
+      "count": 1,
+      "source": "Villages\\LifeSets\\Home_Domestic_Courtyard.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.25,
+          0.0,
+          -0.25
+        ],
+        [
+          0.27000007778406143,
+          1.0575183033943176,
+          0.25
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        -2.299999952316284,
+        0.0,
+        1.5
+      ]
+    },
+    "VillagePartHomeDomesticCourtyardLowFamilyHearth": {
+      "first": 687,
+      "count": 1,
+      "source": "Villages\\LifeSets\\Home_Domestic_Courtyard.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.5752195417881012,
+          -0.009999997913837433,
+          -0.5493007972836494
+        ],
+        [
+          0.5752195417881012,
+          0.22999999672174454,
+          0.5493007972836494
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        2.299999952316284,
+        0.0,
+        1.5
+      ]
+    },
+    "VillagePartHomeDomesticCourtyardFamilyLaundry": {
+      "first": 688,
+      "count": 1,
+      "source": "Villages\\LifeSets\\Home_Domestic_Courtyard.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.6100000478327274,
+          0.0,
+          -0.03500000014901161
+        ],
+        [
+          0.6100000478327274,
+          1.899999976158142,
+          0.06399384140968323
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        -2.299999952316284,
+        0.0,
+        -1.600000023841858
+      ]
+    },
+    "VillagePartHomeMemorySquareOldVillageMarker": {
+      "first": 689,
+      "count": 1,
+      "source": "Villages\\LifeSets\\Home_Memory_Square.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.3994442820549011,
+          -0.050000011920928955,
+          -0.2799999713897705
+        ],
+        [
+          0.3994442820549011,
+          1.3499999642372131,
+          0.2799999713897705
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        -0.800000011920929,
+        0.0,
+        -2.4000000953674316
+      ]
+    },
+    "VillagePartHomeMemorySquareSmallMemorial": {
+      "first": 690,
+      "count": 1,
+      "source": "Villages\\LifeSets\\Home_Memory_Square.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.22825388610363007,
+          -0.050000011920928955,
+          -0.19999998807907104
+        ],
+        [
+          0.22825388610363007,
+          0.75,
+          0.19999998807907104
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        1.0,
+        0.0,
+        -2.4000000953674316
+      ]
+    },
+    "VillagePartHomeMemorySquareRelicOfferingShelf": {
+      "first": 691,
+      "count": 1,
+      "source": "Villages\\LifeSets\\Home_Memory_Square.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.5,
+          0.02000001072883606,
+          -0.32099997252225876
+        ],
+        [
+          0.5,
+          0.7099999785423279,
+          0.32099997252225876
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        -2.299999952316284,
+        0.0,
+        1.5
+      ]
+    },
+    "VillagePartHomeMemorySquareFlowerOfferings": {
+      "first": 692,
+      "count": 1,
+      "source": "Villages\\LifeSets\\Home_Memory_Square.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.3143373504281044,
+          0.030000001192092896,
+          -0.3028011657297611
+        ],
+        [
+          0.330771304666996,
+          0.30500001087784767,
+          0.329657468944788
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        2.299999952316284,
+        0.0,
+        1.5
+      ]
+    },
+    "VillagePartHomeMemorySquareFloorMemorial": {
+      "first": 693,
+      "count": 1,
+      "source": "Villages\\LifeSets\\Home_Memory_Square.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -1.294999971985817,
+          0.0,
+          -0.4949999004602432
+        ],
+        [
+          1.094999983906746,
+          0.05000000074505806,
+          0.694999948143959
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        -2.5
+      ]
+    },
+    "VillagePartHomePlotBoundaryKitOldLowFence": {
+      "first": 694,
+      "count": 1,
+      "source": "Villages\\LifeSets\\Home_Plot_Boundary_Kit.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.06499999761581421,
+          0.0,
+          -0.06499999761581421
+        ],
+        [
+          1.1650000214576721,
+          1.0800000429153442,
+          0.06499999761581421
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        -2.9000000953674316,
+        0.0,
+        1.5
+      ]
+    },
+    "VillagePartHomePlotBoundaryKitRepairedLowFence": {
+      "first": 695,
+      "count": 1,
+      "source": "Villages\\LifeSets\\Home_Plot_Boundary_Kit.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.06499999761581421,
+          0.0,
+          -0.06499999761581421
+        ],
+        [
+          1.1650001406669617,
+          1.0800000429153442,
+          0.09499995037913322
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        2.299999952316284,
+        0.0,
+        1.5
+      ]
+    },
+    "VillagePartHomePlotBoundaryKitSmallGatePosts": {
+      "first": 696,
+      "count": 1,
+      "source": "Villages\\LifeSets\\Home_Plot_Boundary_Kit.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.7099999748170376,
+          0.0,
+          -0.05999999865889549
+        ],
+        [
+          0.7099999748170376,
+          1.149999976158142,
+          0.05999999865889549
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        -2.0
+      ]
+    },
+    "VillagePartHomePlotBoundaryKitSmallGateLeaf": {
+      "first": 697,
+      "count": 1,
+      "source": "Villages\\LifeSets\\Home_Plot_Boundary_Kit.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.2548398333916557,
+          0.0,
+          -1.2005233620111109
+        ],
+        [
+          0.1538916681311957,
+          0.9800000190734863,
+          0.034468267302152134
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        -0.6000000238418579,
+        0.0,
+        -2.0
+      ]
+    },
+    "VillagePartHomePlotBoundaryKitFloorTimberWalk": {
+      "first": 698,
+      "count": 1,
+      "source": "Villages\\LifeSets\\Home_Plot_Boundary_Kit.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.6000000238418579,
+          0.0,
+          -0.6350000724196434
+        ],
+        [
+          0.6000000238418579,
+          0.05000000074505806,
+          0.7949999794363976
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        -2.299999952316284,
+        0.0,
+        -1.399999976158142
+      ]
+    },
+    "VillagePartCampTriageStationPatientStretcher": {
+      "first": 699,
+      "count": 1,
+      "source": "Villages\\LifeSets\\Camp_Triage_Station.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.425000112503767,
+          0.1126120463013649,
+          -1.1000001430511475
+        ],
+        [
+          0.42499999329447746,
+          0.2750001475214958,
+          1.1000001430511475
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        -2.299999952316284,
+        0.0,
+        1.5
+      ]
+    },
+    "VillagePartCampTriageStationPatientMat": {
+      "first": 700,
+      "count": 1,
+      "source": "Villages\\LifeSets\\Camp_Triage_Station.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.4000000059604645,
+          0.004999998956918716,
+          -0.8999999761581421
+        ],
+        [
+          0.4000000059604645,
+          0.26999999582767487,
+          0.8999999761581421
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        2.299999952316284,
+        0.0,
+        1.5
+      ]
+    },
+    "VillagePartCampTriageStationBandageShelf": {
+      "first": 701,
+      "count": 1,
+      "source": "Villages\\LifeSets\\Camp_Triage_Station.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.6200000494718552,
+          0.0,
+          -0.19499999284744263
+        ],
+        [
+          0.6200000494718552,
+          1.399999976158142,
+          0.19499999284744263
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        2.299999952316284,
+        0.0,
+        -1.600000023841858
+      ]
+    },
+    "VillagePartCampTriageStationTreatmentPrivacy": {
+      "first": 702,
+      "count": 1,
+      "source": "Villages\\LifeSets\\Camp_Triage_Station.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.6350001432001591,
+          0.0,
+          -0.03500000014901161
+        ],
+        [
+          0.6350000239908695,
+          1.7000000476837158,
+          0.03500000014901161
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        -2.299999952316284,
+        0.0,
+        -1.600000023841858
+      ]
+    },
+    "VillagePartCampRationQueueKitRationShelf": {
+      "first": 703,
+      "count": 1,
+      "source": "Villages\\LifeSets\\Camp_Ration_Queue_Kit.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.5949999541044235,
+          0.0,
+          -0.19499999284744263
+        ],
+        [
+          0.5949999541044235,
+          1.399999976158142,
+          0.19499999284744263
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        -2.299999952316284,
+        0.0,
+        -1.600000023841858
+      ]
+    },
+    "VillagePartCampRationQueueKitFoodSacks": {
+      "first": 704,
+      "count": 1,
+      "source": "Villages\\LifeSets\\Camp_Ration_Queue_Kit.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.437764510512352,
+          -0.008599996566772461,
+          -0.2699999660253525
+        ],
+        [
+          0.3226587474346161,
+          0.43860000371932983,
+          0.19999998807907104
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        2.299999952316284,
+        0.0,
+        -1.600000023841858
+      ]
+    },
+    "VillagePartCampRationQueueKitQueuePosts": {
+      "first": 705,
+      "count": 1,
+      "source": "Villages\\LifeSets\\Camp_Ration_Queue_Kit.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.03999999910593033,
+          0.0,
+          -1.0399999991059303
+        ],
+        [
+          0.03999999910593033,
+          0.8500000238418579,
+          1.0399999991059303
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        -2.299999952316284,
+        0.0,
+        1.5
+      ]
+    },
+    "VillagePartCampRationQueueKitDishReturnCounter": {
+      "first": 706,
+      "count": 1,
+      "source": "Villages\\LifeSets\\Camp_Ration_Queue_Kit.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.574999988079071,
+          0.019999980926513672,
+          -0.3460000455379486
+        ],
+        [
+          0.574999988079071,
+          0.8999999761581421,
+          0.3460000455379486
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        2.299999952316284,
+        0.0,
+        1.5
+      ]
+    },
+    "VillagePartCampCommunalHearthCommunalStoneHearth": {
+      "first": 707,
+      "count": 1,
+      "source": "Villages\\LifeSets\\Camp_Communal_Hearth.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.8252194821834564,
+          -0.009999997913837433,
+          -0.7930327728390694
+        ],
+        [
+          0.8252194821834564,
+          0.22999999672174454,
+          0.7930327728390694
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        -2.450000047683716
+      ]
+    },
+    "VillagePartCampCommunalHearthLargeCookingPot": {
+      "first": 708,
+      "count": 1,
+      "source": "Villages\\LifeSets\\Camp_Communal_Hearth.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.4699999988079071,
+          0.23000000417232513,
+          -0.4699999988079071
+        ],
+        [
+          0.4699999988079071,
+          0.8300000429153442,
+          0.4699999988079071
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        -2.450000047683716
+      ]
+    },
+    "VillagePartCampCommunalHearthFoodPreparationTable": {
+      "first": 709,
+      "count": 1,
+      "source": "Villages\\LifeSets\\Camp_Communal_Hearth.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.6000000238418579,
+          0.019999980926513672,
+          -0.3959999531507492
+        ],
+        [
+          0.6000000238418579,
+          0.900000024586916,
+          0.3959999531507492
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        -2.299999952316284,
+        0.0,
+        1.5
+      ]
+    },
+    "VillagePartCampCommunalHearthWaterTub": {
+      "first": 710,
+      "count": 1,
+      "source": "Villages\\LifeSets\\Camp_Communal_Hearth.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.4300000071525574,
+          0.0,
+          -0.4300000071525574
+        ],
+        [
+          0.4300000071525574,
+          0.6200000047683716,
+          0.4300000071525574
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        2.299999952316284,
+        0.0,
+        1.5
+      ]
+    },
+    "VillagePartCampMissingPersonsBoardFamilyMessageBoard": {
+      "first": 711,
+      "count": 1,
+      "source": "Villages\\LifeSets\\Camp_Missing_Persons_Board.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.875,
+          0.0,
+          -0.054999999701976776
+        ],
+        [
+          0.875,
+          2.0,
+          0.09000006690621376
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        -2.200000047683716
+      ]
+    },
+    "VillagePartCampMissingPersonsBoardPictureNotes": {
+      "first": 712,
+      "count": 1,
+      "source": "Villages\\LifeSets\\Camp_Missing_Persons_Board.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.8149999976158142,
+          1.0050000548362732,
+          -0.004000000189989805
+        ],
+        [
+          0.8149999976158142,
+          1.4899999499320984,
+          0.07100007496774197
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        -2.130000114440918
+      ]
+    },
+    "VillagePartCampMissingPersonsBoardKeepsakeShelf": {
+      "first": 713,
+      "count": 1,
+      "source": "Villages\\LifeSets\\Camp_Missing_Persons_Board.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.5949999541044235,
+          0.0,
+          -0.19499999284744263
+        ],
+        [
+          0.5949999541044235,
+          1.2999999523162842,
+          0.19499999284744263
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        -2.299999952316284,
+        0.0,
+        1.5
+      ]
+    },
+    "VillagePartCampRefugeeBelongingsFoldedBlankets": {
+      "first": 714,
+      "count": 1,
+      "source": "Villages\\LifeSets\\Camp_Refugee_Belongings.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.3700000047683716,
+          0.009999997913837433,
+          -0.2750000059604645
+        ],
+        [
+          0.3700000047683716,
+          0.33000000193715096,
+          0.2750000059604645
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        -2.299999952316284,
+        0.0,
+        1.5
+      ]
+    },
+    "VillagePartCampRefugeeBelongingsTiedBelongings": {
+      "first": 715,
+      "count": 1,
+      "source": "Villages\\LifeSets\\Camp_Refugee_Belongings.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.45650777220726013,
+          -0.030000001192092896,
+          -0.35999998450279236
+        ],
+        [
+          0.45650777220726013,
+          0.5300000011920929,
+          0.35999998450279236
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        2.299999952316284,
+        0.0,
+        1.5
+      ]
+    },
+    "VillagePartCampRefugeeBelongingsChildBedding": {
+      "first": 716,
+      "count": 1,
+      "source": "Villages\\LifeSets\\Camp_Refugee_Belongings.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.3100000023841858,
+          0.010000001639127731,
+          -0.6200000047683716
+        ],
+        [
+          0.3100000023841858,
+          0.24000000208616257,
+          0.6200000047683716
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        -2.299999952316284,
+        0.0,
+        -1.600000023841858
+      ]
+    },
+    "VillagePartCampRefugeeBelongingsPersonalBasket": {
+      "first": 717,
+      "count": 1,
+      "source": "Villages\\LifeSets\\Camp_Refugee_Belongings.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.2588909137994051,
+          0.0,
+          -0.2588909137994051
+        ],
+        [
+          0.2588909137994051,
+          0.3818857669830322,
+          0.2588909137994051
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        2.299999952316284,
+        0.0,
+        -1.600000023841858
+      ]
+    },
+    "VillagePartCampTentPartitionKitTentClothDivider": {
+      "first": 718,
+      "count": 1,
+      "source": "Villages\\LifeSets\\Camp_Tent_Partition_Kit.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.6350001432001591,
+          0.0,
+          -0.03500000014901161
+        ],
+        [
+          0.6350000239908695,
+          1.600000023841858,
+          0.03500000014901161
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        -2.299999952316284,
+        0.0,
+        1.5
+      ]
+    },
+    "VillagePartCampTentPartitionKitLowRopeBoundary": {
+      "first": 719,
+      "count": 1,
+      "source": "Villages\\LifeSets\\Camp_Tent_Partition_Kit.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.029999999329447746,
+          0.0,
+          -0.8300000112503767
+        ],
+        [
+          0.029999999329447746,
+          0.44999998807907104,
+          0.8299999516457319
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        2.299999952316284,
+        0.0,
+        1.5
+      ]
+    },
+    "VillagePartCampTentPartitionKitTentNamePlaque": {
+      "first": 720,
+      "count": 1,
+      "source": "Villages\\LifeSets\\Camp_Tent_Partition_Kit.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.25999999046325684,
+          0.0,
+          -0.03500000014901161
+        ],
+        [
+          0.25999999046325684,
+          1.2399999499320984,
+          0.08600006066262722
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        -2.299999952316284,
+        0.0,
+        -1.600000023841858
+      ]
+    },
+    "VillagePartCampTentPartitionKitFloorTentMat": {
+      "first": 721,
+      "count": 1,
+      "source": "Villages\\LifeSets\\Camp_Tent_Partition_Kit.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.574999988079071,
+          0.0,
+          -0.6350000724196434
+        ],
+        [
+          0.574999988079071,
+          0.05000000074505806,
+          0.7949999794363976
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        2.299999952316284,
+        0.0,
+        -1.600000023841858
+      ]
+    },
+    "VillagePartMarketArcadeKitStraightArcadePosts": {
+      "first": 722,
+      "count": 1,
+      "source": "Villages\\LifeSets\\Market_Arcade_Kit.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.647000141441822,
+          0.0,
+          -1.0469999983906746
+        ],
+        [
+          0.6470000222325325,
+          2.415693387389183,
+          1.0469999983906746
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        -2.299999952316284,
+        0.0,
+        1.5
+      ]
+    },
+    "VillagePartMarketArcadeKitStraightArcadeRoof": {
+      "first": 723,
+      "count": 1,
+      "source": "Villages\\LifeSets\\Market_Arcade_Kit.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.6600000262260437,
+          2.290112018585205,
+          -1.0750000476837158
+        ],
+        [
+          0.6600000262260437,
+          2.5299999713897705,
+          1.0750000476837158
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        -2.299999952316284,
+        0.0,
+        1.5
+      ]
+    },
+    "VillagePartMarketArcadeKitCornerArcadePosts": {
+      "first": 724,
+      "count": 1,
+      "source": "Villages\\LifeSets\\Market_Arcade_Kit.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.6470000222325325,
+          0.0,
+          -0.7469999268651009
+        ],
+        [
+          0.647000141441822,
+          2.415693387389183,
+          0.7469999864697456
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        2.299999952316284,
+        0.0,
+        -1.600000023841858
+      ]
+    },
+    "VillagePartMarketArcadeKitCornerArcadeRoof": {
+      "first": 725,
+      "count": 1,
+      "source": "Villages\\LifeSets\\Market_Arcade_Kit.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.6600000262260437,
+          2.193861961364746,
+          -1.3300000429153442
+        ],
+        [
+          0.6600000262260437,
+          2.5299999713897705,
+          0.7749999761581421
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        2.299999952316284,
+        0.0,
+        -1.600000023841858
+      ]
+    },
+    "VillagePartMarketArcadeKitIndependentSupport": {
+      "first": 726,
+      "count": 1,
+      "source": "Villages\\LifeSets\\Market_Arcade_Kit.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.18000000715255737,
+          0.0,
+          -0.054999999701976776
+        ],
+        [
+          0.18000000715255737,
+          2.4000000953674316,
+          0.054999999701976776
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        -2.299999952316284,
+        0.0,
+        -1.600000023841858
+      ]
+    },
+    "VillagePartMarketArcadeKitConnectingCanvas": {
+      "first": 727,
+      "count": 1,
+      "source": "Villages\\LifeSets\\Market_Arcade_Kit.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -1.7000000476837158,
+          2.2726120948791504,
+          -0.4000000059604645
+        ],
+        [
+          1.7000000476837158,
+          2.4000000953674316,
+          0.4000000059604645
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        -2.700000047683716
+      ]
+    },
+    "VillagePartMarketArcadeKitIndependentSalesCounter": {
+      "first": 728,
+      "count": 1,
+      "source": "Villages\\LifeSets\\Market_Arcade_Kit.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.574999988079071,
+          0.019999980926513672,
+          -0.3959999531507492
+        ],
+        [
+          0.574999988079071,
+          0.8225000202655792,
+          0.3959999531507492
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        2.299999952316284,
+        0.0,
+        1.5
+      ]
+    },
+    "VillagePartMarketGoodsDisplayHerbsDisplayStand": {
+      "first": 729,
+      "count": 1,
+      "source": "Villages\\LifeSets\\Market_Goods_Display.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.574999988079071,
+          0.019999980926513672,
+          -0.3959999531507492
+        ],
+        [
+          0.574999988079071,
+          0.7324999868869781,
+          0.3959999531507492
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        -2.299999952316284,
+        0.0,
+        1.5
+      ]
+    },
+    "VillagePartMarketGoodsDisplayHerbsGoods": {
+      "first": 730,
+      "count": 1,
+      "source": "Villages\\LifeSets\\Market_Goods_Display.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.3936654105782509,
+          0.040000006556510925,
+          -0.029772400856018066
+        ],
+        [
+          0.39366552978754044,
+          0.44999997317790985,
+          0.029772400856018066
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        -2.299999952316284,
+        0.75,
+        1.5
+      ]
+    },
+    "VillagePartMarketGoodsDisplayLeatherDisplayStand": {
+      "first": 731,
+      "count": 1,
+      "source": "Villages\\LifeSets\\Market_Goods_Display.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.574999988079071,
+          0.019999980926513672,
+          -0.3959999531507492
+        ],
+        [
+          0.574999988079071,
+          0.7324999868869781,
+          0.3959999531507492
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        2.299999952316284,
+        0.0,
+        1.5
+      ]
+    },
+    "VillagePartMarketGoodsDisplayLeatherGoods": {
+      "first": 732,
+      "count": 1,
+      "source": "Villages\\LifeSets\\Market_Goods_Display.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.4000000059604645,
+          0.020000016316771507,
+          -0.23999999463558197
+        ],
+        [
+          0.4000000059604645,
+          0.17999997176229954,
+          0.23999999463558197
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        2.299999952316284,
+        0.75,
+        1.5
+      ]
+    },
+    "VillagePartMarketGoodsDisplayGrainDisplayStand": {
+      "first": 733,
+      "count": 1,
+      "source": "Villages\\LifeSets\\Market_Goods_Display.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.574999988079071,
+          0.019999980926513672,
+          -0.39600007236003876
+        ],
+        [
+          0.574999988079071,
+          0.7324999868869781,
+          0.39600007236003876
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        -2.299999952316284,
+        0.0,
+        -1.600000023841858
+      ]
+    },
+    "VillagePartMarketGoodsDisplayGrainGoods": {
+      "first": 734,
+      "count": 1,
+      "source": "Villages\\LifeSets\\Market_Goods_Display.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.2484159842133522,
+          -0.005400016903877258,
+          -0.2499999850988388
+        ],
+        [
+          0.49265870451927185,
+          0.27539999783039093,
+          0.248415969312191
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        -2.299999952316284,
+        0.75,
+        -1.600000023841858
+      ]
+    },
+    "VillagePartMarketGoodsDisplayToolsDisplayStand": {
+      "first": 735,
+      "count": 1,
+      "source": "Villages\\LifeSets\\Market_Goods_Display.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.574999988079071,
+          0.019999980926513672,
+          -0.39600007236003876
+        ],
+        [
+          0.574999988079071,
+          0.7324999868869781,
+          0.39600007236003876
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        2.299999952316284,
+        0.0,
+        -1.600000023841858
+      ]
+    },
+    "VillagePartMarketGoodsDisplayToolsGoods": {
+      "first": 736,
+      "count": 1,
+      "source": "Villages\\LifeSets\\Market_Goods_Display.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.38499995321035385,
+          0.016999999061226845,
+          -0.23000004701316357
+        ],
+        [
+          0.38499995321035385,
+          0.10000000149011612,
+          0.20000003278255463
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        2.299999952316284,
+        0.75,
+        -1.600000023841858
+      ]
+    },
+    "VillagePartMarketSmithCourtyardSmithAnvil": {
+      "first": 737,
+      "count": 1,
+      "source": "Villages\\LifeSets\\Market_Smith_Courtyard.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.32499995827674866,
+          0.0,
+          -0.27000001072883606
+        ],
+        [
+          0.5699999928474426,
+          0.950000025331974,
+          0.27000001072883606
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        -2.299999952316284,
+        0.0,
+        1.5
+      ]
+    },
+    "VillagePartMarketSmithCourtyardQuenchTub": {
+      "first": 738,
+      "count": 1,
+      "source": "Villages\\LifeSets\\Market_Smith_Courtyard.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.3799999952316284,
+          0.0,
+          -0.3799999952316284
+        ],
+        [
+          0.3799999952316284,
+          0.6499999761581421,
+          0.3799999952316284
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        2.299999952316284,
+        0.0,
+        1.5
+      ]
+    },
+    "VillagePartMarketSmithCourtyardGrindingWheel": {
+      "first": 739,
+      "count": 1,
+      "source": "Villages\\LifeSets\\Market_Smith_Courtyard.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.44999998807907104,
+          0.0,
+          -0.36000001430511475
+        ],
+        [
+          0.4730000477284193,
+          1.1899999976158142,
+          0.36000001430511475
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        -2.299999952316284,
+        0.0,
+        -1.600000023841858
+      ]
+    },
+    "VillagePartMarketSmithCourtyardSmithWorkbench": {
+      "first": 740,
+      "count": 1,
+      "source": "Villages\\LifeSets\\Market_Smith_Courtyard.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.6000000238418579,
+          0.019999980926513672,
+          -0.39600007236003876
+        ],
+        [
+          0.6000000238418579,
+          0.8225000202655792,
+          0.39600007236003876
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        2.299999952316284,
+        0.0,
+        -1.600000023841858
+      ]
+    },
+    "VillagePartMarketSmithCourtyardMetalBlanks": {
+      "first": 741,
+      "count": 1,
+      "source": "Villages\\LifeSets\\Market_Smith_Courtyard.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.4050000160932541,
+          0.002499975264072418,
+          -0.26499998569488525
+        ],
+        [
+          0.40499989688396454,
+          0.04749997705221176,
+          0.26499998569488525
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        2.299999952316284,
+        0.8399999737739563,
+        -1.600000023841858
+      ]
+    },
+    "VillagePartMarketCaravanLoadingParkedCartFrame": {
+      "first": 742,
+      "count": 1,
+      "source": "Villages\\LifeSets\\Market_Caravan_Loading.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.7449999898672104,
+          0.4357947111129761,
+          -1.0
+        ],
+        [
+          0.7449999898672104,
+          1.4500000476837158,
+          2.0584200024604797
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        -2.700000047683716
+      ]
+    },
+    "VillagePartMarketCaravanLoadingCartWheel0": {
+      "first": 743,
+      "count": 1,
+      "source": "Villages\\LifeSets\\Market_Caravan_Loading.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.24379999935626984,
+          -0.5746150128543377,
+          -0.5659703649580479
+        ],
+        [
+          0.24379999935626984,
+          0.5746149532496929,
+          0.5659703575074673
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        -0.8500000238418579,
+        0.550000011920929,
+        -2.700000047683716
+      ]
+    },
+    "VillagePartMarketCaravanLoadingCartWheel1": {
+      "first": 744,
+      "count": 1,
+      "source": "Villages\\LifeSets\\Market_Caravan_Loading.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.24379999935626984,
+          -0.5746150128543377,
+          -0.5659703649580479
+        ],
+        [
+          0.24379999935626984,
+          0.5746149532496929,
+          0.5659703575074673
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.8500000238418579,
+        0.550000011920929,
+        -2.700000047683716
+      ]
+    },
+    "VillagePartMarketCaravanLoadingCartChocks": {
+      "first": 745,
+      "count": 1,
+      "source": "Villages\\LifeSets\\Market_Caravan_Loading.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.9600000232458115,
+          0.0,
+          0.25000008940696716
+        ],
+        [
+          0.9600000232458115,
+          0.18000000715255737,
+          0.5500001013278961
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        -2.700000047683716
+      ]
+    },
+    "VillagePartMarketCaravanLoadingCartShaftSupport": {
+      "first": 746,
+      "count": 1,
+      "source": "Villages\\LifeSets\\Market_Caravan_Loading.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.44999998807907104,
+          -0.019215285778045654,
+          -0.38069117069244385
+        ],
+        [
+          0.44999998807907104,
+          0.7950000092387199,
+          0.380691260099411
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        -0.949999988079071
+      ]
+    },
+    "VillagePartMarketCaravanLoadingGoodsHandoffTable": {
+      "first": 747,
+      "count": 1,
+      "source": "Villages\\LifeSets\\Market_Caravan_Loading.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.6000000238418579,
+          0.019999980926513672,
+          -0.396000012755394
+        ],
+        [
+          0.6000000238418579,
+          0.8225000202655792,
+          0.3959999531507492
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        -2.299999952316284,
+        0.0,
+        1.2999999523162842
+      ]
+    },
+    "VillagePartMarketCaravanLoadingTransportBundles": {
+      "first": 748,
+      "count": 1,
+      "source": "Villages\\LifeSets\\Market_Caravan_Loading.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.375,
+          -0.009999990463256836,
+          -0.7849999964237213
+        ],
+        [
+          0.5226585566997528,
+          0.5699999928474426,
+          0.19999998807907104
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        2.299999952316284,
+        0.0,
+        1.2999999523162842
+      ]
+    },
+    "VillagePartMarketInnCourtyardTravellerBench": {
+      "first": 749,
+      "count": 1,
+      "source": "Villages\\LifeSets\\Market_Inn_Courtyard.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.6000000238418579,
+          0.0,
+          -0.20500002056360245
+        ],
+        [
+          0.6000000238418579,
+          0.48249998688697815,
+          0.20500002056360245
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        -2.299999952316284,
+        0.0,
+        1.5
+      ]
+    },
+    "VillagePartMarketInnCourtyardLuggageRack": {
+      "first": 750,
+      "count": 1,
+      "source": "Villages\\LifeSets\\Market_Inn_Courtyard.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.5949999541044235,
+          0.0,
+          -0.19499999284744263
+        ],
+        [
+          0.5949999541044235,
+          1.2999999523162842,
+          0.19499999284744263
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        2.299999952316284,
+        0.0,
+        1.5
+      ]
+    },
+    "VillagePartMarketInnCourtyardHorseManger": {
+      "first": 751,
+      "count": 1,
+      "source": "Villages\\LifeSets\\Market_Inn_Courtyard.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.7350000478327274,
+          0.0,
+          -0.3100000023841858
+        ],
+        [
+          0.7350000478327274,
+          0.4699999988079071,
+          0.3100000023841858
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        -2.299999952316284,
+        0.0,
+        -1.600000023841858
+      ]
+    },
+    "VillagePartMarketInnCourtyardCourtyardDiningTable": {
+      "first": 752,
+      "count": 1,
+      "source": "Villages\\LifeSets\\Market_Inn_Courtyard.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.8999999761581421,
+          0.019999980926513672,
+          -0.3709999993443489
+        ],
+        [
+          0.8999999761581421,
+          0.8225000202655792,
+          0.3709999993443489
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        -2.5
+      ]
+    },
+    "VillagePartMarketInnCourtyardDiningBench0": {
+      "first": 753,
+      "count": 1,
+      "source": "Villages\\LifeSets\\Market_Inn_Courtyard.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.8999999761581421,
+          0.0,
+          -0.20500002056360245
+        ],
+        [
+          0.8999999761581421,
+          0.48249998688697815,
+          0.20500002056360245
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        -1.649999976158142
+      ]
+    },
+    "VillagePartMarketInnCourtyardDiningBench1": {
+      "first": 754,
+      "count": 1,
+      "source": "Villages\\LifeSets\\Market_Inn_Courtyard.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.8999999761581421,
+          0.0,
+          -0.20500002056360245
+        ],
+        [
+          0.8999999761581421,
+          0.48249998688697815,
+          0.20500002056360245
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        -3.25
+      ]
+    },
+    "VillagePartMarketInnCourtyardDiningBowls": {
+      "first": 755,
+      "count": 1,
+      "source": "Villages\\LifeSets\\Market_Inn_Courtyard.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.5099999904632568,
+          0.0,
+          -0.10999999940395355
+        ],
+        [
+          0.5099999904632568,
+          0.05999999865889549,
+          0.10999999940395355
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.8399999737739563,
+        -2.5
+      ]
+    },
+    "VillagePartMarketShopfrontKitShopEavePosts": {
+      "first": 756,
+      "count": 1,
+      "source": "Villages\\LifeSets\\Market_Shopfront_Kit.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.647000141441822,
+          0.0,
+          -0.8469999507069588
+        ],
+        [
+          0.6470000222325325,
+          2.2156935334205627,
+          0.8470000103116035
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        -2.299999952316284,
+        0.0,
+        -1.2999999523162842
+      ]
+    },
+    "VillagePartMarketShopfrontKitShopEaveRoof": {
+      "first": 757,
+      "count": 1,
+      "source": "Villages\\LifeSets\\Market_Shopfront_Kit.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.6600000262260437,
+          2.0901119709014893,
+          -0.875
+        ],
+        [
+          0.6600000262260437,
+          2.3299999237060547,
+          0.875
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        -2.299999952316284,
+        0.0,
+        -1.2999999523162842
+      ]
+    },
+    "VillagePartMarketShopfrontKitSellingWindowFrame": {
+      "first": 758,
+      "count": 1,
+      "source": "Villages\\LifeSets\\Market_Shopfront_Kit.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.9499999769032001,
+          0.0,
+          -0.05000000074505806
+        ],
+        [
+          0.9499999769032001,
+          2.0999999046325684,
+          0.05000000074505806
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        -2.5
+      ]
+    },
+    "VillagePartMarketShopfrontKitFoldDownSellingShutter": {
+      "first": 759,
+      "count": 1,
+      "source": "Villages\\LifeSets\\Market_Shopfront_Kit.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.8350000381469727,
+          -0.5730103850364685,
+          -0.01595383882522583
+        ],
+        [
+          0.8350000381469727,
+          0.02500000037252903,
+          0.8400000333786011
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.8399999737739563,
+        -2.5
+      ]
+    },
+    "VillagePartMarketShopfrontKitTradePictureSigns": {
+      "first": 760,
+      "count": 1,
+      "source": "Villages\\LifeSets\\Market_Shopfront_Kit.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.25999999046325684,
+          0.36000001430511475,
+          -0.02250000089406967
+        ],
+        [
+          0.25999999046325684,
+          1.699999988079071,
+          0.04099997133016586
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        2.299999952316284,
+        0.0,
+        -1.5
+      ]
+    },
+    "VillagePartMarketShopfrontKitShopDisplayShelf": {
+      "first": 761,
+      "count": 1,
+      "source": "Villages\\LifeSets\\Market_Shopfront_Kit.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.6200000494718552,
+          0.0,
+          -0.19499999284744263
+        ],
+        [
+          0.6200000494718552,
+          1.399999976158142,
+          0.19499999284744263
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        2.299999952316284,
+        0.0,
+        1.5
+      ]
+    },
+    "VillagePartSettlementAllotmentKitAllotmentEmpty": {
+      "first": 762,
+      "count": 1,
+      "source": "Villages\\LifeSets\\Settlement_Allotment_Kit.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.574999988079071,
+          0.010000001639127731,
+          -0.7749999761581421
+        ],
+        [
+          0.574999988079071,
+          0.13500000163912773,
+          0.7749999761581421
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        -2.299999952316284,
+        0.0,
+        1.5
+      ]
+    },
+    "VillagePartSettlementAllotmentKitBoundaryStakes0": {
+      "first": 763,
+      "count": 1,
+      "source": "Villages\\LifeSets\\Settlement_Allotment_Kit.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.6349998954683542,
+          0.0,
+          -0.8449999932199717
+        ],
+        [
+          0.6350000146776438,
+          0.3400000035762787,
+          0.8449999336153269
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        -2.299999952316284,
+        0.0,
+        1.5
+      ]
+    },
+    "VillagePartSettlementAllotmentKitAllotmentGrowing": {
+      "first": 764,
+      "count": 1,
+      "source": "Villages\\LifeSets\\Settlement_Allotment_Kit.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.574999988079071,
+          0.010000001639127731,
+          -0.7749999761581421
+        ],
+        [
+          0.574999988079071,
+          0.2200000025331974,
+          0.7749999761581421
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        2.299999952316284,
+        0.0,
+        1.5
+      ]
+    },
+    "VillagePartSettlementAllotmentKitBoundaryStakes1": {
+      "first": 765,
+      "count": 1,
+      "source": "Villages\\LifeSets\\Settlement_Allotment_Kit.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.6350000146776438,
+          0.0,
+          -0.8449999932199717
+        ],
+        [
+          0.6349998954683542,
+          0.3400000035762787,
+          0.8449999336153269
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        2.299999952316284,
+        0.0,
+        1.5
+      ]
+    },
+    "VillagePartSettlementAllotmentKitAllotmentRipe": {
+      "first": 766,
+      "count": 1,
+      "source": "Villages\\LifeSets\\Settlement_Allotment_Kit.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.574999988079071,
+          0.010000001639127731,
+          -0.7749999761581421
+        ],
+        [
+          0.574999988079071,
+          0.6549999937415123,
+          0.7749999761581421
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        -2.299999952316284,
+        0.0,
+        -1.600000023841858
+      ]
+    },
+    "VillagePartSettlementAllotmentKitBoundaryStakes2": {
+      "first": 767,
+      "count": 1,
+      "source": "Villages\\LifeSets\\Settlement_Allotment_Kit.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.6349998954683542,
+          0.0,
+          -0.8450000528246164
+        ],
+        [
+          0.6350000146776438,
+          0.3400000035762787,
+          0.8449999932199717
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        -2.299999952316284,
+        0.0,
+        -1.600000023841858
+      ]
+    },
+    "VillagePartSettlementAllotmentKitSeedShelf": {
+      "first": 768,
+      "count": 1,
+      "source": "Villages\\LifeSets\\Settlement_Allotment_Kit.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.5949999541044235,
+          0.0,
+          -0.19499999284744263
+        ],
+        [
+          0.5949999541044235,
+          1.25,
+          0.19499999284744263
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        2.299999952316284,
+        0.0,
+        -1.600000023841858
+      ]
+    },
+    "VillagePartSettlementWaterWorkyardLaundryWashboard": {
+      "first": 769,
+      "count": 1,
+      "source": "Villages\\LifeSets\\Settlement_Water_Workyard.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.550000011920929,
+          0.019999995827674866,
+          -0.3959999531507492
+        ],
+        [
+          0.550000011920929,
+          0.6320000048726797,
+          0.3959999531507492
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        -2.299999952316284,
+        0.0,
+        1.5
+      ]
+    },
+    "VillagePartSettlementWaterWorkyardWaterJarShelf": {
+      "first": 770,
+      "count": 1,
+      "source": "Villages\\LifeSets\\Settlement_Water_Workyard.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.6450000256299973,
+          0.0,
+          -0.19499999284744263
+        ],
+        [
+          0.6450001448392868,
+          1.2999999523162842,
+          0.19499999284744263
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        2.299999952316284,
+        0.0,
+        1.5
+      ]
+    },
+    "VillagePartSettlementWaterWorkyardDrainChannel": {
+      "first": 771,
+      "count": 1,
+      "source": "Villages\\LifeSets\\Settlement_Water_Workyard.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.2600000463426113,
+          0.0,
+          -0.8999999761581421
+        ],
+        [
+          0.2600000463426113,
+          0.15000000596046448,
+          0.8999999761581421
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        -2.299999952316284,
+        0.0,
+        -1.600000023841858
+      ]
+    },
+    "VillagePartSettlementWaterWorkyardFloorWaterDrawing": {
+      "first": 772,
+      "count": 1,
+      "source": "Villages\\LifeSets\\Settlement_Water_Workyard.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.5950000435113907,
+          0.0,
+          -0.7450000196695328
+        ],
+        [
+          0.5950000435113907,
+          0.05000000074505806,
+          0.7450000196695328
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        2.299999952316284,
+        0.0,
+        -1.600000023841858
+      ]
+    },
+    "VillagePartSettlementWaterWorkyardDrawingBucket": {
+      "first": 773,
+      "count": 1,
+      "source": "Villages\\LifeSets\\Settlement_Water_Workyard.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.22877563536167145,
+          0.0,
+          -0.22877565398812294
+        ],
+        [
+          0.22877563536167145,
+          0.32199719548225403,
+          0.22877562046051025
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        2.299999952316284,
+        0.0,
+        -1.600000023841858
+      ]
+    },
+    "VillagePartSettlementLeatherYardTanningVat": {
+      "first": 774,
+      "count": 1,
+      "source": "Villages\\LifeSets\\Settlement_Leather_Yard.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.5,
+          0.0,
+          -0.5
+        ],
+        [
+          0.5,
+          0.6443282961845398,
+          0.5
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        -2.299999952316284,
+        0.0,
+        1.5
+      ]
+    },
+    "VillagePartSettlementLeatherYardHideScrapingBeam": {
+      "first": 775,
+      "count": 1,
+      "source": "Villages\\LifeSets\\Settlement_Leather_Yard.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.5249999761581421,
+          -0.019215285778045654,
+          -0.699999988079071
+        ],
+        [
+          0.5249999761581421,
+          0.8799999840557575,
+          0.699999988079071
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        2.299999952316284,
+        0.0,
+        1.5
+      ]
+    },
+    "VillagePartSettlementLeatherYardHideDryingFrame": {
+      "first": 776,
+      "count": 1,
+      "source": "Villages\\LifeSets\\Settlement_Leather_Yard.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.624999925494194,
+          0.0,
+          -0.04500000178813934
+        ],
+        [
+          0.624999925494194,
+          1.7999999523162842,
+          0.04500000178813934
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        -2.299999952316284,
+        0.0,
+        -1.600000023841858
+      ]
+    },
+    "VillagePartSettlementLeatherYardLeatherCuttingTable": {
+      "first": 777,
+      "count": 1,
+      "source": "Villages\\LifeSets\\Settlement_Leather_Yard.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.6000000238418579,
+          0.019999980926513672,
+          -0.39600007236003876
+        ],
+        [
+          0.6000000238418579,
+          0.8850000044330955,
+          0.39600007236003876
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        2.299999952316284,
+        0.0,
+        -1.600000023841858
+      ]
+    },
+    "VillagePartSettlementFamilyPlotsPersonalStoragePosts": {
+      "first": 778,
+      "count": 1,
+      "source": "Villages\\LifeSets\\Settlement_Family_Plots.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.6600000485777855,
+          0.0,
+          -0.6350000724196434
+        ],
+        [
+          0.6600000485777855,
+          1.4350000247359276,
+          0.6350000724196434
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        -2.299999952316284,
+        0.0,
+        -1.600000023841858
+      ]
+    },
+    "VillagePartSettlementFamilyPlotsPersonalStorageWalls": {
+      "first": 779,
+      "count": 1,
+      "source": "Villages\\LifeSets\\Settlement_Family_Plots.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.574999988079071,
+          0.0,
+          -0.5850000716745853
+        ],
+        [
+          0.574999988079071,
+          1.2999999523162842,
+          -0.46000000461935997
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        -2.299999952316284,
+        0.0,
+        -1.600000023841858
+      ]
+    },
+    "VillagePartSettlementFamilyPlotsPersonalStorageRoof": {
+      "first": 780,
+      "count": 1,
+      "source": "Villages\\LifeSets\\Settlement_Family_Plots.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.675000011920929,
+          1.2476119995117188,
+          -0.6499999761581421
+        ],
+        [
+          0.675000011920929,
+          1.5,
+          0.6499999761581421
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        -2.299999952316284,
+        0.0,
+        -1.600000023841858
+      ]
+    },
+    "VillagePartSettlementFamilyPlotsTemporaryPorchPosts": {
+      "first": 781,
+      "count": 1,
+      "source": "Villages\\LifeSets\\Settlement_Family_Plots.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.6470000222325325,
+          0.0,
+          -0.796999879181385
+        ],
+        [
+          0.647000141441822,
+          1.9656935334205627,
+          0.7969999983906746
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        2.299999952316284,
+        0.0,
+        -1.600000023841858
+      ]
+    },
+    "VillagePartSettlementFamilyPlotsTemporaryPorchRoof": {
+      "first": 782,
+      "count": 1,
+      "source": "Villages\\LifeSets\\Settlement_Family_Plots.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.6600000262260437,
+          1.8401120901107788,
+          -0.824999988079071
+        ],
+        [
+          0.6600000262260437,
+          2.0799999237060547,
+          0.824999988079071
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        2.299999952316284,
+        0.0,
+        -1.600000023841858
+      ]
+    },
+    "VillagePartSettlementFamilyPlotsScrapTimberFence": {
+      "first": 783,
+      "count": 1,
+      "source": "Villages\\LifeSets\\Settlement_Family_Plots.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.550000011920929,
+          0.0,
+          -0.03999999910593033
+        ],
+        [
+          0.550000011920929,
+          0.9929141998291016,
+          0.10500005260109901
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        -2.299999952316284,
+        0.0,
+        1.5
+      ]
+    },
+    "VillagePartSettlementFamilyPlotsFamilyBelongings": {
+      "first": 784,
+      "count": 1,
+      "source": "Villages\\LifeSets\\Settlement_Family_Plots.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.25867175683379173,
+          -0.0054000020027160645,
+          -0.3699999898672104
+        ],
+        [
+          0.4626586139202118,
+          0.3024088144302368,
+          0.2586716376245022
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        2.299999952316284,
+        0.0,
+        1.5
+      ]
+    },
+    "VillagePartSettlementWatchYardTrainingTarget": {
+      "first": 785,
+      "count": 1,
+      "source": "Villages\\LifeSets\\Settlement_Watch_Yard.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.45288386940956116,
+          -0.015109658241271973,
+          -0.11999998986721039
+        ],
+        [
+          0.45288386940956116,
+          1.770000010728836,
+          0.13900000974535942
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        -2.299999952316284,
+        0.0,
+        1.5
+      ]
+    },
+    "VillagePartSettlementWatchYardSpearPracticeRest": {
+      "first": 786,
+      "count": 1,
+      "source": "Villages\\LifeSets\\Settlement_Watch_Yard.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.550000011920929,
+          -0.019215285778045654,
+          -0.8000001311302185
+        ],
+        [
+          0.550000011920929,
+          0.8700001332908869,
+          0.8000001311302185
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        2.299999952316284,
+        0.0,
+        1.5
+      ]
+    },
+    "VillagePartSettlementWatchYardEquipmentRepairTable": {
+      "first": 787,
+      "count": 1,
+      "source": "Villages\\LifeSets\\Settlement_Watch_Yard.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.574999988079071,
+          0.019999980926513672,
+          -0.39600007236003876
+        ],
+        [
+          0.574999988079071,
+          0.9299999848008156,
+          0.39600007236003876
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        -2.299999952316284,
+        0.0,
+        -1.600000023841858
+      ]
+    },
+    "VillagePartSettlementWatchYardBoundaryBellPost": {
+      "first": 788,
+      "count": 1,
+      "source": "Villages\\LifeSets\\Settlement_Watch_Yard.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.06499999761581421,
+          0.0,
+          -0.06499999761581421
+        ],
+        [
+          0.06499999761581421,
+          2.0,
+          0.40000008046627045
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        2.299999952316284,
+        0.0,
+        -1.600000023841858
+      ]
+    },
+    "VillagePartSettlementWatchYardBoundaryBell": {
+      "first": 789,
+      "count": 1,
+      "source": "Villages\\LifeSets\\Settlement_Watch_Yard.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.23999999463558197,
+          0.6000000238418579,
+          -0.23999999463558197
+        ],
+        [
+          0.23999999463558197,
+          1.7799999713897705,
+          0.23999999463558197
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        2.299999952316284,
+        0.0,
+        -1.25
+      ]
+    },
+    "VillagePartSettlementHouseExtensionsAddedRoomFoundation": {
+      "first": 790,
+      "count": 1,
+      "source": "Villages\\LifeSets\\Settlement_House_Extensions.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -1.3038849979639053,
+          -0.020000003278255463,
+          -1.1701280027627945
+        ],
+        [
+          1.3038849979639053,
+          0.17999999970197678,
+          1.1701280027627945
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        -3.1500000953674316
+      ]
+    },
+    "VillagePartSettlementHouseExtensionsAddedRoomPosts": {
+      "first": 791,
+      "count": 1,
+      "source": "Villages\\LifeSets\\Settlement_House_Extensions.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -1.1849999986588955,
+          0.07999992370605469,
+          -1.0599999986588955
+        ],
+        [
+          1.1849999986588955,
+          2.299999952316284,
+          1.0599999986588955
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        -3.1500000953674316
+      ]
+    },
+    "VillagePartSettlementHouseExtensionsAddedRoomWalls": {
+      "first": 792,
+      "count": 1,
+      "source": "Villages\\LifeSets\\Settlement_House_Extensions.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -1.175000000745058,
+          0.04999995231628418,
+          -1.0350000001490116
+        ],
+        [
+          1.175000000745058,
+          2.25,
+          1.050000000745058
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        -3.1500000953674316
+      ]
+    },
+    "VillagePartSettlementHouseExtensionsAddedRoomRoof": {
+      "first": 793,
+      "count": 1,
+      "source": "Villages\\LifeSets\\Settlement_House_Extensions.glb",
+      "render_scale": 0.9839030742603728,
+      "bounds": [
+        [
+          -1.2350000143051147,
+          2.180000066757202,
+          -1.100000023841858
+        ],
+        [
+          1.2350000143051147,
+          2.5799999237060547,
+          1.100000023841858
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        -3.1500000953674316
+      ]
+    },
+    "VillagePartSettlementHouseExtensionsAddedRoomShoring": {
+      "first": 794,
+      "count": 1,
+      "source": "Villages\\LifeSets\\Settlement_House_Extensions.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -1.1764980107545853,
+          0.08903586864471436,
+          0.9495355784893036
+        ],
+        [
+          1.326498106122017,
+          2.21096408367157,
+          1.450464516878128
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        -3.1500000953674316
+      ]
+    },
+    "VillagePartSettlementHouseExtensionsAddedRoomDoor": {
+      "first": 795,
+      "count": 1,
+      "source": "Villages\\LifeSets\\Settlement_House_Extensions.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.034999996423721313,
+          0.0,
+          -0.05000000074505806
+        ],
+        [
+          1.0,
+          2.049999952316284,
+          0.18694880604743958
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        -0.5,
+        0.05000000074505806,
+        -2.0850000381469727
+      ]
+    },
+    "VillagePartSettlementHouseExtensionsAddedRoomWindow": {
+      "first": 796,
+      "count": 1,
+      "source": "Villages\\LifeSets\\Settlement_House_Extensions.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.027499999850988388,
+          -0.2549999952316284,
+          -0.2849999964237213
+        ],
+        [
+          0.07049996871501207,
+          0.2549999952316284,
+          0.2849999964237213
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        1.190000057220459,
+        1.5,
+        -3.3499999046325684
+      ]
+    },
+    "VillagePartSettlementHouseExtensionsWorkEavePosts": {
+      "first": 797,
+      "count": 1,
+      "source": "Villages\\LifeSets\\Settlement_House_Extensions.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.647000141441822,
+          0.0,
+          -0.796999879181385
+        ],
+        [
+          0.6470000222325325,
+          2.015693485736847,
+          0.7969999983906746
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        -2.299999952316284,
+        0.0,
+        -1.600000023841858
+      ]
+    },
+    "VillagePartSettlementHouseExtensionsWorkEaveRoof": {
+      "first": 798,
+      "count": 1,
+      "source": "Villages\\LifeSets\\Settlement_House_Extensions.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.6600000262260437,
+          1.890112042427063,
+          -0.824999988079071
+        ],
+        [
+          0.6600000262260437,
+          2.130000114440918,
+          0.824999988079071
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        -2.299999952316284,
+        0.0,
+        -1.600000023841858
+      ]
+    },
+    "VillagePartSettlementHouseExtensionsFirewoodStorePosts": {
+      "first": 799,
+      "count": 1,
+      "source": "Villages\\LifeSets\\Settlement_House_Extensions.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.6850000247359276,
+          0.0,
+          -0.7349999770522118
+        ],
+        [
+          0.6850001439452171,
+          1.4849999770522118,
+          0.7349999770522118
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        2.299999952316284,
+        0.0,
+        -1.600000023841858
+      ]
+    },
+    "VillagePartSettlementHouseExtensionsFirewoodStoreRoof": {
+      "first": 800,
+      "count": 1,
+      "source": "Villages\\LifeSets\\Settlement_House_Extensions.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.699999988079071,
+          1.2976120710372925,
+          -0.75
+        ],
+        [
+          0.699999988079071,
+          1.5499999523162842,
+          0.75
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        2.299999952316284,
+        0.0,
+        -1.600000023841858
+      ]
+    },
+    "VillagePartSettlementHouseExtensionsStoredWood": {
+      "first": 801,
+      "count": 1,
+      "source": "Villages\\LifeSets\\Settlement_House_Extensions.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.4750000163912773,
+          0.004999920725822449,
+          -0.4800000488758087
+        ],
+        [
+          0.47499989718198776,
+          0.5350000783801079,
+          0.48999998020008206
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        2.299999952316284,
+        0.0,
+        -1.600000023841858
+      ]
+    },
+    "VillagePartSettlementHouseExtensionsPorchAPosts": {
+      "first": 802,
+      "count": 1,
+      "source": "Villages\\LifeSets\\Settlement_House_Extensions.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.647000141441822,
+          0.0,
+          -0.6470000222325325
+        ],
+        [
+          0.6470000222325325,
+          2.015693485736847,
+          0.646999903023243
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        -2.299999952316284,
+        0.0,
+        1.5
+      ]
+    },
+    "VillagePartSettlementHouseExtensionsPorchARoof": {
+      "first": 803,
+      "count": 1,
+      "source": "Villages\\LifeSets\\Settlement_House_Extensions.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.6600000262260437,
+          1.890112042427063,
+          -0.675000011920929
+        ],
+        [
+          0.6600000262260437,
+          2.130000114440918,
+          0.675000011920929
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        -2.299999952316284,
+        0.0,
+        1.5
+      ]
+    },
+    "VillagePartSettlementHouseExtensionsPorchBPosts": {
+      "first": 804,
+      "count": 1,
+      "source": "Villages\\LifeSets\\Settlement_House_Extensions.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.5500000007450581,
+          0.0,
+          -0.05000000074505806
+        ],
+        [
+          0.5500000007450581,
+          2.0,
+          0.05000000074505806
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        2.299999952316284,
+        0.0,
+        1.5
+      ]
+    },
+    "VillagePartSettlementHouseExtensionsPorchBRoof": {
+      "first": 805,
+      "count": 1,
+      "source": "Villages\\LifeSets\\Settlement_House_Extensions.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.6689950227737427,
+          1.8706028461456299,
+          -0.7000000476837158
+        ],
+        [
+          0.6689950227737427,
+          2.4249999970197678,
+          0.7000000476837158
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        2.299999952316284,
+        0.0,
+        1.5
+      ]
+    },
+    "VillagePartValleyThreshingYardFloorThreshingCircle": {
+      "first": 806,
+      "count": 1,
+      "source": "Villages\\LifeSets\\Valley_Threshing_Yard.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -1.100000023841858,
+          0.02500000037252903,
+          -0.8999999761581421
+        ],
+        [
+          1.100000023841858,
+          0.02500000037252903,
+          0.8999999761581421
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        -2.5
+      ]
+    },
+    "VillagePartValleyThreshingYardThreshingTools": {
+      "first": 807,
+      "count": 1,
+      "source": "Villages\\LifeSets\\Valley_Threshing_Yard.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.3199692368507385,
+          0.009999986737966537,
+          -1.3049612790346146
+        ],
+        [
+          0.38969115912914276,
+          0.09000001475214958,
+          0.01331278681755066
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        -2.299999952316284,
+        0.0,
+        1.5
+      ]
+    },
+    "VillagePartValleyThreshingYardWinnowingStand": {
+      "first": 808,
+      "count": 1,
+      "source": "Villages\\LifeSets\\Valley_Threshing_Yard.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.574999988079071,
+          0.019999980926513672,
+          -0.3959999531507492
+        ],
+        [
+          0.574999988079071,
+          0.8768333159387112,
+          0.3959999531507492
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        2.299999952316284,
+        0.0,
+        1.5
+      ]
+    },
+    "VillagePartValleyThreshingYardGrainSacks": {
+      "first": 809,
+      "count": 1,
+      "source": "Villages\\LifeSets\\Valley_Threshing_Yard.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.23776446282863617,
+          -0.008599996566772461,
+          -0.2699999660253525
+        ],
+        [
+          0.5226586759090424,
+          0.43860000371932983,
+          0.19999998807907104
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        -2.299999952316284,
+        0.0,
+        -1.600000023841858
+      ]
+    },
+    "VillagePartValleyThreshingYardGrainSheaves": {
+      "first": 810,
+      "count": 1,
+      "source": "Villages\\LifeSets\\Valley_Threshing_Yard.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.21794851496815681,
+          0.09890004992485046,
+          -0.1724739596247673
+        ],
+        [
+          0.24280928075313568,
+          0.9599999934434891,
+          0.24326293915510178
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        2.299999952316284,
+        0.0,
+        -1.600000023841858
+      ]
+    },
+    "VillagePartValleyGrainMillHandMillBase": {
+      "first": 811,
+      "count": 1,
+      "source": "Villages\\LifeSets\\Valley_Grain_Mill.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.4399999976158142,
+          0.0,
+          -0.4399999976158142
+        ],
+        [
+          0.4399999976158142,
+          0.5,
+          0.4399999976158142
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        -2.299999952316284,
+        0.0,
+        1.5
+      ]
+    },
+    "VillagePartValleyGrainMillRotaryQuern": {
+      "first": 812,
+      "count": 1,
+      "source": "Villages\\LifeSets\\Valley_Grain_Mill.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.4099999964237213,
+          3.725290298461914e-09,
+          -0.4099999964237213
+        ],
+        [
+          0.4099999964237213,
+          0.5299999713897705,
+          0.4099999964237213
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        -2.299999952316284,
+        0.5199999809265137,
+        1.5
+      ]
+    },
+    "VillagePartValleyGrainMillFlourCatchStand": {
+      "first": 813,
+      "count": 1,
+      "source": "Villages\\LifeSets\\Valley_Grain_Mill.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.550000011920929,
+          0.019999995827674866,
+          -0.3460000455379486
+        ],
+        [
+          0.550000011920929,
+          0.7300000190734863,
+          0.3460000455379486
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        2.299999952316284,
+        0.0,
+        1.5
+      ]
+    },
+    "VillagePartValleyGrainMillStorageJars": {
+      "first": 814,
+      "count": 1,
+      "source": "Villages\\LifeSets\\Valley_Grain_Mill.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.49000000953674316,
+          0.0,
+          -0.23000000417232513
+        ],
+        [
+          0.49000000953674316,
+          0.5400000214576721,
+          0.23000000417232513
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        -2.299999952316284,
+        0.0,
+        -1.600000023841858
+      ]
+    },
+    "VillagePartValleyGrainMillMillWorkStool": {
+      "first": 815,
+      "count": 1,
+      "source": "Villages\\LifeSets\\Valley_Grain_Mill.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.32499998807907104,
+          0.0,
+          -0.20500002056360245
+        ],
+        [
+          0.32499998807907104,
+          0.48249998688697815,
+          0.20500002056360245
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        2.299999952316284,
+        0.0,
+        -1.600000023841858
+      ]
+    },
+    "VillagePartValleyTerraceEdgesStraightStoneRetaining": {
+      "first": 816,
+      "count": 1,
+      "source": "Villages\\LifeSets\\Valley_Terrace_Edges.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.587052196264267,
+          -0.009999997913837433,
+          -0.1871407926082611
+        ],
+        [
+          0.587052196264267,
+          0.6899999976158142,
+          0.1871407926082611
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        -2.299999952316284,
+        0.0,
+        1.399999976158142
+      ]
+    },
+    "VillagePartValleyTerraceEdgesCornerStoneRetaining": {
+      "first": 817,
+      "count": 1,
+      "source": "Villages\\LifeSets\\Valley_Terrace_Edges.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.7020522058010101,
+          -0.009999997913837433,
+          -0.9846087694168091
+        ],
+        [
+          0.4420522153377533,
+          0.6899999976158142,
+          0.14460879564285278
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        2.299999952316284,
+        0.0,
+        1.399999976158142
+      ]
+    },
+    "VillagePartValleyTerraceEdgesLowTerraceStep": {
+      "first": 818,
+      "count": 1,
+      "source": "Villages\\LifeSets\\Valley_Terrace_Edges.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.625,
+          0.0,
+          -0.4000000059604645
+        ],
+        [
+          0.625,
+          0.23999999463558197,
+          0.4000000059604645
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        -2.299999952316284,
+        0.0,
+        -1.5
+      ]
+    },
+    "VillagePartValleyTerraceEdgesStoneStaircase": {
+      "first": 819,
+      "count": 1,
+      "source": "Villages\\LifeSets\\Valley_Terrace_Edges.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.6000000238418579,
+          0.0,
+          -0.6849999874830246
+        ],
+        [
+          0.6000000238418579,
+          0.7200000286102295,
+          0.6849999874830246
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        2.299999952316284,
+        0.0,
+        -1.5
+      ]
+    },
+    "VillagePartValleyFirstFireShrineStoneAltar": {
+      "first": 820,
+      "count": 1,
+      "source": "Villages\\LifeSets\\Valley_First_Fire_Shrine.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -1.0,
+          0.0,
+          -0.5
+        ],
+        [
+          1.0,
+          0.820000022649765,
+          0.5
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        -2.5999999046325684
+      ]
+    },
+    "VillagePartValleyFirstFireShrineAncientFirstFireBrazier": {
+      "first": 821,
+      "count": 1,
+      "source": "Villages\\LifeSets\\Valley_First_Fire_Shrine.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.4300000071525574,
+          0.0,
+          -0.4300000071525574
+        ],
+        [
+          0.4300000071525574,
+          0.2800000011920929,
+          0.4300000071525574
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.8299999833106995,
+        -2.5999999046325684
+      ]
+    },
+    "VillagePartValleyFirstFireShrineTextileHangingFrame": {
+      "first": 822,
+      "count": 1,
+      "source": "Villages\\LifeSets\\Valley_First_Fire_Shrine.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.6350001432001591,
+          0.0,
+          -0.03500000014901161
+        ],
+        [
+          0.6350000239908695,
+          1.7999999523162842,
+          0.03500000014901161
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        -2.299999952316284,
+        0.0,
+        1.5
+      ]
+    },
+    "VillagePartValleyFirstFireShrineOfferingShelf": {
+      "first": 823,
+      "count": 1,
+      "source": "Villages\\LifeSets\\Valley_First_Fire_Shrine.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.6200000494718552,
+          0.0,
+          -0.19499999284744263
+        ],
+        [
+          0.6200000494718552,
+          1.25,
+          0.19499999284744263
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        2.299999952316284,
+        0.0,
+        1.5
+      ]
+    },
+    "VillagePartValleyFirstFireShrineAncientStonePedestal": {
+      "first": 824,
+      "count": 1,
+      "source": "Villages\\LifeSets\\Valley_First_Fire_Shrine.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.2853173613548279,
+          -0.050000011920928955,
+          -0.2499999850988388
+        ],
+        [
+          0.2853173613548279,
+          0.949999988079071,
+          0.2499999850988388
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        -2.299999952316284,
+        0.0,
+        -1.600000023841858
+      ]
+    },
+    "VillagePartValleyStoneCourtyardStoneBench": {
+      "first": 825,
+      "count": 1,
+      "source": "Villages\\LifeSets\\Valley_Stone_Courtyard.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.6000000238418579,
+          0.0,
+          -0.20999999344348907
+        ],
+        [
+          0.6000000238418579,
+          0.49000000581145287,
+          0.20999999344348907
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        -2.299999952316284,
+        0.0,
+        1.5
+      ]
+    },
+    "VillagePartValleyStoneCourtyardStoneDiningTable": {
+      "first": 826,
+      "count": 1,
+      "source": "Villages\\LifeSets\\Valley_Stone_Courtyard.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.8999999761581421,
+          0.0,
+          -0.42500001192092896
+        ],
+        [
+          0.8999999761581421,
+          0.8549999743700027,
+          0.42500001192092896
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        -2.5999999046325684
+      ]
+    },
+    "VillagePartValleyStoneCourtyardHerbPots": {
+      "first": 827,
+      "count": 1,
+      "source": "Villages\\LifeSets\\Valley_Stone_Courtyard.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.6936654821038246,
+          0.0,
+          -0.23000000417232513
+        ],
+        [
+          0.6936656013131142,
+          0.7800000011920929,
+          0.23000000417232513
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        2.299999952316284,
+        0.0,
+        1.5
+      ]
+    },
+    "VillagePartValleyStoneCourtyardCourtyardEavePosts": {
+      "first": 828,
+      "count": 1,
+      "source": "Villages\\LifeSets\\Valley_Stone_Courtyard.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.6470000222325325,
+          0.0,
+          -0.796999879181385
+        ],
+        [
+          0.647000141441822,
+          2.1656935065984726,
+          0.7969999983906746
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        2.299999952316284,
+        0.0,
+        -1.600000023841858
+      ]
+    },
+    "VillagePartValleyStoneCourtyardCourtyardEaveRoof": {
+      "first": 829,
+      "count": 1,
+      "source": "Villages\\LifeSets\\Valley_Stone_Courtyard.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.6600000262260437,
+          2.040112018585205,
+          -0.824999988079071
+        ],
+        [
+          0.6600000262260437,
+          2.2799999713897705,
+          0.824999988079071
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        2.299999952316284,
+        0.0,
+        -1.600000023841858
+      ]
+    },
+    "VillagePartValleyStoneCourtyardHangingDriedGoods": {
+      "first": 830,
+      "count": 1,
+      "source": "Villages\\LifeSets\\Valley_Stone_Courtyard.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.4694424942135811,
+          -0.030000001192092896,
+          -0.06805119663476944
+        ],
+        [
+          0.46944237500429153,
+          0.6499999761581421,
+          0.06805119663476944
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        2.299999952316284,
+        1.4500000476837158,
+        -1.600000023841858
+      ]
+    },
+    "VillagePartValleyHouseExtensionsStonePorchPillars": {
+      "first": 831,
+      "count": 1,
+      "source": "Villages\\LifeSets\\Valley_House_Extensions.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.9450000077486038,
+          0.020000003278255463,
+          -0.16500000655651093
+        ],
+        [
+          0.9450000077486038,
+          1.5099999830126762,
+          0.16500000655651093
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        -2.5
+      ]
+    },
+    "VillagePartValleyHouseExtensionsStonePorchLintel": {
+      "first": 832,
+      "count": 1,
+      "source": "Villages\\LifeSets\\Valley_House_Extensions.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -1.0,
+          1.6199999898672104,
+          -0.20000000298023224
+        ],
+        [
+          1.0,
+          1.8999999910593033,
+          0.20000000298023224
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        -2.5
+      ]
+    },
+    "VillagePartValleyHouseExtensionsFloorStonePorch": {
+      "first": 833,
+      "count": 1,
+      "source": "Villages\\LifeSets\\Valley_House_Extensions.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.9950000196695328,
+          0.0,
+          -0.7449999004602432
+        ],
+        [
+          0.794999971985817,
+          0.05000000074505806,
+          0.7450000196695328
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        -2.5999999046325684
+      ]
+    },
+    "VillagePartValleyHouseExtensionsLowCourtyardWall": {
+      "first": 834,
+      "count": 1,
+      "source": "Villages\\LifeSets\\Valley_House_Extensions.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.5954686850309372,
+          -0.009999997913837433,
+          -0.11908960342407227
+        ],
+        [
+          0.5354686230421066,
+          0.44999998807907104,
+          0.11908960342407227
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        -2.299999952316284,
+        0.0,
+        1.5
+      ]
+    },
+    "VillagePartValleyHouseExtensionsGrainStoragePosts": {
+      "first": 835,
+      "count": 1,
+      "source": "Villages\\LifeSets\\Valley_House_Extensions.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.6600000485777855,
+          0.0,
+          -0.7849999293684959
+        ],
+        [
+          0.6600000485777855,
+          1.4849999770522118,
+          0.7849999889731407
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        -2.299999952316284,
+        0.0,
+        -1.600000023841858
+      ]
+    },
+    "VillagePartValleyHouseExtensionsGrainStorageRoof": {
+      "first": 836,
+      "count": 1,
+      "source": "Villages\\LifeSets\\Valley_House_Extensions.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.6892148852348328,
+          1.3680166006088257,
+          -0.9000000953674316
+        ],
+        [
+          0.6892148852348328,
+          1.8050001338124275,
+          0.9000000953674316
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        -2.299999952316284,
+        0.0,
+        -1.600000023841858
+      ]
+    },
+    "VillagePartValleyHouseExtensionsGrainStorageJars": {
+      "first": 837,
+      "count": 1,
+      "source": "Villages\\LifeSets\\Valley_House_Extensions.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.3799999952316284,
+          0.019999999552965164,
+          -0.3799999952316284
+        ],
+        [
+          0.3799999952316284,
+          0.8199999928474426,
+          0.3799999952316284
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        -2.299999952316284,
+        0.0,
+        -1.600000023841858
+      ]
+    },
+    "VillagePartValleyHouseExtensionsWovenDoorCurtain": {
+      "first": 838,
+      "count": 1,
+      "source": "Villages\\LifeSets\\Valley_House_Extensions.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.6000000238418579,
+          0.25,
+          -0.05999999865889549
+        ],
+        [
+          0.6000000238418579,
+          1.600000023841858,
+          -0.029000064823776484
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        -2.5
       ]
     }
   },
@@ -2121,7 +9682,7 @@
       2.0
     ]
   },
-  "fingerprint": "96535ee66332931bf7247b3692416a9caba59c30dc2deceadd598f96189b2de3",
+  "fingerprint": "c147cf38916c7680fbb2f6af2a063955ffea202475df4522b3bc1433cc94a6b2",
   "sha256": {
     "Characters\\Humanoid_TribalWarrior.glb": "16fab967c988114644985723bbd7f3925337fd3b003ecea2bc5986027050a14b",
     "Combat\\Player_Spear.glb": "14130c90a147705df027a7804b25b1f151ccda60c5e17e89d026576ee1246366",
@@ -2171,6 +9732,54 @@
     "Villages\\Village_Workstation_Kit.glb": "203811f0894cae44b9d4ef67ec704ca7e01a699b81ecaa10456823f7f3d24fff",
     "Watchtower\\Climb_Player.glb": "f5527119ae78d220aa667f0b52a13a621ba6476d023743508ef21fe37fd834e3",
     "Watchtower\\Watchtower_Ruined.glb": "72bd8beb172f797f83a3c39e5f440c49b7fce16f67a908054c37ced935b8ba6d",
+    "Villages\\Expansion\\Camp_Family_Tent.glb": "82b49d76670d8b70fa24c046b7ab85a0b02753dfeb3624dfe9747fa8336fa414",
+    "Villages\\Expansion\\Camp_Shared_Sleeping_Awning.glb": "6be71e9355a5ac279bf809304ed2797319cdbbc80b15d1f63c7085f6a498df63",
+    "Villages\\Expansion\\Home_House_Frame.glb": "acdd9691cff3113b4e88933851038d23f174ea7e216cd62b37bdd5e5a4132beb",
+    "Villages\\Expansion\\Home_Repair_Scaffolding.glb": "22945bedad0467d8ba2603979b0ef913d3ac2040c5b916b0dc8d038e8dfc7da6",
+    "Villages\\Expansion\\Market_Inn.glb": "67fed4259a9b91b1e9de452f4b83df1d1f40a4c7e2674e3fd56a24986dec5057",
+    "Villages\\Expansion\\Market_Trading_Scale_Counter.glb": "b3bd9c3424976218c272dd77639dae05f2baed84dae3ab403b2a43fd14d48ec5",
+    "Villages\\Expansion\\Settlement_Communal_Well.glb": "ae4df7adac44c8a13aa5eb5f7caa0158834afe22af2bd212f4636c55b8cf6d1a",
+    "Villages\\Expansion\\Settlement_Livestock_Barn.glb": "6ef43b3cbe8bcb9cf161807be1394eff15be4300a1340d9d9c33dea64ae8226d",
+    "Villages\\Expansion\\Valley_Communal_Hall.glb": "bf878fa479fbaea72fa83f6ccdeddfadf3071d3868b1e76bb7994f5e94d8f3c6",
+    "Villages\\Expansion\\Valley_Grain_Drying_Rack.glb": "5210ed9ead56b1673bb0afdb222a8c177a02b378835c77688ab9b94f2a60b9e8",
+    "Villages\\Expansion\\Village_Communal_Table.glb": "c8f1f6cf8ec8f7743a330e9cf6c7e85a9d367939e488654e74ea3f2db850d978",
+    "Villages\\Expansion\\Village_Daily_Props_Kit.glb": "e1bca4b863740e0f97762c01fb2a2bebfd44271d5b4d4ca4b645777562a0e7fc",
+    "Villages\\Expansion\\Village_Entrance_Gate.glb": "e3ec624ef9e2303706b9c67a98164a701d4cab19ae44ba43b1606ab130031308",
+    "Villages\\Expansion\\Village_Guard_Equipment.glb": "6f8b70b0843ab9c8a0b4f15fe78026d4a0a0454a0c3a022f3d3e7cdbf0f1b0c0",
+    "Villages\\Expansion\\Village_Guard_Shelter.glb": "e7a760d3c95334d27578e2078e4399e6a7588d6d46d394681ab9d3bcbf521740",
+    "Villages\\Expansion\\Village_Livestock_Pen_Kit.glb": "c23adfc2050b90792508075d075b7b16e35fac9bba121e89e48032be12777991",
+    "Villages\\Expansion\\Village_Palisade_Kit.glb": "bc41cff2415bf20fec87065e1cb5ed3eaa8d3b9b8c60cd47dfc8291c1d5760b2",
+    "Villages\\Expansion\\Village_Storage_Shed.glb": "65d66a1ed7e912724127ad2d6b6f31f0d26e69cb08de9a922e01d5e9d121a843",
+    "Villages\\LifeSets\\Camp_Communal_Hearth.glb": "51c9919d53866435f8a1824cfe1e0613cb50f1ae338ecc6e579e8680b5c932d8",
+    "Villages\\LifeSets\\Camp_Missing_Persons_Board.glb": "24bbba5d291828d30d21b0c58778640a90ab8c16aa5841b9551d3acf5f8d2647",
+    "Villages\\LifeSets\\Camp_Ration_Queue_Kit.glb": "8b0bc62304720eb9ccf17380ca015729dd03c398dce491c68d5986448bef8b59",
+    "Villages\\LifeSets\\Camp_Refugee_Belongings.glb": "a371918ef1d66a35ea0abe52fd09dae7fb04a5250705378100b176204cf962e6",
+    "Villages\\LifeSets\\Camp_Tent_Partition_Kit.glb": "d55c8ee9f82ea0dc974f0812f95a522da33f2f2917d60c7471e92eeadcaac05d",
+    "Villages\\LifeSets\\Camp_Triage_Station.glb": "b65e7ac6eecee9f7ef6416da515666319e428d999362d8d92fb0cb0c3e595fbb",
+    "Villages\\LifeSets\\Home_Domestic_Courtyard.glb": "dbdc7d774c1840e6b18b4973149eafcca4710463b5103a403ae4171cac082644",
+    "Villages\\LifeSets\\Home_Hunters_Yard.glb": "aeb87362afb3819643354c66462174576e2af340f75aff7fe46ee0837a38c664",
+    "Villages\\LifeSets\\Home_Memory_Square.glb": "60e8ed4299164ee0cfe352cd3c0a95769e535a8bfa5afc863a60ec4b58f9474d",
+    "Villages\\LifeSets\\Home_Plot_Boundary_Kit.glb": "8cd3a51546616382d09ffc18abed980584350300cba04bf0178b8217c06053a5",
+    "Villages\\LifeSets\\Home_Rebuild_Yard.glb": "0040d46ac9fc8ec445d178e7bc98401612ed82d789d6ec1adf0b0278facf27e9",
+    "Villages\\LifeSets\\Home_Repair_House_Kit.glb": "7a9985165b163fb554ecbfc98b29ef2585417b53b9de8bba0dfbd999612e1228",
+    "Villages\\LifeSets\\Market_Arcade_Kit.glb": "eae3b995f20f032675ac2b7ecaaf535933e1d6d4570829d825c4fe2a04bb2b66",
+    "Villages\\LifeSets\\Market_Caravan_Loading.glb": "c2225033e576720afcc07a84aa86b74db614a8f712d0b877dbd8012b427df65d",
+    "Villages\\LifeSets\\Market_Goods_Display.glb": "5504c6b57fc8482c94e8126dba5390a8fced4929a1600ddd8fc4aee6f2a3fb85",
+    "Villages\\LifeSets\\Market_Inn_Courtyard.glb": "42528e054e3e3dba0b666f62dccf2b20383287f3a742c5bd20467d2718dc4a51",
+    "Villages\\LifeSets\\Market_Shopfront_Kit.glb": "1d1097f598a79d5ab8f15c87ff35c9b9cc02a01c71de07dface31c84a2da1d5d",
+    "Villages\\LifeSets\\Market_Smith_Courtyard.glb": "84e39206d56bed7e6ed39d01382a6267fa26232f95b3499029bf533cdd35da92",
+    "Villages\\LifeSets\\Settlement_Allotment_Kit.glb": "27bb8aa9237adcb97685bb3beb72079eb750117354e2ef7a3a367c5da7c5e380",
+    "Villages\\LifeSets\\Settlement_Family_Plots.glb": "33d3658c9481bf8f761d52ece7070cddd5924946d264d27d21d73c15d9227183",
+    "Villages\\LifeSets\\Settlement_House_Extensions.glb": "e658433fb72b5d8ee011e08e87d41cbe252cc767459b53c3dbd3875b6ec83e55",
+    "Villages\\LifeSets\\Settlement_Leather_Yard.glb": "77469a979eebf1b1c3f2fee638159cbe97a34549e15d82e033935a9dbb12e8a2",
+    "Villages\\LifeSets\\Settlement_Watch_Yard.glb": "4ba2369bf521b1ee74ab9f8cf4b061be80de23d78902c353312c14df89e7a44a",
+    "Villages\\LifeSets\\Settlement_Water_Workyard.glb": "3c17b046ca05c9002c1a9fb3f21906e9873e96acdbe22587f27df85c9c3c9224",
+    "Villages\\LifeSets\\Valley_First_Fire_Shrine.glb": "f39b88c5994326fceeeef8406cb998ee128a22a50143428a146ddfa4a7dd8e65",
+    "Villages\\LifeSets\\Valley_Grain_Mill.glb": "64fdfb02ee8279e803031e53d6c01afd67ce45418a5df181a8e9658a88afdb91",
+    "Villages\\LifeSets\\Valley_House_Extensions.glb": "236f137668b8dbc2e0abc136b4faa4c2373a3b05f4aacc1dc8ff89bc6e7d83fd",
+    "Villages\\LifeSets\\Valley_Stone_Courtyard.glb": "69eaa4d6d4b064bf81294b5471e65e7acc167bbd860338b7473dc5af301daffc",
+    "Villages\\LifeSets\\Valley_Terrace_Edges.glb": "211ca68fc657086fd4983d4506011b147d858c0fb64ececb5f3e086e9823b294",
+    "Villages\\LifeSets\\Valley_Threshing_Yard.glb": "195e37585a31bbe482a82a5475b7fba8d5228b9c88e6919ffe6f5041fef01180",
     "Combat\\combat_manifest.json": "7b3aa2ee62ce47864d3ec3654f741a27bb8f04a5acbf4fc7eabcb861daff97c2",
     "Combat\\validation_report.json": "f8646d5b6a35228b325fa1b8843fb16ec13a17824b0c250a54b8495ed5dade8b",
     "Combat\\Icons\\Spear_256.png": "8fded0dd0caddb908d4d2cb89bc90e4c87c8627ec9b3d67b1fe41db8646ed8e5",
@@ -2178,6 +9787,12 @@
     "Watchtower\\validation_report.json": "5142411fd4792ed69f60094e1c91b42c5b8ad1567d14fe0d16fea40e650ab698",
     "Watchtower\\watchtower_manifest.json": "fef53bb5ab2af0bf68918141401bd9faf05d478ab2c9d0cc870038c743039b52",
     "Villages\\validation_report.json": "524f2336d8ddb7e57a812bd75f4fbde3ac717b37277835f36899135163af9db3",
-    "Villages\\village_manifest.json": "f5cc4b81d2704c6ad915af0839f0b54c9550fb0d4f00be057d55c7adc6383b8a"
+    "Villages\\village_manifest.json": "f5cc4b81d2704c6ad915af0839f0b54c9550fb0d4f00be057d55c7adc6383b8a",
+    "Villages\\Expansion\\validation_report.json": "e7cb57e53c2169b7613bd0bec47e7570882ddf51eb1633fc84114c85d50b2389",
+    "Villages\\Expansion\\village_manifest.json": "8f8fa7a974c3f609c64909009cfdc1e3dd9abc6effa0f77817c22f2b158b70b1",
+    "Villages\\LifeSets\\life_manifest.json": "d1850908376fe039eea2debf2555eb8366713905f4e1578bdb0d3de5548fbf92",
+    "Villages\\LifeSets\\npc_anchors.json": "f2c527661781b459a136cb0d886c3ba6e1b00cc10261741dd0325883824b72ec",
+    "Villages\\LifeSets\\validation_report.json": "b358160f8a29b7e6ed486f2ffe6bff77d831ac3dfee44326dc100a28602621ff",
+    "Villages\\LifeSets\\village_zone_connections.json": "451f5b22dd5018c4693043b9f6eae2196beeb9e58946a7a44488b808d778b841"
   }
 }

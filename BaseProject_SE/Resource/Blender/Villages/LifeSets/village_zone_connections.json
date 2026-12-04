@@ -1,0 +1,169 @@
+[
+  {
+    "village": "고향 재건 마을",
+    "zones": [
+      [
+        "추모 광장",
+        [
+          "Home_Memory_Square"
+        ]
+      ],
+      [
+        "재건 작업장",
+        [
+          "Home_Rebuild_Yard"
+        ]
+      ],
+      [
+        "주거 골목",
+        [
+          "Home_Repair_House_Kit",
+          "Home_Domestic_Courtyard",
+          "Home_Plot_Boundary_Kit"
+        ]
+      ],
+      [
+        "사냥꾼 출입구",
+        [
+          "Home_Hunters_Yard"
+        ]
+      ]
+    ]
+  },
+  {
+    "village": "불씨 피난민 캠프",
+    "zones": [
+      [
+        "입구 배급소",
+        [
+          "Camp_Ration_Queue_Kit",
+          "Camp_Missing_Persons_Board"
+        ]
+      ],
+      [
+        "공동 취사 마당",
+        [
+          "Camp_Communal_Hearth"
+        ]
+      ],
+      [
+        "가족 천막 골목",
+        [
+          "Camp_Refugee_Belongings",
+          "Camp_Tent_Partition_Kit"
+        ]
+      ]
+    ],
+    "quiet_edge": [
+      "Camp_Triage_Station"
+    ]
+  },
+  {
+    "village": "길목 교역마을",
+    "zones": [
+      [
+        "서문 물류 마당",
+        [
+          "Market_Caravan_Loading"
+        ]
+      ],
+      [
+        "중앙 장터",
+        [
+          "Market_Arcade_Kit",
+          "Market_Goods_Display",
+          "Market_Shopfront_Kit"
+        ]
+      ],
+      [
+        "대장간 골목",
+        [
+          "Market_Smith_Courtyard"
+        ]
+      ],
+      [
+        "동문 여관",
+        [
+          "Market_Inn_Courtyard"
+        ]
+      ]
+    ]
+  },
+  {
+    "village": "갈림길 정착지",
+    "zones": [
+      [
+        "공동 우물 광장",
+        [
+          "Settlement_Water_Workyard"
+        ]
+      ],
+      [
+        "가족 집과 텃밭 골목",
+        [
+          "Settlement_Allotment_Kit",
+          "Settlement_Family_Plots",
+          "Settlement_House_Extensions"
+        ]
+      ],
+      [
+        "가죽 공방",
+        [
+          "Settlement_Leather_Yard"
+        ]
+      ],
+      [
+        "헛간과 우리",
+        []
+      ]
+    ],
+    "entry_edge": [
+      "Settlement_Watch_Yard"
+    ],
+    "existing_resources": [
+      "Settlement_Communal_Well",
+      "Settlement_Livestock_Barn",
+      "Village_Livestock_Pen_Kit"
+    ]
+  },
+  {
+    "village": "첫 불의 계곡",
+    "zones": [
+      [
+        "회관 앞 공동 마당",
+        [
+          "Valley_Stone_Courtyard"
+        ]
+      ],
+      [
+        "첫 불 제단",
+        [
+          "Valley_First_Fire_Shrine"
+        ]
+      ],
+      [
+        "석조 주거 골목",
+        [
+          "Valley_House_Extensions"
+        ]
+      ],
+      [
+        "타작과 제분 마당",
+        [
+          "Valley_Threshing_Yard",
+          "Valley_Grain_Mill"
+        ]
+      ],
+      [
+        "경작지",
+        [
+          "Valley_Terrace_Edges"
+        ]
+      ]
+    ],
+    "existing_resources": [
+      "Valley_Communal_Hall",
+      "Valley_Stone_Timber_House"
+    ]
+  }
+]

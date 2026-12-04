@@ -35,15 +35,40 @@ bool Renderer::LoadResourceAssets()
             return false;
     }
     std::vector<unsigned char> pixels(static_cast<size_t>(header[1]) * header[2] * 4);
-    file.read(reinterpret_cast<char*>(pixels.data()), pixels.size());
-    if (!file)
+    // RAT3: 연속 색상 반복과 원본 픽셀 블록을 손실 없이 복원함.
+    size_t written = 0, total = pixels.size() / 4;
+    while (written < total)
+    {
+        uint32_t token = 0;
+        file.read(reinterpret_cast<char*>(&token), sizeof(token));
+        size_t count = token & 0x7fffffffu;
+        if (!file || !count || count > total - written)
+            return false;
+        if (token & 0x80000000u)
+        {
+            unsigned char color[4];
+            file.read(reinterpret_cast<char*>(color), sizeof(color));
+            if (!file)
+                return false;
+            for (size_t i = 0; i < count; ++i)
+                std::copy(color, color + 4, pixels.data() + (written + i) * 4);
+        }
+        else
+        {
+            file.read(reinterpret_cast<char*>(pixels.data() + written * 4), count * 4);
+            if (!file)
+                return false;
+        }
+        written += count;
+    }
+    if (file.peek() != std::char_traits<char>::eof())
         return false;
     GLint maximum = 0;
     glGetIntegerv(GL_MAX_TEXTURE_SIZE, &maximum);
     if (maximum < static_cast<GLint>(ResourceAnimation::AtlasWidth) ||
         maximum < static_cast<GLint>(ResourceAnimation::AtlasHeight))
     {
-        std::cerr << "4096 크기의 리소스 아틀라스를 지원하지 않습니다.\n";
+        std::cerr << "요청된 크기의 리소스 아틀라스를 지원하지 않습니다.\n";
         return false;
     }
     auto upload = [&](GLuint& texture, int w, int h, const unsigned char* bytes)
@@ -177,7 +202,8 @@ void Renderer::Model(ModelKind kind,
         sprite = ResourceAnimation::Watchtower;
         scale /= ResourceAnimation::WatchtowerScale;
     }
-    if (kind >= ModelKind::VillageHomeA && kind <= ModelKind::VillageFieldMature)
+    if (kind >= ModelKind::VillageHomeA &&
+        kind <= ModelKind::VillagePartValleyHouseExtensionsWovenDoorCurtain)
     {
         unsigned index = static_cast<unsigned>(kind) - static_cast<unsigned>(ModelKind::VillageHomeA);
         sprite = ResourceAnimation::VillageFirst[index] +
@@ -250,4 +276,19 @@ void Renderer::ClimbingCharacter(Point feet, float ascentPixels)
         feet,
         1.f / ResourceAnimation::ClimbScale,
         {1.08f, 1.05f, .96f});
+}
+
+void Renderer::GuardCharacter(Point feet, int direction, float steps, float attackAge, bool walking)
+{
+    unsigned frame = attackAge < ResourceAnimation::CombatAttackSeconds[1]
+                         ? 10 + std::min(7u,
+                                    static_cast<unsigned>(
+                                        attackAge / ResourceAnimation::CombatAttackSeconds[1] * 7.f + .5f))
+                     : walking
+                         ? 2 + static_cast<unsigned>(steps / ResourceAnimation::CombatWalkStride[1] * 8) % 8
+                         : static_cast<unsigned>(clock / ResourceAnimation::CombatIdleSeconds[1] * 2) % 2;
+    ResourceQuad(ResourceAnimation::VillageGuard + (direction % 4) * 22 + frame,
+        feet,
+        1.f / ResourceAnimation::VillageGuardScale,
+        {1, 1, 1});
 }

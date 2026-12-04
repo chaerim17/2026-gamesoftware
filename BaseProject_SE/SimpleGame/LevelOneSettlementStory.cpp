@@ -22,7 +22,7 @@ void LevelOne::BeginSettlementStory()
         for (size_t i = 0; i < npcs.size(); ++i)
         {
             auto& n = npcs[i];
-            if (n.village != 3 || n.communityRole >= 0 || n.service != services[role] ||
+            if (n.guardDuty || n.village != 3 || n.communityRole >= 0 || n.service != services[role] ||
                 IsSettlementActor(static_cast<int>(i)))
                 continue;
             settlementStory.actors[role] = static_cast<int>(i);

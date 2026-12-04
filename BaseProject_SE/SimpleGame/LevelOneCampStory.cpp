@@ -28,7 +28,7 @@ void LevelOne::BeginCampStory()
         for (size_t i = 0; i < npcs.size(); ++i)
         {
             auto& n = npcs[i];
-            if (n.village != 0 || n.communityRole >= 0 || n.service != services[role] ||
+            if (n.guardDuty || n.village != 0 || n.communityRole >= 0 || n.service != services[role] ||
                 IsCampActor(static_cast<int>(i)))
                 continue;
             campStory.actors[role] = static_cast<int>(i);

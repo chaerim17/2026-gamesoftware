@@ -1,5 +1,6 @@
 ﻿#include "stdafx.h"
 #include "LevelOne.h"
+#include "../Resource/Baked/AnimationLayout.h"
 #include <algorithm>
 #include <cmath>
 #include <cstdio>
@@ -180,8 +181,27 @@ void LevelOne::DrawWorld(Renderer& r)
     for (size_t i = 0; i < map.Props().size(); ++i)
     {
         const auto& prop = map.Props()[i];
-        if (Visible(prop.position))
-            items.push_back({prop.position.x + prop.position.y, 9, static_cast<int>(i)});
+        if (prop.layoutOnly)
+            continue;
+        bool palisade =
+            prop.kind >= ModelKind::VillagePalisade && prop.kind <= ModelKind::VillagePalisadeBroken;
+        if (Visible(prop.position, palisade ? 180 : 100))
+        {
+            float depth = prop.position.x + prop.position.y;
+            if (palisade || prop.kind >= ModelKind::VillagePartHomeRebuildYardSawTrestle)
+            {
+                unsigned asset =
+                    static_cast<unsigned>(prop.kind) - static_cast<unsigned>(ModelKind::VillageHomeA);
+                float angle =
+                    prop.facing * (prop.kind == ModelKind::VillagePalisade ? .78539816f : 1.5707963f);
+                float x = (ResourceAnimation::VillageMinX[asset] + ResourceAnimation::VillageMaxX[asset]) *
+                          .5f * prop.scale;
+                float y = (ResourceAnimation::VillageMinY[asset] + ResourceAnimation::VillageMaxY[asset]) *
+                          .5f * prop.scale;
+                depth += (std::cos(angle) - std::sin(angle)) * x + (std::sin(angle) + std::cos(angle)) * y;
+            }
+            items.push_back({depth, 9, static_cast<int>(i)});
+        }
     }
     for (int i = 0; i < 6; ++i)
     {
@@ -486,7 +506,7 @@ void LevelOne::DrawWorld(Renderer& r)
         else if (item.type == 9)
         {
             const auto& prop = map.Props()[item.index];
-            r.Model(prop.kind, Project(prop.position), prop.scale, 1, 0, prop.facing);
+            r.Model(prop.kind, Project(prop.position, prop.elevation * 40), prop.scale, 1, 0, prop.facing);
         }
         else if (item.type == 7)
         {
@@ -516,7 +536,11 @@ void LevelOne::DrawWorld(Renderer& r)
             int storyFighter = item.index == supplyStory.actors[1]   ? 1
                                : item.index == supplyStory.actors[2] ? 2
                                                                      : -1;
-            if (storyFighter >= 0)
+            if (npc.guardDuty)
+            {
+                r.GuardCharacter(p, npc.direction, npc.gait, npc.guardAttackAge, npc.walking);
+            }
+            else if (storyFighter >= 0)
             {
                 float age = supplyStory.attackAges[storyFighter];
                 r.ArmedCharacter(p,

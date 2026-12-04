@@ -919,27 +919,25 @@ void LevelOne::Update(float dt)
         facing = std::fabs(sx) > std::fabs(sy) ? (sx < 0 ? 1 : 2) : (sy < 0 ? 3 : 0);
         float speed = attackAge < progress.AttackDuration() ? 3.6f : 6.f;
         Point old = player;
-        Point delta = {direction.x * speed * dt, direction.y * speed * dt};
-        Point next = {old.x + delta.x, old.y + delta.y};
-
-        if (CanMoveActor(next))
+        // 보행도 짧게 나눠 검사해 프레임 간격이 커져도 얇은 방벽을 넘지 않음.
+        float remaining = speed * dt;
+        while (remaining > .0001f)
         {
-            player = next;
-        }
-        else
-        {
-            // Slide along obstacles when the combined movement is blocked.
-            Point horizontal = {old.x + delta.x, old.y};
-            if (CanMoveActor(horizontal))
+            float amount = std::min(remaining, .12f);
+            Point delta = {direction.x * amount, direction.y * amount};
+            Point next = {player.x + delta.x, player.y + delta.y};
+            if (CanMoveActor(next))
+                player = next;
+            else
             {
-                player = horizontal;
+                Point horizontal = {player.x + delta.x, player.y};
+                if (CanMoveActor(horizontal))
+                    player = horizontal;
+                Point vertical = {player.x, player.y + delta.y};
+                if (CanMoveActor(vertical))
+                    player = vertical;
             }
-
-            Point vertical = {player.x, old.y + delta.y};
-            if (CanMoveActor(vertical))
-            {
-                player = vertical;
-            }
+            remaining -= amount;
         }
 
         moving = Distance(old, player) > .001f;

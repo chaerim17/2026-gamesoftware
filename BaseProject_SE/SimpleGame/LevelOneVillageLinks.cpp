@@ -32,7 +32,7 @@ void LevelOne::BeginVillageLinks()
             for (size_t i = 0; i < npcs.size(); ++i)
             {
                 int index = static_cast<int>(i);
-                if (npcs[i].village != origins[route] || npcs[i].service != service ||
+                if (npcs[i].village != origins[route] || npcs[i].service != service || npcs[i].guardDuty ||
                     npcs[i].communityRole >= 0 || IsHometownActor(index) || IsCampActor(index) ||
                     IsMarketActor(index) || IsSettlementActor(index) || IsValleyActor(index))
                     continue;

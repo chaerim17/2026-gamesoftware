@@ -45,7 +45,7 @@ void LevelOne::BeginHometown()
         for (size_t i = 0; i < npcs.size(); ++i)
         {
             auto& n = npcs[i];
-            if (n.village != 1 || n.communityRole >= 0 || n.service != services[actor] ||
+            if (n.guardDuty || n.village != 1 || n.communityRole >= 0 || n.service != services[actor] ||
                 IsHometownActor(static_cast<int>(i)))
             {
                 continue;
