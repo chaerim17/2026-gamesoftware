@@ -354,8 +354,8 @@ void LevelOne::UpdateNpcs(float dt)
             --n.supplies;
             n.hunger = 0;
         }
-        if (n.communityRole < 0 && !IsCampActor(static_cast<int>(i)) && n.targetNpc >= 0 &&
-            n.contactUntil > 0 && clock >= n.contactUntil)
+        if (n.communityRole < 0 && !IsCampActor(static_cast<int>(i)) && !IsMarketActor(static_cast<int>(i)) &&
+            n.targetNpc >= 0 && n.contactUntil > 0 && clock >= n.contactUntil)
         {
             FinishNpcContact(static_cast<int>(i));
         }
@@ -410,6 +410,9 @@ void LevelOne::UpdateNpcs(float dt)
                 n.action = "적대 인물 대응";
                 n.reason = "공격 경험 또는 직접 목격한 피해";
                 SetNpcTarget(n, hostile == -1 ? player : npcs[hostile].position);
+            }
+            else if (PlanMarketNpc(static_cast<int>(i)))
+            {
             }
             else if (PlanCampNpc(static_cast<int>(i)))
             {
@@ -609,7 +612,8 @@ void LevelOne::UpdateNpcs(float dt)
                     auto relation = n.relations.find(target);
                     if (relation != n.relations.end() && relation->second < -10 && fighter)
                         HurtNpc(target, static_cast<int>(i), 14);
-                    else if (CampContact(static_cast<int>(i), target) ||
+                    else if (MarketContact(static_cast<int>(i), target) ||
+                             CampContact(static_cast<int>(i), target) ||
                              CommunityContact(static_cast<int>(i), target))
                     {
                     }
@@ -671,6 +675,7 @@ void LevelOne::UpdateNpcs(float dt)
                     ShareRumor(static_cast<int>(i), target);
                     ShareRumor(target, static_cast<int>(i));
                     if (n.communityRole < 0 && !IsCampActor(static_cast<int>(i)) &&
+                        !IsMarketActor(static_cast<int>(i)) &&
                         (relation == n.relations.end() || relation->second >= -10))
                     {
                         FinishNpcContact(static_cast<int>(i));
@@ -1418,7 +1423,8 @@ void LevelOne::SeparateNpcs(float dt)
                 ++n.stalledRoutes;
                 SetNpcTarget(n, n.target);
                 if (n.stalledRoutes >= 3 && n.communityRole < 0 && !IsHometownActor(static_cast<int>(i)) &&
-                    !IsCampActor(static_cast<int>(i)) && static_cast<int>(i) != caravan.merchant)
+                    !IsCampActor(static_cast<int>(i)) && !IsMarketActor(static_cast<int>(i)) &&
+                    static_cast<int>(i) != caravan.merchant)
                 {
                     if (n.targetNpc >= 0)
                         FinishNpcContact(static_cast<int>(i));
@@ -1438,8 +1444,8 @@ void LevelOne::SeparateNpcs(float dt)
         }
         // 걷는 사람을 밀어내지 않고 멈춘 일반 주민의 목적지를 빈 자리로 바꿈.
         if (n.walking || !n.dailyReady || n.communityRole >= 0 || IsHometownActor(static_cast<int>(i)) ||
-            IsCampActor(static_cast<int>(i)) || n.targetNpc >= 0 || n.targetEnemy >= 0 ||
-            Distance(n.position, n.target) > 1)
+            IsCampActor(static_cast<int>(i)) || IsMarketActor(static_cast<int>(i)) || n.targetNpc >= 0 ||
+            n.targetEnemy >= 0 || Distance(n.position, n.target) > 1)
             continue;
         bool crowded = false;
         for (size_t j = 0; j < npcs.size(); ++j)

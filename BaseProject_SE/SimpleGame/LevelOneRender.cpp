@@ -544,7 +544,7 @@ void LevelOne::DrawWorld(Renderer& r)
                 r.Model(ModelKind::StoryBaggage, {p.x + 11, p.y + 3}, .45f);
             }
             bool major = npc.communityRole >= 0 || IsHometownActor(item.index) || IsCampActor(item.index) ||
-                         item.index == caravan.merchant;
+                         IsMarketActor(item.index) || item.index == caravan.merchant;
             if (major || Distance(player, npc.position) < 11)
             {
                 std::string label = npc.name;
@@ -553,7 +553,8 @@ void LevelOne::DrawWorld(Renderer& r)
                     label = label.substr(separator + std::string(" · ").size());
                 r.Text(p.x - 35, p.y - 80, label, {.9f, .85f, .67f}, .9f);
             }
-            if ((IsStoryActor(item.index) || IsHometownActor(item.index) || IsCampActor(item.index)) &&
+            if ((IsStoryActor(item.index) || IsHometownActor(item.index) || IsCampActor(item.index) ||
+                    IsMarketActor(item.index)) &&
                 Distance(player, npc.position) < 9)
             {
                 r.Text(p.x - 70, p.y - 105, npc.action, {.96f, .78f, .48f}, .9f);
@@ -964,6 +965,23 @@ void LevelOne::DrawPanels(Renderer& r)
 {
     if (panel == Panel::None && health > 0)
     {
+        return;
+    }
+
+    if (panel == Panel::MarketStory)
+    {
+        r.Rect(0, 0, 1280, 800, {.025f, .045f, .045f, .85f});
+        r.Rect(90, 70, 1100, 670, Ink);
+        r.Text(120, 90, "멈춘 대장간의 두 주문 · 길목 교역마을", Gold, 1.8f);
+        r.Text(120, 145, MarketStoryDescription(), Cream, 1.0f, 1020);
+        r.Text(120, 445, "리바에게 직접 부탁: 1 캠프 치료소 먼저 / 2 길목 경비 먼저", Gold, 1.1f);
+        r.Text(120, 480, "3 리바에게 고철 2개 지원 · 대장간 금속 재료 확보", Cream, 1.1f);
+        r.Text(120, 515, "4 리바에게 가죽 2개 지원 · 제작 재료 확보", Cream, 1.1f);
+        r.Text(120, 550, "5 네도와 운송 동행 약속 · 짐을 든 동안 실제 동행 필요", Cream, 1.1f);
+        r.Text(120, 585, "6 J에 사정 기록 / 두 납품을 도왔다면 보상 확인", Cream, 1.1f);
+        r.Text(120, 620, "E 또는 Esc 닫기 · 이미 맡긴 주문의 재료와 운송은 취소되지 않습니다.", Cream, 1.f);
+        if (noticeTimer > 0)
+            r.Text(120, 670, notice, Gold, 1.f, 1020);
         return;
     }
 

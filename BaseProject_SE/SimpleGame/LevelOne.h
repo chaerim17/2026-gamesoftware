@@ -149,6 +149,27 @@ class LevelOne
     std::string CampStoryDescription() const;
     void CampStoryEvent(unsigned flag, int actor, int target, const std::string& text);
 
+    struct MarketStory
+    {
+        std::array<int, 4> actors = {-1, -1, -1, -1};
+        int selected = -1, priority = 1, metal = 2, leather = 2;
+        int making = 0, ready = 0, cargo = 0;
+        float work = 0, escort = 0;
+        Point lastCarrier = {};
+        bool clinic = false, guard = false, bought = false, helped = false, rewarded = false,
+             promised = false;
+        bool adelBriefed = false;
+    } marketStory;
+
+    void BeginMarketStory();
+    bool IsMarketActor(int npc) const;
+    bool PlanMarketNpc(int npc);
+    bool MarketContact(int npc, int target);
+    void UpdateMarketStory(float dt);
+    bool InteractMarketStory(int npc);
+    void MarketStoryAction(int action);
+    std::string MarketStoryDescription() const;
+
     struct NpcAftermath
     {
         bool doanReport = false, complaint = false, restitution = false;
@@ -229,7 +250,8 @@ class LevelOne
         Village,
         NpcPlan,
         Hometown,
-        CampStory
+        CampStory,
+        MarketStory
     };
 
     enum class JourneyStage
