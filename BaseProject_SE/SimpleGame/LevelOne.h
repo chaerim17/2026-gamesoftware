@@ -292,6 +292,7 @@ class LevelOne
         int facing = 1;
         bool dead = false;
         bool caravanWolf = false;
+        bool lakeWolf = false;
         bool settlementWolf = false;
         int towerGuard = -1;
         int villageThreat = -1;
@@ -454,6 +455,23 @@ class LevelOne
     float lookoutElevation = 0, lookoutTravel = 0, explorationSaveTimer = 0;
     int lookoutDirection = 0, lastMapCell = -1;
     bool explorationDirty = false;
+
+    struct LakeEncounter
+    {
+        bool placed = false, discovered = false, found = false, following = false, completed = false;
+        Point camp = {}, survivor = {}, destination = {};
+        std::vector<Point> traces, route;
+        size_t routeStep = 0;
+        float routeTimer = 0, gait = 0;
+        int direction = 0, waiting = 0;
+        bool walking = false;
+    } lakeEncounter;
+
+    void BeginLakeEncounter();
+    void UpdateLakeEncounter(float dt);
+    bool InteractLakeEncounter();
+    void DrawLakeEncounter(Renderer& renderer, int part, int index = 0);
+
     void BeginExploration();
     void UpdateExploration(float dt);
     bool UpdateLookoutMovement(float dt);

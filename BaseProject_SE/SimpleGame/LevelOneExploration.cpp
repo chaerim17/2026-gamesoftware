@@ -1,4 +1,4 @@
-#include "stdafx.h"
+﻿#include "stdafx.h"
 #include "LevelOne.h"
 #include "../Resource/Baked/AnimationLayout.h"
 #include <algorithm>
@@ -367,4 +367,209 @@ bool LevelOne::InteractExploration()
 void LevelOne::DrawLookout(Renderer& r)
 {
     r.Model(ModelKind::Watchtower, Project(landmarks[0].position));
+}
+
+void LevelOne::BeginLakeEncounter()
+{
+    lakeEncounter = LakeEncounter{};
+    Point lake = {(LevelMap::SettlementCenters[1].x + LevelMap::SettlementCenters[3].x) * .5f,
+        (LevelMap::SettlementCenters[1].y + LevelMap::SettlementCenters[3].y) * .5f};
+    auto reachable = map.Distances(map.Index(map.Camp()));
+    auto ground = [&](Point desired)
+    {
+        Point best = {-1000, -1000};
+        float score = 1000000;
+        for (int cell : map.OpenCells())
+        {
+            Point point = map.Center(cell);
+            float distance = Distance(point, desired);
+            if (distance >= score || distance > 12 || reachable[cell] < 0 || map.VillageAt(point) >= 0 ||
+                !map.CanOccupy(point))
+                continue;
+            bool free = caravan.stage == CaravanStage::Absent || Distance(point, caravan.site) > 20;
+            free = free && (!warriorCamp.placed || Distance(point, warriorCamp.site) > 20);
+            for (const auto& landmark : landmarks)
+                if (landmark.placed && Distance(point, landmark.position) < 14)
+                    free = false;
+            if (free)
+            {
+                score = distance;
+                best = point;
+            }
+        }
+        return best;
+    };
+    lakeEncounter.camp = ground({lake.x - 43, lake.y - 10});
+    lakeEncounter.survivor = ground({lake.x - 36, lake.y + 35});
+    if (!map.CanOccupy(lakeEncounter.camp) || !map.CanOccupy(lakeEncounter.survivor) ||
+        Distance(lakeEncounter.camp, lakeEncounter.survivor) < 15)
+        return;
+    for (Point bend : {ground({lake.x - 39, lake.y + 13}), ground({lake.x - 57, lake.y + 12})})
+    {
+        auto first = map.FindPath(lakeEncounter.camp, bend);
+        auto second = map.FindPath(bend, lakeEncounter.survivor);
+        if (first.empty() || second.empty())
+            continue;
+        first.insert(first.end(), second.begin(), second.end());
+        Point previous = lakeEncounter.camp;
+        for (Point point : first)
+            if (Distance(previous, point) >= 3)
+            {
+                lakeEncounter.traces.push_back(point);
+                previous = point;
+            }
+    }
+    lakeEncounter.destination = hometown.actors[1] >= 0 ? npcs[hometown.actors[1]].home : map.Workplace(1, 1);
+    if (map.FindPath(lakeEncounter.survivor, lakeEncounter.destination).empty())
+        return;
+    lakeEncounter.placed = true;
+    map.ClearTrailScenery({lakeEncounter.camp, lakeEncounter.survivor});
+    for (int i = 0; i < 2; ++i)
+    {
+        Point position = ground({lakeEncounter.camp.x - 4 + i * 8.f, lakeEncounter.camp.y - 5});
+        if (!map.CanOccupy(position))
+            continue;
+        map.ClearTrailScenery({position});
+        Enemy wolf;
+        wolf.home = wolf.position = position;
+        wolf.kind = 1;
+        wolf.health = 48;
+        wolf.lakeWolf = true;
+        wolf.cooldown = .7f + i * .4f;
+        enemies.push_back(wolf);
+    }
+}
+
+bool LevelOne::InteractLakeEncounter()
+{
+    if (!lakeEncounter.placed)
+        return false;
+    if (Distance(player, lakeEncounter.survivor) < 2.5f && map.ClearLine(player, lakeEncounter.survivor))
+    {
+        if (lakeEncounter.completed)
+            return false;
+        lakeEncounter.following = !lakeEncounter.following;
+        lakeEncounter.route.clear();
+        lakeEncounter.routeTimer = 0;
+        if (!lakeEncounter.found)
+        {
+            lakeEncounter.found = true;
+            journal.push_back("호숫가의 빈 야영지: 부상자를 찾았다. 고향 치료소로 함께 돌아갈 수 있다.");
+        }
+        Notice(lakeEncounter.following ? "생존자: 가까이서 길을 안내해 주세요. 짐승이 보이면 멈출게요."
+                                       : "생존자: 여기서 기다릴게요. E로 다시 동행할 수 있어요.");
+        return true;
+    }
+    if (Distance(player, lakeEncounter.camp) < 3 && map.ClearLine(player, lakeEncounter.camp))
+    {
+        Notice(
+            "젖은 짐과 찢어진 천이 남아 있다. 호안과 숲쪽으로 흔적이 갈라진다. 남쪽에서 희미한 목소리가 들린다.");
+        return true;
+    }
+    return false;
+}
+
+void LevelOne::UpdateLakeEncounter(float dt)
+{
+    if (!lakeEncounter.placed)
+        return;
+    auto& event = lakeEncounter;
+    event.walking = false;
+    if (!event.discovered && Distance(player, event.camp) < 18)
+    {
+        event.discovered = true;
+        journal.push_back(
+            "호숫가의 빈 야영지: 꺼진 불과 버려진 짐을 발견했다. 주변에 누군가의 흔적이 남아 있다.");
+        Notice("호숫가에 꺼진 야영지가 있다. 두 방향으로 이어진 흔적을 살펴볼 수 있다.");
+    }
+    if (event.completed || !event.following || health <= 0)
+        return;
+    bool danger = false;
+    for (const auto& enemy : enemies)
+        if (!enemy.dead && Distance(enemy.position, event.survivor) < 6 &&
+            map.ClearLine(enemy.position, event.survivor))
+            danger = true;
+    event.waiting = danger ? 2 : Distance(player, event.survivor) > 9 ? 1 : 0;
+    if (event.waiting)
+        return;
+    int healer = hometown.actors[1];
+    if (healer >= 0 && npcs[healer].health > 0)
+        event.destination = npcs[healer].position;
+    if (healer >= 0 && npcs[healer].health > 0 && npcs[healer].relations[-1] >= -10 &&
+        Distance(event.survivor, event.destination) < 3 && Distance(player, event.destination) < 7 &&
+        map.ClearLine(event.survivor, event.destination))
+    {
+        event.completed = true;
+        event.following = false;
+        int maximum = progress.MaxHealth();
+        progress.AddExperience(90);
+        health += progress.MaxHealth() - maximum;
+        progress.herbs += 2;
+        npcs[healer].relations[-1] += 5;
+        npcs[healer].personalMemory = "플레이어가 호숫가에서 부상자를 구해 직접 데려왔다.";
+        NpcEvent("rescue", -1, healer, event.survivor, "호숫가 생존자가 고향 치료사에게 인계되었다.");
+        journal.push_back("호숫가의 빈 야영지: 생존자를 치료사에게 인계했다. 경험치 90과 약초 2개를 받았다.");
+        Notice("생존자 구출 완료 · 경험치 90 · 약초 2개");
+        return;
+    }
+    event.routeTimer -= dt;
+    if (Distance(player, event.survivor) < 2)
+        return;
+    if (event.routeTimer <= 0)
+    {
+        event.route = map.FindPath(event.survivor, player);
+        event.routeStep = 0;
+        event.routeTimer = 1.5f;
+    }
+    while (
+        event.routeStep < event.route.size() && Distance(event.survivor, event.route[event.routeStep]) < .15f)
+        ++event.routeStep;
+    if (event.routeStep >= event.route.size())
+        return;
+    Point next = event.route[event.routeStep];
+    Point direction = Normalize({next.x - event.survivor.x, next.y - event.survivor.y});
+    Point old = event.survivor;
+    event.survivor = MoveCombatActor(old, direction, std::min(Distance(old, next), dt * 2.f));
+    float moved = Distance(old, event.survivor);
+    event.gait += moved;
+    event.walking = moved > .001f;
+    float x = direction.x - direction.y, y = direction.x + direction.y;
+    event.direction = std::fabs(x) > std::fabs(y) ? (x < 0 ? 1 : 2) : (y < 0 ? 3 : 0);
+}
+
+void LevelOne::DrawLakeEncounter(Renderer& r, int part, int index)
+{
+    auto& event = lakeEncounter;
+    if (part == 22)
+    {
+        Point p = Project(event.camp);
+        r.Model(ModelKind::StoryCampsite, p, .8f);
+        r.Model(ModelKind::StoryBaggage, {p.x + 30, p.y + 6}, .4f);
+        if (Distance(player, event.camp) < 5)
+            r.Text(p.x - 70, p.y - 70, "[E] 호숫가의 빈 야영지", {.94f, .69f, .34f}, .85f);
+    }
+    else if (part == 23)
+    {
+        Point p = Project(event.survivor);
+        r.SoftShadow(p, 10, 5, 25, .8f);
+        r.Character(p, 3, event.direction, event.gait, event.walking ? 1 : 0);
+        if (Distance(player, event.survivor) < 16)
+        {
+            std::string label = event.completed      ? "치료를 기다리는 생존자"
+                                : !event.found       ? "[E] 희미한 구조 요청"
+                                : !event.following   ? "[E] 생존자와 동행"
+                                : event.waiting == 2 ? "위협이 가까워 멈춤"
+                                : event.waiting == 1 ? "뒤처짐 · 가까이 와 주세요"
+                                                     : "[E] 잠시 대기 · 고향 치료소로 동행";
+            r.Text(p.x - 85, p.y - 100, label, {.91f, .86f, .72f}, .8f);
+        }
+    }
+    else if (part == 24)
+    {
+        Point p = Project(event.traces[index]);
+        r.Ellipse(p.x - 4, p.y, 2, 1, {.34f, .28f, .19f});
+        r.Ellipse(p.x + 4, p.y + 3, 2, 1, {.34f, .28f, .19f});
+        if (index % 5 == 0)
+            r.Model(ModelKind::StorySatchel, p, .18f);
+    }
 }

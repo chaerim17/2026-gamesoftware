@@ -723,7 +723,7 @@ bool LevelOne::PlanHometownLabor(int index)
     for (size_t i = 0; i < enemies.size(); ++i)
     {
         const auto& e = enemies[i];
-        if (e.dead || e.caravanWolf || e.towerGuard >= 0 || e.villageThreat >= 0 ||
+        if (e.dead || e.caravanWolf || e.lakeWolf || e.towerGuard >= 0 || e.villageThreat >= 0 ||
             Distance(e.home, map.Villages()[1].center) > 85)
             continue;
         float distance = Distance(n.position, e.home);

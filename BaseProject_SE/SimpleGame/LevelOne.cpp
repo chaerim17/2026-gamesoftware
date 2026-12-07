@@ -201,6 +201,7 @@ void LevelOne::RestartWorld()
     BeginSettlementStory();
     BeginValleyStory();
     BeginVillageLinks();
+    BeginLakeEncounter();
     dodgeTime = dodgeCooldown = 0;
 }
 
@@ -594,7 +595,7 @@ void LevelOne::UpdateEnemies(float dt)
 
         if (enemy.dead)
         {
-            if (enemy.caravanWolf || enemy.settlementWolf || enemy.villageThreat >= 0 ||
+            if (enemy.caravanWolf || enemy.lakeWolf || enemy.settlementWolf || enemy.villageThreat >= 0 ||
                 enemy.towerGuard >= 0)
             {
                 continue;
@@ -614,7 +615,7 @@ void LevelOne::UpdateEnemies(float dt)
         {
             continue;
         }
-        if (enemy.caravanWolf || enemy.settlementWolf || enemy.villageThreat == 3 ||
+        if (enemy.caravanWolf || enemy.lakeWolf || enemy.settlementWolf || enemy.villageThreat == 3 ||
             enemy.villageThreat == 4 || enemy.towerGuard >= 0)
         {
             UpdateCaravanWolf(enemy, dt);
@@ -690,6 +691,8 @@ bool LevelOne::GoalReady() const
 
 void LevelOne::Interact()
 {
+    if (InteractLakeEncounter())
+        return;
     if (InteractExploration())
     {
         return;
@@ -863,6 +866,8 @@ void LevelOne::Heal()
 
 void LevelOne::Respawn()
 {
+    lakeEncounter.following = false;
+    lakeEncounter.route.clear();
     player = RespawnPoint();
     lookoutElevation = 0;
     lookoutDirection = 0;
@@ -983,6 +988,7 @@ void LevelOne::Update(float dt)
     UpdateWarriorCamp(dt);
     UpdateVillageActivities();
     UpdateExploration(dt);
+    UpdateLakeEncounter(dt);
     UpdateBypassTrail();
     float blend = 1 - std::exp(-dt * 6);
     camera.x += (player.x - camera.x) * blend;

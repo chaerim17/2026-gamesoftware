@@ -78,7 +78,7 @@ void LevelOne::DrawWorld(Renderer& r)
     for (const auto& enemy : enemies)
     {
         if (enemy.dead ||
-            !(enemy.caravanWolf || enemy.villageThreat == 3 || enemy.villageThreat == 4 ||
+            !(enemy.caravanWolf || enemy.lakeWolf || enemy.villageThreat == 3 || enemy.villageThreat == 4 ||
                 enemy.towerGuard >= 0) ||
             enemy.attack != WolfAttack::Windup || !Visible(enemy.position))
         {
@@ -138,6 +138,17 @@ void LevelOne::DrawWorld(Renderer& r)
     for (const auto& prop : map.Props())
         if (Visible(prop.position))
             r.SoftShadow(Project(prop.position), 14, 6, 20, .7f);
+    if (lakeEncounter.placed)
+    {
+        if (Visible(lakeEncounter.camp, 180))
+            items.push_back({lakeEncounter.camp.x + lakeEncounter.camp.y, 22, 0});
+        if (Visible(lakeEncounter.survivor))
+            items.push_back({lakeEncounter.survivor.x + lakeEncounter.survivor.y, 23, 0});
+        for (size_t i = 0; i < lakeEncounter.traces.size(); ++i)
+            if (Visible(lakeEncounter.traces[i]) && Distance(player, lakeEncounter.traces[i]) < 20)
+                items.push_back(
+                    {lakeEncounter.traces[i].x + lakeEncounter.traces[i].y, 24, static_cast<int>(i)});
+    }
     if (caravan.stage != CaravanStage::Absent && Visible(caravan.cart))
     {
         r.SoftShadow(Project(caravan.cart), 25, 9, 25, .7f);
@@ -274,7 +285,11 @@ void LevelOne::DrawWorld(Renderer& r)
 
     for (const DrawItem& item : items)
     {
-        if (item.type == 21)
+        if (item.type >= 22 && item.type <= 24)
+        {
+            DrawLakeEncounter(r, item.type, item.index);
+        }
+        else if (item.type == 21)
         {
             Point p = Project(hometown.worksite);
             r.Model((hometown.flags & 8) ? ModelKind::VillageWoodBench : ModelKind::VillageRuinBase, p, .45f);
@@ -459,15 +474,15 @@ void LevelOne::DrawWorld(Renderer& r)
                 enemy.gait,
                 enemy.facing,
                 enemy.flash > 0 ? .65f : 0,
-                (enemy.caravanWolf || enemy.villageThreat == 3 || enemy.villageThreat == 4 ||
-                    enemy.towerGuard >= 0)
+                (enemy.caravanWolf || enemy.lakeWolf || enemy.villageThreat == 3 ||
+                    enemy.villageThreat == 4 || enemy.towerGuard >= 0)
                     ? (enemy.attack == WolfAttack::Charge    ? 2
                           : enemy.attack == WolfAttack::Hunt ? 1
                                                              : 0)
                 : enemy.cooldown > .75f && Distance(player, enemy.position) < 2 ? 2
                 : Distance(player, enemy.position) < 10                         ? 1
                                                                                 : 0);
-            if (enemy.caravanWolf || enemy.villageThreat == 3 || enemy.villageThreat == 4 ||
+            if (enemy.caravanWolf || enemy.lakeWolf || enemy.villageThreat == 3 || enemy.villageThreat == 4 ||
                 enemy.towerGuard >= 0)
             {
                 if (enemy.attack == WolfAttack::Windup)
