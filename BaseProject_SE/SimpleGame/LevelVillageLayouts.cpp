@@ -237,6 +237,17 @@ void LevelMap::BuildVillageLayouts()
         b.openFront = open;
         b.halfSize = {
             ResourceAnimation::VillageHalfX[id] * scale, ResourceAnimation::VillageHalfY[id] * scale};
+        if (kind >= ModelKind::VillageLifeHomeRepairHouseKitRuin &&
+            kind <= ModelKind::VillageLifeHomeRepairHouseKitRepaired)
+            for (ModelKind stage : {ModelKind::VillageLifeHomeRepairHouseKitRuin,
+                     ModelKind::VillageLifeHomeRepairHouseKitBraced,
+                     ModelKind::VillageLifeHomeRepairHouseKitRepaired})
+            {
+                unsigned asset =
+                    static_cast<unsigned>(stage) - static_cast<unsigned>(ModelKind::VillageHomeA);
+                b.halfSize.x = std::max(b.halfSize.x, ResourceAnimation::VillageHalfX[asset] * scale);
+                b.halfSize.y = std::max(b.halfSize.y, ResourceAnimation::VillageHalfY[asset] * scale);
+            }
         // 지붕 아래 자연물이 남지 않도록 건물 주위에 작은 여유를 둠.
         int cell = Index(b.position),
             extent = static_cast<int>(std::ceil(std::max(b.halfSize.x, b.halfSize.y))) + 1;
@@ -869,4 +880,45 @@ void LevelMap::ConnectVillagePaths()
                     connect(cell);
             }
     }
+}
+
+int LevelMap::HometownRepairSteps() const
+{
+    int count = 0;
+    for (const auto& building : buildings)
+        if (building.village == 1)
+            count += building.kind == ModelKind::VillageLifeHomeRepairHouseKitRuin     ? 2
+                     : building.kind == ModelKind::VillageLifeHomeRepairHouseKitBraced ? 1
+                                                                                       : 0;
+    return count;
+}
+
+Point LevelMap::HometownRepairSite() const
+{
+    for (const auto& building : buildings)
+        if (building.village == 1 && (building.kind == ModelKind::VillageLifeHomeRepairHouseKitRuin ||
+                                         building.kind == ModelKind::VillageLifeHomeRepairHouseKitBraced))
+            return {building.position.x,
+                building.position.y + (building.facing == 0 ? 1.f : -1.f) * (building.halfSize.y + 1.5f)};
+    return villages[1].center;
+}
+
+bool LevelMap::RepairHometownHouse()
+{
+    for (auto& building : buildings)
+    {
+        if (building.village != 1)
+            continue;
+        if (building.kind == ModelKind::VillageLifeHomeRepairHouseKitRuin)
+        {
+            building.kind = ModelKind::VillageLifeHomeRepairHouseKitBraced;
+            return true;
+        }
+        if (building.kind == ModelKind::VillageLifeHomeRepairHouseKitBraced)
+        {
+            building.kind = ModelKind::VillageLifeHomeRepairHouseKitRepaired;
+            return true;
+        }
+    }
+    return false;
 }

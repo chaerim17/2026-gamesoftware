@@ -124,6 +124,12 @@ class LevelOne
         int priority = 0, materials = 0, selected = -1;
         float care = 0, salvageWork = 0, repairWork = 0, saveTimer = 0;
         Point worksite = {};
+        int laborHunter = -1, laborGatherer = -1;
+        int foodCargo = 0, timberCargo = 0, foodStock = 0, timberStock = 0;
+        int salvageRemaining = 6, houseJobs = 0, mealsServed = 0;
+        float timberWork = 0, houseWork = 0;
+        Point timberSite = {};
+        std::vector<float> nextMeal;
     } hometown;
 
     void BeginHometown();
@@ -132,6 +138,8 @@ class LevelOne
     void MoveHometownNpc(int npc, Point target, float dt);
     bool IsHometownActor(int npc) const;
     bool PlanHometownVisitor(int npc);
+    bool PlanHometownLabor(int npc);
+    void UpdateHometownLabor(float dt, bool builderBlocked);
     bool InteractHometown(int npc);
     void HometownAction(int action);
     std::string HometownDescription() const;

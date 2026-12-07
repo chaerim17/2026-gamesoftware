@@ -423,6 +423,9 @@ void LevelOne::UpdateNpcs(float dt)
                 n.reason = "공격 경험 또는 직접 목격한 피해";
                 SetNpcTarget(n, hostile == -1 ? player : npcs[hostile].position);
             }
+            else if (PlanHometownLabor(static_cast<int>(i)))
+            {
+            }
             else if (PlanVillageLink(static_cast<int>(i)))
             {
             }
@@ -614,7 +617,14 @@ void LevelOne::UpdateNpcs(float dt)
                     {
                         e.dead = true;
                         e.respawn = 2;
-                        n.supplies = std::min(30, n.supplies + 2);
+                        if (static_cast<int>(i) == hometown.laborHunter)
+                        {
+                            hometown.foodCargo += 2;
+                            n.targetEnemy = -1;
+                            n.timer = 0;
+                        }
+                        else
+                            n.supplies = std::min(30, n.supplies + 2);
                         NpcEvent("hunt",
                             static_cast<int>(i),
                             -2,

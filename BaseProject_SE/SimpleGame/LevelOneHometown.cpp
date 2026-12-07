@@ -79,6 +79,20 @@ void LevelOne::BeginHometown()
             hometown.worksite = point;
         }
     }
+    hometown.nextMeal.assign(npcs.size(), 0);
+    hometown.timberSite = hometown.actors[0] >= 0
+                              ? NpcSpacePoint(hometown.actors[0], map.Workplace(1, 8), 3.f)
+                              : hometown.worksite;
+    for (size_t i = 0; i < npcs.size(); ++i)
+    {
+        const auto& n = npcs[i];
+        if (n.village != 1 || n.guardDuty || n.communityRole >= 0 || IsHometownActor(static_cast<int>(i)))
+            continue;
+        if (n.service == 3 && hometown.laborHunter < 0)
+            hometown.laborHunter = static_cast<int>(i);
+        if ((n.service == 5 || n.service == 8) && hometown.laborGatherer < 0)
+            hometown.laborGatherer = static_cast<int>(i);
+    }
     const auto& data = progress.hometownData;
     bool valid = data[0] == 1 && data[1] <= 255 && data[2] <= 2 && data[3] <= 2;
     for (int j = 4; j <= 6; ++j)
@@ -453,7 +467,8 @@ void LevelOne::UpdateHometown(float dt)
         builder.reason = "식량과 몸 상태를 갖춰야 지붕을 다시 세울 수 있다.";
         if (builder.health >= 70 && (hometown.flags & Food))
         {
-            MoveHometownNpc(hometown.actors[0], hometown.worksite, dt);
+            if (!(hometown.flags & Repaired))
+                MoveHometownNpc(hometown.actors[0], hometown.worksite, dt);
             if (Distance(builder.position, hometown.worksite) < 1.5f && !(hometown.flags & Repaired))
             {
                 if (hometown.materials < 2 && !(hometown.flags & Gathered))
@@ -506,6 +521,7 @@ void LevelOne::UpdateHometown(float dt)
             npcs[lena].timer = 0;
         }
     }
+    UpdateHometownLabor(dt, blocked[0]);
     if (hometown.saveTimer >= 8)
     {
         hometown.saveTimer = 0;
@@ -539,10 +555,16 @@ std::string LevelOne::HometownDescription() const
     std::string text =
         n.name + " · " + n.personality + "\n목표: " + n.personalGoal + "\n지금: " + n.action +
         "\n기억: " + n.personalMemory +
-        "\n\n식량: " + ((hometown.flags & Food) ? "확보" : "라크와 무크가 나눌 예정") +
+        "\n\n식량: " + ((hometown.flags & Food) ? "확보" : "사냥·직접 인계 대기") +
         " / 재건터: " + ((hometown.flags & Repaired) ? "수리 완료" : "치료·식량·자재가 필요") +
         "\n가족 전언: " +
         ((hometown.flags & Letter) ? "보리가 레나에게 직접 전달" : "보리의 회복과 레나의 방문을 기다림");
+    text += "\n공동 식량 " + std::to_string(hometown.foodStock) + " / 재건 자재 " +
+            std::to_string(hometown.timberStock) + " / 남은 잔해 자재 " +
+            std::to_string(hometown.salvageRemaining) + "\n운반 중: 식량 " +
+            std::to_string(hometown.foodCargo) + " · 자재 " + std::to_string(hometown.timberCargo) +
+            "\n주택 수리 " + std::to_string(hometown.houseJobs) + "단계 / 배급 " +
+            std::to_string(hometown.mealsServed) + "회";
     for (int index : hometown.actors)
     {
         if (index >= 0 && npcs[index].health <= 0)
@@ -636,4 +658,205 @@ void LevelOne::HometownAction(int action)
         }
     }
     Save();
+}
+
+bool LevelOne::PlanHometownLabor(int index)
+{
+    bool hunter = index == hometown.laborHunter;
+    if (!hunter && index != hometown.laborGatherer)
+    {
+        auto& n = npcs[index];
+        int builder = hometown.actors[0];
+        if (n.village == 1 && !n.guardDuty && n.communityRole < 0 && n.service != 10 &&
+            !IsVillageCourier(index) && builder >= 0 && npcs[builder].health > 0 && n.hunger >= 20 &&
+            hometown.foodStock > (map.HometownRepairSteps() > 0 ? 1 : 0) &&
+            clock >= hometown.nextMeal[index] && n.relations[builder] >= -10 &&
+            npcs[builder].relations[index] >= -10)
+        {
+            n.action = "공동 배급소에서 식사 대기";
+            n.reason = "직접 재건터에 도착하면 공동 식량을 받아 식사";
+            SetNpcTarget(n, NpcSpacePoint(index, hometown.worksite, 2.f));
+            return true;
+        }
+        return false;
+    }
+    int receiver = hometown.actors[0];
+    if (receiver < 0)
+        return false;
+    auto& n = npcs[index];
+    n.targetNpc = -2;
+    n.targetEnemy = -1;
+    n.travelVillage = -1;
+    if (npcs[receiver].health <= 0 || n.relations[receiver] < -10 || npcs[receiver].relations[index] < -10)
+    {
+        n.action = "담당자 부재·협력 중단";
+        n.reason = "죽거나 적대한 담당자에게 자동 인계하지 않음";
+        SetNpcTarget(n, n.home);
+        return true;
+    }
+    int cargo = hunter ? hometown.foodCargo : hometown.timberCargo;
+    if (cargo > 0)
+    {
+        n.action = hunter ? "사냥 식량을 공동 재건터로 운반" : "선별한 자재를 무크에게 운반";
+        n.reason = "물건을 직접 운반하고 대면한 뒤 재고에 반영";
+        SetNpcTarget(n, NpcMeetingPoint(index, receiver));
+        return true;
+    }
+    if (!hunter)
+    {
+        n.action = hometown.salvageRemaining > 0 ? "재건 자재 선별" : "잔해 자재 소진·일과 복귀";
+        n.reason = "한정된 잔해에서만 자재를 얻음";
+        if (hometown.salvageRemaining <= 0)
+            return false;
+        SetNpcTarget(n, hometown.timberSite);
+        return true;
+    }
+    if (hometown.foodStock >= 6)
+    {
+        n.action = "공동 식량 충분·사냥 전 휴식";
+        n.reason = "필요 이상으로 사냥하지 않음";
+        SetNpcTarget(n, n.home);
+        return true;
+    }
+    int prey = -1;
+    float score = 1000000;
+    for (size_t i = 0; i < enemies.size(); ++i)
+    {
+        const auto& e = enemies[i];
+        if (e.dead || e.caravanWolf || e.towerGuard >= 0 || e.villageThreat >= 0 ||
+            Distance(e.home, map.Villages()[1].center) > 85)
+            continue;
+        float distance = Distance(n.position, e.home);
+        if (distance < score)
+        {
+            score = distance;
+            prey = static_cast<int>(i);
+        }
+    }
+    n.action = "공동 식량을 위한 사냥";
+    n.reason = "사냥에 성공해야 운반할 식량이 생김";
+    if (prey >= 0)
+    {
+        const auto& e = enemies[prey];
+        if (Distance(n.position, e.position) < 14 && map.ClearLine(n.position, e.position))
+        {
+            n.targetEnemy = prey;
+            SetNpcTarget(n, e.position);
+        }
+        else
+            SetNpcTarget(n, e.home);
+    }
+    else
+        SetNpcTarget(n, n.dailyReady ? n.dailySpots[1] : n.home);
+    return true;
+}
+
+void LevelOne::UpdateHometownLabor(float dt, bool builderBlocked)
+{
+    int receiver = hometown.actors[0];
+    auto& builder = npcs[receiver];
+    for (const auto& enemy : enemies)
+        if (!enemy.dead && Distance(enemy.position, builder.position) < 4 &&
+            map.ClearLine(enemy.position, builder.position))
+            builderBlocked = true;
+    auto event = [&](int actor, const char* type, const std::string& text)
+    {
+        npcs[actor].personalMemory = text;
+        NpcEvent(type, actor, receiver, npcs[actor].position, text);
+    };
+    for (int worker : {hometown.laborHunter, hometown.laborGatherer})
+    {
+        if (worker < 0)
+            continue;
+        auto& n = npcs[worker];
+        if (n.health <= 0)
+            continue;
+        bool hunter = worker == hometown.laborHunter;
+        int& cargo = hunter ? hometown.foodCargo : hometown.timberCargo;
+        if (builder.health > 0 && !builderBlocked && cargo > 0 && n.relations[receiver] >= -10 &&
+            builder.relations[worker] >= -10 && Distance(n.position, builder.position) < 2.2f &&
+            map.ClearLine(n.position, builder.position))
+        {
+            int& stock = hunter ? hometown.foodStock : hometown.timberStock;
+            if (stock + cargo <= 8)
+            {
+                stock += cargo;
+                cargo = 0;
+                n.timer = 0;
+                n.relations[receiver] += 1;
+                builder.relations[worker] += 1;
+                event(worker,
+                    "work_delivery",
+                    hunter ? "사냥한 식량 두 개를 공동 보급에 인계했다."
+                           : "잔해에서 선별한 자재 두 개를 무크에게 인계했다.");
+                if (hunter && !(hometown.flags & Food))
+                    HometownEvent(
+                        Food, worker, receiver, "사냥꾼이 직접 사냥한 식량을 가져와 공동 식량을 마련했다.");
+            }
+        }
+        if (!hunter && cargo == 0 && hometown.salvageRemaining >= 2 && n.action == "재건 자재 선별" &&
+            n.health >= 30 && Distance(n.position, hometown.timberSite) < 1.5f)
+        {
+            hometown.timberWork += dt;
+            if (hometown.timberWork >= 24)
+            {
+                hometown.timberWork = 0;
+                hometown.salvageRemaining -= 2;
+                cargo = 2;
+                n.timer = 0;
+                event(worker, "work_production", "잔해 자재 두 개를 선별했다. 무크에게 직접 가져가야 한다.");
+            }
+        }
+    }
+    if (builder.health <= 0 || builderBlocked)
+        return;
+    // 공동 재건터 이야기를 마친 뒤에만 실제 주택 보수로 이어감.
+    if ((hometown.flags & Repaired) && builder.health >= 70 && map.HometownRepairSteps() > 0)
+    {
+        if (hometown.foodStock > 0 && hometown.timberStock >= 2)
+        {
+            Point site = map.HometownRepairSite();
+            builder.action = "식량과 자재로 주택 보수";
+            builder.reason = "인계된 재고를 소비해 실제 집 외관을 고침";
+            MoveHometownNpc(receiver, site, dt);
+            if (Distance(builder.position, site) < 1.5f)
+            {
+                hometown.houseWork += dt;
+                if (hometown.houseWork >= 20 && map.RepairHometownHouse())
+                {
+                    --hometown.foodStock;
+                    hometown.timberStock -= 2;
+                    hometown.houseWork = 0;
+                    ++hometown.houseJobs;
+                    event(receiver,
+                        "house_repaired",
+                        "식량 한 개와 자재 두 개를 사용해 집의 수리 단계를 올렸다.");
+                    if (Distance(player, builder.position) < 30)
+                        Notice("무크가 집을 보수했습니다. 마을의 모습이 바뀌었습니다.");
+                }
+            }
+        }
+        else
+        {
+            builder.action = "주택 보수용 식량·자재 기다림";
+            MoveHometownNpc(receiver, hometown.worksite, dt);
+        }
+    }
+    for (size_t i = 0; i < npcs.size() && hometown.foodStock > 0; ++i)
+    {
+        auto& n = npcs[i];
+        if (n.village != 1 || n.health <= 0 || n.hunger < 20 || clock < hometown.nextMeal[i] ||
+            n.relations[receiver] < -10 || builder.relations[static_cast<int>(i)] < -10 ||
+            Distance(n.position, hometown.worksite) > 3 || !map.ClearLine(n.position, hometown.worksite))
+            continue;
+        // 다음 집 보수 몫 한 개를 남겨 배급 때문에 재건이 영구 정체되지 않게 함.
+        if (map.HometownRepairSteps() > 0 && hometown.foodStock <= 1)
+            break;
+        --hometown.foodStock;
+        n.hunger = std::max(0.f, n.hunger - 40);
+        hometown.nextMeal[i] = clock + 90;
+        ++hometown.mealsServed;
+        n.relations[receiver] += 1;
+        event(static_cast<int>(i), "meal", n.name + "이 공동 식량 한 개를 받아 식사했다.");
+    }
 }

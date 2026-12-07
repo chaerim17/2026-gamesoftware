@@ -278,6 +278,10 @@ void LevelOne::DrawWorld(Renderer& r)
         {
             Point p = Project(hometown.worksite);
             r.Model((hometown.flags & 8) ? ModelKind::VillageWoodBench : ModelKind::VillageRuinBase, p, .45f);
+            for (int i = 0; i < std::min(3, hometown.foodStock); ++i)
+                r.Model(ModelKind::StorySupplies, {p.x - 34 + i * 12.f, p.y + 12}, .24f);
+            for (int i = 0; i < std::min(3, hometown.timberStock / 2); ++i)
+                r.Model(ModelKind::StoryBaggage, {p.x + 27 + i * 12.f, p.y + 12}, .24f);
             if (Distance(player, hometown.worksite) < 10)
             {
                 r.Text(p.x - 55,
@@ -285,6 +289,13 @@ void LevelOne::DrawWorld(Renderer& r)
                     (hometown.flags & 8) ? "함께 먹는 저녁 자리" : "무크의 공동 재건터",
                     Gold,
                     .9f);
+                r.Text(p.x - 70,
+                    p.y - 127,
+                    "식량 " + std::to_string(hometown.foodStock) + " · 자재 " +
+                        std::to_string(hometown.timberStock) + " · 주택 보수 " +
+                        std::to_string(hometown.houseJobs),
+                    Cream,
+                    .8f);
             }
         }
         else if (item.type == 18)
@@ -556,6 +567,9 @@ void LevelOne::DrawWorld(Renderer& r)
             {
                 r.Character(p, 1 + item.index % 5, npc.direction, npc.gait, npc.walking ? 1 : 0);
             }
+            if ((item.index == hometown.laborHunter && hometown.foodCargo > 0) ||
+                (item.index == hometown.laborGatherer && hometown.timberCargo > 0))
+                r.Model(ModelKind::StoryBaggage, {p.x + 12, p.y - 8}, .28f);
             if (item.index == supplyStory.actors[0] && supplyStory.cargo > 0)
             {
                 r.Model(ModelKind::StoryBaggage, {p.x + 11, p.y + 3}, .45f);

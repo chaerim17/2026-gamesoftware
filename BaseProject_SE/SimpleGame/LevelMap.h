@@ -105,6 +105,9 @@ class LevelMap
     std::vector<int> AdjacentVillages(int village) const;
     bool IsStructure(int cell) const;
     Point Workplace(int village, int service = -1) const;
+    int HometownRepairSteps() const;
+    Point HometownRepairSite() const;
+    bool RepairHometownHouse();
     int RegionAt(Point position) const;
     void LoadFixedWorld();
     void ClearTrailScenery(const std::vector<Point>& trail);
