@@ -390,6 +390,11 @@ bool LevelOne::InteractCommunityScene()
     {
         return false;
     }
+    if (Distance(player, scene.entrance) < 1.8f && map.ClearLine(player, scene.entrance))
+    {
+        ReadCommunityRecord();
+        return true;
+    }
     int actor = -1;
     float best = 2.4f;
     for (unsigned i = 0; i < scene.positions.size(); ++i)
@@ -431,6 +436,21 @@ bool LevelOne::InteractCommunityScene()
         scene.clips[actor] = 2;
         scene.ages[actor] = 0;
     }
+    if (actor < 3)
+    {
+        bool newStory = !(scene.heardStories & (1u << actor)) ||
+                        scene.storySources[actor].find("직접 증언") == std::string::npos;
+        RecordCommunityStory(actor, std::string(Roles[actor]) + "의 직접 증언");
+        if (!newStory && journeyStage == JourneyStage::CommunityCouncil)
+        {
+            OpenCommunityCouncil();
+        }
+        else
+        {
+            OpenStory(Roles[actor], CommunityReunionText(actor));
+        }
+        return true;
+    }
     OpenStory(Roles[actor], lines[actor]);
     return true;
 }
@@ -471,6 +491,21 @@ void LevelOne::HurtCommunityScene()
 void LevelOne::DrawCommunityScene(Renderer& r, int index)
 {
     auto& scene = communityScene;
+    if (index == static_cast<int>(scene.props.size() + scene.positions.size()))
+    {
+        Point point = Project(scene.entrance);
+        r.Model(ModelKind::StorySatchel, point, .65f);
+        if (Distance(player, scene.entrance) < 12)
+        {
+            bool nearby = Distance(player, scene.entrance) < 1.8f && map.ClearLine(player, scene.entrance);
+            r.Text(point.x - 70,
+                point.y - 55,
+                nearby ? "[E] 본대 공동 이동 기록" : "본대 공동 이동 기록",
+                {.94f, .69f, .34f},
+                1.f);
+        }
+        return;
+    }
     if (index < static_cast<int>(scene.props.size()))
     {
         auto prop = scene.props[index];

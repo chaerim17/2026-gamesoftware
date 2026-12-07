@@ -354,7 +354,10 @@ class LevelOne
         MarketTrail,
         MarketInquiry,
         RouteLead,
-        PassageReady
+        PassageReady,
+        CaravanReunion,
+        CommunityCouncil,
+        SettlementSurvey
     };
 
     JourneyStage journeyStage = JourneyStage::Ruins;
@@ -398,6 +401,10 @@ class LevelOne
     struct CommunityScene
     {
         bool placed = false, discovered = false;
+        bool contacted = false;
+        unsigned heardStories = 0;
+        int surveyFirst = 0;
+        std::array<std::string, 3> storySources{};
         Point center = {}, entrance = {};
         std::array<Point, 8> homes{}, positions{}, targets{};
         std::array<int, 8> health{}, clips{}, directions{}, stops{};
@@ -417,6 +424,12 @@ class LevelOne
     void HurtCommunityScene();
     bool CommunityCanOccupy(Point position, bool ignoreActors) const;
     void DrawCommunityScene(Renderer& renderer, int index);
+    void AdvanceCommunityReunion();
+    void RecordCommunityStory(int actor, const std::string& source);
+    void ReadCommunityRecord();
+    std::string CommunityReunionText(int actor) const;
+    void OpenCommunityCouncil();
+    void ChooseCommunitySurvey(int choice);
     std::array<bool, 3> clues{};
     std::array<Point, 2> crossingSites{};
     std::vector<Point> journeyRoute;
@@ -429,6 +442,7 @@ class LevelOne
     std::string storyTitle, storyText;
     int routeChoice = -1;
     bool choosingRoute = false;
+    bool choosingCouncil = false;
     bool routeInvestigated = false;
     enum class CaravanStage
     {

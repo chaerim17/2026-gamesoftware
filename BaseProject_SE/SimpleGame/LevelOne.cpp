@@ -374,13 +374,18 @@ void LevelOne::KeyDown(unsigned char raw)
 
     if (panel == Panel::Story)
     {
-        if (choosingRoute && (key == '1' || key == '2'))
+        if (choosingCouncil && (key == '1' || key == '2'))
+        {
+            ChooseCommunitySurvey(key - '0');
+        }
+        else if (choosingRoute && (key == '1' || key == '2'))
         {
             ChooseJourneyRoute(key - '1');
         }
         else if (key == 27 || key == 'e')
         {
             choosingRoute = false;
+            choosingCouncil = false;
             npcRelationshipPanel = false;
             panel = Panel::None;
             ClearInput();
@@ -1089,6 +1094,7 @@ bool LevelOne::RespawnEnemy(Enemy& enemy)
 
 void LevelOne::OpenStory(const std::string& title, const std::string& text)
 {
+    choosingCouncil = false;
     storyTitle = title;
     storyText = text;
     panel = Panel::Story;
@@ -1100,6 +1106,7 @@ void LevelOne::OpenStory(const std::string& title, const std::string& text)
 void LevelOne::BeginJourney()
 {
     journeyStage = JourneyStage::Ruins;
+    choosingCouncil = false;
     marketRecordRead = false;
     marketEvidence = 0;
     clues.fill(false);
@@ -1234,6 +1241,33 @@ int LevelOne::NearbyStorySite() const
 
 Point LevelOne::JourneyTarget() const
 {
+    if (journeyStage == JourneyStage::SettlementSurvey)
+    {
+        if (communityScene.surveyFirst > 0)
+        {
+            return map.Villages()[communityScene.surveyFirst == 1 ? 4 : 3].center;
+        }
+        return communityScene.placed ? communityScene.entrance : storySites[9];
+    }
+    if (journeyStage == JourneyStage::CaravanReunion || journeyStage == JourneyStage::CommunityCouncil)
+    {
+        if (communityScene.placed)
+        {
+            if (journeyStage == JourneyStage::CaravanReunion)
+            {
+                for (unsigned i = 0; i < 3; ++i)
+                {
+                    if (!(communityScene.heardStories & (1u << i)) && communityScene.health[i] > 0 &&
+                        !communityScene.afraid[i])
+                    {
+                        return communityScene.positions[i];
+                    }
+                }
+            }
+            return communityScene.entrance;
+        }
+        return storySites[9];
+    }
     if (journeyStage == JourneyStage::PassageReady)
     {
         if (communityScene.placed)
@@ -1294,14 +1328,22 @@ std::string LevelOne::JourneyObjective() const
         case JourneyStage::MarketTrail:
             return "교역마을의 행렬 장부에서 먼저 떠난 본대 흔적 확인";
         case JourneyStage::MarketInquiry:
-            return (marketEvidence & 1u)
-                       ? "아델에게 길 소식 묻기 / 교역마을 출입 기록 조사"
-                       : "마로에게 거래 내역 묻기 / 교역마을 거래 명세 조사";
+            return (marketEvidence & 1u) ? "아델에게 길 소식 묻기 / 교역마을 출입 기록 조사"
+                                         : "마로에게 거래 내역 묻기 / 교역마을 거래 명세 조사";
         case JourneyStage::RouteLead:
             return checkpoint.discovered ? "전투·교환·소개·우회로 정착지행 통행 확보"
                                          : "정착지행 길목 정찰 · 본대의 대기터로 갈 방법 찾기";
         case JourneyStage::PassageReady:
-            return "정착지행 통행 확보 · 길목 너머 본대와 합류 준비";
+            return "본대 대기터에서 구성원과 대화 / 입구의 공동 이동 기록 확인";
+        case JourneyStage::CaravanReunion:
+            return "본대의 여정·정착 의견·이동 조건 확인 / 공동 기록으로 대조";
+        case JourneyStage::CommunityCouncil:
+            return "본대 인물 또는 공동 기록에서 다음 조사 계획 정하기";
+        case JourneyStage::SettlementSurvey:
+            return communityScene.surveyFirst == 1 ? "계곡 현황부터 조사 준비 · 대안 터전도 함께 살피기"
+                   : communityScene.surveyFirst == 2
+                       ? "갈림길 정착지부터 조사 준비 · 계곡도 함께 살피기"
+                       : "본대 대기터의 공동 기록에서 조사 우선순위 다시 정하기";
     }
 
     return "J에서 현재 여정 확인";
@@ -1374,7 +1416,7 @@ void LevelOne::LearnMarketEvidence(unsigned evidence, const std::string& source)
     OpenStory(evidence == 1u ? "본대의 거래 내역" : "출입 기록과 길의 제보",
         source + "\n\n" + information + "\n\n" +
             (journeyStage >= JourneyStage::RouteLead
-                    ? "장부와 두 경로의 정보가 같은 행렬을 가리킨다.\n정착지행 길목을 살펴 통행 방법을 알아보자."
+                    ? "장부와 두 경로의 정보가 같은 행렬을 가리킨다.\n" + JourneyObjective()
                     : journeyStage == JourneyStage::MarketInquiry
                           ? JourneyObjective()
                           : "먼저 발견한 정보로 기록했다. 캠프의 출발 소식과 행렬 장부를 확인하면 대조할 수 있다."));
@@ -1767,11 +1809,20 @@ void LevelOne::RestoreJourney()
     journeyStage = static_cast<JourneyStage>(progress.savedJourneyStage);
     marketRecordRead = journeyStage >= JourneyStage::MarketInquiry;
     marketEvidence = journeyStage >= JourneyStage::RouteLead ? 3u : 0u;
-    if (journeyStage == JourneyStage::PassageReady && checkpoint.placed)
+    if (journeyStage >= JourneyStage::PassageReady && checkpoint.placed)
     {
         // 기존 단계에서는 통행 가능 여부만 복원함. 전투·지불·소개 상태의 별도 저장은 추후 연결.
         checkpoint.resolution = 6;
         checkpoint.allowAge = 1.5f;
+    }
+    if (journeyStage >= JourneyStage::CaravanReunion)
+    {
+        communityScene.contacted = true;
+    }
+    if (journeyStage >= JourneyStage::CommunityCouncil)
+    {
+        communityScene.heardStories = 7u;
+        communityScene.storySources.fill("이전 여정의 확인 기록");
     }
     routeChoice = progress.savedRouteChoice;
     routeInvestigated = progress.savedRouteInvestigated;

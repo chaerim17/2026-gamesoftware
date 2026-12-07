@@ -156,6 +156,7 @@ void LevelOne::AdvanceCheckpointJourney()
     journeyStage = JourneyStage::PassageReady;
     journal.push_back(
         "다음 행동 · 정착지행 통행을 확보했다. 길목 너머의 대기터에서 본대를 확인할 준비를 하자.");
+    AdvanceCommunityReunion();
 }
 
 void LevelOne::ResolveCheckpoint(int result)

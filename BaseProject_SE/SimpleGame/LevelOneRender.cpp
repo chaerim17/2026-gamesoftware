@@ -307,6 +307,12 @@ void LevelOne::DrawWorld(Renderer& r)
     }
     if (communityScene.placed)
     {
+        Point record = communityScene.entrance;
+        if (Visible(record))
+        {
+            items.push_back({record.x + record.y, 26,
+                static_cast<int>(communityScene.props.size() + communityScene.positions.size())});
+        }
         for (unsigned i = 0; i < communityScene.props.size(); ++i)
         {
             Point point = communityScene.props[i].position;
@@ -1332,25 +1338,60 @@ void LevelOne::DrawPanels(Renderer& r)
         r.Text(150, 210, panel == Panel::Story ? storyTitle : "불씨를 따라 · 여정 기록", Gold, 2.f);
         if (panel == Panel::Story)
         {
-            r.Text(150, 270, storyText, Cream, npcRelationshipPanel ? 1.05f : 1.45f, 970);
-            r.Text(150, 620, choosingRoute ? "1 / 2 경로 선택 · Esc 닫기" : "E 또는 Esc 닫기", Gold, 1.3f);
+            r.Text(150,
+                270,
+                storyText,
+                Cream,
+                choosingCouncil        ? 1.15f
+                : npcRelationshipPanel ? 1.05f
+                                       : 1.45f,
+                970);
+            r.Text(150,
+                620,
+                choosingCouncil ? "1 / 2 먼저 조사할 곳 선택 · Esc 보류"
+                : choosingRoute ? "1 / 2 경로 선택 · Esc 닫기"
+                                : "E 또는 Esc 닫기",
+                Gold,
+                1.3f);
         }
         else
         {
             r.Text(150, 258, JourneyObjective(), Gold, 1.35f, 970);
-            std::string fact = journeyStage == JourneyStage::PassageReady
-                                   ? "확인한 사실: 정착지행 길목의 통행을 확보했다. 본대와의 합류는 아직이다."
-                               : journeyStage == JourneyStage::RouteLead
-                                   ? "대조 결과: 본대는 갈림길 정착지 외곽 대기터로 향했다. 현재 안전은 미확인."
-                               : journeyStage >= JourneyStage::MarketTrail
-                                   ? "확인한 사실: 본대는 물자와 길 소식을 구하려 교역마을로 먼저 떠났다."
-                               : journeyStage == JourneyStage::Reunited
-                                   ? "확인한 사실: 캠프에서 부족 일부의 생존을 확인했다. 모두와 재회한 것은 아니다."
-                                   : "확인한 사실: 고향의 흔적과 증언을 통해 떠난 사람들의 행방을 찾고 있다.";
-            if (journeyStage == JourneyStage::PassageReady)
+            std::string fact =
+                journeyStage == JourneyStage::SettlementSurvey
+                    ? "확인한 사실: 본대의 사정을 알아봤다. 이제 함께 살아갈 조건을 조사한다."
+                : journeyStage >= JourneyStage::CaravanReunion
+                    ? "본대 합류: 스스로 피난해 온 경위·다른 정착 의견·다시 이동할 조건을 알아보는 중이다."
+                : journeyStage == JourneyStage::PassageReady
+                    ? "확인한 사실: 정착지행 길목의 통행을 확보했다. 본대와의 합류는 아직이다."
+                : journeyStage == JourneyStage::RouteLead
+                    ? "대조 결과: 본대는 갈림길 정착지 외곽 대기터로 향했다. 현재 안전은 미확인."
+                : journeyStage >= JourneyStage::MarketTrail
+                    ? "확인한 사실: 본대는 물자와 길 소식을 구하려 교역마을로 먼저 떠났다."
+                : journeyStage == JourneyStage::Reunited
+                    ? "확인한 사실: 캠프에서 부족 일부의 생존을 확인했다. 모두와 재회한 것은 아니다."
+                    : "확인한 사실: 고향의 흔적과 증언을 통해 떠난 사람들의 행방을 찾고 있다.";
+            if (journeyStage >= JourneyStage::CaravanReunion)
             {
-                fact += "\n길목 해결: " + std::string(checkpoint.resolution == 5 ? "주변 지형 우회"
-                    : checkpoint.resolution == 4 ? "잔병 전투 제압" : "통행 조건 합의");
+                fact += "\n본대 이야기: 여정 " +
+                        std::string((communityScene.heardStories & 1u) ? "확인" : "미확인") +
+                        " / 정착 의견 " + ((communityScene.heardStories & 2u) ? "확인" : "미확인") +
+                        " / 이동 조건 " + ((communityScene.heardStories & 4u) ? "확인" : "미확인");
+                auto sourceLabel = [&](unsigned actor)
+                {
+                    return !(communityScene.heardStories & (1u << actor)) ? "미확인"
+                           : communityScene.storySources[actor].find("직접 증언") != std::string::npos
+                               ? "대면"
+                               : "기록";
+                };
+                fact += "\n출처: 여정 " + std::string(sourceLabel(0)) + " / 정착 의견 " + sourceLabel(1) +
+                        " / 이동 조건 " + sourceLabel(2);
+            }
+            else if (journeyStage == JourneyStage::PassageReady)
+            {
+                fact += "\n길목 해결: " + std::string(checkpoint.resolution == 5   ? "주변 지형 우회"
+                                                      : checkpoint.resolution == 4 ? "잔병 전투 제압"
+                                                                                   : "통행 조건 합의");
             }
             else if (journeyStage == JourneyStage::RouteLead)
             {
@@ -1359,8 +1400,8 @@ void LevelOne::DrawPanels(Renderer& r)
             else if (marketRecordRead || marketEvidence)
             {
                 fact += "\n조사: 방문 장부 " + std::string(marketRecordRead ? "확인" : "미확인") +
-                        " / 거래 내역 " + ((marketEvidence & 1u) ? "확인" : "미확인") +
-                        " / 출입·위험 제보 " + ((marketEvidence & 2u) ? "확인" : "미확인");
+                        " / 거래 내역 " + ((marketEvidence & 1u) ? "확인" : "미확인") + " / 출입·위험 제보 " +
+                        ((marketEvidence & 2u) ? "확인" : "미확인");
             }
             r.Text(150, 300, fact, Cream, 1.05f, 970);
             float y = 380;
