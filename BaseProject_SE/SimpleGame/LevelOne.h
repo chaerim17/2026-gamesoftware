@@ -351,13 +351,17 @@ class LevelOne
         Arrival,
         Reunited,
         MarketTrail,
-        MarketInquiry
+        MarketInquiry,
+        RouteLead
     };
 
     JourneyStage journeyStage = JourneyStage::Ruins;
-    std::array<Point, 7> storySites{};
+    std::array<Point, 10> storySites{};
     bool marketRecordRead = false;
+    unsigned marketEvidence = 0; // 1 거래 기록·증언, 2 출입 기록·위험 제보
     void LearnCaravanDeparture(const std::string& source);
+    void LearnMarketEvidence(unsigned evidence, const std::string& source);
+    void ResolveMarketInquiry();
     std::array<bool, 3> clues{};
     std::array<Point, 2> crossingSites{};
     std::vector<Point> journeyRoute;

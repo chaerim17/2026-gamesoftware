@@ -440,7 +440,10 @@ void LevelOne::DrawWorld(Renderer& r)
                 ModelKind::StorySatchel,
                 routeChoice == 1 ? ModelKind::StoryCampsite : ModelKind::StorySupplies,
                 ModelKind::StoryBrazier,
-                ModelKind::StorySatchel};
+                ModelKind::StorySatchel,
+                ModelKind::StorySupplies,
+                ModelKind::StorySatchel,
+                ModelKind::StoryMarker};
             r.Model(kinds[item.index], p);
             if (item.index == 5 && journeyStage >= JourneyStage::Reunited)
             {
@@ -726,7 +729,8 @@ void LevelOne::DrawWorld(Renderer& r)
         }
 
         const char* labels[] = {
-            "꺼진 화덕", "버려진 짐", "피난 전언", "전령의 짐", "행렬의 흔적", "고향의 불씨", "교역마을 행렬 장부"};
+            "꺼진 화덕", "버려진 짐", "피난 전언", "전령의 짐", "행렬의 흔적", "고향의 불씨",
+            "교역마을 행렬 장부", "거래 명세", "출입 기록", "정착지행 길목"};
         r.Text(base.x - r.TextWidth(labels[i], 1.f) * .5f, base.y - height - 24, labels[i], Gold, 1.f);
         if (Distance(player, storySites[i]) < 2.2f && map.ClearLine(player, storySites[i]))
         {
@@ -1245,14 +1249,22 @@ void LevelOne::DrawPanels(Renderer& r)
         else
         {
             r.Text(150, 258, JourneyObjective(), Gold, 1.35f, 970);
-            std::string fact = journeyStage >= JourneyStage::MarketTrail
+            std::string fact = journeyStage == JourneyStage::RouteLead
+                                   ? "대조 결과: 본대는 갈림길 정착지 외곽 대기터로 향했다. 현재 안전은 미확인."
+                               : journeyStage >= JourneyStage::MarketTrail
                                    ? "확인한 사실: 본대는 물자와 길 소식을 구하려 교역마을로 먼저 떠났다."
                                : journeyStage == JourneyStage::Reunited
                                    ? "확인한 사실: 캠프에서 부족 일부의 생존을 확인했다. 모두와 재회한 것은 아니다."
                                    : "확인한 사실: 고향의 흔적과 증언을 통해 떠난 사람들의 행방을 찾고 있다.";
-            if (marketRecordRead)
+            if (journeyStage == JourneyStage::RouteLead)
             {
-                fact += "\n발견한 기록: 불씨 표식을 쓴 행렬의 교역마을 방문 장부. 이후 행선지는 미확인.";
+                fact += "\n운송자의 전언: 옛길의 잔병들이 통행 대가로 식량을 요구한다. 현장 확인이 필요하다.";
+            }
+            else if (marketRecordRead || marketEvidence)
+            {
+                fact += "\n조사: 방문 장부 " + std::string(marketRecordRead ? "확인" : "미확인") +
+                        " / 거래 내역 " + ((marketEvidence & 1u) ? "확인" : "미확인") +
+                        " / 출입·위험 제보 " + ((marketEvidence & 2u) ? "확인" : "미확인");
             }
             r.Text(150, 300, fact, Cream, 1.05f, 970);
             float y = 380;

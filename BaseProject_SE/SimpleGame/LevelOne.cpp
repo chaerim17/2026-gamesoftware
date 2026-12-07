@@ -1061,6 +1061,7 @@ void LevelOne::BeginJourney()
 {
     journeyStage = JourneyStage::Ruins;
     marketRecordRead = false;
+    marketEvidence = 0;
     clues.fill(false);
     routeChoice = -1;
     choosingRoute = routeInvestigated = false;
@@ -1111,6 +1112,23 @@ void LevelOne::BeginJourney()
     storySites[5] = nearest({map.Camp().x, map.Camp().y + 2});
     Point market = map.Villages()[2].center;
     storySites[6] = nearest({market.x, market.y - 5});
+    storySites[7] = nearest({market.x + 8, market.y + 4});
+    Point gateRecord = {market.x - 8, market.y + 5};
+    for (const auto& gate : map.Gates())
+    {
+        if (gate.village == 2)
+        {
+            Point inward = Normalize({market.x - gate.position.x, market.y - gate.position.y});
+            gateRecord = {gate.position.x + inward.x * 4, gate.position.y + inward.y * 4};
+            break;
+        }
+    }
+    storySites[8] = nearest(gateRecord);
+    Point settlement = map.Villages()[3].center;
+    Point approach = Normalize({market.x - settlement.x, market.y - settlement.y});
+    float outskirts = map.Villages()[3].radius + 12.f;
+    storySites[9] = nearest({settlement.x + approach.x * outskirts,
+        settlement.y + approach.y * outskirts});
     journeyRoute.clear();
     bypassTrail.clear();
     bypassTrailDirections.clear();
@@ -1145,7 +1163,17 @@ bool LevelOne::StorySiteActive(int site) const
                journeyStage == JourneyStage::Camp;
     }
 
-    return !marketRecordRead || journeyStage == JourneyStage::MarketInquiry;
+    if (site == 6)
+    {
+        return !marketRecordRead || journeyStage == JourneyStage::MarketInquiry;
+    }
+    if (site == 7 || site == 8)
+    {
+        unsigned evidence = site == 7 ? 1u : 2u;
+        return !(marketEvidence & evidence) || journeyStage == JourneyStage::MarketInquiry;
+    }
+
+    return journeyStage == JourneyStage::RouteLead;
 }
 
 int LevelOne::NearbyStorySite() const
@@ -1166,7 +1194,15 @@ int LevelOne::NearbyStorySite() const
 
 Point LevelOne::JourneyTarget() const
 {
-    if (journeyStage == JourneyStage::MarketTrail || journeyStage == JourneyStage::MarketInquiry)
+    if (journeyStage == JourneyStage::RouteLead)
+    {
+        return storySites[9];
+    }
+    if (journeyStage == JourneyStage::MarketInquiry)
+    {
+        return storySites[(marketEvidence & 1u) ? 8 : 7];
+    }
+    if (journeyStage == JourneyStage::MarketTrail)
     {
         return storySites[6];
     }
@@ -1210,7 +1246,11 @@ std::string LevelOne::JourneyObjective() const
         case JourneyStage::MarketTrail:
             return "교역마을의 행렬 장부에서 먼저 떠난 본대 흔적 확인";
         case JourneyStage::MarketInquiry:
-            return "본대의 교역마을 방문 확인 · 다음 여정 준비";
+            return (marketEvidence & 1u)
+                       ? "아델에게 길 소식 묻기 / 교역마을 출입 기록 조사"
+                       : "마로에게 거래 내역 묻기 / 교역마을 거래 명세 조사";
+        case JourneyStage::RouteLead:
+            return "정착지행 길목 정찰 · 본대의 대기터로 갈 방법 찾기";
     }
 
     return "J에서 현재 여정 확인";
@@ -1232,8 +1272,9 @@ void LevelOne::LearnCaravanDeparture(const std::string& source)
     }
     if (marketRecordRead)
     {
-        journal.push_back("앞서 발견한 교역마을 장부가 본대의 방문 기록임을 대조했다. 이후 행방은 추가 조사가 필요하다.");
+        journal.push_back("앞서 발견한 교역마을 장부가 본대의 방문 기록임을 확인했다. 거래 내역과 출입 기록을 대조하자.");
     }
+    ResolveMarketInquiry();
     Save();
     OpenStory("먼저 떠난 사람들",
         source + "\n\n캠프에는 부족 일부가 남아 다친 이들과 뒤따를 사람을 기다린다.\n"
@@ -1241,7 +1282,50 @@ void LevelOne::LearnCaravanDeparture(const std::string& source)
                  "본대는 계곡으로 갈 물자와 길 소식을 구하려 교역마을로 먼저 떠났다.\n\n" +
             (marketRecordRead ? std::string("이미 살펴본 교역마을 장부가 그들의 흔적이다.\n")
                               : std::string("교역마을의 행렬 장부에서 그들이 들렀는지 확인하자.\n")) +
-            "그 뒤 어디로 갔는지는 아직 확인하지 못했다.\n\n" + JourneyObjective());
+            (journeyStage == JourneyStage::RouteLead
+                    ? "앞서 모은 거래·출입 기록과 대조했다. 본대는 갈림길 정착지 외곽으로 향했다.\n\n"
+                    : "본대의 다음 행방은 교역마을의 거래·출입 기록과 대조해야 한다.\n\n") +
+            JourneyObjective());
+}
+
+void LevelOne::ResolveMarketInquiry()
+{
+    if (journeyStage != JourneyStage::MarketInquiry || !marketRecordRead || marketEvidence != 3u)
+    {
+        return;
+    }
+
+    journeyStage = JourneyStage::RouteLead;
+    journeyRoute.clear();
+    journal.push_back("대조 결과 · 거래 내역과 출입 기록의 불씨 표식이 일치한다. 본대는 갈림길 정착지 외곽 대기터로 향했다.");
+    journal.push_back("길의 제보 · 돌아온 운송자는 무장한 잔병들이 옛길에서 식량을 통행 대가로 요구한다고 전했다. 본대의 현재 안전은 미확인이다.");
+    journal.push_back("다음 행동 · 정착지행 길목을 살피고, 본대가 기다리는 곳으로 갈 방법을 찾자.");
+}
+
+void LevelOne::LearnMarketEvidence(unsigned evidence, const std::string& source)
+{
+    if (evidence != 1u && evidence != 2u)
+    {
+        return;
+    }
+
+    const char* information = evidence == 1u
+                                  ? "거래 당시 본대는 식량과 붕대를 구하며 갈림길 정착지 외곽 대기터에서 뒤따를 사람을 기다리겠다고 말했다. 지금도 있는지는 확인되지 않았다."
+                                  : "불씨 표식의 행렬은 정착지 방향으로 출발했다. 뒤에 돌아온 운송자는 옛길의 무장한 잔병들이 식량을 통행 대가로 요구한다고 전했다. 현재 현장 상황은 미확인이다.";
+    if (!(marketEvidence & evidence))
+    {
+        marketEvidence |= evidence;
+        journal.push_back(source + " · " + information);
+    }
+    ResolveMarketInquiry();
+    Save();
+    OpenStory(evidence == 1u ? "본대의 거래 내역" : "출입 기록과 길의 제보",
+        source + "\n\n" + information + "\n\n" +
+            (journeyStage == JourneyStage::RouteLead
+                    ? "장부와 두 경로의 정보가 같은 행렬을 가리킨다.\n정착지행 길목을 살펴 통행 방법을 알아보자."
+                    : journeyStage == JourneyStage::MarketInquiry
+                          ? JourneyObjective()
+                          : "먼저 발견한 정보로 기록했다. 캠프의 출발 소식과 행렬 장부를 확인하면 대조할 수 있다."));
 }
 
 void LevelOne::ChooseJourneyRoute(int choice)
@@ -1269,6 +1353,22 @@ bool LevelOne::InteractJourney()
 {
     int site = NearbyStorySite();
     int witness = NearestNpc();
+    if (journeyStage == JourneyStage::MarketInquiry && site < 0 && witness >= 0)
+    {
+        auto relation = npcs[witness].relations.find(-1);
+        bool friendly = relation == npcs[witness].relations.end() || relation->second >= -10;
+        if (friendly && witness == namedNpcs[0] && !(marketEvidence & 1u))
+        {
+            LearnMarketEvidence(1u, npcs[witness].name + "의 거래 당시 증언");
+            return true;
+        }
+        if (friendly && witness == namedNpcs[2] && !(marketEvidence & 2u))
+        {
+            LearnMarketEvidence(2u, npcs[witness].name + "가 확인한 출입 기록·운송자의 전언");
+            return true;
+        }
+    }
+
     if (journeyStage == JourneyStage::Reunited && site < 0 && witness >= 0 &&
         (witness == campStory.actors[0] || witness == campStory.actors[1]) &&
         map.VillageAt(npcs[witness].position) == 0)
@@ -1386,13 +1486,27 @@ bool LevelOne::InteractJourney()
             journeyStage = JourneyStage::MarketInquiry;
             journal.push_back("캠프의 출발 기록과 교역마을 장부가 이어진다. 본대의 다음 행방은 이곳에서 더 알아봐야 한다.");
         }
+        ResolveMarketInquiry();
         Save();
         OpenStory("교역마을의 행렬 장부",
             "낡은 장부에 고향의 불씨 표식과 피난 행렬의 방문 기록이 남아 있다.\n"
             "사람들은 계곡으로 갈 물자와 길 소식을 구했다. 이후 행선지는 적혀 있지 않다.\n\n" +
-                (journeyStage == JourneyStage::MarketInquiry
-                        ? std::string("본대가 이곳에 들렀다는 사실을 확인했다.\n다음에는 이곳 사람들의 증언과 이동 기록으로 이후 행방을 알아보자.")
+                (journeyStage >= JourneyStage::MarketInquiry
+                        ? "본대가 이곳에 들렀다는 사실을 확인했다.\n" + JourneyObjective()
                         : std::string("캠프에서 들을 소식과 대조할 수 있도록 기록해 두자.")));
+    }
+    else if (site == 7 || site == 8)
+    {
+        LearnMarketEvidence(site == 7 ? 1u : 2u,
+            site == 7 ? "교역마을 거래 명세의 불씨 표식·구매자 메모"
+                      : "교역마을 출입 기록의 행렬 표식·귀환 운송자 제보");
+    }
+    else if (site == 9)
+    {
+        OpenStory("정착지행 길목",
+            "기록과 전언은 이 길 너머 정착지 외곽의 대기터를 가리킨다.\n"
+            "본대가 지금도 그곳에 있는지, 옛길의 잔병들이 어떤 상태인지는 직접 확인해야 한다.\n\n"
+            "무작정 사람들을 불러 움직이기 전에 통행 방법과 우회할 길을 살펴보자.");
     }
     return true;
 }
@@ -1599,7 +1713,8 @@ void LevelOne::RestoreJourney()
         return;
     }
     journeyStage = static_cast<JourneyStage>(progress.savedJourneyStage);
-    marketRecordRead = journeyStage == JourneyStage::MarketInquiry;
+    marketRecordRead = journeyStage >= JourneyStage::MarketInquiry;
+    marketEvidence = journeyStage >= JourneyStage::RouteLead ? 3u : 0u;
     routeChoice = progress.savedRouteChoice;
     routeInvestigated = progress.savedRouteInvestigated;
     for (int i = 0; i < 3; ++i)
