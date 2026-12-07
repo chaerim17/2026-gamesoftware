@@ -112,6 +112,7 @@ class LevelMap
     void LoadFixedWorld();
     void ClearTrailScenery(const std::vector<Point>& trail);
     void PlaceLandmarkObstacle(Point position);
+    void PlaceStaticObstacle(Point center, Point half, float angle);
     bool Open(int index) const;
     bool CanOccupy(Point position) const;
     bool ClearLine(Point from, Point to) const;
@@ -140,6 +141,7 @@ class LevelMap
     void BuildVillageLayouts();
     void ConnectVillagePaths();
     std::vector<bool> structures;
+    std::vector<bool> encounterBlocked;
     std::array<Tile, Count> cells{};
     std::vector<bool> dirtSurface;
     std::vector<int> openCells;

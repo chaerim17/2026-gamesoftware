@@ -1,0 +1,136 @@
+{
+  "props": [
+    {
+      "id": "Road_Checkpoint_Barricade",
+      "glb_roundtrip": true,
+      "markers": [
+        "Entrance_Approach",
+        "Exit_Passage",
+        "Guard_Left",
+        "Guard_Right",
+        "Talk_TollDemand"
+      ]
+    },
+    {
+      "id": "Remnant_Camp_Props",
+      "glb_roundtrip": true,
+      "markers": [
+        "Entrance_Camp",
+        "Handoff_Supplies",
+        "Work_Camp_Cook"
+      ]
+    },
+    {
+      "id": "Checkpoint_Warning_Signs",
+      "glb_roundtrip": true,
+      "markers": [
+        "Entrance_Warning",
+        "Inspect_Warning"
+      ]
+    }
+  ],
+  "characters": [
+    {
+      "id": "Remnant_Toll_Warrior",
+      "glb_roundtrip": true,
+      "bind_matrix_error": 3.635883331298828e-06,
+      "clips": [
+        {
+          "clip": "REM_Guard_Idle",
+          "root_error": 0,
+          "loop_error": 0.0,
+          "minimum_boot_z": 0.004000603221356869
+        },
+        {
+          "clip": "REM_Threaten",
+          "root_error": 0,
+          "loop_error": null,
+          "minimum_boot_z": 0.004000862129032612
+        },
+        {
+          "clip": "REM_Negotiate",
+          "root_error": 0,
+          "loop_error": null,
+          "minimum_boot_z": 0.004000862129032612
+        },
+        {
+          "clip": "REM_Allow_Passage",
+          "root_error": 0,
+          "loop_error": null,
+          "minimum_boot_z": 0.004000862129032612
+        },
+        {
+          "clip": "REM_Passage_Idle",
+          "root_error": 0,
+          "loop_error": 0.0,
+          "minimum_boot_z": 0.004000603221356869
+        },
+        {
+          "clip": "REM_Return_To_Guard",
+          "root_error": 0,
+          "loop_error": null,
+          "minimum_boot_z": 0.004000862129032612
+        }
+      ],
+      "transitions_match": true
+    },
+    {
+      "id": "Remnant_Sentry",
+      "glb_roundtrip": true,
+      "bind_matrix_error": 3.635883331298828e-06,
+      "clips": [
+        {
+          "clip": "REM_Guard_Idle",
+          "root_error": 0,
+          "loop_error": 0.0,
+          "minimum_boot_z": 0.004000603221356869
+        },
+        {
+          "clip": "REM_Threaten",
+          "root_error": 0,
+          "loop_error": null,
+          "minimum_boot_z": 0.004000862129032612
+        },
+        {
+          "clip": "REM_Negotiate",
+          "root_error": 0,
+          "loop_error": null,
+          "minimum_boot_z": 0.004000862129032612
+        },
+        {
+          "clip": "REM_Allow_Passage",
+          "root_error": 0,
+          "loop_error": null,
+          "minimum_boot_z": 0.004000862129032612
+        },
+        {
+          "clip": "REM_Passage_Idle",
+          "root_error": 0,
+          "loop_error": 0.0,
+          "minimum_boot_z": 0.004000603221356869
+        },
+        {
+          "clip": "REM_Return_To_Guard",
+          "root_error": 0,
+          "loop_error": null,
+          "minimum_boot_z": 0.004000862129032612
+        }
+      ],
+      "transitions_match": true
+    }
+  ],
+  "errors": [],
+  "barricade": {
+    "clear_width_m": 3.7991594076156616,
+    "required_width_m": 3.4,
+    "passage_empty": true,
+    "left_and_right_independent": true,
+    "markers": [
+      "Entrance_Approach",
+      "Exit_Passage",
+      "Guard_Left",
+      "Guard_Right",
+      "Talk_TollDemand"
+    ]
+  }
+}

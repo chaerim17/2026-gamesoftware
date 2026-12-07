@@ -12,7 +12,7 @@ parser.add_argument('--source',type=Path,required=True)
 parser.add_argument('--output',type=Path,required=True)
 parser.add_argument('--reuse-base',action='store_true',help='Reuse validated base atlas frames; rebake story props only')
 args=parser.parse_args();args.output.mkdir(parents=True,exist_ok=True)
-ATLAS_W=4096; ATLAS_H=8064
+ATLAS_W=4608; ATLAS_H=8064
 SIZE=192; SS=2; ANCHOR=np.array([96,144])*SS
 records=[];atlas=Image.new('RGBA',(ATLAS_W,ATLAS_H));manifest={'format':3,'source':'Resource/Blender GLB','assets':{}}
 
@@ -128,7 +128,7 @@ def draw(parts,origin,angle,scale,tint=(1,1,1)):
  image[...,:3]=np.where(image[...,:3]<=.0031308,image[...,:3]*12.92,1.055*np.maximum(image[...,:3],0)**(1/2.4)-.055)
  return Image.fromarray(np.uint8(np.clip(image,0,1)*255)).resize((SIZE,SIZE),Image.Resampling.LANCZOS)
 
-def bake(name,source,select,scale,frames,angles,tint=(1,1,1),max_width=None,body_anchor=False,fixed_origin=None,modules=None,rotations=None,asset_override=None,tile_origin=None):
+def bake(name,source,select,scale,frames,angles,tint=(1,1,1),max_width=None,body_anchor=False,fixed_origin=None,modules=None,rotations=None,asset_override=None,tile_origin=None,tile_columns=None):
  asset=asset_override or Glb(source)
  for node in asset.g['nodes']:
   if node.get('name') in (rotations or {}):
@@ -170,7 +170,7 @@ def bake(name,source,select,scale,frames,angles,tint=(1,1,1),max_width=None,body
    if box[0]<2 or box[1]<2 or box[2]>SIZE-2 or box[3]>SIZE-2:raise RuntimeError('Clipped projection: '+name+' '+str(box))
    if tile_origin is None:x,y=(len(records)%21)*SIZE,(len(records)//21)*SIZE
    else:
-    index=len(records)-start;columns=ATLAS_W//SIZE;x=tile_origin[0]+index%columns*SIZE;y=tile_origin[1]+index//columns*SIZE
+    index=len(records)-start;columns=tile_columns or ATLAS_W//SIZE;x=tile_origin[0]+index%columns*SIZE;y=tile_origin[1]+index//columns*SIZE
    atlas.paste(im,(x,y));left,top,right,bottom=box
    records.append((x+left,y+top,right-left,bottom-top,float(left-SIZE/2),float(top-SIZE*.75),float(right-left),float(bottom-top)))
  im.save(args.output/(name+'-preview.png'))
@@ -308,13 +308,15 @@ survivor_meta=json.loads((args.source/'Survivor/animation_manifest.json').read_t
 survivor_clips={c['name']:c for c in survivor_meta['clips']}
 survivor_frames=[('SURV_Injured_Idle',i/4) for i in range(4)]+[('SURV_Injured_Limp',i/8) for i in range(8)]+[('SURV_Recovery_Idle',i/4) for i in range(4)]
 SIZE=128;ANCHOR=np.array([64,96])*SS
-bake('InjuredSurvivor','Injured_Survivor',lambda n:True,1,survivor_frames,[math.pi/4,-math.pi/4,3*math.pi/4,5*math.pi/4],fixed_origin=[0,0,0],tile_origin=(0,7680))
+bake('InjuredSurvivor','Injured_Survivor',lambda n:True,1,survivor_frames,[math.pi/4,-math.pi/4,3*math.pi/4,5*math.pi/4],fixed_origin=[0,0,0],tile_origin=(0,7680),tile_columns=32)
+from checkpoint_assets import bake_checkpoint
+bake_checkpoint(globals())
 SIZE=192;ANCHOR=np.array([96,144])*SS
 combat_names.append('InjuredSurvivor')
 assert all(r[0]+r[2]<=ATLAS_W and r[1]+r[3]<=ATLAS_H for r in records)
-input_files=list(args.source.rglob('*.glb'))+list((args.source/'Combat').glob('*.json'))+list((args.source/'Combat/Icons').glob('*.png'))+list((args.source/'Watchtower').glob('*.json'))+list((args.source/'Villages').rglob('*.json'))+list((args.source/'Survivor').glob('*.json'))
+input_files=list(args.source.rglob('*.glb'))+list((args.source/'Combat').glob('*.json'))+list((args.source/'Combat/Icons').glob('*.png'))+list((args.source/'Watchtower').glob('*.json'))+list((args.source/'Villages').rglob('*.json'))+list((args.source/'Survivor').glob('*.json'))+list((args.source/'Checkpoint').glob('*.json'))
 source_hashes={str(f.relative_to(args.source)):hashlib.sha256(f.read_bytes()).hexdigest() for f in input_files}
-fingerprint=hashlib.sha256((json.dumps(source_hashes,sort_keys=True)+Path(__file__).read_text(encoding='utf-8-sig')+(Path(__file__).parent/'village_assets.json').read_text(encoding='utf-8')+(Path(__file__).parent/'atlas_codec.py').read_text(encoding='utf-8')).encode()).hexdigest()
+fingerprint=hashlib.sha256((json.dumps(source_hashes,sort_keys=True)+Path(__file__).read_text(encoding='utf-8-sig')+(Path(__file__).parent/'village_assets.json').read_text(encoding='utf-8')+(Path(__file__).parent/'atlas_codec.py').read_text(encoding='utf-8')+(Path(__file__).parent/'checkpoint_assets.py').read_text(encoding='utf-8')).encode()).hexdigest()
 identity=int(fingerprint[:16],16)
 meta=json.loads((args.source/'Metadata/animation_manifest.json').read_text(encoding='utf-8-sig'))
 ids=['Humanoid_TribalWarrior','Feline_Wildcat','Canine_WildDog','Cervid_ForestDeer']

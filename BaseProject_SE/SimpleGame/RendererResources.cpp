@@ -1,6 +1,7 @@
 ﻿#include "stdafx.h"
 #include "Renderer.h"
 #include "../Resource/Baked/AnimationLayout.h"
+#include "../Resource/Baked/CheckpointLayout.h"
 #include "GameStorage.h"
 #include "Platform.h"
 #include <fstream>
@@ -304,4 +305,31 @@ void Renderer::SurvivorCharacter(Point feet, int direction, float steps, bool wa
         feet,
         1.f / ResourceAnimation::SurvivorScale,
         {1, 1, 1});
+}
+
+void Renderer::CheckpointAsset(Point feet, int asset, int direction, int clip, float age, bool flash)
+{
+    if (asset < 0 || asset >= 6)
+    {
+        return;
+    }
+    unsigned frame = static_cast<unsigned>(std::max(0, direction)) % 4;
+    if (asset < 2)
+    {
+        clip = std::max(0, std::min(clip, 5));
+        float phase = std::max(0.f, age) / CheckpointResources::ClipSeconds[clip];
+        if (clip == 0 || clip == 4)
+        {
+            phase -= std::floor(phase);
+        }
+        unsigned count = CheckpointResources::ClipFrames[clip];
+        unsigned sample = std::min(count - 1,
+            static_cast<unsigned>(std::min(phase, 1.f) * (clip == 0 || clip == 4 ? count : count - 1)));
+        frame = frame * 16 + CheckpointResources::ClipFirst[clip] + sample;
+    }
+    ResourceQuad(CheckpointResources::First[asset] + frame,
+        feet,
+        1.f / CheckpointResources::Scales[asset],
+        {1, 1, 1},
+        flash);
 }

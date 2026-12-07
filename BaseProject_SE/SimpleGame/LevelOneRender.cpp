@@ -216,7 +216,7 @@ void LevelOne::DrawWorld(Renderer& r)
     }
     for (int i = 0; i < static_cast<int>(storySites.size()); ++i)
     {
-        if ((i != 4 || routeChoice == 0) && Visible(storySites[i]))
+        if ((i != 4 || routeChoice == 0) && (i != 9 || !checkpoint.placed) && Visible(storySites[i]))
         {
             items.push_back({storySites[i].x + storySites[i].y, 10, i});
         }
@@ -274,6 +274,37 @@ void LevelOne::DrawWorld(Renderer& r)
     {
         items.push_back({hometown.worksite.x + hometown.worksite.y, 21, 0});
     }
+    if (checkpoint.placed)
+    {
+        const Point positions[] = {checkpoint.center, checkpoint.center, checkpoint.camp,
+            checkpoint.sign, checkpoint.guards[0], checkpoint.guards[1]};
+        for (int i = 0; i < 6; ++i)
+        {
+            if (Visible(positions[i], 300))
+            {
+                float depth = positions[i].x + positions[i].y;
+                if (i < 2)
+                {
+                    float x = i == 0 ? -2.6f : 2.65f;
+                    depth += (checkpoint.right.x + checkpoint.right.y) * x;
+                }
+                items.push_back({depth, 25, i});
+            }
+        }
+        for (Point point : checkpoint.trail)
+        {
+            if (Visible(point))
+            {
+                Point feet = Project(point);
+                r.Ellipse(feet.x - 3, feet.y, 2, 1, {.25f, .19f, .12f, .8f}, 6);
+                r.Ellipse(feet.x + 3, feet.y - 3, 2, 1, {.25f, .19f, .12f, .8f}, 6);
+                if (Distance(player, point) < 5)
+                {
+                    r.Text(feet.x - 24, feet.y - 22, "옆길 흔적", Gold, .8f);
+                }
+            }
+        }
+    }
     items.push_back({player.x + player.y, 4, 0});
     items.push_back({map.Camp().x + map.Camp().y, 5, 0});
     std::stable_sort(items.begin(),
@@ -285,7 +316,11 @@ void LevelOne::DrawWorld(Renderer& r)
 
     for (const DrawItem& item : items)
     {
-        if (item.type >= 22 && item.type <= 24)
+        if (item.type == 25)
+        {
+            DrawCheckpoint(r, item.index);
+        }
+        else if (item.type >= 22 && item.type <= 24)
         {
             DrawLakeEncounter(r, item.type, item.index);
         }
@@ -1236,6 +1271,24 @@ void LevelOne::DrawPanels(Renderer& r)
         return;
     }
 
+    if (panel == Panel::Checkpoint)
+    {
+        r.Rect(0, 0, 1280, 800, {.025f, .045f, .045f, .85f});
+        r.Rect(120, 190, 1040, 470, Ink);
+        r.Text(150, 210, "잔병의 길목 · 통행 조건", Gold, 2.f);
+        r.Text(150, 270,
+            "잔병: 식량이 떨어졌다. 이 길을 쓰려면 먹을 것을 구할 몫을 내라.\n"
+            "1  가죽 3개를 교환물로 지불 (보유 " + std::to_string(progress.hides) + ")\n"
+            "2  약초 2개로 부상자 지원을 제안 (보유 " + std::to_string(progress.herbs) + ")\n"
+            "3  마로·아델에게 직접 받은 소개로 협상 (" +
+                std::string(checkpoint.introduction ? "소개 보유" : "소개 없음") + ")\n"
+            "4  요구를 거절하고 전투\n\n"
+            "신뢰 8 이상인 마로 또는 아델에게 직접 소개를 받을 수 있다.\n"
+            "협상하지 않고 닫은 뒤 주변 지형으로 우회해도 된다.", Cream, 1.25f, 970);
+        r.Text(150, 600, noticeTimer > 0 ? notice : "비용은 선택 성공 시 한 번만 지불한다.", Gold, 1.1f, 970);
+        r.Text(150, 630, "E 또는 Esc 닫기", Gold, 1.2f);
+        return;
+    }
     if (panel == Panel::Story || panel == Panel::Journal)
     {
         r.Rect(0, 0, 1280, 800, {.025f, .045f, .045f, .85f});
@@ -1249,14 +1302,21 @@ void LevelOne::DrawPanels(Renderer& r)
         else
         {
             r.Text(150, 258, JourneyObjective(), Gold, 1.35f, 970);
-            std::string fact = journeyStage == JourneyStage::RouteLead
+            std::string fact = journeyStage == JourneyStage::PassageReady
+                                   ? "확인한 사실: 정착지행 길목의 통행을 확보했다. 본대와의 합류는 아직이다."
+                               : journeyStage == JourneyStage::RouteLead
                                    ? "대조 결과: 본대는 갈림길 정착지 외곽 대기터로 향했다. 현재 안전은 미확인."
                                : journeyStage >= JourneyStage::MarketTrail
                                    ? "확인한 사실: 본대는 물자와 길 소식을 구하려 교역마을로 먼저 떠났다."
                                : journeyStage == JourneyStage::Reunited
                                    ? "확인한 사실: 캠프에서 부족 일부의 생존을 확인했다. 모두와 재회한 것은 아니다."
                                    : "확인한 사실: 고향의 흔적과 증언을 통해 떠난 사람들의 행방을 찾고 있다.";
-            if (journeyStage == JourneyStage::RouteLead)
+            if (journeyStage == JourneyStage::PassageReady)
+            {
+                fact += "\n길목 해결: " + std::string(checkpoint.resolution == 5 ? "주변 지형 우회"
+                    : checkpoint.resolution == 4 ? "잔병 전투 제압" : "통행 조건 합의");
+            }
+            else if (journeyStage == JourneyStage::RouteLead)
             {
                 fact += "\n운송자의 전언: 옛길의 잔병들이 통행 대가로 식량을 요구한다. 현장 확인이 필요하다.";
             }

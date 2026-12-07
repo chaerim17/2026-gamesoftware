@@ -9749,6 +9749,300 @@
         0.0,
         0.0
       ]
+    },
+    "CheckpointWarrior": {
+      "first": 903,
+      "count": 64,
+      "source": "Checkpoint\\Remnant_Toll_Warrior.glb",
+      "render_scale": 0.9252957449012656,
+      "bounds": [
+        [
+          -0.5128324023436954,
+          0.00400058095904263,
+          -0.21800000717876195
+        ],
+        [
+          0.5171954623542764,
+          1.9626674511640465,
+          0.6369615394679516
+        ]
+      ],
+      "frames": [
+        {
+          "clip": "REM_Guard_Idle",
+          "phase": 0.0
+        },
+        {
+          "clip": "REM_Guard_Idle",
+          "phase": 0.5
+        },
+        {
+          "clip": "REM_Threaten",
+          "phase": 0.0
+        },
+        {
+          "clip": "REM_Threaten",
+          "phase": 0.5
+        },
+        {
+          "clip": "REM_Threaten",
+          "phase": 1.0
+        },
+        {
+          "clip": "REM_Negotiate",
+          "phase": 0.0
+        },
+        {
+          "clip": "REM_Negotiate",
+          "phase": 1.0
+        },
+        {
+          "clip": "REM_Allow_Passage",
+          "phase": 0.0
+        },
+        {
+          "clip": "REM_Allow_Passage",
+          "phase": 0.3333333333333333
+        },
+        {
+          "clip": "REM_Allow_Passage",
+          "phase": 0.6666666666666666
+        },
+        {
+          "clip": "REM_Allow_Passage",
+          "phase": 1.0
+        },
+        {
+          "clip": "REM_Passage_Idle",
+          "phase": 0.0
+        },
+        {
+          "clip": "REM_Passage_Idle",
+          "phase": 0.5
+        },
+        {
+          "clip": "REM_Return_To_Guard",
+          "phase": 0.0
+        },
+        {
+          "clip": "REM_Return_To_Guard",
+          "phase": 0.5
+        },
+        {
+          "clip": "REM_Return_To_Guard",
+          "phase": 1.0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "CheckpointSentry": {
+      "first": 967,
+      "count": 64,
+      "source": "Checkpoint\\Remnant_Sentry.glb",
+      "render_scale": 0.6818905830166665,
+      "bounds": [
+        [
+          -0.5128324023436954,
+          0.00400058095904263,
+          -0.182955334991759
+        ],
+        [
+          0.5171954623542764,
+          2.6259603308380735,
+          1.0029159750558063
+        ]
+      ],
+      "frames": [
+        {
+          "clip": "REM_Guard_Idle",
+          "phase": 0.0
+        },
+        {
+          "clip": "REM_Guard_Idle",
+          "phase": 0.5
+        },
+        {
+          "clip": "REM_Threaten",
+          "phase": 0.0
+        },
+        {
+          "clip": "REM_Threaten",
+          "phase": 0.5
+        },
+        {
+          "clip": "REM_Threaten",
+          "phase": 1.0
+        },
+        {
+          "clip": "REM_Negotiate",
+          "phase": 0.0
+        },
+        {
+          "clip": "REM_Negotiate",
+          "phase": 1.0
+        },
+        {
+          "clip": "REM_Allow_Passage",
+          "phase": 0.0
+        },
+        {
+          "clip": "REM_Allow_Passage",
+          "phase": 0.3333333333333333
+        },
+        {
+          "clip": "REM_Allow_Passage",
+          "phase": 0.6666666666666666
+        },
+        {
+          "clip": "REM_Allow_Passage",
+          "phase": 1.0
+        },
+        {
+          "clip": "REM_Passage_Idle",
+          "phase": 0.0
+        },
+        {
+          "clip": "REM_Passage_Idle",
+          "phase": 0.5
+        },
+        {
+          "clip": "REM_Return_To_Guard",
+          "phase": 0.0
+        },
+        {
+          "clip": "REM_Return_To_Guard",
+          "phase": 0.5
+        },
+        {
+          "clip": "REM_Return_To_Guard",
+          "phase": 1.0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "CheckpointLeft": {
+      "first": 1031,
+      "count": 4,
+      "source": "Checkpoint\\Road_Checkpoint_Barricade.glb",
+      "render_scale": 0.280406598330486,
+      "bounds": [
+        [
+          -3.180840492248535,
+          -0.018116891384124756,
+          -2.669999897480011
+        ],
+        [
+          -2.0191593170166016,
+          1.5335049629211426,
+          1.1000001430511475
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "CheckpointRight": {
+      "first": 1035,
+      "count": 4,
+      "source": "Checkpoint\\Road_Checkpoint_Barricade.glb",
+      "render_scale": 0.4208297851553462,
+      "bounds": [
+        [
+          1.78000009059906,
+          -0.02461504191160202,
+          -1.199999988079071
+        ],
+        [
+          3.5200001001358032,
+          1.3999999463558197,
+          1.4078487753868103
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "CheckpointCamp": {
+      "first": 1039,
+      "count": 4,
+      "source": "Checkpoint\\Remnant_Camp_Props.glb",
+      "render_scale": 0.29209863516550166,
+      "bounds": [
+        [
+          -3.2550315856933594,
+          -0.009999997913837433,
+          -3.100000023841858
+        ],
+        [
+          2.6449999064207077,
+          2.005000229924917,
+          1.4999999403953552
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "CheckpointSign": {
+      "first": 1043,
+      "count": 4,
+      "source": "Checkpoint\\Checkpoint_Warning_Signs.glb",
+      "render_scale": 0.5809239761724125,
+      "bounds": [
+        [
+          -1.925000011920929,
+          0.0,
+          -0.07596726715564728
+        ],
+        [
+          2.4802765250205994,
+          3.049999952316284,
+          0.14800000935792923
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
     }
   },
   "animation": {
@@ -9771,7 +10065,7 @@
       2.0
     ]
   },
-  "fingerprint": "181ae3c481d9df7e8c9afc4d16a5e03cb598cf2e56aad404df7a5c83aec8c190",
+  "fingerprint": "b77556f6035cff6a666646c93a02a2b2f5e93099c20aac7acae124f347a53c84",
   "sha256": {
     "Characters\\Humanoid_TribalWarrior.glb": "16fab967c988114644985723bbd7f3925337fd3b003ecea2bc5986027050a14b",
     "Combat\\Player_Spear.glb": "14130c90a147705df027a7804b25b1f151ccda60c5e17e89d026576ee1246366",
@@ -9885,6 +10179,38 @@
     "Villages\\LifeSets\\validation_report.json": "b358160f8a29b7e6ed486f2ffe6bff77d831ac3dfee44326dc100a28602621ff",
     "Villages\\LifeSets\\village_zone_connections.json": "451f5b22dd5018c4693043b9f6eae2196beeb9e58946a7a44488b808d778b841",
     "Survivor\\animation_manifest.json": "6ae2f27f4de52b2342303d3934413351ad99df3bac876d77abe6a1244c66e132",
-    "Survivor\\validation_report.json": "3803ea8ff8d8685975c924db607de627a341b2f78eb4e764196bc7d1664b8074"
-  }
+    "Survivor\\validation_report.json": "3803ea8ff8d8685975c924db607de627a341b2f78eb4e764196bc7d1664b8074",
+    "Checkpoint\\Checkpoint_Warning_Signs.glb": "9f0e6d50bac3d22ab278068e75ff36b7b0bf038a327cc0cfb27c2f5eb8859a73",
+    "Checkpoint\\Remnant_Camp_Props.glb": "e705642a02270fd58a5b1dc1ccf29ea07b6c8f5a72428c77d59d33bf9782838d",
+    "Checkpoint\\Remnant_Sentry.glb": "f48c10bdab8f8c3bea64352c2630122fdc7478c7b812d11c0406021308019cf6",
+    "Checkpoint\\Remnant_Toll_Warrior.glb": "fa3c1ca45a8c435ea5b202baf579736260fc56f71c87f96756e3741205e0ea08",
+    "Checkpoint\\Road_Checkpoint_Barricade.glb": "cb3518e189b5f76454a9b78b2e45952089ee3266aa1b9d04899ad28a61862a0a",
+    "Checkpoint\\characters_manifest.json": "771c24189792a75d7b17ed61873e726996dd7c75d3934619b6aafb16a2e5ef29",
+    "Checkpoint\\checkpoint_props_manifest.json": "608cab1ca9956b6b8dfe2470dd1125234af9084df41364b113fe549ae5c832bf",
+    "Checkpoint\\life_manifest.json": "608cab1ca9956b6b8dfe2470dd1125234af9084df41364b113fe549ae5c832bf",
+    "Checkpoint\\npc_anchors.json": "72330a059c6be1ea5dacda506757dc0b08e2578d3df2ea20da86dbf20e910288",
+    "Checkpoint\\validation_report.json": "610bc496859c3d85e69f2827380e7c1236bf8bd8048b5b6c914f6d33c7dd0f5f"
+  },
+  "checkpoint": {
+    "first": 903,
+    "assets": [
+      "CheckpointWarrior",
+      "CheckpointSentry",
+      "CheckpointLeft",
+      "CheckpointRight",
+      "CheckpointCamp",
+      "CheckpointSign"
+    ],
+    "tile_size": 128,
+    "right_strip_x": 4096,
+    "clip_durations": [
+      2.0,
+      1.2,
+      2.0,
+      1.5,
+      2.0,
+      1.2
+    ]
+  },
+  "checkpoint_base_fingerprint": "181ae3c481d9df7e8c9afc4d16a5e03cb598cf2e56aad404df7a5c83aec8c190"
 }

@@ -8,9 +8,31 @@
 #include <functional>
 #include <limits>
 
+void LevelMap::PlaceStaticObstacle(Point center, Point half, float angle)
+{
+    AddBarrierCollision(center, half, angle);
+    float extent = std::max(half.x, half.y) + 2;
+    int left = std::max(0, static_cast<int>(center.x - extent + Width * .5f));
+    int right = std::min(Width - 1, static_cast<int>(center.x + extent + Width * .5f));
+    int top = std::max(0, static_cast<int>(center.y - extent + Height * .5f));
+    int bottom = std::min(Height - 1, static_cast<int>(center.y + extent + Height * .5f));
+    for (int y = top; y <= bottom; ++y)
+    {
+        for (int x = left; x <= right; ++x)
+        {
+            int cell = y * Width + x;
+            if (!CanOccupy(Center(cell)))
+            {
+                encounterBlocked[cell] = true;
+            }
+        }
+    }
+}
+
 bool LevelMap::Open(int index) const
 {
-    return index >= 0 && index < Count && cells[index] != Tile::Water && cells[index] != Tile::Rock;
+    return index >= 0 && index < Count && cells[index] != Tile::Water && cells[index] != Tile::Rock &&
+           (encounterBlocked.empty() || !encounterBlocked[index]);
 }
 
 int LevelMap::Index(Point p) const
@@ -273,6 +295,7 @@ bool LevelMap::IsConnected() const
 
 void LevelMap::LoadFixedWorld()
 {
+    encounterBlocked.assign(Count, false);
     std::mt19937 random(LayoutSeed);
     cells.fill(Tile::Grass);
     dirtSurface.assign(Count, false);

@@ -339,7 +339,8 @@ class LevelOne
         SettlementStory,
         ValleyStory,
         VillageLinks,
-        WorldMap
+        WorldMap,
+        Checkpoint
     };
 
     enum class JourneyStage
@@ -352,7 +353,8 @@ class LevelOne
         Reunited,
         MarketTrail,
         MarketInquiry,
-        RouteLead
+        RouteLead,
+        PassageReady
     };
 
     JourneyStage journeyStage = JourneyStage::Ruins;
@@ -362,6 +364,32 @@ class LevelOne
     void LearnCaravanDeparture(const std::string& source);
     void LearnMarketEvidence(unsigned evidence, const std::string& source);
     void ResolveMarketInquiry();
+    struct Checkpoint
+    {
+        bool placed = false, discovered = false, hostile = false;
+        bool introduction = false, approached = false, flankSeen = false;
+        int facing = 0, pending = 0, resolution = 0;
+        float allowAge = 0;
+        Point center = {}, right = {1, 0}, forward = {0, -1};
+        Point entrance = {}, exit = {}, camp = {}, sign = {};
+        std::array<Point, 2> guards{};
+        std::array<Point, 2> aims{};
+        std::array<int, 2> health = {100, 85};
+        std::array<int, 2> attackState{};
+        std::array<float, 2> attackAge{}, flash{};
+        std::vector<Point> trail;
+    } checkpoint;
+    void BeginCheckpoint();
+    Point CheckpointPoint(float x, float y) const;
+    Point CheckpointLocal(Point position) const;
+    bool CheckpointCanOccupy(Point position, bool ignoreGuard) const;
+    void UpdateCheckpoint(float dt);
+    void HurtCheckpoint();
+    bool InteractCheckpoint();
+    void CheckpointAction(int action);
+    void ResolveCheckpoint(int result);
+    void AdvanceCheckpointJourney();
+    void DrawCheckpoint(Renderer& renderer, int index);
     std::array<bool, 3> clues{};
     std::array<Point, 2> crossingSites{};
     std::vector<Point> journeyRoute;

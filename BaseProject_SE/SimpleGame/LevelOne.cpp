@@ -110,6 +110,7 @@ bool LevelOne::Visible(Point p, float margin) const
 void LevelOne::RestartWorld()
 {
     random.seed(LevelMap::LayoutSeed);
+    checkpoint = Checkpoint{};
     map.LoadFixedWorld();
     warriorCamp = WarriorCamp{};
     landmarks = {};
@@ -190,6 +191,7 @@ void LevelOne::RestartWorld()
     BeginWarriorCamp();
     BeginVillageActivities();
     BeginExploration();
+    BeginCheckpoint();
     BeginNpcStory();
     BeginCommunity();
     npcAftermath = NpcAftermath{};
@@ -241,6 +243,20 @@ void LevelOne::KeyDown(unsigned char raw)
         mapReturnPanel = panel;
         panel = Panel::WorldMap;
         ClearInput();
+        return;
+    }
+
+    if (panel == Panel::Checkpoint)
+    {
+        if (key >= '1' && key <= '4')
+        {
+            CheckpointAction(key - '0');
+        }
+        else if (key == 27 || key == 'e')
+        {
+            panel = Panel::None;
+            ClearInput();
+        }
         return;
     }
 
@@ -560,6 +576,7 @@ void LevelOne::ResolveAttack()
 {
     hitPending = false;
     HurtCampGuard();
+    HurtCheckpoint();
 
     for (Enemy& enemy : enemies)
     {
@@ -709,6 +726,10 @@ void LevelOne::Interact()
     }
 
     if (InteractVillageFacility())
+    {
+        return;
+    }
+    if (InteractCheckpoint())
     {
         return;
     }
@@ -984,6 +1005,7 @@ void LevelOne::Update(float dt)
     UpdateVillageLinks(dt);
     SeparateNpcs(dt);
     UpdateWarriorCamp(dt);
+    UpdateCheckpoint(dt);
     UpdateVillageActivities();
     UpdateExploration(dt);
     UpdateLakeEncounter(dt);
@@ -1017,6 +1039,10 @@ bool LevelOne::RespawnEnemy(Enemy& enemy)
     for (size_t i = 0; i < monsterSpawns.size(); ++i)
     {
         Point point = monsterSpawns[(start + i) % monsterSpawns.size()];
+        if (checkpoint.placed && Distance(point, checkpoint.center) < 19)
+        {
+            continue;
+        }
         if (caravan.stage != CaravanStage::Absent && Distance(point, caravan.site) < 18)
             continue;
         if (warriorCamp.placed && Distance(point, warriorCamp.site) < 14)
@@ -1194,6 +1220,10 @@ int LevelOne::NearbyStorySite() const
 
 Point LevelOne::JourneyTarget() const
 {
+    if (journeyStage == JourneyStage::PassageReady)
+    {
+        return checkpoint.placed ? checkpoint.exit : storySites[9];
+    }
     if (journeyStage == JourneyStage::RouteLead)
     {
         return storySites[9];
@@ -1250,7 +1280,10 @@ std::string LevelOne::JourneyObjective() const
                        ? "아델에게 길 소식 묻기 / 교역마을 출입 기록 조사"
                        : "마로에게 거래 내역 묻기 / 교역마을 거래 명세 조사";
         case JourneyStage::RouteLead:
-            return "정착지행 길목 정찰 · 본대의 대기터로 갈 방법 찾기";
+            return checkpoint.discovered ? "전투·교환·소개·우회로 정착지행 통행 확보"
+                                         : "정착지행 길목 정찰 · 본대의 대기터로 갈 방법 찾기";
+        case JourneyStage::PassageReady:
+            return "정착지행 통행 확보 · 길목 너머 본대와 합류 준비";
     }
 
     return "J에서 현재 여정 확인";
@@ -1282,7 +1315,7 @@ void LevelOne::LearnCaravanDeparture(const std::string& source)
                  "본대는 계곡으로 갈 물자와 길 소식을 구하려 교역마을로 먼저 떠났다.\n\n" +
             (marketRecordRead ? std::string("이미 살펴본 교역마을 장부가 그들의 흔적이다.\n")
                               : std::string("교역마을의 행렬 장부에서 그들이 들렀는지 확인하자.\n")) +
-            (journeyStage == JourneyStage::RouteLead
+            (journeyStage >= JourneyStage::RouteLead
                     ? "앞서 모은 거래·출입 기록과 대조했다. 본대는 갈림길 정착지 외곽으로 향했다.\n\n"
                     : "본대의 다음 행방은 교역마을의 거래·출입 기록과 대조해야 한다.\n\n") +
             JourneyObjective());
@@ -1300,6 +1333,7 @@ void LevelOne::ResolveMarketInquiry()
     journal.push_back("대조 결과 · 거래 내역과 출입 기록의 불씨 표식이 일치한다. 본대는 갈림길 정착지 외곽 대기터로 향했다.");
     journal.push_back("길의 제보 · 돌아온 운송자는 무장한 잔병들이 옛길에서 식량을 통행 대가로 요구한다고 전했다. 본대의 현재 안전은 미확인이다.");
     journal.push_back("다음 행동 · 정착지행 길목을 살피고, 본대가 기다리는 곳으로 갈 방법을 찾자.");
+    AdvanceCheckpointJourney();
 }
 
 void LevelOne::LearnMarketEvidence(unsigned evidence, const std::string& source)
@@ -1321,7 +1355,7 @@ void LevelOne::LearnMarketEvidence(unsigned evidence, const std::string& source)
     Save();
     OpenStory(evidence == 1u ? "본대의 거래 내역" : "출입 기록과 길의 제보",
         source + "\n\n" + information + "\n\n" +
-            (journeyStage == JourneyStage::RouteLead
+            (journeyStage >= JourneyStage::RouteLead
                     ? "장부와 두 경로의 정보가 같은 행렬을 가리킨다.\n정착지행 길목을 살펴 통행 방법을 알아보자."
                     : journeyStage == JourneyStage::MarketInquiry
                           ? JourneyObjective()
@@ -1505,8 +1539,8 @@ bool LevelOne::InteractJourney()
     {
         OpenStory("정착지행 길목",
             "기록과 전언은 이 길 너머 정착지 외곽의 대기터를 가리킨다.\n"
-            "본대가 지금도 그곳에 있는지, 옛길의 잔병들이 어떤 상태인지는 직접 확인해야 한다.\n\n"
-            "무작정 사람들을 불러 움직이기 전에 통행 방법과 우회할 길을 살펴보자.");
+            "본대의 현재 안전은 아직 확인하지 못했다.\n\n"
+            "길목에서 통행 조건을 듣거나, 주변으로 돌아갈 길을 살펴보자.");
     }
     return true;
 }
@@ -1715,6 +1749,12 @@ void LevelOne::RestoreJourney()
     journeyStage = static_cast<JourneyStage>(progress.savedJourneyStage);
     marketRecordRead = journeyStage >= JourneyStage::MarketInquiry;
     marketEvidence = journeyStage >= JourneyStage::RouteLead ? 3u : 0u;
+    if (journeyStage == JourneyStage::PassageReady && checkpoint.placed)
+    {
+        // 기존 단계에서는 통행 가능 여부만 복원함. 전투·지불·소개 상태의 별도 저장은 추후 연결.
+        checkpoint.resolution = 6;
+        checkpoint.allowAge = 1.5f;
+    }
     routeChoice = progress.savedRouteChoice;
     routeInvestigated = progress.savedRouteInvestigated;
     for (int i = 0; i < 3; ++i)

@@ -1,0 +1,378 @@
+[
+  {
+    "id": "Road_Checkpoint_Barricade",
+    "name_ko": "길목 바리케이드 · 좌우 독립",
+    "blend": "Road_Checkpoint_Barricade.blend",
+    "glb": "Road_Checkpoint_Barricade.glb",
+    "modules": [
+      {
+        "name": "Barricade_Left_Frame",
+        "origin": [
+          -2.5999999046325684,
+          0.0,
+          0.0
+        ],
+        "role": "prop"
+      },
+      {
+        "name": "Barricade_Left_Spikes",
+        "origin": [
+          -2.5999999046325684,
+          0.0,
+          0.0
+        ],
+        "role": "prop"
+      },
+      {
+        "name": "Barricade_Left_Crates",
+        "origin": [
+          -2.5999999046325684,
+          1.649999976158142,
+          0.0
+        ],
+        "role": "prop"
+      },
+      {
+        "name": "Barricade_Right_Cart_Frame",
+        "origin": [
+          2.6500000953674316,
+          0.25,
+          0.0
+        ],
+        "role": "prop"
+      },
+      {
+        "name": "Barricade_Right_Wheel_0",
+        "origin": [
+          1.899999976158142,
+          0.25,
+          0.47999998927116394
+        ],
+        "role": "prop"
+      },
+      {
+        "name": "Barricade_Right_Wheel_1",
+        "origin": [
+          3.4000000953674316,
+          0.25,
+          0.47999998927116394
+        ],
+        "role": "prop"
+      },
+      {
+        "name": "Barricade_Right_Load",
+        "origin": [
+          2.6500000953674316,
+          0.25,
+          0.7799999713897705
+        ],
+        "role": "prop"
+      },
+      {
+        "name": "Barricade_Right_Chocks",
+        "origin": [
+          2.6500000953674316,
+          0.25,
+          0.0
+        ],
+        "role": "prop"
+      }
+    ],
+    "markers": [
+      {
+        "name": "Entrance_Approach",
+        "activity": "entrance",
+        "position": [
+          0.0,
+          -2.799999952316284,
+          0.0
+        ],
+        "yaw_rad": 3.1415927410125732
+      },
+      {
+        "name": "Exit_Passage",
+        "activity": "route",
+        "position": [
+          0.0,
+          2.799999952316284,
+          0.0
+        ],
+        "yaw_rad": 3.1415927410125732
+      },
+      {
+        "name": "Talk_TollDemand",
+        "activity": "handoff",
+        "position": [
+          0.0,
+          -1.600000023841858,
+          0.0
+        ],
+        "yaw_rad": 0.0
+      },
+      {
+        "name": "Guard_Left",
+        "activity": "guard",
+        "position": [
+          -1.100000023841858,
+          0.800000011920929,
+          0.0
+        ],
+        "yaw_rad": 0.0
+      },
+      {
+        "name": "Guard_Right",
+        "activity": "guard",
+        "position": [
+          1.100000023841858,
+          0.800000011920929,
+          0.0
+        ],
+        "yaw_rad": 0.0
+      }
+    ],
+    "mesh_count": 167,
+    "bounds": [
+      [
+        -3.180840492248535,
+        -1.407848834991455,
+        -0.02461504191160202
+      ],
+      [
+        3.5199999809265137,
+        2.669999837875366,
+        1.5335049629211426
+      ]
+    ],
+    "alley_rectangle": [
+      -1.6,
+      1.6,
+      -3.5,
+      0.4
+    ],
+    "clearance_height_m": 2.0,
+    "unit": "meter",
+    "floor_is_separate": true,
+    "passage_width_m": 3.4,
+    "clear_rectangle": [
+      -1.7,
+      1.7,
+      -3,
+      3
+    ],
+    "left_prefix": "Barricade_Left",
+    "right_prefix": "Barricade_Right"
+  },
+  {
+    "id": "Remnant_Camp_Props",
+    "name_ko": "잔병 야영 소품 묶음",
+    "blend": "Remnant_Camp_Props.blend",
+    "glb": "Remnant_Camp_Props.glb",
+    "modules": [
+      {
+        "name": "Camp_Tent_Posts",
+        "origin": [
+          -2.1500000953674316,
+          1.7999999523162842,
+          0.0
+        ],
+        "role": "prop"
+      },
+      {
+        "name": "Camp_Torn_Canvas",
+        "origin": [
+          -2.1500000953674316,
+          1.7999999523162842,
+          0.0
+        ],
+        "role": "prop"
+      },
+      {
+        "name": "Camp_Bedroll",
+        "origin": [
+          -2.1500000953674316,
+          1.7999999523162842,
+          0.0
+        ],
+        "role": "prop"
+      },
+      {
+        "name": "Camp_Cold_Hearth",
+        "origin": [
+          2.0,
+          1.600000023841858,
+          0.0
+        ],
+        "role": "prop"
+      },
+      {
+        "name": "Camp_Cooking_Pot",
+        "origin": [
+          2.0,
+          1.600000023841858,
+          0.15000000596046448
+        ],
+        "role": "prop"
+      },
+      {
+        "name": "Camp_Supplies",
+        "origin": [
+          -2.0999999046325684,
+          -1.2999999523162842,
+          0.0
+        ],
+        "role": "prop"
+      },
+      {
+        "name": "Camp_Equipment_Frame",
+        "origin": [
+          2.0999999046325684,
+          -1.2000000476837158,
+          0.0
+        ],
+        "role": "prop"
+      }
+    ],
+    "markers": [
+      {
+        "name": "Work_Camp_Cook",
+        "activity": "work",
+        "position": [
+          1.2000000476837158,
+          1.600000023841858,
+          0.0
+        ],
+        "yaw_rad": 1.5707963705062866
+      },
+      {
+        "name": "Handoff_Supplies",
+        "activity": "handoff",
+        "position": [
+          -1.2000000476837158,
+          -1.2999999523162842,
+          0.0
+        ],
+        "yaw_rad": 0.0
+      },
+      {
+        "name": "Entrance_Camp",
+        "activity": "entrance",
+        "position": [
+          0.0,
+          -2.5999999046325684,
+          0.0
+        ],
+        "yaw_rad": 3.1415927410125732
+      }
+    ],
+    "mesh_count": 154,
+    "bounds": [
+      [
+        -3.2550315856933594,
+        -1.5,
+        -0.009999997913837433
+      ],
+      [
+        2.6449999809265137,
+        3.0999999046325684,
+        2.005000114440918
+      ]
+    ],
+    "alley_rectangle": [
+      -1.6,
+      1.6,
+      -3.5,
+      0.4
+    ],
+    "clearance_height_m": 2.0,
+    "unit": "meter",
+    "floor_is_separate": true
+  },
+  {
+    "id": "Checkpoint_Warning_Signs",
+    "name_ko": "길목 경고 표지와 깃발",
+    "blend": "Checkpoint_Warning_Signs.blend",
+    "glb": "Checkpoint_Warning_Signs.glb",
+    "modules": [
+      {
+        "name": "Warning_Post",
+        "origin": [
+          -1.5,
+          0.0,
+          0.0
+        ],
+        "role": "prop"
+      },
+      {
+        "name": "Warning_Pictogram",
+        "origin": [
+          -1.5,
+          -0.07999999821186066,
+          1.399999976158142
+        ],
+        "role": "prop"
+      },
+      {
+        "name": "Flag_Pole",
+        "origin": [
+          1.5,
+          0.0,
+          0.0
+        ],
+        "role": "prop"
+      },
+      {
+        "name": "Tattered_Checkpoint_Flag",
+        "origin": [
+          1.5,
+          0.0,
+          0.0
+        ],
+        "role": "prop"
+      }
+    ],
+    "markers": [
+      {
+        "name": "Inspect_Warning",
+        "activity": "work",
+        "position": [
+          -1.5,
+          -0.8999999761581421,
+          0.0
+        ],
+        "yaw_rad": 3.1415927410125732
+      },
+      {
+        "name": "Entrance_Warning",
+        "activity": "entrance",
+        "position": [
+          0.0,
+          -1.7999999523162842,
+          0.0
+        ],
+        "yaw_rad": 3.1415927410125732
+      }
+    ],
+    "mesh_count": 12,
+    "bounds": [
+      [
+        -1.9249999523162842,
+        -0.14800000190734863,
+        0.0
+      ],
+      [
+        2.480276584625244,
+        0.07596726715564728,
+        3.049999952316284
+      ]
+    ],
+    "alley_rectangle": [
+      -1.6,
+      1.6,
+      -3.5,
+      0.4
+    ],
+    "clearance_height_m": 2.0,
+    "unit": "meter",
+    "floor_is_separate": true
+  }
+]

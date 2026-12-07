@@ -1,0 +1,108 @@
+{
+  "Road_Checkpoint_Barricade": [
+    {
+      "name": "Entrance_Approach",
+      "activity": "entrance",
+      "position": [
+        0.0,
+        -2.799999952316284,
+        0.0
+      ],
+      "yaw_rad": 3.1415927410125732
+    },
+    {
+      "name": "Exit_Passage",
+      "activity": "route",
+      "position": [
+        0.0,
+        2.799999952316284,
+        0.0
+      ],
+      "yaw_rad": 3.1415927410125732
+    },
+    {
+      "name": "Talk_TollDemand",
+      "activity": "handoff",
+      "position": [
+        0.0,
+        -1.600000023841858,
+        0.0
+      ],
+      "yaw_rad": 0.0
+    },
+    {
+      "name": "Guard_Left",
+      "activity": "guard",
+      "position": [
+        -1.100000023841858,
+        0.800000011920929,
+        0.0
+      ],
+      "yaw_rad": 0.0
+    },
+    {
+      "name": "Guard_Right",
+      "activity": "guard",
+      "position": [
+        1.100000023841858,
+        0.800000011920929,
+        0.0
+      ],
+      "yaw_rad": 0.0
+    }
+  ],
+  "Remnant_Camp_Props": [
+    {
+      "name": "Work_Camp_Cook",
+      "activity": "work",
+      "position": [
+        1.2000000476837158,
+        1.600000023841858,
+        0.0
+      ],
+      "yaw_rad": 1.5707963705062866
+    },
+    {
+      "name": "Handoff_Supplies",
+      "activity": "handoff",
+      "position": [
+        -1.2000000476837158,
+        -1.2999999523162842,
+        0.0
+      ],
+      "yaw_rad": 0.0
+    },
+    {
+      "name": "Entrance_Camp",
+      "activity": "entrance",
+      "position": [
+        0.0,
+        -2.5999999046325684,
+        0.0
+      ],
+      "yaw_rad": 3.1415927410125732
+    }
+  ],
+  "Checkpoint_Warning_Signs": [
+    {
+      "name": "Inspect_Warning",
+      "activity": "work",
+      "position": [
+        -1.5,
+        -0.8999999761581421,
+        0.0
+      ],
+      "yaw_rad": 3.1415927410125732
+    },
+    {
+      "name": "Entrance_Warning",
+      "activity": "entrance",
+      "position": [
+        0.0,
+        -1.7999999523162842,
+        0.0
+      ],
+      "yaw_rad": 3.1415927410125732
+    }
+  ]
+}
