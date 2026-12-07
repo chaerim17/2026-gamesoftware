@@ -9660,6 +9660,95 @@
         0.0,
         -2.5
       ]
+    },
+    "InjuredSurvivor": {
+      "first": 839,
+      "count": 64,
+      "source": "Survivor\\Injured_Survivor.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.3963266817393737,
+          0.004002125941610346,
+          -0.19471155152152958
+        ],
+        [
+          0.33584851289360795,
+          1.7800361924594745,
+          0.264184980944949
+        ]
+      ],
+      "frames": [
+        {
+          "clip": "SURV_Injured_Idle",
+          "phase": 0.0
+        },
+        {
+          "clip": "SURV_Injured_Idle",
+          "phase": 0.25
+        },
+        {
+          "clip": "SURV_Injured_Idle",
+          "phase": 0.5
+        },
+        {
+          "clip": "SURV_Injured_Idle",
+          "phase": 0.75
+        },
+        {
+          "clip": "SURV_Injured_Limp",
+          "phase": 0.0
+        },
+        {
+          "clip": "SURV_Injured_Limp",
+          "phase": 0.125
+        },
+        {
+          "clip": "SURV_Injured_Limp",
+          "phase": 0.25
+        },
+        {
+          "clip": "SURV_Injured_Limp",
+          "phase": 0.375
+        },
+        {
+          "clip": "SURV_Injured_Limp",
+          "phase": 0.5
+        },
+        {
+          "clip": "SURV_Injured_Limp",
+          "phase": 0.625
+        },
+        {
+          "clip": "SURV_Injured_Limp",
+          "phase": 0.75
+        },
+        {
+          "clip": "SURV_Injured_Limp",
+          "phase": 0.875
+        },
+        {
+          "clip": "SURV_Recovery_Idle",
+          "phase": 0.0
+        },
+        {
+          "clip": "SURV_Recovery_Idle",
+          "phase": 0.25
+        },
+        {
+          "clip": "SURV_Recovery_Idle",
+          "phase": 0.5
+        },
+        {
+          "clip": "SURV_Recovery_Idle",
+          "phase": 0.75
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
     }
   },
   "animation": {
@@ -9682,7 +9771,7 @@
       2.0
     ]
   },
-  "fingerprint": "c147cf38916c7680fbb2f6af2a063955ffea202475df4522b3bc1433cc94a6b2",
+  "fingerprint": "181ae3c481d9df7e8c9afc4d16a5e03cb598cf2e56aad404df7a5c83aec8c190",
   "sha256": {
     "Characters\\Humanoid_TribalWarrior.glb": "16fab967c988114644985723bbd7f3925337fd3b003ecea2bc5986027050a14b",
     "Combat\\Player_Spear.glb": "14130c90a147705df027a7804b25b1f151ccda60c5e17e89d026576ee1246366",
@@ -9707,6 +9796,7 @@
     "StoryProps\\Story_Messenger_Satchel.glb": "973c492ee12b98f57e85e241bc5aec8fd9d8c98e1b5c4950d7eef588b25a0f49",
     "StoryProps\\Story_Refugee_Tent.glb": "06558b6bc0428372d880cf251d7109619179af1036e40fc3637478f578328ee1",
     "StoryProps\\Story_Supply_Bundle.glb": "a2a0e1c55dc52230de5529c74af81b6358e53e738622994612cdfe9e21fc3792",
+    "Survivor\\Injured_Survivor.glb": "17f34fa0d1e976b5ec9d9137dfe48be989c41892ae380c3406742665815040a9",
     "Villages\\Camp_Clinic_Tent.glb": "d373b77c9c75077e59c94ee4ae6f5ba17ee67db118206e11599c3a55ba014777",
     "Villages\\Camp_Communal_Kitchen.glb": "bc2d1ea8d7393141ff996750528c21681329e3516264a77aaa058db6800b2378",
     "Villages\\Camp_Distribution_Awning.glb": "14c6ad5b8744486a3d55c85881f7cf5c7bcd235884318e0e77790eb949b84e07",
@@ -9793,6 +9883,8 @@
     "Villages\\LifeSets\\life_manifest.json": "d1850908376fe039eea2debf2555eb8366713905f4e1578bdb0d3de5548fbf92",
     "Villages\\LifeSets\\npc_anchors.json": "f2c527661781b459a136cb0d886c3ba6e1b00cc10261741dd0325883824b72ec",
     "Villages\\LifeSets\\validation_report.json": "b358160f8a29b7e6ed486f2ffe6bff77d831ac3dfee44326dc100a28602621ff",
-    "Villages\\LifeSets\\village_zone_connections.json": "451f5b22dd5018c4693043b9f6eae2196beeb9e58946a7a44488b808d778b841"
+    "Villages\\LifeSets\\village_zone_connections.json": "451f5b22dd5018c4693043b9f6eae2196beeb9e58946a7a44488b808d778b841",
+    "Survivor\\animation_manifest.json": "6ae2f27f4de52b2342303d3934413351ad99df3bac876d77abe6a1244c66e132",
+    "Survivor\\validation_report.json": "3803ea8ff8d8685975c924db607de627a341b2f78eb4e764196bc7d1664b8074"
   }
 }

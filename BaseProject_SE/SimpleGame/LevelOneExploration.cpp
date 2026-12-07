@@ -529,7 +529,7 @@ void LevelOne::UpdateLakeEncounter(float dt)
     Point next = event.route[event.routeStep];
     Point direction = Normalize({next.x - event.survivor.x, next.y - event.survivor.y});
     Point old = event.survivor;
-    event.survivor = MoveCombatActor(old, direction, std::min(Distance(old, next), dt * 2.f));
+    event.survivor = MoveCombatActor(old, direction, std::min(Distance(old, next), dt * .8f));
     float moved = Distance(old, event.survivor);
     event.gait += moved;
     event.walking = moved > .001f;
@@ -552,7 +552,7 @@ void LevelOne::DrawLakeEncounter(Renderer& r, int part, int index)
     {
         Point p = Project(event.survivor);
         r.SoftShadow(p, 10, 5, 25, .8f);
-        r.Character(p, 3, event.direction, event.gait, event.walking ? 1 : 0);
+        r.SurvivorCharacter(p, event.direction, event.gait, event.walking, event.completed);
         if (Distance(player, event.survivor) < 16)
         {
             std::string label = event.completed      ? "치료를 기다리는 생존자"

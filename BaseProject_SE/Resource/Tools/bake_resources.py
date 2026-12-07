@@ -12,7 +12,7 @@ parser.add_argument('--source',type=Path,required=True)
 parser.add_argument('--output',type=Path,required=True)
 parser.add_argument('--reuse-base',action='store_true',help='Reuse validated base atlas frames; rebake story props only')
 args=parser.parse_args();args.output.mkdir(parents=True,exist_ok=True)
-ATLAS_W=4096; ATLAS_H=7680
+ATLAS_W=4096; ATLAS_H=8064
 SIZE=192; SS=2; ANCHOR=np.array([96,144])*SS
 records=[];atlas=Image.new('RGBA',(ATLAS_W,ATLAS_H));manifest={'format':3,'source':'Resource/Blender GLB','assets':{}}
 
@@ -128,7 +128,7 @@ def draw(parts,origin,angle,scale,tint=(1,1,1)):
  image[...,:3]=np.where(image[...,:3]<=.0031308,image[...,:3]*12.92,1.055*np.maximum(image[...,:3],0)**(1/2.4)-.055)
  return Image.fromarray(np.uint8(np.clip(image,0,1)*255)).resize((SIZE,SIZE),Image.Resampling.LANCZOS)
 
-def bake(name,source,select,scale,frames,angles,tint=(1,1,1),max_width=None,body_anchor=False,fixed_origin=None,modules=None,rotations=None,asset_override=None):
+def bake(name,source,select,scale,frames,angles,tint=(1,1,1),max_width=None,body_anchor=False,fixed_origin=None,modules=None,rotations=None,asset_override=None,tile_origin=None):
  asset=asset_override or Glb(source)
  for node in asset.g['nodes']:
   if node.get('name') in (rotations or {}):
@@ -158,7 +158,7 @@ def bake(name,source,select,scale,frames,angles,tint=(1,1,1),max_width=None,body
    verts=np.concatenate([part[0] for part in parts]);v=(verts-origin)@rot.T*scale
    xy=np.column_stack([(v[:,0]-v[:,2])*28,(v[:,0]+v[:,2])*15-v[:,1]*40])
    if max_width is not None:fit=min(fit,max_width/max(float(np.ptp(xy[:,0])),1e-6))
-   for axis,anchor in [(0,96),(1,144)]:
+   for axis,anchor in [(0,SIZE/2),(1,SIZE*.75)]:
     lo,hi=xy[:,axis].min(),xy[:,axis].max()
     if lo<0:fit=min(fit,(anchor-(8 if fixed_origin is not None else 4))/(-lo))
     if hi>0:fit=min(fit,(SIZE-anchor-(8 if fixed_origin is not None else 4))/hi)
@@ -168,8 +168,11 @@ def bake(name,source,select,scale,frames,angles,tint=(1,1,1),max_width=None,body
    im=draw(poses[(clip,phase)],origin,angle,scale,tint);box=im.getbbox()
    if not box:raise RuntimeError('Empty mesh projection: '+name)
    if box[0]<2 or box[1]<2 or box[2]>SIZE-2 or box[3]>SIZE-2:raise RuntimeError('Clipped projection: '+name+' '+str(box))
-   x,y=(len(records)%21)*SIZE,(len(records)//21)*SIZE;atlas.paste(im,(x,y));left,top,right,bottom=box
-   records.append((x+left,y+top,right-left,bottom-top,float(left-96),float(top-144),float(right-left),float(bottom-top)))
+   if tile_origin is None:x,y=(len(records)%21)*SIZE,(len(records)//21)*SIZE
+   else:
+    index=len(records)-start;columns=ATLAS_W//SIZE;x=tile_origin[0]+index%columns*SIZE;y=tile_origin[1]+index//columns*SIZE
+   atlas.paste(im,(x,y));left,top,right,bottom=box
+   records.append((x+left,y+top,right-left,bottom-top,float(left-SIZE/2),float(top-SIZE*.75),float(right-left),float(bottom-top)))
  im.save(args.output/(name+'-preview.png'))
  manifest['assets'][name]={'first':start,'count':len(records)-start,'source':str(asset.path.relative_to(args.source)), 'render_scale':scale, 'bounds':[(allv.min(axis=0)-origin).tolist(),(allv.max(axis=0)-origin).tolist()], 'frames':[{'clip':c,'phase':f} for c,f in frames], 'origin':origin.tolist()}
  print(name,start,len(records)-start,flush=True)
@@ -185,7 +188,7 @@ if args.reuse_base:
    raise RuntimeError('Base source changed; run a full bake: '+source)
  raw=(args.output/'world-atlas.bin').read_bytes()
  magic,w,h,count,_=struct.unpack_from('<IIIIQ',raw)
- if magic not in (RAW_MAGIC,MAGIC) or w!=ATLAS_W or h not in (2048,4096,6144,8192,ATLAS_H) or count<177 or len(raw)<24+count*32:
+ if magic not in (RAW_MAGIC,MAGIC) or w!=ATLAS_W or h not in (2048,4096,6144,7680,8192,ATLAS_H) or count<177 or len(raw)<24+count*32:
   raise RuntimeError('Invalid base atlas; run a full bake')
  records.extend(struct.unpack_from('<IIIIffff',raw,24+i*32) for i in range(177))
  pixel_data=raw[24+count*32:]
@@ -300,8 +303,16 @@ life_header+='constexpr Anchor Anchors[]={'+','.join('{'+f'{float(x):.8f}f,{floa
 life_header+='constexpr Drawing Drawings[]={'+','.join('{'+f'{asset},{float(x):.8f}f,{float(y):.8f}f,{float(height):.8f}f'+'}' for asset,x,y,height in life_drawings)+'};\n'
 life_header+='constexpr Set Sets[]={'+','.join('{'+','.join(str(n) for n in row)+'}' for row in life_sets)+'};\n}\n'
 (args.output/'VillageLifeLayout.h').write_text(life_header,encoding='utf-8')
-assert len(records)<=21*(ATLAS_H//SIZE)
-input_files=list(args.source.rglob('*.glb'))+list((args.source/'Combat').glob('*.json'))+list((args.source/'Combat/Icons').glob('*.png'))+list((args.source/'Watchtower').glob('*.json'))+list((args.source/'Villages').rglob('*.json'))
+assert len(records)<=21*(7680//SIZE)
+survivor_meta=json.loads((args.source/'Survivor/animation_manifest.json').read_text(encoding='utf-8-sig'))
+survivor_clips={c['name']:c for c in survivor_meta['clips']}
+survivor_frames=[('SURV_Injured_Idle',i/4) for i in range(4)]+[('SURV_Injured_Limp',i/8) for i in range(8)]+[('SURV_Recovery_Idle',i/4) for i in range(4)]
+SIZE=128;ANCHOR=np.array([64,96])*SS
+bake('InjuredSurvivor','Injured_Survivor',lambda n:True,1,survivor_frames,[math.pi/4,-math.pi/4,3*math.pi/4,5*math.pi/4],fixed_origin=[0,0,0],tile_origin=(0,7680))
+SIZE=192;ANCHOR=np.array([96,144])*SS
+combat_names.append('InjuredSurvivor')
+assert all(r[0]+r[2]<=ATLAS_W and r[1]+r[3]<=ATLAS_H for r in records)
+input_files=list(args.source.rglob('*.glb'))+list((args.source/'Combat').glob('*.json'))+list((args.source/'Combat/Icons').glob('*.png'))+list((args.source/'Watchtower').glob('*.json'))+list((args.source/'Villages').rglob('*.json'))+list((args.source/'Survivor').glob('*.json'))
 source_hashes={str(f.relative_to(args.source)):hashlib.sha256(f.read_bytes()).hexdigest() for f in input_files}
 fingerprint=hashlib.sha256((json.dumps(source_hashes,sort_keys=True)+Path(__file__).read_text(encoding='utf-8-sig')+(Path(__file__).parent/'village_assets.json').read_text(encoding='utf-8')+(Path(__file__).parent/'atlas_codec.py').read_text(encoding='utf-8')).encode()).hexdigest()
 identity=int(fingerprint[:16],16)
@@ -336,6 +347,9 @@ for prefix,clip_suffix in [('CombatIdleSeconds','Idle'),('CombatWalkStride','Wal
  header+='constexpr float '+prefix+'[]={'+','.join(f'{v:.8f}f' for v in values)+'};\n'
 header+='constexpr float CombatHitSeconds[]={'+','.join(f"{(next(e['frame'] for e in next(c for c in combat['clips'] if c['name']==weapon+'_Attack')['events'] if e['name']=='Hit_Peak')-1)/30:.8f}f" for weapon in ('Sword','Spear'))+'};\n'
 header+=f'constexpr float VillageGuardScale={manifest["assets"]["VillageGuard"]["render_scale"]:.8f}f;\n'
+header+=f'constexpr float SurvivorScale={manifest["assets"]["InjuredSurvivor"]["render_scale"]:.8f}f;\n'
+header+=f'constexpr float SurvivorIdleSeconds={survivor_clips["SURV_Injured_Idle"]["duration_seconds"]:.8f}f, SurvivorRecoverySeconds={survivor_clips["SURV_Recovery_Idle"]["duration_seconds"]:.8f}f;\n'
+header+=f'constexpr float SurvivorWalkStride={survivor_clips["SURV_Injured_Limp"]["duration_seconds"]*survivor_clips["SURV_Injured_Limp"]["speed_mps"]:.8f}f;\n'
 header+=f'constexpr float WatchtowerScale={manifest["assets"]["Watchtower"]["render_scale"]:.8f}f, ClimbScale={manifest["assets"]["ClimbPlayer"]["render_scale"]:.8f}f;\n'
 header+=f'constexpr float WatchtowerDeckHeight={tower_meta["deck_top_m"]*40:.8f}f, ClimbSeconds={tower_meta["climb_clip"]["duration_seconds"]:.8f}f, ClimbPixelsPerSecond={tower_meta["climb_clip"]["speed_mps"]*40:.8f}f;\n'
 header+=f'constexpr float WatchtowerEntranceX={tower_meta["climb_placement"]["character_world_x"]:.8f}f, WatchtowerEntranceY={-tower_meta["climb_placement"]["character_world_y"]:.8f}f;\n'

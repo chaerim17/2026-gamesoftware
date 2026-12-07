@@ -2,9 +2,9 @@
 #include <cstdint>
 namespace ResourceAnimation
 {
-constexpr unsigned AtlasWidth=4096, AtlasHeight=7680;
-constexpr std::uint32_t Magic=0x33544152, Count=839, FingerprintLow=0x94660a2au, FingerprintHigh=0xbb1105ecu;
-constexpr const char* BuildId="bb1105ec94660a2a";
+constexpr unsigned AtlasWidth=4096, AtlasHeight=8064;
+constexpr std::uint32_t Magic=0x33544152, Count=903, FingerprintLow=0x81d9df7eu, FingerprintHigh=0x181ae3c4u;
+constexpr const char* BuildId="181ae3c481d9df7e";
 constexpr float WalkStride[]={0.66670000f,0.95388000f,0.82032000f,1.03020000f};
 constexpr float RunStride[]={1.95009750f,2.25000000f,1.93496000f,2.43000000f};
 constexpr float IdleSeconds[]={2.00000000f,2.00000000f,2.00000000f,2.00000000f};
@@ -27,12 +27,16 @@ constexpr unsigned GroundSpear=366;
 constexpr unsigned Watchtower=367;
 constexpr unsigned ClimbPlayer=368;
 constexpr unsigned VillageGuard=500;
+constexpr unsigned InjuredSurvivor=839;
 constexpr float CombatIdleSeconds[]={2.00000000f,2.00000000f};
 constexpr float CombatWalkStride[]={0.66670000f,0.66670000f};
 constexpr float CombatRunStride[]={1.95009750f,1.95009750f};
 constexpr float CombatAttackSeconds[]={1.20000000f,1.20000000f};
 constexpr float CombatHitSeconds[]={0.60000000f,0.60000000f};
 constexpr float VillageGuardScale=1.00000000f;
+constexpr float SurvivorScale=1.00000000f;
+constexpr float SurvivorIdleSeconds=3.00000000f, SurvivorRecoverySeconds=4.00000000f;
+constexpr float SurvivorWalkStride=0.51200000f;
 constexpr float WatchtowerScale=0.62816828f, ClimbScale=1.00000000f;
 constexpr float WatchtowerDeckHeight=146.20000000f, ClimbSeconds=1.20000000f, ClimbPixelsPerSecond=15.55600000f;
 constexpr float WatchtowerEntranceX=0.00000000f, WatchtowerEntranceY=1.04000000f;

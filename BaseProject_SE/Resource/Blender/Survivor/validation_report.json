@@ -1,0 +1,29 @@
+{
+  "clips": [
+    {
+      "clip": "SURV_Injured_Idle",
+      "root_error": 0,
+      "loop_matrix_error": 0.0,
+      "minimum_boot_z_m": 0.004002287983894348
+    },
+    {
+      "clip": "SURV_Injured_Limp",
+      "root_error": 0,
+      "loop_matrix_error": 0.0,
+      "minimum_boot_z_m": 0.004001687280833721
+    },
+    {
+      "clip": "SURV_Recovery_Idle",
+      "root_error": 0,
+      "loop_matrix_error": 0.0,
+      "minimum_boot_z_m": 0.004000809974968433
+    }
+  ],
+  "glb_clips": [
+    "SURV_Injured_Idle",
+    "SURV_Injured_Limp",
+    "SURV_Recovery_Idle"
+  ],
+  "skeleton_bind_matrix_error": 3.635883331298828e-06,
+  "ok": true
+}
