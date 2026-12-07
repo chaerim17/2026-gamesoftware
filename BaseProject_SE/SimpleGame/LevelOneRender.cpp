@@ -214,7 +214,7 @@ void LevelOne::DrawWorld(Renderer& r)
             items.push_back({depth, 9, static_cast<int>(i)});
         }
     }
-    for (int i = 0; i < 6; ++i)
+    for (int i = 0; i < static_cast<int>(storySites.size()); ++i)
     {
         if ((i != 4 || routeChoice == 0) && Visible(storySites[i]))
         {
@@ -439,9 +439,10 @@ void LevelOne::DrawWorld(Renderer& r)
                 ModelKind::StoryMarker,
                 ModelKind::StorySatchel,
                 routeChoice == 1 ? ModelKind::StoryCampsite : ModelKind::StorySupplies,
-                ModelKind::StoryBrazier};
+                ModelKind::StoryBrazier,
+                ModelKind::StorySatchel};
             r.Model(kinds[item.index], p);
-            if (item.index == 5 && journeyStage == JourneyStage::Reunited)
+            if (item.index == 5 && journeyStage >= JourneyStage::Reunited)
             {
                 r.Flame(p, .4f);
             }
@@ -687,7 +688,7 @@ void LevelOne::DrawWorld(Renderer& r)
     }
 
     // Draw navigation beacons after scenery so trees and roofs cannot hide them.
-    for (int i = 0; i < 6; ++i)
+    for (int i = 0; i < static_cast<int>(storySites.size()); ++i)
     {
         if (!StorySiteActive(i) || !Visible(storySites[i], 220))
         {
@@ -725,7 +726,7 @@ void LevelOne::DrawWorld(Renderer& r)
         }
 
         const char* labels[] = {
-            "꺼진 화덕", "버려진 짐", "피난 전언", "전령의 짐", "행렬의 흔적", "고향의 불씨"};
+            "꺼진 화덕", "버려진 짐", "피난 전언", "전령의 짐", "행렬의 흔적", "고향의 불씨", "교역마을 행렬 장부"};
         r.Text(base.x - r.TextWidth(labels[i], 1.f) * .5f, base.y - height - 24, labels[i], Gold, 1.f);
         if (Distance(player, storySites[i]) < 2.2f && map.ClearLine(player, storySites[i]))
         {
@@ -999,8 +1000,7 @@ void LevelOne::DrawHud(Renderer& r)
     {
         std::string prompt = nearLoot       ? "[E] 아이템 획득"
                              : nearNpc >= 0 ? "[E] " + std::string(npcs[nearNpc].name) + " 상호작용"
-                             : GoalReady()  ? "[E] 첫 여정 완료"
-                                            : "[E] 캠프에서 회복";
+                                           : "[E] 캠프에서 회복";
         float width = r.TextWidth(prompt, 1.6f) + 32;
         r.Rect(640 - width * .5f, 650, width, 40, Ink);
         r.Text(656 - width * .5f, 655, prompt, Gold, 1.6f);
@@ -1245,8 +1245,18 @@ void LevelOne::DrawPanels(Renderer& r)
         else
         {
             r.Text(150, 258, JourneyObjective(), Gold, 1.35f, 970);
-            float y = 300;
-            size_t first = journal.size() > 7 ? journal.size() - 7 : 0;
+            std::string fact = journeyStage >= JourneyStage::MarketTrail
+                                   ? "확인한 사실: 본대는 물자와 길 소식을 구하려 교역마을로 먼저 떠났다."
+                               : journeyStage == JourneyStage::Reunited
+                                   ? "확인한 사실: 캠프에서 부족 일부의 생존을 확인했다. 모두와 재회한 것은 아니다."
+                                   : "확인한 사실: 고향의 흔적과 증언을 통해 떠난 사람들의 행방을 찾고 있다.";
+            if (marketRecordRead)
+            {
+                fact += "\n발견한 기록: 불씨 표식을 쓴 행렬의 교역마을 방문 장부. 이후 행선지는 미확인.";
+            }
+            r.Text(150, 300, fact, Cream, 1.05f, 970);
+            float y = 380;
+            size_t first = journal.size() > 5 ? journal.size() - 5 : 0;
             for (size_t i = first; i < journal.size(); ++i)
             {
                 r.Text(150, y, journal[i], Cream, 1.15f, 970);
@@ -1254,8 +1264,10 @@ void LevelOne::DrawPanels(Renderer& r)
             }
             r.Text(150,
                 620,
-                routeChoice == 1 ? "J 또는 Esc 닫기 · 우회로는 현장의 흔적을 따라 자유롭게 탐험하세요."
-                                 : "J 또는 Esc 닫기 · 금빛 지도 표식이 현재 목적지입니다.",
+                routeChoice == 1 &&
+                        (journeyStage == JourneyStage::Camp || journeyStage == JourneyStage::Arrival)
+                    ? "J 또는 Esc 닫기 · 우회로는 현장의 흔적을 따라 자유롭게 탐험하세요."
+                    : "J 또는 Esc 닫기 · 금빛 지도 표식이 현재 목적지입니다.",
                 Gold,
                 1.2f);
         }

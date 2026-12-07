@@ -695,11 +695,6 @@ void LevelOne::UpdateEnemies(float dt)
     }
 }
 
-bool LevelOne::GoalReady() const
-{
-    return journeyStage == JourneyStage::Reunited;
-}
-
 void LevelOne::Interact()
 {
     if (InteractLakeEncounter())
@@ -847,15 +842,7 @@ void LevelOne::Interact()
         health = progress.MaxHealth();
         Save();
 
-        if (GoalReady())
-        {
-            panel = Panel::Complete;
-            ClearInput();
-        }
-        else
-        {
-            Notice("캠프에서 회복했습니다. J에서 현재 여정과 단서를 확인하세요.");
-        }
+        Notice("캠프에서 회복했습니다. J에서 현재 여정과 단서를 확인하세요.");
     }
 }
 
@@ -1073,6 +1060,7 @@ void LevelOne::OpenStory(const std::string& title, const std::string& text)
 void LevelOne::BeginJourney()
 {
     journeyStage = JourneyStage::Ruins;
+    marketRecordRead = false;
     clues.fill(false);
     routeChoice = -1;
     choosingRoute = routeInvestigated = false;
@@ -1121,6 +1109,8 @@ void LevelOne::BeginJourney()
     crossingSites[1] = nearest({middle.x - direction.y * 24, middle.y + direction.x * 24});
     storySites[4] = crossingSites[0];
     storySites[5] = nearest({map.Camp().x, map.Camp().y + 2});
+    Point market = map.Villages()[2].center;
+    storySites[6] = nearest({market.x, market.y - 5});
     journeyRoute.clear();
     bypassTrail.clear();
     bypassTrailDirections.clear();
@@ -1131,6 +1121,11 @@ void LevelOne::BeginJourney()
 
 bool LevelOne::StorySiteActive(int site) const
 {
+    if (site < 0 || site >= static_cast<int>(storySites.size()))
+    {
+        return false;
+    }
+
     if (site < 3)
     {
         // Optional clues remain available after the main journey moves on.
@@ -1144,15 +1139,20 @@ bool LevelOne::StorySiteActive(int site) const
     {
         return journeyStage == JourneyStage::Camp && routeChoice == 0;
     }
-    return journeyStage == JourneyStage::Reunited || journeyStage == JourneyStage::Arrival ||
-           journeyStage == JourneyStage::Camp;
+    if (site == 5)
+    {
+        return journeyStage == JourneyStage::Reunited || journeyStage == JourneyStage::Arrival ||
+               journeyStage == JourneyStage::Camp;
+    }
+
+    return !marketRecordRead || journeyStage == JourneyStage::MarketInquiry;
 }
 
 int LevelOne::NearbyStorySite() const
 {
     int best = -1;
     float distance = 2.2f;
-    for (int i = 0; i < 6; ++i)
+    for (int i = 0; i < static_cast<int>(storySites.size()); ++i)
     {
         float current = Distance(player, storySites[i]);
         if (StorySiteActive(i) && current < distance && map.ClearLine(player, storySites[i]))
@@ -1166,6 +1166,11 @@ int LevelOne::NearbyStorySite() const
 
 Point LevelOne::JourneyTarget() const
 {
+    if (journeyStage == JourneyStage::MarketTrail || journeyStage == JourneyStage::MarketInquiry)
+    {
+        return storySites[6];
+    }
+
     if (journeyStage == JourneyStage::Ruins || journeyStage == JourneyStage::Witness)
     {
         for (int i = 0; i < 3; ++i)
@@ -1200,9 +1205,43 @@ std::string LevelOne::JourneyObjective() const
                                     : "이어지는 야영 흔적을 따라 피난민 캠프로 이동";
         case JourneyStage::Arrival:
             return "피난민 캠프의 불씨 표식에서 E로 귀환 알리기";
-        default:
-            return "첫 여정 완료 · 교역마을로 향할 다음 여정 준비";
+        case JourneyStage::Reunited:
+            return "캠프 담당자에게 본대 소식 묻기 / 불씨 옆 기록 조사";
+        case JourneyStage::MarketTrail:
+            return "교역마을의 행렬 장부에서 먼저 떠난 본대 흔적 확인";
+        case JourneyStage::MarketInquiry:
+            return "본대의 교역마을 방문 확인 · 다음 여정 준비";
     }
+
+    return "J에서 현재 여정 확인";
+}
+
+void LevelOne::LearnCaravanDeparture(const std::string& source)
+{
+    if (journeyStage != JourneyStage::Reunited)
+    {
+        return;
+    }
+
+    journeyStage = marketRecordRead ? JourneyStage::MarketInquiry : JourneyStage::MarketTrail;
+    journeyRoute.clear();
+    journal.push_back("확인한 사실 · " + source + ": 캠프에는 일부가 남았고 본대는 교역마을로 먼저 떠났다.");
+    if (!marketRecordRead)
+    {
+        journal.push_back("다음 행동 · 물자와 길 소식을 구하러 간 본대의 흔적을 교역마을 행렬 장부에서 확인하자.");
+    }
+    if (marketRecordRead)
+    {
+        journal.push_back("앞서 발견한 교역마을 장부가 본대의 방문 기록임을 대조했다. 이후 행방은 추가 조사가 필요하다.");
+    }
+    Save();
+    OpenStory("먼저 떠난 사람들",
+        source + "\n\n캠프에는 부족 일부가 남아 다친 이들과 뒤따를 사람을 기다린다.\n"
+                 "불씨는 나누어 지키고 있다.\n"
+                 "본대는 계곡으로 갈 물자와 길 소식을 구하려 교역마을로 먼저 떠났다.\n\n" +
+            (marketRecordRead ? std::string("이미 살펴본 교역마을 장부가 그들의 흔적이다.\n")
+                              : std::string("교역마을의 행렬 장부에서 그들이 들렀는지 확인하자.\n")) +
+            "그 뒤 어디로 갔는지는 아직 확인하지 못했다.\n\n" + JourneyObjective());
 }
 
 void LevelOne::ChooseJourneyRoute(int choice)
@@ -1230,6 +1269,18 @@ bool LevelOne::InteractJourney()
 {
     int site = NearbyStorySite();
     int witness = NearestNpc();
+    if (journeyStage == JourneyStage::Reunited && site < 0 && witness >= 0 &&
+        (witness == campStory.actors[0] || witness == campStory.actors[1]) &&
+        map.VillageAt(npcs[witness].position) == 0)
+    {
+        auto relation = npcs[witness].relations.find(-1);
+        if (relation == npcs[witness].relations.end() || relation->second >= -10)
+        {
+            LearnCaravanDeparture(npcs[witness].name + "의 증언");
+            return true;
+        }
+    }
+
     if (site < 0 && journeyStage == JourneyStage::Witness && witness >= 0 && npcs[witness].village == 1 &&
         (npcs[witness].relations.find(-1) == npcs[witness].relations.end() ||
             npcs[witness].relations.at(-1) >= -10))
@@ -1282,6 +1333,12 @@ bool LevelOne::InteractJourney()
     }
     else if (site == 5)
     {
+        if (journeyStage == JourneyStage::Reunited)
+        {
+            LearnCaravanDeparture("불씨 옆에 남긴 출발 기록");
+            return true;
+        }
+
         if (!routeInvestigated)
         {
             OpenStory("아직 확인하지 못한 길",
@@ -1290,7 +1347,7 @@ bool LevelOne::InteractJourney()
         }
         if (journeyStage != JourneyStage::Reunited)
         {
-            journal.push_back("재회: 부족의 생존을 확인했다. 다음 행선지는 교역마을이다.");
+            journal.push_back("첫 재회: 피난민 캠프에서 부족 일부의 생존을 확인했다. 본대의 소식을 확인하자.");
             journeyStage = JourneyStage::Reunited;
             if (!progress.reunionRewarded)
             {
@@ -1306,13 +1363,36 @@ bool LevelOne::InteractJourney()
         {
             if (npc.health > 0 && npc.village == 0 && map.VillageAt(npc.position) == 0)
             {
-                greeting = npc.name + ": 돌아왔구나. 고향의 불씨는 여기 있어.";
+                greeting = npc.name + ": 돌아왔구나. 고향에서 나눈 불씨는 여기에도 있어.";
                 break;
             }
         }
         OpenStory("돌아온 사람 · 첫 여정 완료",
             greeting +
-                "\n\n먼저 떠난 이들은 교역마을로 갔다.\n그들을 따라잡고, 함께 살아갈 길을 찾아야 한다.\n\n첫 완료 보상: 경험치 100 · 생명력 회복\nE 또는 Esc를 누르면 자유 탐험을 계속합니다.");
+                "\n\n캠프에는 남아서 쉬거나 뒤따를 사람을 기다리는 이들이 있다.\n"
+                "부족 모두를 만난 것은 아니다. 본대의 소식을 더 확인하자.\n\n"
+                "첫 여정 보상: 경험치 100 · 생명력 회복\n"
+                "담당자 로엔·이샤에게 묻거나 같은 불씨 표식을 다시 조사하자.");
+    }
+    else if (site == 6)
+    {
+        if (!marketRecordRead)
+        {
+            marketRecordRead = true;
+            journal.push_back("교역마을 행렬 장부: 고향의 불씨 표식을 쓴 피난 행렬이 물자와 길 소식을 구하러 들렀다. 이후 행선지는 적혀 있지 않다.");
+        }
+        if (journeyStage == JourneyStage::MarketTrail)
+        {
+            journeyStage = JourneyStage::MarketInquiry;
+            journal.push_back("캠프의 출발 기록과 교역마을 장부가 이어진다. 본대의 다음 행방은 이곳에서 더 알아봐야 한다.");
+        }
+        Save();
+        OpenStory("교역마을의 행렬 장부",
+            "낡은 장부에 고향의 불씨 표식과 피난 행렬의 방문 기록이 남아 있다.\n"
+            "사람들은 계곡으로 갈 물자와 길 소식을 구했다. 이후 행선지는 적혀 있지 않다.\n\n" +
+                (journeyStage == JourneyStage::MarketInquiry
+                        ? std::string("본대가 이곳에 들렀다는 사실을 확인했다.\n다음에는 이곳 사람들의 증언과 이동 기록으로 이후 행방을 알아보자.")
+                        : std::string("캠프에서 들을 소식과 대조할 수 있도록 기록해 두자.")));
     }
     return true;
 }
@@ -1519,6 +1599,7 @@ void LevelOne::RestoreJourney()
         return;
     }
     journeyStage = static_cast<JourneyStage>(progress.savedJourneyStage);
+    marketRecordRead = journeyStage == JourneyStage::MarketInquiry;
     routeChoice = progress.savedRouteChoice;
     routeInvestigated = progress.savedRouteInvestigated;
     for (int i = 0; i < 3; ++i)
@@ -1531,6 +1612,10 @@ void LevelOne::RestoreJourney()
         journeyRoute = map.FindPath(storySites[3], storySites[4]);
         auto onward = map.FindPath(storySites[4], storySites[5]);
         journeyRoute.insert(journeyRoute.end(), onward.begin(), onward.end());
+    }
+    if (journeyStage >= JourneyStage::Reunited)
+    {
+        journeyRoute.clear();
     }
     Point saved = {progress.savedX, progress.savedY};
     if (CanMoveActor(saved))

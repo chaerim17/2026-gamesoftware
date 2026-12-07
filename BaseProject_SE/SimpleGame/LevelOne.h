@@ -349,11 +349,15 @@ class LevelOne
         Crossing,
         Camp,
         Arrival,
-        Reunited
+        Reunited,
+        MarketTrail,
+        MarketInquiry
     };
 
     JourneyStage journeyStage = JourneyStage::Ruins;
-    std::array<Point, 6> storySites{};
+    std::array<Point, 7> storySites{};
+    bool marketRecordRead = false;
+    void LearnCaravanDeparture(const std::string& source);
     std::array<bool, 3> clues{};
     std::array<Point, 2> crossingSites{};
     std::vector<Point> journeyRoute;
@@ -555,7 +559,6 @@ class LevelOne
     Point Project(Point world, float height = 0) const;
     Point World(Point canvas) const;
     bool Visible(Point world, float margin = 150) const;
-    bool GoalReady() const;
     static float Distance(Point a, Point b);
     static Point Normalize(Point value);
     void DrawWorld(Renderer& renderer);
