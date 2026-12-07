@@ -2,6 +2,7 @@
 #include "Renderer.h"
 #include "../Resource/Baked/AnimationLayout.h"
 #include "../Resource/Baked/CheckpointLayout.h"
+#include "../Resource/Baked/CommunityLayout.h"
 #include "GameStorage.h"
 #include "Platform.h"
 #include <fstream>
@@ -332,4 +333,49 @@ void Renderer::CheckpointAsset(Point feet, int asset, int direction, int clip, f
         1.f / CheckpointResources::Scales[asset],
         {1, 1, 1},
         flash);
+}
+
+void Renderer::CommunityCharacter(Point feet, int asset, int direction, int clip, float age, float gait)
+{
+    if (asset < 0 || asset >= 7)
+    {
+        return;
+    }
+    clip = std::max(0, std::min(clip, asset == 6 ? 6 : 4));
+    float phase = clip == 1 ? gait / CommunityResources::WalkStride[asset]
+                            : age / CommunityResources::ClipSeconds[asset][clip];
+    bool loop = clip != 2 && clip != 3;
+    phase = std::max(0.f, phase);
+    if (loop)
+    {
+        phase -= std::floor(phase);
+    }
+    unsigned count = CommunityResources::ClipFrames[clip];
+    unsigned sample =
+        std::min(count - 1, static_cast<unsigned>(std::min(phase, 1.f) * (loop ? count : count - 1)));
+    unsigned first = CommunityResources::ActorFirst[asset];
+    unsigned frame =
+        (static_cast<unsigned>(std::max(0, direction)) % 4) * CommunityResources::DirectionFrames[asset] +
+        CommunityResources::ClipFirst[clip] + sample;
+    float scale = CommunityResources::ActorScales[asset];
+    if (clip >= 5)
+    {
+        first = CommunityResources::RestFirst[clip - 5];
+        frame = (static_cast<unsigned>(std::max(0, direction)) % 4) * 2 + sample;
+        scale = CommunityResources::RestScales[clip - 5];
+    }
+    ResourceQuad(first + frame, feet, 1.f / scale, {1, 1, 1});
+}
+
+void Renderer::CommunityProp(Point feet, int asset, int direction)
+{
+    if (asset < 0 || asset >= 15)
+    {
+        return;
+    }
+    unsigned frame = static_cast<unsigned>(std::max(0, direction)) % CommunityResources::PropFrames[asset];
+    ResourceQuad(CommunityResources::PropFirst[asset] + frame,
+        feet,
+        1.f / CommunityResources::PropScales[asset],
+        {1, 1, 1});
 }

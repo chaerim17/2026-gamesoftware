@@ -43,6 +43,7 @@
     <ClCompile Include="LevelOneEncounters.cpp" />
     <ClCompile Include="LevelOneWarriorCamp.cpp" />
     <ClCompile Include="LevelOneCheckpoint.cpp" />
+    <ClCompile Include="LevelOneCommunityScene.cpp" />
     <ClCompile Include="LevelOneVillages.cpp" />
     <ClCompile Include="LevelOneExploration.cpp" />
     <ClCompile Include="LevelOneVillageLinks.cpp" />

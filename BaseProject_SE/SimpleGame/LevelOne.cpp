@@ -111,6 +111,8 @@ void LevelOne::RestartWorld()
 {
     random.seed(LevelMap::LayoutSeed);
     checkpoint = Checkpoint{};
+    communityScene = CommunityScene{};
+    lakeScenery.clear();
     map.LoadFixedWorld();
     warriorCamp = WarriorCamp{};
     landmarks = {};
@@ -204,6 +206,8 @@ void LevelOne::RestartWorld()
     BeginValleyStory();
     BeginVillageLinks();
     BeginLakeEncounter();
+    BeginLakeScenery();
+    BeginCommunityScene();
     dodgeTime = dodgeCooldown = 0;
 }
 
@@ -577,6 +581,7 @@ void LevelOne::ResolveAttack()
     hitPending = false;
     HurtCampGuard();
     HurtCheckpoint();
+    HurtCommunityScene();
 
     for (Enemy& enemy : enemies)
     {
@@ -714,6 +719,10 @@ void LevelOne::UpdateEnemies(float dt)
 
 void LevelOne::Interact()
 {
+    if (InteractCommunityScene())
+    {
+        return;
+    }
     if (InteractLakeEncounter())
         return;
     if (InteractExploration())
@@ -1006,6 +1015,7 @@ void LevelOne::Update(float dt)
     SeparateNpcs(dt);
     UpdateWarriorCamp(dt);
     UpdateCheckpoint(dt);
+    UpdateCommunityScene(dt);
     UpdateVillageActivities();
     UpdateExploration(dt);
     UpdateLakeEncounter(dt);
@@ -1040,6 +1050,10 @@ bool LevelOne::RespawnEnemy(Enemy& enemy)
     {
         Point point = monsterSpawns[(start + i) % monsterSpawns.size()];
         if (checkpoint.placed && Distance(point, checkpoint.center) < 19)
+        {
+            continue;
+        }
+        if (communityScene.placed && Distance(point, communityScene.center) < 17)
         {
             continue;
         }
@@ -1222,6 +1236,10 @@ Point LevelOne::JourneyTarget() const
 {
     if (journeyStage == JourneyStage::PassageReady)
     {
+        if (communityScene.placed)
+        {
+            return communityScene.entrance;
+        }
         return checkpoint.placed ? checkpoint.exit : storySites[9];
     }
     if (journeyStage == JourneyStage::RouteLead)

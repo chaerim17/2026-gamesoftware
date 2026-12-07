@@ -409,6 +409,8 @@ class Renderer
     void GuardCharacter(Point feet, int direction, float steps, float attackAge, bool walking);
     void CheckpointAsset(Point feet, int asset, int direction, int clip = 0, float age = 0,
         bool flash = false);
+    void CommunityCharacter(Point feet, int asset, int direction, int clip, float age, float gait);
+    void CommunityProp(Point feet, int asset, int direction = 0);
     void SurvivorCharacter(Point feet, int direction, float steps, bool walking, bool recovered);
     void EquipmentIcon(int weapon, Point topLeft, float size);
     void ClimbingCharacter(Point feet, float ascentPixels);

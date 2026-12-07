@@ -390,6 +390,33 @@ class LevelOne
     void ResolveCheckpoint(int result);
     void AdvanceCheckpointJourney();
     void DrawCheckpoint(Renderer& renderer, int index);
+    struct SceneProp
+    {
+        Point position = {};
+        int asset = 0, direction = 0;
+    };
+    struct CommunityScene
+    {
+        bool placed = false, discovered = false;
+        Point center = {}, entrance = {};
+        std::array<Point, 8> homes{}, positions{}, targets{};
+        std::array<int, 8> health{}, clips{}, directions{}, stops{};
+        std::array<float, 8> ages{}, gait{}, waits{};
+        std::array<bool, 8> recognized{}, afraid{};
+        std::array<std::vector<Point>, 8> routes;
+        std::array<size_t, 8> routeSteps{};
+        std::vector<SceneProp> props;
+    } communityScene;
+    std::vector<SceneProp> lakeScenery;
+    void BeginCommunityScene();
+    void BeginLakeScenery();
+    void PlaceSceneProp(const SceneProp& prop, bool solid);
+    bool ScenePropFits(const SceneProp& prop) const;
+    void UpdateCommunityScene(float dt);
+    bool InteractCommunityScene();
+    void HurtCommunityScene();
+    bool CommunityCanOccupy(Point position, bool ignoreActors) const;
+    void DrawCommunityScene(Renderer& renderer, int index);
     std::array<bool, 3> clues{};
     std::array<Point, 2> crossingSites{};
     std::vector<Point> journeyRoute;
@@ -496,7 +523,7 @@ class LevelOne
     struct LakeEncounter
     {
         bool placed = false, discovered = false, found = false, following = false, completed = false;
-        Point camp = {}, survivor = {}, destination = {};
+        Point camp = {}, survivor = {}, destination = {}, inspect = {};
         std::vector<Point> traces, route;
         size_t routeStep = 0;
         float routeTimer = 0, gait = 0;

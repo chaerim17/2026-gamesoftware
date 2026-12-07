@@ -1,0 +1,305 @@
+{
+  "characters": [
+    {
+      "id": "Community_Ember_Keeper",
+      "glb_roundtrip": true,
+      "bind_matrix_error": 3.635883331298828e-06,
+      "grip_error_m": 4.004643753283229e-07,
+      "clips": [
+        {
+          "clip": "EMBER_Carry_Idle",
+          "root_error": 0,
+          "loop_error": 0.0,
+          "minimum_boot_z": null
+        },
+        {
+          "clip": "EMBER_Carry_Walk",
+          "root_error": 0,
+          "loop_error": 0.0,
+          "minimum_boot_z": 0.004000276327133179
+        },
+        {
+          "clip": "COMM_Talk",
+          "root_error": 0,
+          "loop_error": null,
+          "minimum_boot_z": null
+        },
+        {
+          "clip": "COMM_Recognize",
+          "root_error": 0,
+          "loop_error": null,
+          "minimum_boot_z": null
+        },
+        {
+          "clip": "COMM_Reserved_Idle",
+          "root_error": 0,
+          "loop_error": 0.0,
+          "minimum_boot_z": null
+        }
+      ]
+    },
+    {
+      "id": "Community_Awaiting_Companion",
+      "glb_roundtrip": true,
+      "bind_matrix_error": 3.635883331298828e-06,
+      "grip_error_m": null,
+      "clips": [
+        {
+          "clip": "COMM_Idle",
+          "root_error": 0,
+          "loop_error": 0.0,
+          "minimum_boot_z": null
+        },
+        {
+          "clip": "COMM_Walk",
+          "root_error": 0,
+          "loop_error": 0.0,
+          "minimum_boot_z": 0.004000276327133179
+        },
+        {
+          "clip": "COMM_Talk",
+          "root_error": 0,
+          "loop_error": null,
+          "minimum_boot_z": null
+        },
+        {
+          "clip": "COMM_Recognize",
+          "root_error": 0,
+          "loop_error": null,
+          "minimum_boot_z": null
+        },
+        {
+          "clip": "COMM_Reserved_Idle",
+          "root_error": 0,
+          "loop_error": 0.0,
+          "minimum_boot_z": null
+        }
+      ]
+    },
+    {
+      "id": "Community_Quartermaster",
+      "glb_roundtrip": true,
+      "bind_matrix_error": 3.635883331298828e-06,
+      "grip_error_m": null,
+      "clips": [
+        {
+          "clip": "COMM_Idle",
+          "root_error": 0,
+          "loop_error": 0.0,
+          "minimum_boot_z": null
+        },
+        {
+          "clip": "COMM_Walk",
+          "root_error": 0,
+          "loop_error": 0.0,
+          "minimum_boot_z": 0.004000276327133179
+        },
+        {
+          "clip": "COMM_Talk",
+          "root_error": 0,
+          "loop_error": null,
+          "minimum_boot_z": null
+        },
+        {
+          "clip": "COMM_Recognize",
+          "root_error": 0,
+          "loop_error": null,
+          "minimum_boot_z": null
+        },
+        {
+          "clip": "COMM_Reserved_Idle",
+          "root_error": 0,
+          "loop_error": 0.0,
+          "minimum_boot_z": null
+        }
+      ]
+    },
+    {
+      "id": "Refugee_Elder",
+      "glb_roundtrip": true,
+      "bind_matrix_error": 3.635883331298828e-06,
+      "grip_error_m": null,
+      "clips": [
+        {
+          "clip": "COMM_Idle",
+          "root_error": 0,
+          "loop_error": 0.0,
+          "minimum_boot_z": null
+        },
+        {
+          "clip": "COMM_Walk",
+          "root_error": 0,
+          "loop_error": 0.0,
+          "minimum_boot_z": 0.004000276327133179
+        },
+        {
+          "clip": "COMM_Talk",
+          "root_error": 0,
+          "loop_error": null,
+          "minimum_boot_z": null
+        },
+        {
+          "clip": "COMM_Recognize",
+          "root_error": 0,
+          "loop_error": null,
+          "minimum_boot_z": null
+        },
+        {
+          "clip": "COMM_Reserved_Idle",
+          "root_error": 0,
+          "loop_error": 0.0,
+          "minimum_boot_z": null
+        }
+      ]
+    },
+    {
+      "id": "Refugee_Porter",
+      "glb_roundtrip": true,
+      "bind_matrix_error": 3.635883331298828e-06,
+      "grip_error_m": null,
+      "clips": [
+        {
+          "clip": "COMM_Idle",
+          "root_error": 0,
+          "loop_error": 0.0,
+          "minimum_boot_z": null
+        },
+        {
+          "clip": "COMM_Walk",
+          "root_error": 0,
+          "loop_error": 0.0,
+          "minimum_boot_z": 0.004000276327133179
+        },
+        {
+          "clip": "COMM_Talk",
+          "root_error": 0,
+          "loop_error": null,
+          "minimum_boot_z": null
+        },
+        {
+          "clip": "COMM_Recognize",
+          "root_error": 0,
+          "loop_error": null,
+          "minimum_boot_z": null
+        },
+        {
+          "clip": "COMM_Reserved_Idle",
+          "root_error": 0,
+          "loop_error": 0.0,
+          "minimum_boot_z": null
+        }
+      ]
+    },
+    {
+      "id": "Refugee_Young_Adult",
+      "glb_roundtrip": true,
+      "bind_matrix_error": 3.635883331298828e-06,
+      "grip_error_m": null,
+      "clips": [
+        {
+          "clip": "COMM_Idle",
+          "root_error": 0,
+          "loop_error": 0.0,
+          "minimum_boot_z": null
+        },
+        {
+          "clip": "COMM_Walk",
+          "root_error": 0,
+          "loop_error": 0.0,
+          "minimum_boot_z": 0.004000276327133179
+        },
+        {
+          "clip": "COMM_Talk",
+          "root_error": 0,
+          "loop_error": null,
+          "minimum_boot_z": null
+        },
+        {
+          "clip": "COMM_Recognize",
+          "root_error": 0,
+          "loop_error": null,
+          "minimum_boot_z": null
+        },
+        {
+          "clip": "COMM_Reserved_Idle",
+          "root_error": 0,
+          "loop_error": 0.0,
+          "minimum_boot_z": null
+        }
+      ]
+    },
+    {
+      "id": "Refugee_Injured",
+      "glb_roundtrip": true,
+      "bind_matrix_error": 3.635883331298828e-06,
+      "grip_error_m": null,
+      "clips": [
+        {
+          "clip": "COMM_Idle",
+          "root_error": 0,
+          "loop_error": 0.0,
+          "minimum_boot_z": null
+        },
+        {
+          "clip": "COMM_Walk",
+          "root_error": 0,
+          "loop_error": 0.0,
+          "minimum_boot_z": 0.004000276327133179
+        },
+        {
+          "clip": "COMM_Talk",
+          "root_error": 0,
+          "loop_error": null,
+          "minimum_boot_z": null
+        },
+        {
+          "clip": "COMM_Recognize",
+          "root_error": 0,
+          "loop_error": null,
+          "minimum_boot_z": null
+        },
+        {
+          "clip": "COMM_Reserved_Idle",
+          "root_error": 0,
+          "loop_error": 0.0,
+          "minimum_boot_z": null
+        },
+        {
+          "clip": "REF_Rest_Seated",
+          "root_error": 0,
+          "loop_error": 0.0,
+          "minimum_boot_z": 0.013994737528264523
+        },
+        {
+          "clip": "REF_Rest_Lying",
+          "root_error": 0,
+          "loop_error": 0.0,
+          "minimum_boot_z": 0.02399953082203865
+        }
+      ]
+    }
+  ],
+  "props": [
+    {
+      "id": "Ember_Carry_Vessel",
+      "glb_roundtrip": true,
+      "marker_count": 3
+    },
+    {
+      "id": "Community_Refugee_Baggage",
+      "glb_roundtrip": true,
+      "marker_count": 1
+    },
+    {
+      "id": "Community_Temporary_Rest",
+      "glb_roundtrip": true,
+      "marker_count": 4
+    },
+    {
+      "id": "Community_Cloth_Emblems",
+      "glb_roundtrip": true,
+      "marker_count": 1
+    }
+  ],
+  "errors": []
+}

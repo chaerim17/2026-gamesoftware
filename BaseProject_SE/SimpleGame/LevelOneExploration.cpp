@@ -468,7 +468,7 @@ bool LevelOne::InteractLakeEncounter()
                                        : "생존자: 여기서 기다릴게요. E로 다시 동행할 수 있어요.");
         return true;
     }
-    if (Distance(player, lakeEncounter.camp) < 3 && map.ClearLine(player, lakeEncounter.camp))
+    if (Distance(player, lakeEncounter.inspect) < 2.5f && map.ClearLine(player, lakeEncounter.inspect))
     {
         Notice(
             "젖은 짐과 찢어진 천이 남아 있다. 호안과 숲쪽으로 흔적이 갈라진다. 남쪽에서 희미한 목소리가 들린다.");
@@ -564,10 +564,12 @@ void LevelOne::DrawLakeEncounter(Renderer& r, int part, int index)
     if (part == 22)
     {
         Point p = Project(event.camp);
-        r.Model(ModelKind::StoryCampsite, p, .8f);
-        r.Model(ModelKind::StoryBaggage, {p.x + 30, p.y + 6}, .4f);
+        r.CommunityProp(p, 4);
         if (Distance(player, event.camp) < 5)
-            r.Text(p.x - 70, p.y - 70, "[E] 호숫가의 빈 야영지", {.94f, .69f, .34f}, .85f);
+        {
+            Point inspect = Project(event.inspect);
+            r.Text(inspect.x - 70, inspect.y - 30, "[E] 훼손된 야영지의 짐 조사", {.94f, .69f, .34f}, .85f);
+        }
     }
     else if (part == 23)
     {
@@ -589,10 +591,28 @@ void LevelOne::DrawLakeEncounter(Renderer& r, int part, int index)
     else if (part == 24)
     {
         Point p = Project(event.traces[index]);
-        r.Ellipse(p.x - 4, p.y, 2, 1, {.34f, .28f, .19f});
-        r.Ellipse(p.x + 4, p.y + 3, 2, 1, {.34f, .28f, .19f});
-        if (index % 5 == 0)
-            r.Model(ModelKind::StorySatchel, p, .18f);
+        Point direction = {
+            event.survivor.x - event.traces[index].x, event.survivor.y - event.traces[index].y};
+        if (index + 1 < static_cast<int>(event.traces.size()) &&
+            Distance(event.traces[index], event.traces[index + 1]) < 8)
+        {
+            direction = {event.traces[index + 1].x - event.traces[index].x,
+                event.traces[index + 1].y - event.traces[index].y};
+        }
+        float angle = std::atan2(-direction.x, -direction.y);
+        int facing = (static_cast<int>(std::round(angle / .78539816339f)) + 8) % 8;
+        int asset = index % 9 == 3 ? 6 : index % 9 == 6 ? 7 : 5;
+        SceneProp prop = {event.traces[index], asset, facing};
+        if (ScenePropFits(prop))
+        {
+            r.CommunityProp(p, asset, facing);
+        }
+        else if (map.CanOccupy(event.traces[index]))
+        {
+            // 좁은 굽이에서는 큰 흔적 묶음을 물·구조물 위에 늘리지 않고 작은 발자국만 남김.
+            r.Ellipse(p.x - 3, p.y, 2, 1, {.34f, .28f, .19f});
+            r.Ellipse(p.x + 3, p.y + 3, 2, 1, {.34f, .28f, .19f});
+        }
     }
 }
 

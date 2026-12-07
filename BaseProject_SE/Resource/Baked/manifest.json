@@ -10043,6 +10043,1102 @@
         0.0,
         0.0
       ]
+    },
+    "CommunityActor0": {
+      "first": 1047,
+      "count": 60,
+      "source": "RefugeeCommunity\\Community_Ember_Keeper.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.3477819040602583,
+          0.014001179694165441,
+          -0.19883453845977783
+        ],
+        [
+          0.4105220300709755,
+          1.794999825954439,
+          0.5118458204336336
+        ]
+      ],
+      "frames": [
+        {
+          "clip": "EMBER_Carry_Idle",
+          "phase": 0.0
+        },
+        {
+          "clip": "EMBER_Carry_Idle",
+          "phase": 0.5
+        },
+        {
+          "clip": "EMBER_Carry_Walk",
+          "phase": 0.0
+        },
+        {
+          "clip": "EMBER_Carry_Walk",
+          "phase": 0.25
+        },
+        {
+          "clip": "EMBER_Carry_Walk",
+          "phase": 0.5
+        },
+        {
+          "clip": "EMBER_Carry_Walk",
+          "phase": 0.75
+        },
+        {
+          "clip": "COMM_Talk",
+          "phase": 0.0
+        },
+        {
+          "clip": "COMM_Talk",
+          "phase": 0.5
+        },
+        {
+          "clip": "COMM_Talk",
+          "phase": 1.0
+        },
+        {
+          "clip": "COMM_Recognize",
+          "phase": 0.0
+        },
+        {
+          "clip": "COMM_Recognize",
+          "phase": 0.3333333333333333
+        },
+        {
+          "clip": "COMM_Recognize",
+          "phase": 0.6666666666666666
+        },
+        {
+          "clip": "COMM_Recognize",
+          "phase": 1.0
+        },
+        {
+          "clip": "COMM_Reserved_Idle",
+          "phase": 0.0
+        },
+        {
+          "clip": "COMM_Reserved_Idle",
+          "phase": 0.5
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "CommunityActor1": {
+      "first": 1107,
+      "count": 60,
+      "source": "RefugeeCommunity\\Community_Awaiting_Companion.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.4105220300709755,
+          0.014001179694165441,
+          -0.1897238790988922
+        ],
+        [
+          0.4105220300709755,
+          1.794999825954439,
+          0.20294330398396343
+        ]
+      ],
+      "frames": [
+        {
+          "clip": "COMM_Idle",
+          "phase": 0.0
+        },
+        {
+          "clip": "COMM_Idle",
+          "phase": 0.5
+        },
+        {
+          "clip": "COMM_Walk",
+          "phase": 0.0
+        },
+        {
+          "clip": "COMM_Walk",
+          "phase": 0.25
+        },
+        {
+          "clip": "COMM_Walk",
+          "phase": 0.5
+        },
+        {
+          "clip": "COMM_Walk",
+          "phase": 0.75
+        },
+        {
+          "clip": "COMM_Talk",
+          "phase": 0.0
+        },
+        {
+          "clip": "COMM_Talk",
+          "phase": 0.5
+        },
+        {
+          "clip": "COMM_Talk",
+          "phase": 1.0
+        },
+        {
+          "clip": "COMM_Recognize",
+          "phase": 0.0
+        },
+        {
+          "clip": "COMM_Recognize",
+          "phase": 0.3333333333333333
+        },
+        {
+          "clip": "COMM_Recognize",
+          "phase": 0.6666666666666666
+        },
+        {
+          "clip": "COMM_Recognize",
+          "phase": 1.0
+        },
+        {
+          "clip": "COMM_Reserved_Idle",
+          "phase": 0.0
+        },
+        {
+          "clip": "COMM_Reserved_Idle",
+          "phase": 0.5
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "CommunityActor2": {
+      "first": 1167,
+      "count": 60,
+      "source": "RefugeeCommunity\\Community_Quartermaster.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.4105220300709755,
+          0.014001179694165441,
+          -0.17999999225139618
+        ],
+        [
+          0.4105220300709755,
+          1.794999825954439,
+          0.20294330398396343
+        ]
+      ],
+      "frames": [
+        {
+          "clip": "COMM_Idle",
+          "phase": 0.0
+        },
+        {
+          "clip": "COMM_Idle",
+          "phase": 0.5
+        },
+        {
+          "clip": "COMM_Walk",
+          "phase": 0.0
+        },
+        {
+          "clip": "COMM_Walk",
+          "phase": 0.25
+        },
+        {
+          "clip": "COMM_Walk",
+          "phase": 0.5
+        },
+        {
+          "clip": "COMM_Walk",
+          "phase": 0.75
+        },
+        {
+          "clip": "COMM_Talk",
+          "phase": 0.0
+        },
+        {
+          "clip": "COMM_Talk",
+          "phase": 0.5
+        },
+        {
+          "clip": "COMM_Talk",
+          "phase": 1.0
+        },
+        {
+          "clip": "COMM_Recognize",
+          "phase": 0.0
+        },
+        {
+          "clip": "COMM_Recognize",
+          "phase": 0.3333333333333333
+        },
+        {
+          "clip": "COMM_Recognize",
+          "phase": 0.6666666666666666
+        },
+        {
+          "clip": "COMM_Recognize",
+          "phase": 1.0
+        },
+        {
+          "clip": "COMM_Reserved_Idle",
+          "phase": 0.0
+        },
+        {
+          "clip": "COMM_Reserved_Idle",
+          "phase": 0.5
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "CommunityActor3": {
+      "first": 1227,
+      "count": 60,
+      "source": "RefugeeCommunity\\Refugee_Elder.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.43127692802841183,
+          0.014001179694165441,
+          -0.2343904823064804
+        ],
+        [
+          0.43127692802841183,
+          1.7749999630451305,
+          0.20294330398396343
+        ]
+      ],
+      "frames": [
+        {
+          "clip": "COMM_Idle",
+          "phase": 0.0
+        },
+        {
+          "clip": "COMM_Idle",
+          "phase": 0.5
+        },
+        {
+          "clip": "COMM_Walk",
+          "phase": 0.0
+        },
+        {
+          "clip": "COMM_Walk",
+          "phase": 0.25
+        },
+        {
+          "clip": "COMM_Walk",
+          "phase": 0.5
+        },
+        {
+          "clip": "COMM_Walk",
+          "phase": 0.75
+        },
+        {
+          "clip": "COMM_Talk",
+          "phase": 0.0
+        },
+        {
+          "clip": "COMM_Talk",
+          "phase": 0.5
+        },
+        {
+          "clip": "COMM_Talk",
+          "phase": 1.0
+        },
+        {
+          "clip": "COMM_Recognize",
+          "phase": 0.0
+        },
+        {
+          "clip": "COMM_Recognize",
+          "phase": 0.3333333333333333
+        },
+        {
+          "clip": "COMM_Recognize",
+          "phase": 0.6666666666666666
+        },
+        {
+          "clip": "COMM_Recognize",
+          "phase": 1.0
+        },
+        {
+          "clip": "COMM_Reserved_Idle",
+          "phase": 0.0
+        },
+        {
+          "clip": "COMM_Reserved_Idle",
+          "phase": 0.5
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "CommunityActor4": {
+      "first": 1287,
+      "count": 60,
+      "source": "RefugeeCommunity\\Refugee_Porter.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.4105220300709755,
+          0.014001179694165441,
+          -0.3869999945163727
+        ],
+        [
+          0.4105220300709755,
+          1.794999825954439,
+          0.20294330398396343
+        ]
+      ],
+      "frames": [
+        {
+          "clip": "COMM_Idle",
+          "phase": 0.0
+        },
+        {
+          "clip": "COMM_Idle",
+          "phase": 0.5
+        },
+        {
+          "clip": "COMM_Walk",
+          "phase": 0.0
+        },
+        {
+          "clip": "COMM_Walk",
+          "phase": 0.25
+        },
+        {
+          "clip": "COMM_Walk",
+          "phase": 0.5
+        },
+        {
+          "clip": "COMM_Walk",
+          "phase": 0.75
+        },
+        {
+          "clip": "COMM_Talk",
+          "phase": 0.0
+        },
+        {
+          "clip": "COMM_Talk",
+          "phase": 0.5
+        },
+        {
+          "clip": "COMM_Talk",
+          "phase": 1.0
+        },
+        {
+          "clip": "COMM_Recognize",
+          "phase": 0.0
+        },
+        {
+          "clip": "COMM_Recognize",
+          "phase": 0.3333333333333333
+        },
+        {
+          "clip": "COMM_Recognize",
+          "phase": 0.6666666666666666
+        },
+        {
+          "clip": "COMM_Recognize",
+          "phase": 1.0
+        },
+        {
+          "clip": "COMM_Reserved_Idle",
+          "phase": 0.0
+        },
+        {
+          "clip": "COMM_Reserved_Idle",
+          "phase": 0.5
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "CommunityActor5": {
+      "first": 1347,
+      "count": 60,
+      "source": "RefugeeCommunity\\Refugee_Young_Adult.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.4105220300709755,
+          0.014001179694165441,
+          -0.131183811907397
+        ],
+        [
+          0.4105220300709755,
+          1.794999825954439,
+          0.20294330398396343
+        ]
+      ],
+      "frames": [
+        {
+          "clip": "COMM_Idle",
+          "phase": 0.0
+        },
+        {
+          "clip": "COMM_Idle",
+          "phase": 0.5
+        },
+        {
+          "clip": "COMM_Walk",
+          "phase": 0.0
+        },
+        {
+          "clip": "COMM_Walk",
+          "phase": 0.25
+        },
+        {
+          "clip": "COMM_Walk",
+          "phase": 0.5
+        },
+        {
+          "clip": "COMM_Walk",
+          "phase": 0.75
+        },
+        {
+          "clip": "COMM_Talk",
+          "phase": 0.0
+        },
+        {
+          "clip": "COMM_Talk",
+          "phase": 0.5
+        },
+        {
+          "clip": "COMM_Talk",
+          "phase": 1.0
+        },
+        {
+          "clip": "COMM_Recognize",
+          "phase": 0.0
+        },
+        {
+          "clip": "COMM_Recognize",
+          "phase": 0.3333333333333333
+        },
+        {
+          "clip": "COMM_Recognize",
+          "phase": 0.6666666666666666
+        },
+        {
+          "clip": "COMM_Recognize",
+          "phase": 1.0
+        },
+        {
+          "clip": "COMM_Reserved_Idle",
+          "phase": 0.0
+        },
+        {
+          "clip": "COMM_Reserved_Idle",
+          "phase": 0.5
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "CommunityActor6": {
+      "first": 1407,
+      "count": 60,
+      "source": "RefugeeCommunity\\Refugee_Injured.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.3883791680941358,
+          0.014001179694165441,
+          -0.131183811907397
+        ],
+        [
+          0.4105220300709755,
+          1.794999825954439,
+          0.25838159428181695
+        ]
+      ],
+      "frames": [
+        {
+          "clip": "COMM_Idle",
+          "phase": 0.0
+        },
+        {
+          "clip": "COMM_Idle",
+          "phase": 0.5
+        },
+        {
+          "clip": "COMM_Walk",
+          "phase": 0.0
+        },
+        {
+          "clip": "COMM_Walk",
+          "phase": 0.25
+        },
+        {
+          "clip": "COMM_Walk",
+          "phase": 0.5
+        },
+        {
+          "clip": "COMM_Walk",
+          "phase": 0.75
+        },
+        {
+          "clip": "COMM_Talk",
+          "phase": 0.0
+        },
+        {
+          "clip": "COMM_Talk",
+          "phase": 0.5
+        },
+        {
+          "clip": "COMM_Talk",
+          "phase": 1.0
+        },
+        {
+          "clip": "COMM_Recognize",
+          "phase": 0.0
+        },
+        {
+          "clip": "COMM_Recognize",
+          "phase": 0.3333333333333333
+        },
+        {
+          "clip": "COMM_Recognize",
+          "phase": 0.6666666666666666
+        },
+        {
+          "clip": "COMM_Recognize",
+          "phase": 1.0
+        },
+        {
+          "clip": "COMM_Reserved_Idle",
+          "phase": 0.0
+        },
+        {
+          "clip": "COMM_Reserved_Idle",
+          "phase": 0.5
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "CommunityRestActor0": {
+      "first": 1467,
+      "count": 8,
+      "source": "RefugeeCommunity\\Refugee_Injured.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.41108466005315436,
+          0.013991049550610873,
+          -0.12155670540425623
+        ],
+        [
+          0.41108466005315436,
+          1.160347398570663,
+          0.9169924529807257
+        ]
+      ],
+      "frames": [
+        {
+          "clip": "REF_Rest_Seated",
+          "phase": 0
+        },
+        {
+          "clip": "REF_Rest_Seated",
+          "phase": 0.5
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "CommunityRestActor1": {
+      "first": 1475,
+      "count": 8,
+      "source": "RefugeeCommunity\\Refugee_Injured.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.4104807402104138,
+          -0.00881705817986475,
+          -0.8799998788666322
+        ],
+        [
+          0.4104807402104138,
+          0.28999991785574464,
+          0.9459997769635174
+        ]
+      ],
+      "frames": [
+        {
+          "clip": "REF_Rest_Lying",
+          "phase": 0
+        },
+        {
+          "clip": "REF_Rest_Lying",
+          "phase": 0.5
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "CommunityVessel": {
+      "first": 1483,
+      "count": 4,
+      "source": "RefugeeCommunity\\Ember_Carry_Vessel.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.20397502183914185,
+          0.015000000596046448,
+          -0.1718462835997343
+        ],
+        [
+          0.20397502183914185,
+          0.5999999884516001,
+          0.1718462835997343
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "CommunityBaggage": {
+      "first": 1487,
+      "count": 4,
+      "source": "RefugeeCommunity\\Community_Refugee_Baggage.glb",
+      "render_scale": 0.5815239007398435,
+      "bounds": [
+        [
+          -1.7300000041723251,
+          -0.019999995827674866,
+          -1.3299999833106995
+        ],
+        [
+          1.937486618757248,
+          0.6550000458955765,
+          1.2587625719606876
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "CommunityRest": {
+      "first": 1491,
+      "count": 4,
+      "source": "RefugeeCommunity\\Community_Temporary_Rest.glb",
+      "render_scale": 0.4383561636677243,
+      "bounds": [
+        [
+          -2.1999999582767487,
+          -0.04738795384764671,
+          -1.6699999868869781
+        ],
+        [
+          2.0699999630451202,
+          0.5199999809265137,
+          0.9750000238418579
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "CommunityEmblems": {
+      "first": 1495,
+      "count": 4,
+      "source": "RefugeeCommunity\\Community_Cloth_Emblems.glb",
+      "render_scale": 0.838808692584442,
+      "bounds": [
+        [
+          -1.1500000059604645,
+          0.0,
+          -0.04449084401130676
+        ],
+        [
+          1.6702801585197449,
+          2.0999999046325684,
+          0.03500000014901161
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "TrailAttackedCamp": {
+      "first": 1499,
+      "count": 4,
+      "source": "TrailEncounter\\Attacked_Campsite.glb",
+      "render_scale": 0.34867017282140134,
+      "bounds": [
+        [
+          -2.602941632270813,
+          -0.08738795667886734,
+          -2.301926016807556
+        ],
+        [
+          2.5999999046325684,
+          1.9486021995544434,
+          1.6561958510428667
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "TrailFootprints": {
+      "first": 1503,
+      "count": 8,
+      "source": "TrailEncounter\\Pursuit_Clue_Kit.glb",
+      "render_scale": 0.48583462459283816,
+      "bounds": [
+        [
+          -0.13566780550287227,
+          -0.012000000104308128,
+          -2.3136310263269593
+        ],
+        [
+          0.43566781742380123,
+          0.00800000037997961,
+          0.25597731640985955
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        -0.15000000596046448,
+        0.014000000432133675,
+        1.2000000476837158
+      ]
+    },
+    "TrailSnaggedCloth": {
+      "first": 1511,
+      "count": 8,
+      "source": "TrailEncounter\\Pursuit_Clue_Kit.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.05000000074505806,
+          0.0,
+          -0.05000000074505806
+        ],
+        [
+          0.4000110924243927,
+          1.2000000476837158,
+          0.05000000074505806
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        1.600000023841858,
+        0.0,
+        -0.699999988079071
+      ]
+    },
+    "TrailDraggedLoad": {
+      "first": 1519,
+      "count": 8,
+      "source": "TrailEncounter\\Pursuit_Clue_Kit.glb",
+      "render_scale": 0.7495361039324214,
+      "bounds": [
+        [
+          -0.4420533999800682,
+          -0.013000000268220901,
+          -1.4800000190734863
+        ],
+        [
+          0.4300000071525574,
+          0.04299999959766865,
+          1.5
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        -1.600000023841858,
+        0.0,
+        0.0
+      ]
+    },
+    "Shore0": {
+      "first": 1527,
+      "count": 4,
+      "source": "TrailEncounter\\Lakeshore_Prop_Kit.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.5518093705177307,
+          -0.001172572374343872,
+          -0.3299802243709564
+        ],
+        [
+          0.5769335031509399,
+          1.3388887643814087,
+          0.281131480820477
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        -1.7000000476837158,
+        0.0,
+        -1.100000023841858
+      ]
+    },
+    "Shore1": {
+      "first": 1531,
+      "count": 4,
+      "source": "TrailEncounter\\Lakeshore_Prop_Kit.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.5966765284538269,
+          -0.0012537837028503418,
+          -0.2943691611289978
+        ],
+        [
+          0.5887722969055176,
+          1.3996425867080688,
+          0.24163980409502983
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        -1.0
+      ]
+    },
+    "Shore2": {
+      "first": 1535,
+      "count": 4,
+      "source": "TrailEncounter\\Lakeshore_Prop_Kit.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.6572051644325256,
+          3.0472874641418457e-05,
+          -0.42871853709220886
+        ],
+        [
+          0.6839028000831604,
+          0.23996968567371368,
+          0.11978358030319214
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        -1.399999976158142,
+        0.0,
+        1.0
+      ]
+    },
+    "Shore3": {
+      "first": 1539,
+      "count": 4,
+      "source": "TrailEncounter\\Lakeshore_Prop_Kit.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.4262016862630844,
+          0.00500866025686264,
+          -0.11587637662887573
+        ],
+        [
+          0.38198451697826385,
+          0.1049913614988327,
+          0.04961392283439636
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.20000000298023224,
+        0.0,
+        1.2000000476837158
+      ]
+    },
+    "Shore4": {
+      "first": 1543,
+      "count": 4,
+      "source": "TrailEncounter\\Lakeshore_Prop_Kit.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.3518913984298706,
+          -0.04500000178813934,
+          -0.2799999713897705
+        ],
+        [
+          0.3518913984298706,
+          0.3150000125169754,
+          0.2799999713897705
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        1.5,
+        0.0,
+        0.800000011920929
+      ]
+    },
+    "Shore5": {
+      "first": 1547,
+      "count": 4,
+      "source": "TrailEncounter\\Lakeshore_Prop_Kit.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.24727503955364227,
+          -0.0299999937415123,
+          -0.20999997854232788
+        ],
+        [
+          0.24727503955364227,
+          0.21000000089406967,
+          0.20999997854232788
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        1.899999976158142,
+        0.0,
+        -0.15000000596046448
+      ]
+    },
+    "Shore6": {
+      "first": 1551,
+      "count": 4,
+      "source": "TrailEncounter\\Lakeshore_Prop_Kit.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.42797601222991943,
+          -0.04749999940395355,
+          -0.31999996304512024
+        ],
+        [
+          0.42797601222991943,
+          0.33249999582767487,
+          0.31999996304512024
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        1.149999976158142,
+        0.0,
+        -0.699999988079071
+      ]
     }
   },
   "animation": {
@@ -10065,7 +11161,7 @@
       2.0
     ]
   },
-  "fingerprint": "b77556f6035cff6a666646c93a02a2b2f5e93099c20aac7acae124f347a53c84",
+  "fingerprint": "d74141ef4dd7c3bbc69de0d17a5baf9986dadfb97fae0e1ba76a181355c19de0",
   "sha256": {
     "Characters\\Humanoid_TribalWarrior.glb": "16fab967c988114644985723bbd7f3925337fd3b003ecea2bc5986027050a14b",
     "Combat\\Player_Spear.glb": "14130c90a147705df027a7804b25b1f151ccda60c5e17e89d026576ee1246366",
@@ -10189,7 +11285,28 @@
     "Checkpoint\\checkpoint_props_manifest.json": "608cab1ca9956b6b8dfe2470dd1125234af9084df41364b113fe549ae5c832bf",
     "Checkpoint\\life_manifest.json": "608cab1ca9956b6b8dfe2470dd1125234af9084df41364b113fe549ae5c832bf",
     "Checkpoint\\npc_anchors.json": "72330a059c6be1ea5dacda506757dc0b08e2578d3df2ea20da86dbf20e910288",
-    "Checkpoint\\validation_report.json": "610bc496859c3d85e69f2827380e7c1236bf8bd8048b5b6c914f6d33c7dd0f5f"
+    "Checkpoint\\validation_report.json": "610bc496859c3d85e69f2827380e7c1236bf8bd8048b5b6c914f6d33c7dd0f5f",
+    "RefugeeCommunity\\characters_manifest.json": "12587af357b30c1843520c795d48973ae7f179b3a5653873e28bb7941f6c21d1",
+    "RefugeeCommunity\\Community_Awaiting_Companion.glb": "150822d70b48d52530c038f3824a946fc6f674591ffc7d21d6f71f0de56f479b",
+    "RefugeeCommunity\\Community_Cloth_Emblems.glb": "422d5161cdd844d84d4a451141b62f65ea813a51e9b5b719c747246fde72e83e",
+    "RefugeeCommunity\\Community_Ember_Keeper.glb": "9e7a907e7f599fe6a3031bbf2cbceed736e7302273de6f33e362b6ba95906016",
+    "RefugeeCommunity\\Community_Quartermaster.glb": "f7cd698fc2ce31e96873f3b6e2bb7d2a481996466d691608993b946eac8d4bdd",
+    "RefugeeCommunity\\Community_Refugee_Baggage.glb": "822d56e3e26a66ffaafe3ab494eb325c8d400c8201d0e93fb94e3b219248f343",
+    "RefugeeCommunity\\Community_Temporary_Rest.glb": "876a065dc966801739e73c73fc648b6f54340636a6791d35b39be4e8cf49f08c",
+    "RefugeeCommunity\\Ember_Carry_Vessel.glb": "8126d9c889f51b0728e66529da64927b8660fceb556154952767e1b016533636",
+    "RefugeeCommunity\\npc_anchors.json": "e2d3b500b8e41d61b0d5b54664a9b757d43dbfb6353fef8456bfb6a5b510023e",
+    "RefugeeCommunity\\props_manifest.json": "fd710c7f4b718277ba7935cbb47152eeccf31fac75b8fa91234feef6377a69ee",
+    "RefugeeCommunity\\Refugee_Elder.glb": "2ba1cedd357c262fdeb10cf6193e5e62bc914aba35a38b405e075d3c2cb43846",
+    "RefugeeCommunity\\Refugee_Injured.glb": "76267fc35645502e3ce673c28e0279af88c1e93a4a687d5dcc9ec4327889cb2b",
+    "RefugeeCommunity\\Refugee_Porter.glb": "77f36a56e885062ff65de57001661e6d92e39db7af799048e4e5f759db0d87d6",
+    "RefugeeCommunity\\Refugee_Young_Adult.glb": "9d1269f5693aad081bcbe96cbfd71f8076783db80e5f38c011ba8a6ad210a76b",
+    "RefugeeCommunity\\validation_report.json": "ed18d7e758b2ed3ac03b33edc978db13f90d60a54cb5b0f38635b53d2423186a",
+    "TrailEncounter\\Attacked_Campsite.glb": "51805803385d885a8eb1e2fefd5928f106272f9991010a9ed22cc514653316db",
+    "TrailEncounter\\encounter_manifest.json": "1e25b9ebab9872a937fb8a09bc3690f6f905e5c17c545b28b0f9c3b2217a9b59",
+    "TrailEncounter\\Lakeshore_Prop_Kit.glb": "139d1ea96247cbf00287edd89cb072a3b63ec652632d495a350b51f8f956efdf",
+    "TrailEncounter\\npc_anchors.json": "42672a4d79e738cafbbea4020c89fee3d8dd3925526ca01e4f868f93d060710c",
+    "TrailEncounter\\Pursuit_Clue_Kit.glb": "fadcf37ce06556ffb3e5fd16ddeba27707fee98de1f2c43aa332edfdb275d905",
+    "TrailEncounter\\validation_report.json": "d635a81876bad2616ad6aa05ff882046ecaaa60507b8bf1889eb2938ea927de0"
   },
   "checkpoint": {
     "first": 903,
@@ -10212,5 +11329,37 @@
       1.2
     ]
   },
-  "checkpoint_base_fingerprint": "181ae3c481d9df7e8c9afc4d16a5e03cb598cf2e56aad404df7a5c83aec8c190"
+  "checkpoint_base_fingerprint": "181ae3c481d9df7e8c9afc4d16a5e03cb598cf2e56aad404df7a5c83aec8c190",
+  "community": {
+    "first": 1047,
+    "assets": [
+      "CommunityActor0",
+      "CommunityActor1",
+      "CommunityActor2",
+      "CommunityActor3",
+      "CommunityActor4",
+      "CommunityActor5",
+      "CommunityActor6",
+      "CommunityRestActor0",
+      "CommunityRestActor1",
+      "CommunityVessel",
+      "CommunityBaggage",
+      "CommunityRest",
+      "CommunityEmblems",
+      "TrailAttackedCamp",
+      "TrailFootprints",
+      "TrailSnaggedCloth",
+      "TrailDraggedLoad",
+      "Shore0",
+      "Shore1",
+      "Shore2",
+      "Shore3",
+      "Shore4",
+      "Shore5",
+      "Shore6"
+    ],
+    "strip_x": 4608,
+    "tile_size": 128
+  },
+  "community_base_fingerprint": "b77556f6035cff6a666646c93a02a2b2f5e93099c20aac7acae124f347a53c84"
 }

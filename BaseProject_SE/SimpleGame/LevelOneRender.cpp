@@ -305,6 +305,33 @@ void LevelOne::DrawWorld(Renderer& r)
             }
         }
     }
+    if (communityScene.placed)
+    {
+        for (unsigned i = 0; i < communityScene.props.size(); ++i)
+        {
+            Point point = communityScene.props[i].position;
+            if (Visible(point, 250))
+            {
+                items.push_back({point.x + point.y, 26, static_cast<int>(i)});
+            }
+        }
+        for (unsigned i = 0; i < communityScene.positions.size(); ++i)
+        {
+            Point point = communityScene.positions[i];
+            if (communityScene.health[i] > 0 && Visible(point))
+            {
+                items.push_back({point.x + point.y, 26, static_cast<int>(i + communityScene.props.size())});
+            }
+        }
+    }
+    for (unsigned i = 0; i < lakeScenery.size(); ++i)
+    {
+        Point point = lakeScenery[i].position;
+        if (Visible(point))
+        {
+            items.push_back({point.x + point.y, 27, static_cast<int>(i)});
+        }
+    }
     items.push_back({player.x + player.y, 4, 0});
     items.push_back({map.Camp().x + map.Camp().y, 5, 0});
     std::stable_sort(items.begin(),
@@ -316,7 +343,16 @@ void LevelOne::DrawWorld(Renderer& r)
 
     for (const DrawItem& item : items)
     {
-        if (item.type == 25)
+        if (item.type == 26)
+        {
+            DrawCommunityScene(r, item.index);
+        }
+        else if (item.type == 27)
+        {
+            auto prop = lakeScenery[item.index];
+            r.CommunityProp(Project(prop.position), prop.asset, prop.direction);
+        }
+        else if (item.type == 25)
         {
             DrawCheckpoint(r, item.index);
         }

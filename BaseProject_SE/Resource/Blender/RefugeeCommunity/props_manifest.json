@@ -1,0 +1,140 @@
+[
+  {
+    "id": "Ember_Carry_Vessel",
+    "name_ko": "손잡이와 덮개가 있는 불씨 운반 용기",
+    "mesh_count": 65,
+    "modules": [
+      "Vessel_Body",
+      "Vessel_Lid",
+      "Vessel_Handle",
+      "Vessel_Embers"
+    ],
+    "markers": [
+      {
+        "name": "Grip_RightHand",
+        "activity": "attachment",
+        "position": [
+          0.0,
+          0.0,
+          0.574999988079071
+        ]
+      },
+      {
+        "name": "Ground_Placement",
+        "activity": "placement",
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "name": "Lid_Removal",
+        "activity": "attachment",
+        "position": [
+          0.0,
+          0.0,
+          0.30000001192092896
+        ]
+      }
+    ]
+  },
+  {
+    "id": "Community_Refugee_Baggage",
+    "name_ko": "등짐·내려놓은 짐·생활 도구",
+    "mesh_count": 134,
+    "modules": [
+      "Back_Carried_Pack",
+      "Set_Down_Bundle",
+      "Life_Tools",
+      "Personal_Basket",
+      "Folded_Family_Blankets"
+    ],
+    "markers": [
+      {
+        "name": "Handoff_FamilyBaggage",
+        "activity": "handoff",
+        "position": [
+          0.0,
+          -1.600000023841858,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "id": "Community_Temporary_Rest",
+    "name_ko": "개별 깔개·담요·침구·물통",
+    "mesh_count": 7,
+    "modules": [
+      "Resting_Mat_Left",
+      "Resting_Mat_Right",
+      "Loose_Blanket",
+      "Pillow",
+      "Rolled_Bedding",
+      "Drinking_Water",
+      "Drinking_Cups"
+    ],
+    "markers": [
+      {
+        "name": "Rest_Seated",
+        "activity": "rest_seated",
+        "position": [
+          -1.2000000476837158,
+          0.25,
+          0.05000000074505806
+        ]
+      },
+      {
+        "name": "Rest_Lying",
+        "activity": "rest_lying",
+        "position": [
+          1.2000000476837158,
+          0.0,
+          0.05000000074505806
+        ]
+      },
+      {
+        "name": "Work_CareForInjured",
+        "activity": "work",
+        "position": [
+          0.0,
+          -0.4000000059604645,
+          0.0
+        ]
+      },
+      {
+        "name": "Entrance_RestArea",
+        "activity": "entrance",
+        "position": [
+          0.0,
+          -1.7999999523162842,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "id": "Community_Cloth_Emblems",
+    "name_ko": "본대 식별용 천 조각과 작은 깃발",
+    "mesh_count": 9,
+    "modules": [
+      "Small_Flag_Post",
+      "Small_Community_Flag",
+      "Tie_On_Cloth",
+      "Three_Ember_Emblem_1.34",
+      "Three_Ember_Emblem_-1"
+    ],
+    "markers": [
+      {
+        "name": "Inspect_CommunityFlag",
+        "activity": "inspect",
+        "position": [
+          0.5,
+          -0.6499999761581421,
+          0.0
+        ]
+      }
+    ]
+  }
+]

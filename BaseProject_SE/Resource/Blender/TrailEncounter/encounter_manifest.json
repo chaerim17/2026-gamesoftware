@@ -1,0 +1,191 @@
+[
+  {
+    "id": "Attacked_Campsite",
+    "name_ko": "습격당한 야영지",
+    "modules": [
+      "Broken_Tent_Frame",
+      "Torn_Tent_Left",
+      "Torn_Tent_Right",
+      "Loose_Tent_Flaps",
+      "Cold_Ransacked_Hearth",
+      "Overturned_Cooking_Pot",
+      "Scattered_Bowls",
+      "Broken_Utensils",
+      "Split_Belongings",
+      "Fallen_Basket"
+    ],
+    "mesh_count": 160,
+    "bounds": [
+      [
+        -2.6029415130615234,
+        -1.656195878982544,
+        -0.08738795667886734
+      ],
+      [
+        2.5999999046325684,
+        2.3019261360168457,
+        1.9486021995544434
+      ]
+    ],
+    "markers": [
+      {
+        "name": "Inspect_TornTent",
+        "activity": "inspect",
+        "position": [
+          -0.10000000149011612,
+          0.4000000059604645,
+          0.0
+        ]
+      },
+      {
+        "name": "Inspect_OverturnedPot",
+        "activity": "inspect",
+        "position": [
+          1.0,
+          -1.0,
+          0.0
+        ]
+      },
+      {
+        "name": "Inspect_Belongings",
+        "activity": "inspect",
+        "position": [
+          -1.100000023841858,
+          -2.0999999046325684,
+          0.0
+        ]
+      },
+      {
+        "name": "Exit_Trail",
+        "activity": "route",
+        "position": [
+          0.0,
+          2.5999999046325684,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "id": "Pursuit_Clue_Kit",
+    "name_ko": "추적 흔적 키트",
+    "modules": [
+      "Mud_Footprint_0",
+      "Mud_Footprint_1",
+      "Mud_Footprint_2",
+      "Mud_Footprint_3",
+      "Mud_Footprint_4",
+      "Mud_Footprint_5",
+      "Snagged_Branch",
+      "Snagged_Torn_Cloth",
+      "Dragged_Load_Scrape",
+      "Dislodged_Mud_Clods"
+    ],
+    "mesh_count": 77,
+    "bounds": [
+      [
+        -2.042053461074829,
+        -1.5,
+        -0.013000000268220901
+      ],
+      [
+        2.0000112056732178,
+        1.4800000190734863,
+        1.2000000476837158
+      ]
+    ],
+    "markers": [
+      {
+        "name": "Inspect_Footprints",
+        "activity": "inspect",
+        "position": [
+          0.6499999761581421,
+          -0.5,
+          0.0
+        ]
+      },
+      {
+        "name": "Inspect_SnaggedCloth",
+        "activity": "inspect",
+        "position": [
+          1.100000023841858,
+          0.25,
+          0.0
+        ]
+      },
+      {
+        "name": "Inspect_DraggedLoad",
+        "activity": "inspect",
+        "position": [
+          -0.8500000238418579,
+          -0.5,
+          0.0
+        ]
+      },
+      {
+        "name": "Trail_Entry",
+        "activity": "route",
+        "position": [
+          0.0,
+          -2.200000047683716,
+          0.0
+        ]
+      },
+      {
+        "name": "Trail_Exit",
+        "activity": "route",
+        "position": [
+          0.0,
+          2.0,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "id": "Lakeshore_Prop_Kit",
+    "name_ko": "호숫가 갈대·유목·젖은 돌",
+    "modules": [
+      "Reeds_Small",
+      "Reeds_Dense",
+      "Driftwood_Branched",
+      "Driftwood_Small",
+      "Wet_Shore_Stone_0",
+      "Wet_Shore_Stone_1",
+      "Wet_Shore_Stone_2"
+    ],
+    "mesh_count": 94,
+    "bounds": [
+      [
+        -2.2518093585968018,
+        -1.2496140003204346,
+        -0.04749999940395355
+      ],
+      [
+        2.147274971008301,
+        1.4299802780151367,
+        1.3996425867080688
+      ]
+    ],
+    "markers": [
+      {
+        "name": "Inspect_Driftwood",
+        "activity": "inspect",
+        "position": [
+          -1.2000000476837158,
+          -1.850000023841858,
+          0.0
+        ]
+      },
+      {
+        "name": "Shore_Approach",
+        "activity": "route",
+        "position": [
+          0.0,
+          -2.0,
+          0.0
+        ]
+      }
+    ]
+  }
+]

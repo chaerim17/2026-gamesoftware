@@ -1,0 +1,107 @@
+{
+  "Attacked_Campsite": [
+    {
+      "name": "Inspect_TornTent",
+      "activity": "inspect",
+      "position": [
+        -0.10000000149011612,
+        0.4000000059604645,
+        0.0
+      ]
+    },
+    {
+      "name": "Inspect_OverturnedPot",
+      "activity": "inspect",
+      "position": [
+        1.0,
+        -1.0,
+        0.0
+      ]
+    },
+    {
+      "name": "Inspect_Belongings",
+      "activity": "inspect",
+      "position": [
+        -1.100000023841858,
+        -2.0999999046325684,
+        0.0
+      ]
+    },
+    {
+      "name": "Exit_Trail",
+      "activity": "route",
+      "position": [
+        0.0,
+        2.5999999046325684,
+        0.0
+      ]
+    }
+  ],
+  "Pursuit_Clue_Kit": [
+    {
+      "name": "Inspect_Footprints",
+      "activity": "inspect",
+      "position": [
+        0.6499999761581421,
+        -0.5,
+        0.0
+      ]
+    },
+    {
+      "name": "Inspect_SnaggedCloth",
+      "activity": "inspect",
+      "position": [
+        1.100000023841858,
+        0.25,
+        0.0
+      ]
+    },
+    {
+      "name": "Inspect_DraggedLoad",
+      "activity": "inspect",
+      "position": [
+        -0.8500000238418579,
+        -0.5,
+        0.0
+      ]
+    },
+    {
+      "name": "Trail_Entry",
+      "activity": "route",
+      "position": [
+        0.0,
+        -2.200000047683716,
+        0.0
+      ]
+    },
+    {
+      "name": "Trail_Exit",
+      "activity": "route",
+      "position": [
+        0.0,
+        2.0,
+        0.0
+      ]
+    }
+  ],
+  "Lakeshore_Prop_Kit": [
+    {
+      "name": "Inspect_Driftwood",
+      "activity": "inspect",
+      "position": [
+        -1.2000000476837158,
+        -1.850000023841858,
+        0.0
+      ]
+    },
+    {
+      "name": "Shore_Approach",
+      "activity": "route",
+      "position": [
+        0.0,
+        -2.0,
+        0.0
+      ]
+    }
+  ]
+}

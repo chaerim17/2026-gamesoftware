@@ -1,0 +1,23 @@
+{
+  "sets": [
+    {
+      "id": "Attacked_Campsite",
+      "mesh_count": 160,
+      "glb_roundtrip": true,
+      "markers_preserved": true
+    },
+    {
+      "id": "Pursuit_Clue_Kit",
+      "mesh_count": 77,
+      "glb_roundtrip": true,
+      "markers_preserved": true
+    },
+    {
+      "id": "Lakeshore_Prop_Kit",
+      "mesh_count": 94,
+      "glb_roundtrip": true,
+      "markers_preserved": true
+    }
+  ],
+  "ok": true
+}
