@@ -434,6 +434,10 @@ void LevelOne::UpdateHometown(float dt)
                 hometown.care = 0;
             }
         }
+        else if (!danger && CareLakeSurvivor(hometown.actors[1], dt))
+        {
+            hometown.care = 0;
+        }
         else
         {
             hometown.care = 0;

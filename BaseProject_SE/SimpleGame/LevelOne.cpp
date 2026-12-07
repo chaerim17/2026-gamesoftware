@@ -244,6 +244,17 @@ void LevelOne::KeyDown(unsigned char raw)
         return;
     }
 
+    if (panel == Panel::LakeSurvivor)
+    {
+        if (key == '1')
+            LakeSurvivorAction(1);
+        else if (key == 27 || key == 'e')
+        {
+            panel = Panel::None;
+            ClearInput();
+        }
+        return;
+    }
     if (panel == Panel::VillageLinks)
     {
         if (key >= '1' && key <= '3')

@@ -293,6 +293,13 @@ void LevelOne::HurtNpc(int target, int actor, int damage)
     if (actor >= 0 && npcs[actor].guardDuty)
         npcs[actor].guardAttackAge = 0;
     auto& n = npcs[target];
+    if (actor == -1 && lakeEncounter.completed && target == hometown.actors[1] &&
+        Distance(lakeEncounter.survivor, n.position) < 8 && map.ClearLine(lakeEncounter.survivor, n.position))
+    {
+        lakeEncounter.trust = 0;
+        lakeEncounter.memory =
+            "당신이 저를 구해 줬지만, 저를 돌보던 세라를 공격하는 것도 직접 봤어요. 지금은 믿기 어려워요.";
+    }
     n.health = std::max(0, n.health - std::max(1, damage));
     n.relations[actor] -= 25;
     n.timer = 0;

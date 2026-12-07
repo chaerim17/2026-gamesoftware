@@ -333,6 +333,7 @@ class LevelOne
         Village,
         NpcPlan,
         Hometown,
+        LakeSurvivor,
         CampStory,
         MarketStory,
         SettlementStory,
@@ -464,13 +465,23 @@ class LevelOne
         size_t routeStep = 0;
         float routeTimer = 0, gait = 0;
         int direction = 0, waiting = 0;
-        bool walking = false;
+        bool walking = false, treated = false, settled = false;
+        float care = 0, routineUntil = 0, newsTimer = 0;
+        int routineStop = 0, newsId = 0, trust = 5;
+        std::array<Point, 3> routineSpots{};
+        std::vector<int> informed;
+        std::string memory = "당신이 호숫가에서 저를 찾아 고향까지 데려와 주었어요.";
     } lakeEncounter;
 
     void BeginLakeEncounter();
     void UpdateLakeEncounter(float dt);
     bool InteractLakeEncounter();
     void DrawLakeEncounter(Renderer& renderer, int part, int index = 0);
+    void MoveLakeSurvivor(Point target, float dt);
+    void UpdateLakeVillageLife(float dt);
+    bool CareLakeSurvivor(int healer, float dt);
+    void LakeSurvivorAction(int action);
+    std::string LakeSurvivorDescription() const;
 
     void BeginExploration();
     void UpdateExploration(float dt);

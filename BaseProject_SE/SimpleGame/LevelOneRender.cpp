@@ -1118,6 +1118,18 @@ void LevelOne::DrawPanels(Renderer& r)
         return;
     }
 
+    if (panel == Panel::LakeSurvivor)
+    {
+        r.Rect(0, 0, 1280, 800, {.025f, .045f, .045f, .85f});
+        r.Rect(90, 70, 1100, 670, Ink);
+        r.Text(120, 90, "호숫가에서 돌아온 사람", Gold, 1.8f);
+        r.Text(120, 150, LakeSurvivorDescription(), Cream, 1.05f, 1020);
+        r.Text(120, 570, "1 세라에게 약초 1개 직접 전달 · 치료 전, 세라 3m 이내", Cream, 1.05f);
+        r.Text(120, 620, "E 또는 Esc 닫기 · 대화 중에는 치료와 생활 시간이 멈춥니다.", Cream, 1.f);
+        if (noticeTimer > 0)
+            r.Text(120, 670, notice, Gold, 1.f, 1020);
+        return;
+    }
     if (panel == Panel::Hometown)
     {
         r.Rect(0, 0, 1280, 800, {.025f, .045f, .045f, .85f});

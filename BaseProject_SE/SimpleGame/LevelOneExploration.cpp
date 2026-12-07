@@ -447,7 +447,15 @@ bool LevelOne::InteractLakeEncounter()
     if (Distance(player, lakeEncounter.survivor) < 2.5f && map.ClearLine(player, lakeEncounter.survivor))
     {
         if (lakeEncounter.completed)
-            return false;
+        {
+            int nearby = NearestNpc();
+            if (nearby >= 0 &&
+                Distance(player, npcs[nearby].position) < Distance(player, lakeEncounter.survivor))
+                return false;
+            panel = Panel::LakeSurvivor;
+            ClearInput();
+            return true;
+        }
         lakeEncounter.following = !lakeEncounter.following;
         lakeEncounter.route.clear();
         lakeEncounter.routeTimer = 0;
@@ -482,7 +490,12 @@ void LevelOne::UpdateLakeEncounter(float dt)
             "호숫가의 빈 야영지: 꺼진 불과 버려진 짐을 발견했다. 주변에 누군가의 흔적이 남아 있다.");
         Notice("호숫가에 꺼진 야영지가 있다. 두 방향으로 이어진 흔적을 살펴볼 수 있다.");
     }
-    if (event.completed || !event.following || health <= 0)
+    if (event.completed)
+    {
+        UpdateLakeVillageLife(dt);
+        return;
+    }
+    if (!event.following || health <= 0)
         return;
     bool danger = false;
     for (const auto& enemy : enemies)
@@ -508,16 +521,24 @@ void LevelOne::UpdateLakeEncounter(float dt)
         npcs[healer].relations[-1] += 5;
         npcs[healer].personalMemory = "플레이어가 호숫가에서 부상자를 구해 직접 데려왔다.";
         NpcEvent("rescue", -1, healer, event.survivor, "호숫가 생존자가 고향 치료사에게 인계되었다.");
+        event.newsId = worldEvents.back().id;
         journal.push_back("호숫가의 빈 야영지: 생존자를 치료사에게 인계했다. 경험치 90과 약초 2개를 받았다.");
         Notice("생존자 구출 완료 · 경험치 90 · 약초 2개");
         return;
     }
+    if (Distance(player, event.survivor) >= 2)
+        MoveLakeSurvivor(player, dt);
+}
+
+void LevelOne::MoveLakeSurvivor(Point target, float dt)
+{
+    auto& event = lakeEncounter;
     event.routeTimer -= dt;
-    if (Distance(player, event.survivor) < 2)
+    if (Distance(target, event.survivor) < .5f)
         return;
     if (event.routeTimer <= 0)
     {
-        event.route = map.FindPath(event.survivor, player);
+        event.route = map.FindPath(event.survivor, target);
         event.routeStep = 0;
         event.routeTimer = 1.5f;
     }
@@ -552,15 +573,16 @@ void LevelOne::DrawLakeEncounter(Renderer& r, int part, int index)
     {
         Point p = Project(event.survivor);
         r.SoftShadow(p, 10, 5, 25, .8f);
-        r.SurvivorCharacter(p, event.direction, event.gait, event.walking, event.completed);
+        r.SurvivorCharacter(p, event.direction, event.gait, event.walking, event.treated);
         if (Distance(player, event.survivor) < 16)
         {
-            std::string label = event.completed      ? "치료를 기다리는 생존자"
-                                : !event.found       ? "[E] 희미한 구조 요청"
-                                : !event.following   ? "[E] 생존자와 동행"
-                                : event.waiting == 2 ? "위협이 가까워 멈춤"
-                                : event.waiting == 1 ? "뒤처짐 · 가까이 와 주세요"
-                                                     : "[E] 잠시 대기 · 고향 치료소로 동행";
+            std::string label =
+                event.completed ? (event.treated ? "[E] 마을에 머무는 생존자" : "[E] 치료를 기다리는 생존자")
+                : !event.found  ? "[E] 희미한 구조 요청"
+                : !event.following   ? "[E] 생존자와 동행"
+                : event.waiting == 2 ? "위협이 가까워 멈춤"
+                : event.waiting == 1 ? "뒤처짐 · 가까이 와 주세요"
+                                     : "[E] 잠시 대기 · 고향 치료소로 동행";
             r.Text(p.x - 85, p.y - 100, label, {.91f, .86f, .72f}, .8f);
         }
     }
@@ -572,4 +594,180 @@ void LevelOne::DrawLakeEncounter(Renderer& r, int part, int index)
         if (index % 5 == 0)
             r.Model(ModelKind::StorySatchel, p, .18f);
     }
+}
+
+bool LevelOne::CareLakeSurvivor(int index, float dt)
+{
+    auto& event = lakeEncounter;
+    if (!event.completed || event.treated || !event.settled)
+        return false;
+    auto& healer = npcs[index];
+    if (healer.health <= 0 || healer.supplies <= 0 || healer.relations[-1] < -10)
+        return false;
+    for (const auto& enemy : enemies)
+        if (!enemy.dead && Distance(enemy.position, event.survivor) < 6 &&
+            map.ClearLine(enemy.position, event.survivor))
+            return false;
+    healer.action = "호숫가 생존자의 상처 치료";
+    healer.reason = "구출로 끝내지 않고 약초를 써서 마을에서 돌봄";
+    MoveHometownNpc(index, event.routineSpots[0], dt);
+    if (Distance(healer.position, event.survivor) >= 2.2f || !map.ClearLine(healer.position, event.survivor))
+        return true;
+    event.care += dt;
+    if (event.care < 12)
+        return true;
+    --healer.supplies;
+    event.treated = true;
+    event.routineUntil = clock + 20;
+    event.memory =
+        "당신이 호숫가에서 저를 구했고, 세라가 약초로 상처를 돌봐 줬어요. 아직 절뚝거리지만 가벼운 일은 도울 수 있어요.";
+    healer.personalMemory = "직접 돌아온 호숫가 생존자를 약초 한 개로 치료했다.";
+    NpcEvent("survivor_care",
+        index,
+        -2,
+        event.survivor,
+        "세라가 호숫가 생존자를 치료했다. 회복하는 동안 마을에서 함께 지낸다.");
+    journal.push_back("호숫가 생존자: 세라의 치료를 받고 마을에서 쉬며 가벼운 일을 돕기로 했다.");
+    if (Distance(player, event.survivor) < 25)
+        Notice("세라가 생존자의 상처를 돌봤습니다. 생존자가 마을 생활을 시작합니다.");
+    return true;
+}
+
+void LevelOne::UpdateLakeVillageLife(float dt)
+{
+    auto& event = lakeEncounter;
+    int healer = hometown.actors[1];
+    if (!event.settled)
+    {
+        auto freePoint = [&](Point desired)
+        {
+            Point best = event.survivor;
+            float score = 1000000;
+            for (int cell : map.OpenCells())
+            {
+                Point point = map.Center(cell);
+                if (map.VillageAt(point) != 1 || !map.CanOccupy(point))
+                    continue;
+                float distance = Distance(point, desired);
+                for (const auto& npc : npcs)
+                    if (npc.health > 0)
+                        distance += std::max(0.f, 2.5f - Distance(point, npc.position)) * 3;
+                if (distance < score)
+                {
+                    score = distance;
+                    best = point;
+                }
+            }
+            return best;
+        };
+        Point clinic = healer >= 0 ? npcs[healer].home : event.survivor;
+        event.routineSpots[0] = freePoint({clinic.x + 3, clinic.y + 1});
+        event.routineSpots[1] = freePoint({hometown.timberSite.x + 2, hometown.timberSite.y + 1});
+        event.routineSpots[2] = freePoint({hometown.worksite.x - 2, hometown.worksite.y + 1});
+        event.settled = true;
+        event.routeTimer = 0;
+    }
+    bool danger =
+        event.trust <= 0 && Distance(player, event.survivor) < 6 && map.ClearLine(player, event.survivor);
+    for (const auto& enemy : enemies)
+        if (!enemy.dead && Distance(enemy.position, event.survivor) < 6 &&
+            map.ClearLine(enemy.position, event.survivor))
+            danger = true;
+    if (danger)
+    {
+        event.waiting = 2;
+        return;
+    }
+    event.waiting = 0;
+    Point target = event.routineSpots[event.treated ? event.routineStop : 0];
+    MoveLakeSurvivor(target, dt);
+    if (event.treated && Distance(event.survivor, target) < 1)
+    {
+        if (event.routineUntil <= 0)
+            event.routineUntil = clock + 18;
+        if (event.routineStop == 1 && hometown.laborGatherer >= 0 && hometown.salvageRemaining >= 2)
+        {
+            const auto& worker = npcs[hometown.laborGatherer];
+            if (worker.health > 0 && worker.action == "재건 자재 선별" &&
+                Distance(worker.position, event.survivor) < 4 &&
+                map.ClearLine(worker.position, event.survivor))
+                hometown.timberWork += dt * .2f;
+        }
+        if (clock >= event.routineUntil)
+        {
+            event.routineStop = (event.routineStop + 1) % 3;
+            event.routineUntil = 0;
+            event.routeTimer = 0;
+        }
+    }
+    event.newsTimer -= dt;
+    if (event.newsTimer > 0 || event.newsId <= 0)
+        return;
+    event.newsTimer = 3;
+    for (size_t i = 0; i < npcs.size(); ++i)
+    {
+        auto& npc = npcs[i];
+        if (npc.health <= 0 || npc.village != 1 || Distance(npc.position, event.survivor) > 3 ||
+            !map.ClearLine(npc.position, event.survivor) ||
+            std::find(event.informed.begin(), event.informed.end(), static_cast<int>(i)) !=
+                event.informed.end())
+            continue;
+        event.informed.push_back(static_cast<int>(i));
+        if (std::find(npc.knownEvents.begin(), npc.knownEvents.end(), event.newsId) != npc.knownEvents.end())
+            continue;
+        npc.knownEvent = event.newsId;
+        npc.knownEvents.push_back(event.newsId);
+        if (npc.knownEvents.size() > 256)
+            npc.knownEvents.pop_front();
+        npc.memory = "호숫가 생존자가 플레이어에게 구조되어 고향으로 돌아왔다고 직접 말했다.";
+        npc.memoryType = "rescue";
+        npc.knowledgeSource = "구출된 생존자의 직접 전언";
+        npc.knowledgeTime = clock;
+        npc.knowledgeTravel = 0;
+        npc.knowledgeVillage = 1;
+        npc.relations[-1] = std::min(100, npc.relations[-1] + 1);
+        break;
+    }
+}
+
+std::string LevelOne::LakeSurvivorDescription() const
+{
+    const auto& event = lakeEncounter;
+    std::string state = event.trust <= 0         ? "치료사 공격을 목격해 경계 중"
+                        : !event.treated         ? "치료소에서 치료를 기다림"
+                        : event.routineStop == 0 ? "치료소 곁에서 휴식"
+                        : event.routineStop == 1 ? "재건터 자재 정리 돕기"
+                                                 : "공동 식사 자리에서 주민과 교류";
+    int healer = hometown.actors[1];
+    std::string care = healer < 0 || npcs[healer].health <= 0 ? "담당 치료사가 없어 치료 중단"
+                       : npcs[healer].supplies <= 0           ? "세라의 약초가 부족함"
+                                                              : "세라가 기존 부상자를 돌본 뒤 직접 치료";
+    return "호숫가에서 돌아온 생존자\n기억: " + event.memory + "\n지금: " + state +
+           "\n당신에 대한 신뢰: " + std::to_string(event.trust) +
+           "\n직접 이야기를 나눈 주민: " + std::to_string(event.informed.size()) +
+           (event.treated
+                   ? "\n세라의 치료를 받고 회복 중입니다. 완치된 상태는 아닙니다."
+                   : "\n치료: " + care + " · 진행 " + std::to_string(static_cast<int>(event.care)) + "/12초");
+}
+
+void LevelOne::LakeSurvivorAction(int action)
+{
+    int healer = hometown.actors[1];
+    if (action != 1 || !lakeEncounter.completed || lakeEncounter.treated)
+        return;
+    if (healer < 0 || npcs[healer].health <= 0 || npcs[healer].relations[-1] < -10 ||
+        Distance(player, npcs[healer].position) > 3 || !map.ClearLine(player, npcs[healer].position))
+    {
+        Notice("살아 있고 우호적인 세라 곁에서 약초를 직접 전달해야 합니다.");
+        return;
+    }
+    if (progress.herbs <= 0 || npcs[healer].supplies >= 99)
+    {
+        Notice("전달할 약초가 없거나 세라가 더 받을 수 없습니다.");
+        return;
+    }
+    --progress.herbs;
+    ++npcs[healer].supplies;
+    lakeEncounter.trust = std::min(10, lakeEncounter.trust + 1);
+    Notice("세라에게 약초 한 개를 전달했습니다. 대화를 닫으면 치료를 계속합니다.");
 }

@@ -296,7 +296,8 @@ void Renderer::GuardCharacter(Point feet, int direction, float steps, float atta
 void Renderer::SurvivorCharacter(Point feet, int direction, float steps, bool walking, bool recovered)
 {
     unsigned offset =
-        recovered ? 12 + static_cast<unsigned>(clock / ResourceAnimation::SurvivorRecoverySeconds * 4) % 4
+        recovered && !walking
+            ? 12 + static_cast<unsigned>(clock / ResourceAnimation::SurvivorRecoverySeconds * 4) % 4
         : walking ? 4 + static_cast<unsigned>(steps / ResourceAnimation::SurvivorWalkStride * 8) % 8
                   : static_cast<unsigned>(clock / ResourceAnimation::SurvivorIdleSeconds * 4) % 4;
     ResourceQuad(ResourceAnimation::InjuredSurvivor + (direction % 4) * 16 + offset,
