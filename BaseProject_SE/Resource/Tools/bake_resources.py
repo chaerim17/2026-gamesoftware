@@ -313,12 +313,14 @@ from checkpoint_assets import bake_checkpoint
 bake_checkpoint(globals())
 from community_assets import bake_community
 bake_community(globals())
+from survey_assets import bake_survey
+bake_survey(globals())
 SIZE=192;ANCHOR=np.array([96,144])*SS
 combat_names.append('InjuredSurvivor')
 assert all(r[0]+r[2]<=ATLAS_W and r[1]+r[3]<=ATLAS_H for r in records)
-input_files=list(args.source.rglob('*.glb'))+list((args.source/'Combat').glob('*.json'))+list((args.source/'Combat/Icons').glob('*.png'))+list((args.source/'Watchtower').glob('*.json'))+list((args.source/'Villages').rglob('*.json'))+list((args.source/'Survivor').glob('*.json'))+list((args.source/'Checkpoint').glob('*.json'))+list((args.source/'RefugeeCommunity').glob('*.json'))+list((args.source/'TrailEncounter').glob('*.json'))
+input_files=list(args.source.rglob('*.glb'))+list((args.source/'Combat').glob('*.json'))+list((args.source/'Combat/Icons').glob('*.png'))+list((args.source/'Watchtower').glob('*.json'))+list((args.source/'Villages').rglob('*.json'))+list((args.source/'Survivor').glob('*.json'))+list((args.source/'Checkpoint').glob('*.json'))+list((args.source/'RefugeeCommunity').glob('*.json'))+list((args.source/'TrailEncounter').glob('*.json'))+list((args.source/'SettlementSurvey').glob('*.json'))
 source_hashes={str(f.relative_to(args.source)):hashlib.sha256(f.read_bytes()).hexdigest() for f in input_files}
-fingerprint=hashlib.sha256((json.dumps(source_hashes,sort_keys=True)+Path(__file__).read_text(encoding='utf-8-sig')+(Path(__file__).parent/'village_assets.json').read_text(encoding='utf-8')+(Path(__file__).parent/'atlas_codec.py').read_text(encoding='utf-8')+(Path(__file__).parent/'checkpoint_assets.py').read_text(encoding='utf-8')+(Path(__file__).parent/'community_assets.py').read_text(encoding='utf-8')).encode()).hexdigest()
+fingerprint=hashlib.sha256((json.dumps(source_hashes,sort_keys=True)+Path(__file__).read_text(encoding='utf-8-sig')+(Path(__file__).parent/'village_assets.json').read_text(encoding='utf-8')+(Path(__file__).parent/'atlas_codec.py').read_text(encoding='utf-8')+(Path(__file__).parent/'checkpoint_assets.py').read_text(encoding='utf-8')+(Path(__file__).parent/'community_assets.py').read_text(encoding='utf-8')+(Path(__file__).parent/'survey_assets.py').read_text(encoding='utf-8')).encode()).hexdigest()
 identity=int(fingerprint[:16],16)
 meta=json.loads((args.source/'Metadata/animation_manifest.json').read_text(encoding='utf-8-sig'))
 ids=['Humanoid_TribalWarrior','Feline_Wildcat','Canine_WildDog','Cervid_ForestDeer']

@@ -338,6 +338,22 @@ void LevelOne::DrawWorld(Renderer& r)
             items.push_back({point.x + point.y, 27, static_cast<int>(i)});
         }
     }
+    for (int region = 0; region < 2; ++region)
+    {
+        for (int slot = 0; slot < 5; ++slot)
+        {
+            auto site = settlementSurvey.sites[region][slot];
+            if (site.placed && Visible(site.position, 260))
+            {
+                items.push_back({site.position.x + site.position.y, 28, region * 5 + slot});
+            }
+        }
+        const auto& guide = settlementSurvey.guides[region];
+        if (guide.placed && guide.health > 0 && Visible(guide.position))
+        {
+            items.push_back({guide.position.x + guide.position.y, 28, 10 + region});
+        }
+    }
     items.push_back({player.x + player.y, 4, 0});
     items.push_back({map.Camp().x + map.Camp().y, 5, 0});
     std::stable_sort(items.begin(),
@@ -349,7 +365,11 @@ void LevelOne::DrawWorld(Renderer& r)
 
     for (const DrawItem& item : items)
     {
-        if (item.type == 26)
+        if (item.type == 28)
+        {
+            DrawSettlementSurvey(r, item.index);
+        }
+        else if (item.type == 26)
         {
             DrawCommunityScene(r, item.index);
         }
@@ -1342,7 +1362,8 @@ void LevelOne::DrawPanels(Renderer& r)
                 270,
                 storyText,
                 Cream,
-                choosingCouncil        ? 1.15f
+                surveyReportPanel ? 1.1f
+                : choosingCouncil ? 1.15f
                 : npcRelationshipPanel ? 1.05f
                                        : 1.45f,
                 970);
@@ -1358,8 +1379,12 @@ void LevelOne::DrawPanels(Renderer& r)
         {
             r.Text(150, 258, JourneyObjective(), Gold, 1.35f, 970);
             std::string fact =
-                journeyStage == JourneyStage::SettlementSurvey
-                    ? "확인한 사실: 본대의 사정을 알아봤다. 이제 함께 살아갈 조건을 조사한다."
+                journeyStage == JourneyStage::JourneyPreparation
+                    ? "두 후보지의 가능성과 부담을 보고했다. 본대의 출발 준비와 최종 협의는 남아 있다."
+                : journeyStage == JourneyStage::SurveyReturn
+                    ? "두 후보지의 비교 자료를 모았다. 본대에 실제로 돌아가 보고해야 한다."
+                : journeyStage == JourneyStage::SettlementSurvey
+                    ? "계곡과 대안 터전의 현장을 살핀다. 조사 순서는 자유이며 주민의 동의와는 구분한다."
                 : journeyStage >= JourneyStage::CaravanReunion
                     ? "본대 합류: 스스로 피난해 온 경위·다른 정착 의견·다시 이동할 조건을 알아보는 중이다."
                 : journeyStage == JourneyStage::PassageReady
@@ -1371,7 +1396,25 @@ void LevelOne::DrawPanels(Renderer& r)
                 : journeyStage == JourneyStage::Reunited
                     ? "확인한 사실: 캠프에서 부족 일부의 생존을 확인했다. 모두와 재회한 것은 아니다."
                     : "확인한 사실: 고향의 흔적과 증언을 통해 떠난 사람들의 행방을 찾고 있다.";
-            if (journeyStage >= JourneyStage::CaravanReunion)
+            if (journeyStage >= JourneyStage::SettlementSurvey)
+            {
+                for (int region = 0; region < 2; ++region)
+                {
+                    auto status = [&](unsigned bit)
+                    {
+                        return (settlementSurvey.observed[region] & bit) ? "확인" : "미확인";
+                    };
+                    fact += std::string(region == 0 ? "\n계곡: 물 " : "\n대안: 물 ") + status(1) +
+                            " / 밭 " + status(2) + " / 거주 " + status(4) + " / 이용 조건 " + status(8);
+                }
+                if (journeyStage == JourneyStage::JourneyPreparation)
+                {
+                    fact += !settlementSurvey.reportKnown ? "\n이전 보고 완료 기록 · 전달 경위는 다시 대조 가능"
+                            : settlementSurvey.reportedDirect ? "\n보고 경로: 생활 담당자에게 직접 전달"
+                                                               : "\n보고 경로: 공동 기록에 남김 · 전원 열람은 미확인";
+                }
+            }
+            else if (journeyStage >= JourneyStage::CaravanReunion)
             {
                 fact += "\n본대 이야기: 여정 " +
                         std::string((communityScene.heardStories & 1u) ? "확인" : "미확인") +

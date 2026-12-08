@@ -1,0 +1,107 @@
+{
+  "props": [
+    {
+      "id": "Water_Source_Survey_Kit",
+      "mesh_count": 69,
+      "glb_roundtrip": true,
+      "marker_count": 5,
+      "separate_water_count": 4
+    },
+    {
+      "id": "Cultivation_Survey_Kit",
+      "mesh_count": 138,
+      "glb_roundtrip": true,
+      "marker_count": 4,
+      "separate_water_count": 0
+    },
+    {
+      "id": "Housing_Occupancy_Kit",
+      "mesh_count": 127,
+      "glb_roundtrip": true,
+      "marker_count": 4,
+      "separate_water_count": 0
+    },
+    {
+      "id": "Settlement_Proposal_Records",
+      "mesh_count": 33,
+      "glb_roundtrip": true,
+      "marker_count": 2,
+      "separate_water_count": 0
+    },
+    {
+      "id": "Alternative_Settlement_Workyard",
+      "mesh_count": 50,
+      "glb_roundtrip": true,
+      "marker_count": 6,
+      "separate_water_count": 0
+    }
+  ],
+  "resident": {
+    "glb_roundtrip": true,
+    "bind_matrix_error": 3.635883331298828e-06,
+    "checks": [
+      {
+        "clip": "COMM_Idle",
+        "frames": [
+          1,
+          61
+        ],
+        "loop": true,
+        "root_error": 0,
+        "minimum_boot_z": 0.014001771807670593
+      },
+      {
+        "clip": "COMM_Talk",
+        "frames": [
+          1,
+          73
+        ],
+        "loop": false,
+        "root_error": 0,
+        "minimum_boot_z": 0.01400209404528141
+      },
+      {
+        "clip": "COMM_Walk",
+        "frames": [
+          1,
+          31
+        ],
+        "loop": true,
+        "root_error": 0,
+        "minimum_boot_z": 0.004000276327133179
+      },
+      {
+        "clip": "SURVEY_Inspect_Water",
+        "frames": [
+          1,
+          91
+        ],
+        "loop": false,
+        "root_error": 0,
+        "minimum_boot_z": 0.004001022316515446
+      },
+      {
+        "clip": "SURVEY_Point_Location",
+        "frames": [
+          1,
+          73
+        ],
+        "loop": false,
+        "root_error": 0,
+        "minimum_boot_z": 0.004001022316515446
+      },
+      {
+        "clip": "SURVEY_Tend_Field",
+        "frames": [
+          1,
+          121
+        ],
+        "loop": false,
+        "root_error": 0,
+        "minimum_boot_z": 0.004000821150839329
+      }
+    ],
+    "start_end_match": true
+  },
+  "errors": []
+}

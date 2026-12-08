@@ -357,7 +357,9 @@ class LevelOne
         PassageReady,
         CaravanReunion,
         CommunityCouncil,
-        SettlementSurvey
+        SettlementSurvey,
+        SurveyReturn,
+        JourneyPreparation
     };
 
     JourneyStage journeyStage = JourneyStage::Ruins;
@@ -430,6 +432,45 @@ class LevelOne
     std::string CommunityReunionText(int actor) const;
     void OpenCommunityCouncil();
     void ChooseCommunitySurvey(int choice);
+    struct SurveySite
+    {
+        bool placed = false;
+        Point position = {}, inspect = {};
+        int asset = 0;
+    };
+    struct SurveyGuide
+    {
+        Point position = {}, target = {};
+        int health = 100, stop = 0, clip = 0, facing = 0;
+        bool placed = false, afraid = false;
+        float age = 0, gait = 0, wait = 4;
+        std::vector<Point> route;
+        size_t step = 0;
+    };
+    struct SettlementInvestigation
+    {
+        std::array<std::array<SurveySite, 5>, 2> sites{};
+        std::array<SurveyGuide, 2> guides{};
+        std::array<unsigned, 2> observed{};
+        std::array<std::array<std::string, 3>, 2> notes{};
+        std::array<std::string, 2> termsSources{};
+        std::array<bool, 2> directTerms{};
+        bool reportedDirect = false;
+        bool reportKnown = false;
+    } settlementSurvey;
+    void BeginSettlementSurvey();
+    void UpdateSettlementSurvey(float dt);
+    void AdvanceSettlementSurvey();
+    bool InteractSettlementSurvey();
+    void RecordSettlementObservation(int region, int category);
+    void RecordSettlementTerms(int region, const std::string& source, bool direct);
+    void ReportSettlementSurvey(bool direct);
+    std::string SettlementReportText() const;
+    Point SettlementSurveyTarget() const;
+    std::string SettlementSurveyObjective() const;
+    void DrawSettlementSurvey(Renderer& renderer, int index);
+    bool SurveyCanOccupy(Point position, bool ignoreActors) const;
+    void HurtSurveyGuides();
     std::array<bool, 3> clues{};
     std::array<Point, 2> crossingSites{};
     std::vector<Point> journeyRoute;
@@ -443,6 +484,7 @@ class LevelOne
     int routeChoice = -1;
     bool choosingRoute = false;
     bool choosingCouncil = false;
+    bool surveyReportPanel = false;
     bool routeInvestigated = false;
     enum class CaravanStage
     {

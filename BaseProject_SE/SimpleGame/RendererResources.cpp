@@ -3,6 +3,7 @@
 #include "../Resource/Baked/AnimationLayout.h"
 #include "../Resource/Baked/CheckpointLayout.h"
 #include "../Resource/Baked/CommunityLayout.h"
+#include "../Resource/Baked/SurveyLayout.h"
 #include "GameStorage.h"
 #include "Platform.h"
 #include <fstream>
@@ -378,4 +379,31 @@ void Renderer::CommunityProp(Point feet, int asset, int direction)
         feet,
         1.f / CommunityResources::PropScales[asset],
         {1, 1, 1});
+}
+
+void Renderer::SurveyProp(Point feet, int asset)
+{
+    if (asset >= 0 && asset < 5)
+    {
+        ResourceQuad(
+            SurveyResources::PropFirst[asset], feet, 1.f / SurveyResources::PropScales[asset], {1, 1, 1});
+    }
+}
+
+void Renderer::SurveyResident(Point feet, int facing, int clip, float age, float gait)
+{
+    clip = std::max(0, std::min(clip, 5));
+    bool loop = clip < 2;
+    float phase = clip == 1 ? gait / SurveyResources::WalkStride : age / SurveyResources::ClipSeconds[clip];
+    phase = std::max(0.f, phase);
+    if (loop)
+    {
+        phase -= std::floor(phase);
+    }
+    unsigned frames = SurveyResources::ClipFrames[clip];
+    unsigned sample =
+        std::min(frames - 1, static_cast<unsigned>(std::min(phase, 1.f) * (loop ? frames : frames - 1)));
+    unsigned sprite = SurveyResources::Resident + (static_cast<unsigned>(std::max(0, facing)) % 4) * 20 +
+                      SurveyResources::ClipFirst[clip] + sample;
+    ResourceQuad(sprite, feet, 1.f / SurveyResources::ResidentScale, {1, 1, 1});
 }

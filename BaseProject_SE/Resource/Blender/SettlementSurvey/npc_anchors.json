@@ -1,0 +1,222 @@
+{
+  "Water_Source_Survey_Kit": [
+    {
+      "name": "Inspect_Spring",
+      "activity": "inspect",
+      "position": [
+        -0.6499999761581421,
+        0.6000000238418579,
+        0.0
+      ],
+      "yaw_rad": -1.9693187475204468
+    },
+    {
+      "name": "Inspect_Intake",
+      "activity": "inspect",
+      "position": [
+        0.6000000238418579,
+        0.44999998807907104,
+        0.0
+      ],
+      "yaw_rad": 2.173083782196045
+    },
+    {
+      "name": "Inspect_DamagedChannel",
+      "activity": "inspect",
+      "position": [
+        0.44999998807907104,
+        -1.2000000476837158,
+        0.0
+      ],
+      "yaw_rad": 1.4536876678466797
+    },
+    {
+      "name": "Work_DrawWater",
+      "activity": "work",
+      "position": [
+        -0.75,
+        -1.25,
+        0.0
+      ],
+      "yaw_rad": -1.5707963705062866
+    },
+    {
+      "name": "Entrance_Water",
+      "activity": "entrance",
+      "position": [
+        0.0,
+        -2.299999952316284,
+        0.0
+      ],
+      "yaw_rad": 3.1415927410125732
+    }
+  ],
+  "Cultivation_Survey_Kit": [
+    {
+      "name": "Inspect_ActiveField",
+      "activity": "inspect",
+      "position": [
+        -0.4000000059604645,
+        0.0,
+        0.0
+      ],
+      "yaw_rad": -1.8045395612716675
+    },
+    {
+      "name": "Inspect_FallowField",
+      "activity": "inspect",
+      "position": [
+        0.4000000059604645,
+        0.0,
+        0.0
+      ],
+      "yaw_rad": 1.8045395612716675
+    },
+    {
+      "name": "Work_TendCrops",
+      "activity": "work",
+      "position": [
+        -1.399999976158142,
+        -1.399999976158142,
+        0.0
+      ],
+      "yaw_rad": -3.1112987995147705
+    },
+    {
+      "name": "Entrance_Fields",
+      "activity": "entrance",
+      "position": [
+        0.0,
+        -2.299999952316284,
+        0.0
+      ],
+      "yaw_rad": 3.1415927410125732
+    }
+  ],
+  "Housing_Occupancy_Kit": [
+    {
+      "name": "Inspect_Occupied",
+      "activity": "inspect",
+      "position": [
+        -1.600000023841858,
+        -1.0499999523162842,
+        0.0
+      ],
+      "yaw_rad": 3.1415927410125732
+    },
+    {
+      "name": "Inspect_Available",
+      "activity": "inspect",
+      "position": [
+        1.600000023841858,
+        -1.0499999523162842,
+        0.0
+      ],
+      "yaw_rad": -3.1415927410125732
+    },
+    {
+      "name": "Entrance_Housing",
+      "activity": "entrance",
+      "position": [
+        0.0,
+        -1.899999976158142,
+        0.0
+      ],
+      "yaw_rad": 3.1415927410125732
+    },
+    {
+      "name": "Available_Rest_Root",
+      "activity": "rest",
+      "position": [
+        1.600000023841858,
+        1.100000023841858,
+        0.0
+      ],
+      "yaw_rad": 0.0
+    }
+  ],
+  "Settlement_Proposal_Records": [
+    {
+      "name": "Inspect_SettlementRecords",
+      "activity": "inspect",
+      "position": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "yaw_rad": 3.1415927410125732
+    },
+    {
+      "name": "Work_RecordConditions",
+      "activity": "work",
+      "position": [
+        0.0,
+        0.949999988079071,
+        0.0
+      ],
+      "yaw_rad": 0.0
+    }
+  ],
+  "Alternative_Settlement_Workyard": [
+    {
+      "name": "Work_TimberRepair",
+      "activity": "work",
+      "position": [
+        -1.600000023841858,
+        -1.2000000476837158,
+        0.0
+      ],
+      "yaw_rad": -1.5707963705062866
+    },
+    {
+      "name": "Work_LeatherScraping",
+      "activity": "work",
+      "position": [
+        1.600000023841858,
+        -1.2000000476837158,
+        0.0
+      ],
+      "yaw_rad": 1.5707963705062866
+    },
+    {
+      "name": "Handoff_NewArrivals",
+      "activity": "handoff",
+      "position": [
+        0.0,
+        -1.7999999523162842,
+        0.0
+      ],
+      "yaw_rad": 3.1415927410125732
+    },
+    {
+      "name": "Explain_WorkNeeds",
+      "activity": "explain",
+      "position": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "yaw_rad": 0.0
+    },
+    {
+      "name": "Arrival_Wait_Left",
+      "activity": "wait",
+      "position": [
+        -0.6000000238418579,
+        -2.4000000953674316,
+        0.0
+      ],
+      "yaw_rad": 2.9669203758239746
+    },
+    {
+      "name": "Arrival_Wait_Right",
+      "activity": "wait",
+      "position": [
+        0.6000000238418579,
+        -2.4000000953674316,
+        0.0
+      ],
+      "yaw_rad": -2.9669203758239746
+    }
+  ]
+}

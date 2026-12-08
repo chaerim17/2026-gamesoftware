@@ -112,6 +112,7 @@ void LevelOne::RestartWorld()
     random.seed(LevelMap::LayoutSeed);
     checkpoint = Checkpoint{};
     communityScene = CommunityScene{};
+    settlementSurvey = SettlementInvestigation{};
     lakeScenery.clear();
     map.LoadFixedWorld();
     warriorCamp = WarriorCamp{};
@@ -208,6 +209,7 @@ void LevelOne::RestartWorld()
     BeginLakeEncounter();
     BeginLakeScenery();
     BeginCommunityScene();
+    BeginSettlementSurvey();
     dodgeTime = dodgeCooldown = 0;
 }
 
@@ -587,6 +589,7 @@ void LevelOne::ResolveAttack()
     HurtCampGuard();
     HurtCheckpoint();
     HurtCommunityScene();
+    HurtSurveyGuides();
 
     for (Enemy& enemy : enemies)
     {
@@ -725,6 +728,10 @@ void LevelOne::UpdateEnemies(float dt)
 void LevelOne::Interact()
 {
     if (InteractCommunityScene())
+    {
+        return;
+    }
+    if (InteractSettlementSurvey())
     {
         return;
     }
@@ -1021,6 +1028,7 @@ void LevelOne::Update(float dt)
     UpdateWarriorCamp(dt);
     UpdateCheckpoint(dt);
     UpdateCommunityScene(dt);
+    UpdateSettlementSurvey(dt);
     UpdateVillageActivities();
     UpdateExploration(dt);
     UpdateLakeEncounter(dt);
@@ -1062,6 +1070,18 @@ bool LevelOne::RespawnEnemy(Enemy& enemy)
         {
             continue;
         }
+        bool surveyArea = false;
+        for (const auto& sites : settlementSurvey.sites)
+        {
+            for (const auto& site : sites)
+            {
+                surveyArea = surveyArea || (site.placed && Distance(point, site.position) < 7);
+            }
+        }
+        if (surveyArea)
+        {
+            continue;
+        }
         if (caravan.stage != CaravanStage::Absent && Distance(point, caravan.site) < 18)
             continue;
         if (warriorCamp.placed && Distance(point, warriorCamp.site) < 14)
@@ -1094,6 +1114,7 @@ bool LevelOne::RespawnEnemy(Enemy& enemy)
 
 void LevelOne::OpenStory(const std::string& title, const std::string& text)
 {
+    surveyReportPanel = false;
     choosingCouncil = false;
     storyTitle = title;
     storyText = text;
@@ -1106,6 +1127,7 @@ void LevelOne::OpenStory(const std::string& title, const std::string& text)
 void LevelOne::BeginJourney()
 {
     journeyStage = JourneyStage::Ruins;
+    surveyReportPanel = false;
     choosingCouncil = false;
     marketRecordRead = false;
     marketEvidence = 0;
@@ -1243,10 +1265,10 @@ Point LevelOne::JourneyTarget() const
 {
     if (journeyStage == JourneyStage::SettlementSurvey)
     {
-        if (communityScene.surveyFirst > 0)
-        {
-            return map.Villages()[communityScene.surveyFirst == 1 ? 4 : 3].center;
-        }
+        return SettlementSurveyTarget();
+    }
+    if (journeyStage == JourneyStage::SurveyReturn || journeyStage == JourneyStage::JourneyPreparation)
+    {
         return communityScene.placed ? communityScene.entrance : storySites[9];
     }
     if (journeyStage == JourneyStage::CaravanReunion || journeyStage == JourneyStage::CommunityCouncil)
@@ -1340,10 +1362,11 @@ std::string LevelOne::JourneyObjective() const
         case JourneyStage::CommunityCouncil:
             return "본대 인물 또는 공동 기록에서 다음 조사 계획 정하기";
         case JourneyStage::SettlementSurvey:
-            return communityScene.surveyFirst == 1 ? "계곡 현황부터 조사 준비 · 대안 터전도 함께 살피기"
-                   : communityScene.surveyFirst == 2
-                       ? "갈림길 정착지부터 조사 준비 · 계곡도 함께 살피기"
-                       : "본대 대기터의 공동 기록에서 조사 우선순위 다시 정하기";
+            return SettlementSurveyObjective();
+        case JourneyStage::SurveyReturn:
+            return "본대 생활 담당자에게 조사 결과 전달 / 공동 기록에 보고 남기기";
+        case JourneyStage::JourneyPreparation:
+            return "두 터전의 조사 보고 완료 · 본대의 식량·치료·이동 안전 준비";
     }
 
     return "J에서 현재 여정 확인";
@@ -1823,6 +1846,11 @@ void LevelOne::RestoreJourney()
     {
         communityScene.heardStories = 7u;
         communityScene.storySources.fill("이전 여정의 확인 기록");
+    }
+    if (journeyStage >= JourneyStage::SurveyReturn)
+    {
+        settlementSurvey.observed.fill(15u);
+        settlementSurvey.termsSources.fill("이전 여정의 조사 기록");
     }
     routeChoice = progress.savedRouteChoice;
     routeInvestigated = progress.savedRouteInvestigated;

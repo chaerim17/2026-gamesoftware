@@ -438,6 +438,12 @@ bool LevelOne::InteractCommunityScene()
     }
     if (actor < 3)
     {
+        if (actor == 2 && (journeyStage == JourneyStage::SurveyReturn ||
+                             journeyStage == JourneyStage::JourneyPreparation))
+        {
+            ReportSettlementSurvey(true);
+            return true;
+        }
         bool newStory = !(scene.heardStories & (1u << actor)) ||
                         scene.storySources[actor].find("직접 증언") == std::string::npos;
         RecordCommunityStory(actor, std::string(Roles[actor]) + "의 직접 증언");

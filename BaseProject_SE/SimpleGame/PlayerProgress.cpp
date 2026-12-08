@@ -206,7 +206,7 @@ bool PlayerProgress::Load()
     std::memcpy(values, bytes.data(), std::min(bytes.size(), sizeof(values)));
     if (values[0] > 10000000 || values[1] > 147 || values[2] > 147 || values[3] > 147 || values[4] > 999 ||
         values[5] > 999999 || values[6] > 999999 || values[7] > 999999 || values[8] > 1 || values[9] > 1 ||
-        values[10] > 1 || values[11] > 1 || values[12] > 1 || values[13] > 12 || values[14] > 2 ||
+        values[10] > 1 || values[11] > 1 || values[12] > 1 || values[13] > 14 || values[14] > 2 ||
         values[15] > 7 || values[16] > 1 || values[19] > 1)
     {
         return false;

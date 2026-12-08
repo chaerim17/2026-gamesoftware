@@ -11139,6 +11139,256 @@
         0.0,
         -0.699999988079071
       ]
+    },
+    "SurveyResident": {
+      "first": 1555,
+      "count": 80,
+      "source": "SettlementSurvey\\Settlement_Survey_Resident.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.4105220300709755,
+          0.014001179694165441,
+          -0.17999999225139618
+        ],
+        [
+          0.4105220300709755,
+          1.794999825954439,
+          0.20294330398396343
+        ]
+      ],
+      "frames": [
+        {
+          "clip": "COMM_Idle",
+          "phase": 0.0
+        },
+        {
+          "clip": "COMM_Idle",
+          "phase": 0.5
+        },
+        {
+          "clip": "COMM_Walk",
+          "phase": 0.0
+        },
+        {
+          "clip": "COMM_Walk",
+          "phase": 0.25
+        },
+        {
+          "clip": "COMM_Walk",
+          "phase": 0.5
+        },
+        {
+          "clip": "COMM_Walk",
+          "phase": 0.75
+        },
+        {
+          "clip": "COMM_Talk",
+          "phase": 0.0
+        },
+        {
+          "clip": "COMM_Talk",
+          "phase": 0.5
+        },
+        {
+          "clip": "COMM_Talk",
+          "phase": 1.0
+        },
+        {
+          "clip": "SURVEY_Inspect_Water",
+          "phase": 0.0
+        },
+        {
+          "clip": "SURVEY_Inspect_Water",
+          "phase": 0.3333333333333333
+        },
+        {
+          "clip": "SURVEY_Inspect_Water",
+          "phase": 0.6666666666666666
+        },
+        {
+          "clip": "SURVEY_Inspect_Water",
+          "phase": 1.0
+        },
+        {
+          "clip": "SURVEY_Tend_Field",
+          "phase": 0.0
+        },
+        {
+          "clip": "SURVEY_Tend_Field",
+          "phase": 0.3333333333333333
+        },
+        {
+          "clip": "SURVEY_Tend_Field",
+          "phase": 0.6666666666666666
+        },
+        {
+          "clip": "SURVEY_Tend_Field",
+          "phase": 1.0
+        },
+        {
+          "clip": "SURVEY_Point_Location",
+          "phase": 0.0
+        },
+        {
+          "clip": "SURVEY_Point_Location",
+          "phase": 0.5
+        },
+        {
+          "clip": "SURVEY_Point_Location",
+          "phase": 1.0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "SurveyProp0": {
+      "first": 1635,
+      "count": 4,
+      "source": "SettlementSurvey\\Water_Source_Survey_Kit.glb",
+      "render_scale": 0.452896574346195,
+      "bounds": [
+        [
+          -2.4294159561395645,
+          -0.02000001072883606,
+          -1.7019464522600174
+        ],
+        [
+          1.899999976158142,
+          0.7827182412147522,
+          1.7249999642372131
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "SurveyProp1": {
+      "first": 1639,
+      "count": 4,
+      "source": "SettlementSurvey\\Cultivation_Survey_Kit.glb",
+      "render_scale": 0.4382360897969503,
+      "bounds": [
+        [
+          -2.225000023841858,
+          -0.0299999937415123,
+          -1.9690896272659302
+        ],
+        [
+          2.225000023841858,
+          0.6408860236406326,
+          1.8162173926830292
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "SurveyProp2": {
+      "first": 1643,
+      "count": 4,
+      "source": "SettlementSurvey\\Housing_Occupancy_Kit.glb",
+      "render_scale": 0.36426334806111443,
+      "bounds": [
+        [
+          -2.2850000001490116,
+          0.0,
+          -2.080000190064311
+        ],
+        [
+          2.329999951645732,
+          1.899999976158142,
+          0.3170000072568655
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "SurveyProp3": {
+      "first": 1647,
+      "count": 4,
+      "source": "SettlementSurvey\\Settlement_Proposal_Records.glb",
+      "render_scale": 0.9073724175230852,
+      "bounds": [
+        [
+          -1.699999988079071,
+          0.019999980926513672,
+          -0.47099998593330383
+        ],
+        [
+          1.5847212113440037,
+          0.8020000392571092,
+          0.47099998593330383
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "SurveyProp4": {
+      "first": 1651,
+      "count": 4,
+      "source": "SettlementSurvey\\Alternative_Settlement_Workyard.glb",
+      "render_scale": 0.3505973509273038,
+      "bounds": [
+        [
+          -2.945000097155571,
+          -0.019215285778045654,
+          -2.1399999037384987
+        ],
+        [
+          2.924999877810478,
+          1.7999999523162842,
+          1.9000000357627869
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
     }
   },
   "animation": {
@@ -11161,7 +11411,7 @@
       2.0
     ]
   },
-  "fingerprint": "d74141ef4dd7c3bbc69de0d17a5baf9986dadfb97fae0e1ba76a181355c19de0",
+  "fingerprint": "85af53360b23e527836f18889df3776e36f7d46cb7c2a9415524f6b2efc0a0f0",
   "sha256": {
     "Characters\\Humanoid_TribalWarrior.glb": "16fab967c988114644985723bbd7f3925337fd3b003ecea2bc5986027050a14b",
     "Combat\\Player_Spear.glb": "14130c90a147705df027a7804b25b1f151ccda60c5e17e89d026576ee1246366",
@@ -11306,7 +11556,18 @@
     "TrailEncounter\\Lakeshore_Prop_Kit.glb": "139d1ea96247cbf00287edd89cb072a3b63ec652632d495a350b51f8f956efdf",
     "TrailEncounter\\npc_anchors.json": "42672a4d79e738cafbbea4020c89fee3d8dd3925526ca01e4f868f93d060710c",
     "TrailEncounter\\Pursuit_Clue_Kit.glb": "fadcf37ce06556ffb3e5fd16ddeba27707fee98de1f2c43aa332edfdb275d905",
-    "TrailEncounter\\validation_report.json": "d635a81876bad2616ad6aa05ff882046ecaaa60507b8bf1889eb2938ea927de0"
+    "TrailEncounter\\validation_report.json": "d635a81876bad2616ad6aa05ff882046ecaaa60507b8bf1889eb2938ea927de0",
+    "SettlementSurvey\\Alternative_Settlement_Workyard.glb": "b4602806760c05daa00e0d4880795d14232ab4ae731c91a09727b5c0b9a7dc59",
+    "SettlementSurvey\\Cultivation_Survey_Kit.glb": "bd6d224a1a6e302b06e10b4e5e1868918ca25086035b70314b22d7ae40982f7b",
+    "SettlementSurvey\\Housing_Occupancy_Kit.glb": "09fe45458ead98bea6b212ed0bd744aad723abd13b9655419ff1c71fb5496e8b",
+    "SettlementSurvey\\npc_anchors.json": "f4df5f8d61a47c3e4ef0e636f043891a0ca74ad4dbe269261b899fb4754680dd",
+    "SettlementSurvey\\props_manifest.json": "209167ab06164b1826bcd1fafe4a0bd7374066f0314eb685169dd1ae9ab9847b",
+    "SettlementSurvey\\resident_manifest.json": "cac8e09f79ba91b945929cd56764fc8809c6642e71546bf2332357617bef84f0",
+    "SettlementSurvey\\Settlement_Proposal_Records.glb": "6f12e83293ce65ae5a91f001ea860419363b7b20dfdcce01c6d7ee682eee1d30",
+    "SettlementSurvey\\settlement_records.json": "dbdcc87be493271b0d64cfaad5bf319ce6c3a7b421ecbc4316d3ccf8b9cd0d3a",
+    "SettlementSurvey\\Settlement_Survey_Resident.glb": "5dc50ba58e510cc887b8b866fe688626de4a7f0141b68645b07bf1a9e706cdaf",
+    "SettlementSurvey\\validation_report.json": "550a0bc8c9d9c862150d021ba17aeab16c0f4a7df677035da118cb58a5769fb3",
+    "SettlementSurvey\\Water_Source_Survey_Kit.glb": "3b9a3239b66d5c1adb642e57b107eb3856f3e5480342b9518a881d5d9bd65fd8"
   },
   "checkpoint": {
     "first": 903,
@@ -11361,5 +11622,21 @@
     "strip_x": 4608,
     "tile_size": 128
   },
-  "community_base_fingerprint": "b77556f6035cff6a666646c93a02a2b2f5e93099c20aac7acae124f347a53c84"
+  "community_base_fingerprint": "b77556f6035cff6a666646c93a02a2b2f5e93099c20aac7acae124f347a53c84",
+  "survey": {
+    "first": 1555,
+    "assets": [
+      "SurveyResident",
+      "SurveyProp0",
+      "SurveyProp1",
+      "SurveyProp2",
+      "SurveyProp3",
+      "SurveyProp4"
+    ],
+    "origin": [
+      4608,
+      6656
+    ]
+  },
+  "survey_base_fingerprint": "d74141ef4dd7c3bbc69de0d17a5baf9986dadfb97fae0e1ba76a181355c19de0"
 }

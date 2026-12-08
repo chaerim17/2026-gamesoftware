@@ -1,0 +1,57 @@
+{
+  "note": "게임 표시용 제안 문구; 확정된 정착 조건이나 수용 인원 수치가 아님",
+  "records": [
+    {
+      "id": "water",
+      "module": "Record_Water",
+      "title": "물 공급 제안",
+      "status": "needs_survey",
+      "inspect": [
+        "샘의 공급 상태",
+        "취수구의 막힘",
+        "수로 파손",
+        "물통의 저장 상태"
+      ],
+      "proposal": "취수구와 손상 수로를 먼저 살펴 안정적인 물 공급 경로를 정한다."
+    },
+    {
+      "id": "farming",
+      "module": "Record_Farming",
+      "title": "경작지 이용 제안",
+      "status": "needs_survey",
+      "inspect": [
+        "사용 중인 밭",
+        "휴경지",
+        "고랑과 경계",
+        "필요한 농기구"
+      ],
+      "proposal": "현재 경작지를 보전하고 휴경지의 재사용 가능성을 살핀다."
+    },
+    {
+      "id": "housing",
+      "module": "Record_Housing",
+      "title": "거주 공간 제안",
+      "status": "needs_survey",
+      "inspect": [
+        "이미 거주 중인 자리",
+        "여분 침구",
+        "추가로 머물 자리",
+        "접근 동선"
+      ],
+      "proposal": "기존 거주자의 공간과 새로 머물 수 있는 공간을 구분한다."
+    },
+    {
+      "id": "shared_work",
+      "module": "Record_Shared_Work",
+      "title": "공동 작업 제안",
+      "status": "needs_survey",
+      "inspect": [
+        "목재 보수 작업",
+        "가죽 손질 작업",
+        "보급품 인계",
+        "필요한 일손"
+      ],
+      "proposal": "새로 온 사람들이 맡을 수 있는 작업과 필요한 지원을 함께 논의한다."
+    }
+  ]
+}

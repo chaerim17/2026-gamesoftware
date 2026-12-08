@@ -1,0 +1,307 @@
+[
+  {
+    "id": "Water_Source_Survey_Kit",
+    "name_ko": "수원 조사 · 샘·취수구·물통·손상 수로",
+    "mesh_count": 69,
+    "modules": [
+      "Spring_Rock_Basin",
+      "Spring_Water_Surface",
+      "Spring_Trickle",
+      "Stone_Intake",
+      "Intake_Grate",
+      "Intake_Water",
+      "Water_Collection_Tub",
+      "Collection_Tub_Water",
+      "Broken_Channel_Left",
+      "Broken_Channel_Right",
+      "Channel_Rubble"
+    ],
+    "markers": [
+      {
+        "name": "Inspect_Spring",
+        "activity": "inspect",
+        "position": [
+          -0.6499999761581421,
+          0.6000000238418579,
+          0.0
+        ],
+        "yaw_rad": -1.9693187475204468
+      },
+      {
+        "name": "Inspect_Intake",
+        "activity": "inspect",
+        "position": [
+          0.6000000238418579,
+          0.44999998807907104,
+          0.0
+        ],
+        "yaw_rad": 2.173083782196045
+      },
+      {
+        "name": "Inspect_DamagedChannel",
+        "activity": "inspect",
+        "position": [
+          0.44999998807907104,
+          -1.2000000476837158,
+          0.0
+        ],
+        "yaw_rad": 1.4536876678466797
+      },
+      {
+        "name": "Work_DrawWater",
+        "activity": "work",
+        "position": [
+          -0.75,
+          -1.25,
+          0.0
+        ],
+        "yaw_rad": -1.5707963705062866
+      },
+      {
+        "name": "Entrance_Water",
+        "activity": "entrance",
+        "position": [
+          0.0,
+          -2.299999952316284,
+          0.0
+        ],
+        "yaw_rad": 3.1415927410125732
+      }
+    ],
+    "water_meshes": [
+      "Water_Surface_Spring",
+      "Water_Surface_Trickle",
+      "Water_Surface_Intake",
+      "Water_Surface_Tub"
+    ]
+  },
+  {
+    "id": "Cultivation_Survey_Kit",
+    "name_ko": "경작지 조사 · 경작 중인 밭과 휴경지",
+    "mesh_count": 138,
+    "modules": [
+      "Floor_Active_Field",
+      "Active_Field_Furrows",
+      "Active_Field_Crops",
+      "Floor_Fallow_Field",
+      "Fallow_Field_Furrows",
+      "Fallow_Weeds",
+      "Boundary_Stone_Kit",
+      "Farming_Tools"
+    ],
+    "markers": [
+      {
+        "name": "Inspect_ActiveField",
+        "activity": "inspect",
+        "position": [
+          -0.4000000059604645,
+          0.0,
+          0.0
+        ],
+        "yaw_rad": -1.8045395612716675
+      },
+      {
+        "name": "Inspect_FallowField",
+        "activity": "inspect",
+        "position": [
+          0.4000000059604645,
+          0.0,
+          0.0
+        ],
+        "yaw_rad": 1.8045395612716675
+      },
+      {
+        "name": "Work_TendCrops",
+        "activity": "work",
+        "position": [
+          -1.399999976158142,
+          -1.399999976158142,
+          0.0
+        ],
+        "yaw_rad": -3.1112987995147705
+      },
+      {
+        "name": "Entrance_Fields",
+        "activity": "entrance",
+        "position": [
+          0.0,
+          -2.299999952316284,
+          0.0
+        ],
+        "yaw_rad": 3.1415927410125732
+      }
+    ],
+    "water_meshes": []
+  },
+  {
+    "id": "Housing_Occupancy_Kit",
+    "name_ko": "거주 중인 자리·추가 거주 공간 표시",
+    "mesh_count": 127,
+    "modules": [
+      "Occupied_Threshold",
+      "Occupied_Living_Items",
+      "Occupied_Blanket",
+      "Occupied_Clothes_Line",
+      "Available_Space_Posts",
+      "Available_Bedding",
+      "Available_Blanket",
+      "Occupied_Picture_Marker",
+      "Available_Picture_Marker"
+    ],
+    "markers": [
+      {
+        "name": "Inspect_Occupied",
+        "activity": "inspect",
+        "position": [
+          -1.600000023841858,
+          -1.0499999523162842,
+          0.0
+        ],
+        "yaw_rad": 3.1415927410125732
+      },
+      {
+        "name": "Inspect_Available",
+        "activity": "inspect",
+        "position": [
+          1.600000023841858,
+          -1.0499999523162842,
+          0.0
+        ],
+        "yaw_rad": -3.1415927410125732
+      },
+      {
+        "name": "Entrance_Housing",
+        "activity": "entrance",
+        "position": [
+          0.0,
+          -1.899999976158142,
+          0.0
+        ],
+        "yaw_rad": 3.1415927410125732
+      },
+      {
+        "name": "Available_Rest_Root",
+        "activity": "rest",
+        "position": [
+          1.600000023841858,
+          1.100000023841858,
+          0.0
+        ],
+        "yaw_rad": 0.0
+      }
+    ],
+    "water_meshes": []
+  },
+  {
+    "id": "Settlement_Proposal_Records",
+    "name_ko": "물·경작·거주·공동 작업 제안 기록",
+    "mesh_count": 33,
+    "modules": [
+      "Proposal_Desk",
+      "Record_Water",
+      "Record_Farming",
+      "Record_Housing",
+      "Record_Shared_Work",
+      "Tally_Tokens",
+      "Tied_Record_Rolls"
+    ],
+    "markers": [
+      {
+        "name": "Inspect_SettlementRecords",
+        "activity": "inspect",
+        "position": [
+          0.0,
+          -1.0,
+          0.0
+        ],
+        "yaw_rad": 3.1415927410125732
+      },
+      {
+        "name": "Work_RecordConditions",
+        "activity": "work",
+        "position": [
+          0.0,
+          0.949999988079071,
+          0.0
+        ],
+        "yaw_rad": 0.0
+      }
+    ],
+    "water_meshes": []
+  },
+  {
+    "id": "Alternative_Settlement_Workyard",
+    "name_ko": "대안 정착지의 공동 작업터",
+    "mesh_count": 50,
+    "modules": [
+      "Timber_Repair_Station",
+      "Leather_Scraping_Station",
+      "Leather_Drying_Frame",
+      "Arrival_Supply_Shelf",
+      "Common_Work_Notice_Frame"
+    ],
+    "markers": [
+      {
+        "name": "Work_TimberRepair",
+        "activity": "work",
+        "position": [
+          -1.600000023841858,
+          -1.2000000476837158,
+          0.0
+        ],
+        "yaw_rad": -1.5707963705062866
+      },
+      {
+        "name": "Work_LeatherScraping",
+        "activity": "work",
+        "position": [
+          1.600000023841858,
+          -1.2000000476837158,
+          0.0
+        ],
+        "yaw_rad": 1.5707963705062866
+      },
+      {
+        "name": "Handoff_NewArrivals",
+        "activity": "handoff",
+        "position": [
+          0.0,
+          -1.7999999523162842,
+          0.0
+        ],
+        "yaw_rad": 3.1415927410125732
+      },
+      {
+        "name": "Explain_WorkNeeds",
+        "activity": "explain",
+        "position": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "yaw_rad": 0.0
+      },
+      {
+        "name": "Arrival_Wait_Left",
+        "activity": "wait",
+        "position": [
+          -0.6000000238418579,
+          -2.4000000953674316,
+          0.0
+        ],
+        "yaw_rad": 2.9669203758239746
+      },
+      {
+        "name": "Arrival_Wait_Right",
+        "activity": "wait",
+        "position": [
+          0.6000000238418579,
+          -2.4000000953674316,
+          0.0
+        ],
+        "yaw_rad": -2.9669203758239746
+      }
+    ],
+    "water_meshes": []
+  }
+]

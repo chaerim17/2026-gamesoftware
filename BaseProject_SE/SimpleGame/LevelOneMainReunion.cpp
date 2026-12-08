@@ -81,6 +81,11 @@ std::string LevelOne::CommunityReunionText(int actor) const
 void LevelOne::ReadCommunityRecord()
 {
     auto& scene = communityScene;
+    if (journeyStage == JourneyStage::SurveyReturn || journeyStage == JourneyStage::JourneyPreparation)
+    {
+        ReportSettlementSurvey(false);
+        return;
+    }
     if (journeyStage == JourneyStage::CommunityCouncil || journeyStage == JourneyStage::SettlementSurvey)
     {
         OpenCommunityCouncil();
@@ -150,6 +155,7 @@ void LevelOne::ChooseCommunitySurvey(int choice)
     bool changed = scene.surveyFirst != choice || journeyStage != JourneyStage::SettlementSurvey;
     scene.surveyFirst = choice;
     journeyStage = JourneyStage::SettlementSurvey;
+    AdvanceSettlementSurvey();
     if (changed)
     {
         std::string plan = choice == 1 ? "계곡의 물·경작지·기존 주민의 생활 조건부터 살펴본다."
