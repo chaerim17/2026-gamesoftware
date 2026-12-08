@@ -372,6 +372,14 @@ void LevelOne::DrawWorld(Renderer& r)
             items.push_back({site.position.x + site.position.y, 30, i});
         }
     }
+    for (int i = 0; i < 7; ++i)
+    {
+        const auto& site = convoyJourney.sites[i];
+        if (site.placed && Visible(site.position, 200))
+        {
+            items.push_back({site.position.x + site.position.y, 31, i});
+        }
+    }
     std::stable_sort(items.begin(),
         items.end(),
         [](const DrawItem& a, const DrawItem& b)
@@ -381,6 +389,11 @@ void LevelOne::DrawWorld(Renderer& r)
 
     for (const DrawItem& item : items)
     {
+        if (item.type == 31)
+        {
+            DrawConvoyJourney(r, item.index);
+            continue;
+        }
         if (item.type == 30)
         {
             DrawSettlementCouncil(r, item.index);
@@ -1405,7 +1418,9 @@ void LevelOne::DrawPanels(Renderer& r)
         {
             r.Text(150, 258, JourneyObjective(), Gold, 1.35f, 970);
             std::string fact =
-                journeyStage >= JourneyStage::DepartureReady
+                journeyStage >= JourneyStage::SettlementPlanReady
+                    ? "참가 답변과 현지 임시 수용을 확인한 사람만 이동한다. 도착과 영구 정착은 구분한다."
+                : journeyStage >= JourneyStage::DepartureReady
                     ? "본대 의견과 현지 조건을 대조한다. 협의안·개인 의견·전원 동의는 서로 구분한다."
                 : journeyStage == JourneyStage::JourneyPreparation
                     ? "두 후보지의 가능성과 부담을 보고했다. 본대의 출발 준비와 최종 협의는 남아 있다."
@@ -1424,7 +1439,22 @@ void LevelOne::DrawPanels(Renderer& r)
                 : journeyStage == JourneyStage::Reunited
                     ? "확인한 사실: 캠프에서 부족 일부의 생존을 확인했다. 모두와 재회한 것은 아니다."
                     : "확인한 사실: 고향의 흔적과 증언을 통해 떠난 사람들의 행방을 찾고 있다.";
-            if (journeyStage >= JourneyStage::DepartureReady)
+            if (journeyStage >= JourneyStage::SettlementPlanReady)
+            {
+                int joining = 0, answered = 0;
+                for (int actor = 0; actor < 8; ++actor)
+                {
+                    joining += (convoyJourney.participants >> actor) & 1u;
+                    answered += (convoyJourney.answered >> actor) & 1u;
+                }
+                fact += "\n참가 답변 " + std::to_string(answered) + "/8 · 참가 " + std::to_string(joining) + "명";
+                fact += "\n현지 수용: " + std::string(ConvoyHostValid() ? "현재 명단 확인함" : "현재 상태 대면 확인 필요");
+                if (journeyStage == JourneyStage::ConvoyRest)
+                {
+                    fact += " · 휴식 " + std::to_string(static_cast<int>(convoyJourney.restAge)) + "초";
+                }
+            }
+            else if (journeyStage >= JourneyStage::DepartureReady)
             {
                 int heard = 0, unknown = 0;
                 for (int actor = 0; actor < 8; ++actor)

@@ -319,12 +319,14 @@ from preparation_assets import bake_preparation
 bake_preparation(globals())
 from council_assets import bake_council
 bake_council(globals())
+from convoy_assets import bake_convoy
+bake_convoy(globals())
 SIZE=192;ANCHOR=np.array([96,144])*SS
 combat_names.append('InjuredSurvivor')
 assert all(r[0]+r[2]<=ATLAS_W and r[1]+r[3]<=ATLAS_H for r in records)
-input_files=list(args.source.rglob('*.glb'))+list((args.source/'Combat').glob('*.json'))+list((args.source/'Combat/Icons').glob('*.png'))+list((args.source/'Watchtower').glob('*.json'))+list((args.source/'Villages').rglob('*.json'))+list((args.source/'Survivor').glob('*.json'))+list((args.source/'Checkpoint').glob('*.json'))+list((args.source/'RefugeeCommunity').glob('*.json'))+list((args.source/'TrailEncounter').glob('*.json'))+list((args.source/'SettlementSurvey').glob('*.json'))+list((args.source/'DeparturePreparation').glob('*.json'))+list((args.source/'SettlementCouncil').glob('*.json'))
+input_files=list(args.source.rglob('*.glb'))+list((args.source/'Combat').glob('*.json'))+list((args.source/'Combat/Icons').glob('*.png'))+list((args.source/'Watchtower').glob('*.json'))+list((args.source/'Villages').rglob('*.json'))+list((args.source/'Survivor').glob('*.json'))+list((args.source/'Checkpoint').glob('*.json'))+list((args.source/'RefugeeCommunity').glob('*.json'))+list((args.source/'TrailEncounter').glob('*.json'))+list((args.source/'SettlementSurvey').glob('*.json'))+list((args.source/'DeparturePreparation').glob('*.json'))+list((args.source/'SettlementCouncil').glob('*.json'))+list((args.source/'ConvoyArrival').glob('*.json'))
 source_hashes={str(f.relative_to(args.source)):hashlib.sha256(f.read_bytes()).hexdigest() for f in input_files}
-fingerprint=hashlib.sha256((json.dumps(source_hashes,sort_keys=True)+Path(__file__).read_text(encoding='utf-8-sig')+(Path(__file__).parent/'village_assets.json').read_text(encoding='utf-8')+(Path(__file__).parent/'atlas_codec.py').read_text(encoding='utf-8')+(Path(__file__).parent/'checkpoint_assets.py').read_text(encoding='utf-8')+(Path(__file__).parent/'community_assets.py').read_text(encoding='utf-8')+(Path(__file__).parent/'survey_assets.py').read_text(encoding='utf-8')+(Path(__file__).parent/'preparation_assets.py').read_text(encoding='utf-8')+(Path(__file__).parent/'council_assets.py').read_text(encoding='utf-8')).encode()).hexdigest()
+fingerprint=hashlib.sha256((json.dumps(source_hashes,sort_keys=True)+Path(__file__).read_text(encoding='utf-8-sig')+(Path(__file__).parent/'village_assets.json').read_text(encoding='utf-8')+(Path(__file__).parent/'atlas_codec.py').read_text(encoding='utf-8')+(Path(__file__).parent/'checkpoint_assets.py').read_text(encoding='utf-8')+(Path(__file__).parent/'community_assets.py').read_text(encoding='utf-8')+(Path(__file__).parent/'survey_assets.py').read_text(encoding='utf-8')+(Path(__file__).parent/'preparation_assets.py').read_text(encoding='utf-8')+(Path(__file__).parent/'council_assets.py').read_text(encoding='utf-8')+(Path(__file__).parent/'convoy_assets.py').read_text(encoding='utf-8')).encode()).hexdigest()
 identity=int(fingerprint[:16],16)
 meta=json.loads((args.source/'Metadata/animation_manifest.json').read_text(encoding='utf-8-sig'))
 ids=['Humanoid_TribalWarrior','Feline_Wildcat','Canine_WildDog','Cervid_ForestDeer']

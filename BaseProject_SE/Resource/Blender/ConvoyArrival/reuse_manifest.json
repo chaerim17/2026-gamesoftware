@@ -1,0 +1,67 @@
+[
+  {
+    "target": "Unfolded_Rest_Mat",
+    "source": "RefugeeCommunity/Community_Temporary_Rest.blend",
+    "source_module": "Resting_Mat_Left"
+  },
+  {
+    "target": "Set_Down_Backpack",
+    "source": "RefugeeCommunity/Community_Refugee_Baggage.blend",
+    "source_module": "Back_Carried_Pack"
+  },
+  {
+    "target": "Rest_Waterskin",
+    "source": "DeparturePreparation/Travel_Food_Supply_Set.blend",
+    "source_module": "Waterskin_Prepared"
+  },
+  {
+    "target": "Rest_Treatment_Bag",
+    "source": "DeparturePreparation/Travel_Medical_Tools_Set.blend",
+    "source_module": "Treatment_Leather_Bag"
+  },
+  {
+    "target": "Bedding_Before",
+    "source": "RefugeeCommunity/Community_Temporary_Rest.blend",
+    "source_module": "Rolled_Bedding"
+  },
+  {
+    "target": "Living_Baggage_Before",
+    "source": "DeparturePreparation/Luggage_Maintenance_Set.blend",
+    "source_module": "Luggage_Prepared"
+  },
+  {
+    "target": "Water_Vessel_Before",
+    "source": "RefugeeCommunity/Community_Temporary_Rest.blend",
+    "source_module": "Drinking_Water"
+  },
+  {
+    "target": "Tool_Basket_Before",
+    "source": "RefugeeCommunity/Community_Refugee_Baggage.blend",
+    "source_module": "Personal_Basket"
+  },
+  {
+    "target": "Bedding_Settled",
+    "source": "RefugeeCommunity/Community_Temporary_Rest.blend",
+    "source_module": "Resting_Mat_Right"
+  },
+  {
+    "target": "Living_Baggage_Settled",
+    "source": "RefugeeCommunity/Community_Refugee_Baggage.blend",
+    "source_module": "Life_Tools"
+  },
+  {
+    "target": "Water_Vessel_Settled",
+    "source": "RefugeeCommunity/Community_Temporary_Rest.blend",
+    "source_module": "Drinking_Water"
+  },
+  {
+    "target": "Settled_Pillow",
+    "source": "RefugeeCommunity/Community_Temporary_Rest.blend",
+    "source_module": "Pillow"
+  },
+  {
+    "target": "Tool_Basket_Settled",
+    "source": "RefugeeCommunity/Community_Refugee_Baggage.blend",
+    "source_module": "Personal_Basket"
+  }
+]

@@ -272,9 +272,21 @@ void LevelOne::BeginLakeScenery()
 
 bool LevelOne::CommunityCanOccupy(Point position, bool ignoreActors) const
 {
-    if (!communityScene.placed || ignoreActors || Distance(position, communityScene.center) > 17)
+    if (!communityScene.placed || ignoreActors)
     {
         return true;
+    }
+    if (convoyJourney.transport && ConvoyMember(7) && communityScene.health[7] > 0)
+    {
+        float angle = convoyJourney.facing[7] * 1.57079632679f;
+        Point center = communityScene.positions[7];
+        float dx = position.x - center.x, dy = position.y - center.y;
+        float forward = dx * std::sin(angle) + dy * std::cos(angle);
+        float side = dx * std::cos(angle) - dy * std::sin(angle);
+        if (std::fabs(forward) < 2.1f && std::fabs(side) < .8f)
+        {
+            return false;
+        }
     }
     for (unsigned i = 0; i < communityScene.positions.size(); ++i)
     {
@@ -307,6 +319,10 @@ void LevelOne::UpdateCommunityScene(float dt)
             continue;
         }
         scene.ages[i] += dt;
+        if (ConvoyMember(static_cast<int>(i)))
+        {
+            continue;
+        }
         if (i < 3 && !scene.recognized[i] && !scene.afraid[i] && Distance(player, scene.positions[i]) < 6 &&
             map.ClearLine(player, scene.positions[i]))
         {
@@ -539,6 +555,10 @@ void LevelOne::DrawCommunityScene(Renderer& r, int index)
     }
     unsigned actor = static_cast<unsigned>(index - scene.props.size());
     if (actor >= scene.positions.size() || scene.health[actor] <= 0)
+    {
+        return;
+    }
+    if (DrawConvoyMember(r, static_cast<int>(actor)))
     {
         return;
     }

@@ -1,0 +1,92 @@
+[
+  {
+    "id": "Refugee_Elder_Travel",
+    "source": "Refugee_Elder",
+    "default_clip": "ELDER_Rest_Idle",
+    "mobility_clip": "ELDER_Slow_Walk",
+    "clips": [
+      {
+        "name": "ELDER_Rest_Idle",
+        "frames": [
+          1.0,
+          121.0
+        ],
+        "loop": true
+      },
+      {
+        "name": "ELDER_Slow_Walk",
+        "frames": [
+          1.0,
+          51.0
+        ],
+        "loop": true
+      }
+    ],
+    "mesh_count": 65
+  },
+  {
+    "id": "Refugee_Injured_Travel",
+    "source": "Refugee_Injured",
+    "default_clip": "SURV_Injured_Idle",
+    "mobility_clip": "SURV_Injured_Limp",
+    "clips": [
+      {
+        "name": "COMM_Recognize",
+        "frames": [
+          1.0,
+          61.0
+        ],
+        "loop": false
+      },
+      {
+        "name": "COMM_Reserved_Idle",
+        "frames": [
+          1.0,
+          91.0
+        ],
+        "loop": true
+      },
+      {
+        "name": "COMM_Talk",
+        "frames": [
+          1.0,
+          73.0
+        ],
+        "loop": false
+      },
+      {
+        "name": "REF_Rest_Lying",
+        "frames": [
+          1.0,
+          121.0
+        ],
+        "loop": true
+      },
+      {
+        "name": "REF_Rest_Seated",
+        "frames": [
+          1.0,
+          121.0
+        ],
+        "loop": true
+      },
+      {
+        "name": "SURV_Injured_Idle",
+        "frames": [
+          1.0,
+          91.0
+        ],
+        "loop": true
+      },
+      {
+        "name": "SURV_Injured_Limp",
+        "frames": [
+          1.0,
+          49.0
+        ],
+        "loop": true
+      }
+    ],
+    "mesh_count": 63
+  }
+]

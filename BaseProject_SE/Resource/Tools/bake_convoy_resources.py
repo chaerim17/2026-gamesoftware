@@ -1,0 +1,83 @@
+"""Convert convoy arrival GLBs, keeping previous sprite IDs, pixels and metadata.
+
+Uses the full baker's geometry/raster functions without its top-level bake pipeline.
+No game build, launch or debug session is performed.
+"""
+import argparse
+import ast
+import hashlib
+import io
+import json
+import math
+import re
+import struct
+from pathlib import Path
+
+import numpy as np
+from PIL import Image
+from atlas_codec import MAGIC, decode_pixels, encode_pixels
+from convoy_assets import bake_convoy
+
+parser = argparse.ArgumentParser()
+parser.add_argument('--source', type=Path, required=True)
+parser.add_argument('--output', type=Path, required=True)
+args = parser.parse_args()
+tool = Path(__file__).with_name('bake_resources.py')
+manifest = json.loads((args.output / 'manifest.json').read_text(encoding='utf-8'))
+raw = (args.output / 'world-atlas.bin').read_bytes()
+magic, width, height, count, identity = struct.unpack_from('<IIIIQ', raw)
+if magic != MAGIC or height not in (8064, 8192) or width not in (6144, 6656):
+    raise ValueError('Unexpected base atlas; keep source outputs intact and inspect first')
+records = [struct.unpack_from('<IIIIffff', raw, 24 + i * 32) for i in range(count)]
+pixels = decode_pixels(raw[24 + count * 32:], width * height)
+source_height = height
+height = 8192
+atlas = Image.new('RGBA', (6656, height))
+atlas.paste(Image.frombytes('RGBA', (width, source_height), pixels))
+if 'convoy' in manifest:
+    records = records[:manifest['convoy']['first']]
+    for name in manifest['convoy']['assets']:
+        manifest['assets'].pop(name, None)
+atlas.paste((0, 0, 0, 0), (6144, 640, 6656, height))
+namespace = dict(args=args, np=np, Image=Image, io=io, json=json, math=math,
+                 struct=struct, Path=Path, hashlib=hashlib, SIZE=192, SS=2,
+                 ANCHOR=np.array([96, 144]) * 2, records=records, atlas=atlas,
+                 manifest=manifest, ATLAS_W=6656, ATLAS_H=height)
+tree = ast.parse(tool.read_text(encoding='utf-8-sig'))
+definitions = ast.Module(body=[n for n in tree.body if isinstance(n, (ast.FunctionDef, ast.ClassDef))], type_ignores=[])
+exec(compile(definitions, str(tool), 'exec'), namespace)
+base_records = list(records)
+bake_convoy(namespace)
+if records[:len(base_records)] != base_records:
+    raise ValueError('Base sprite metadata changed')
+if not all(r[0] + r[2] <= 6656 and r[1] + r[3] <= height for r in records):
+    raise ValueError('Community atlas overflow')
+sources = [p for folder in ('ConvoyArrival',) for p in (args.source / folder).iterdir() if p.suffix in ('.glb', '.json')]
+hashes = {str(p.relative_to(args.source)): hashlib.sha256(p.read_bytes()).hexdigest() for p in sources}
+base_fingerprint = manifest.get('convoy_base_fingerprint', manifest['fingerprint'])
+manifest['convoy_base_fingerprint'] = base_fingerprint
+fingerprint = hashlib.sha256((base_fingerprint + json.dumps(hashes, sort_keys=True) +
+                             tool.read_text(encoding='utf-8-sig') +
+                             Path(__file__).read_text(encoding='utf-8') +
+                             Path(__file__).with_name('convoy_assets.py').read_text(encoding='utf-8')).encode()).hexdigest()
+identity = int(fingerprint[:16], 16)
+header_path = args.output / 'AnimationLayout.h'
+header = header_path.read_text(encoding='utf-8-sig')
+header = re.sub(r'AtlasWidth=\d+', 'AtlasWidth=6656', header)
+header = re.sub(r'AtlasHeight=\d+', 'AtlasHeight=8192', header)
+header = re.sub(r'Count=\d+', f'Count={len(records)}', header)
+header = re.sub(r'FingerprintLow=0x[0-9a-f]+u', f'FingerprintLow=0x{identity & 0xffffffff:08x}u', header)
+header = re.sub(r'FingerprintHigh=0x[0-9a-f]+u', f'FingerprintHigh=0x{identity >> 32:08x}u', header)
+header = re.sub(r'BuildId="[0-9a-f]+"', f'BuildId="{fingerprint[:16]}"', header)
+output = struct.pack('<IIIIQ', MAGIC, 6656, height, len(records), identity)
+output += b''.join(struct.pack('<IIIIffff', *r) for r in records)
+output += encode_pixels(atlas.tobytes())
+temporary = args.output / 'world-atlas.bin.tmp'
+temporary.write_bytes(output)
+temporary.replace(args.output / 'world-atlas.bin')
+header_path.write_text(header, encoding='utf-8')
+atlas.save(args.output / 'world-atlas.png')
+manifest['fingerprint'] = fingerprint
+manifest['sha256'].update(hashes)
+(args.output / 'manifest.json').write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding='utf-8')
+print('CONVOY_BAKE_COMPLETE', len(records), 'base sprites preserved:', len(base_records), flush=True)

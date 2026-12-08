@@ -220,6 +220,10 @@ void LevelOne::ChooseSettlementCouncil(int action)
     {
         return;
     }
+    if (journeyStage >= JourneyStage::ConvoyGathering)
+    {
+        return;
+    }
     if (council.menu == 1)
     {
         if (!AtSettlementCouncil())
@@ -243,6 +247,7 @@ void LevelOne::ChooseSettlementCouncil(int action)
         if (council.candidate != action)
         {
             council.candidate = action;
+            ResetConvoyPlan();
             council.reportKnown = council.reportedDirect = false;
             journeyStage = JourneyStage::SettlementNegotiation;
             journal.push_back(std::string("행선지 협의안 · ") + CouncilRegions[action - 1] +
@@ -311,6 +316,7 @@ void LevelOne::ChooseSettlementCouncil(int action)
             council.directTerms[region] |= bit;
         }
         council.sources[region][term] = source;
+        ResetConvoyPlan();
         council.accepted[region] = false;
         council.reportKnown = council.reportedDirect = false;
         if (journeyStage == JourneyStage::SettlementPlanReady)
@@ -389,6 +395,10 @@ void LevelOne::ReportSettlementPlan(bool direct)
 
 bool LevelOne::InteractSettlementCouncil()
 {
+    if (journeyStage >= JourneyStage::ConvoyGathering)
+    {
+        return false;
+    }
     if (journeyStage >= JourneyStage::DepartureReady)
     {
         for (int region = 0; region < 2; ++region)

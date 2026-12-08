@@ -362,7 +362,12 @@ class LevelOne
         JourneyPreparation,
         DepartureReady,
         SettlementNegotiation,
-        SettlementPlanReady
+        SettlementPlanReady,
+        ConvoyGathering,
+        ConvoyTravel,
+        ConvoyRest,
+        ConvoyArrival,
+        TemporaryStayReady
     };
 
     JourneyStage journeyStage = JourneyStage::Ruins;
@@ -519,6 +524,46 @@ class LevelOne
     std::string SettlementCouncilObjective() const;
     Point SettlementCouncilTarget() const;
     void DrawSettlementCouncil(Renderer& renderer, int index);
+    struct ConvoyJourney
+    {
+        std::array<SurveySite, 7> sites{};
+        unsigned answered = 0, participants = 0, hostMask = 0;
+        int candidate = 0, hostRegion = -1, hostSpeaker = -2;
+        int menu = 0, actor = -1, leg = 0, resumeStage = 0, menuRegion = -1, menuSpeaker = -2;
+        bool transport = false, pickup = false, plannedRest = false, arrivalHost = false;
+        bool arrived = false;
+        float restAge = 0, stalledAge = 0;
+        Point pickupOrigin = {};
+        std::array<Point, 8> targets{};
+        std::array<std::vector<Point>, 8> routes;
+        std::array<size_t, 8> steps{};
+        std::array<int, 8> facing{};
+        std::array<bool, 8> walking{};
+        std::string hostSource, pauseReason;
+    } convoyJourney;
+    void BeginConvoyJourney();
+    void ResetConvoyPlan();
+    bool InteractConvoyJourney();
+    void OpenConvoyJourney();
+    void OpenConvoyConsent(int actor);
+    void OpenConvoyHost(int region, int speaker);
+    void ChooseConvoyJourney(int action);
+    bool ConvoyParticipantsReady() const;
+    bool ConvoyHostPresent(int region, int speaker) const;
+    bool ConvoyHostValid() const;
+    bool ConvoyMember(int actor) const;
+    bool ConvoyFootprint(Point point) const;
+    bool ConvoySafe() const;
+    Point ConvoyGround(Point wanted, float spacing, int actor) const;
+    std::vector<Point> FindConvoyPath(Point start, Point finish, bool stretcher) const;
+    bool PlanConvoyLeg(int leg);
+    void PauseConvoyJourney(const std::string& reason, bool planned);
+    void UpdateConvoyJourney(float dt);
+    bool DrawConvoyMember(Renderer& renderer, int actor);
+    void DrawConvoyJourney(Renderer& renderer, int index);
+    std::string ConvoyJourneyText() const;
+    std::string ConvoyJourneyObjective() const;
+    Point ConvoyJourneyTarget() const;
     std::array<bool, 3> clues{};
     std::array<Point, 2> crossingSites{};
     std::vector<Point> journeyRoute;

@@ -1,0 +1,342 @@
+{
+  "Departure_Muster_Markers": [
+    {
+      "name": "Text_Attendance_Surface",
+      "activity": "text_surface",
+      "position": [
+        1.5,
+        0.7369999885559082,
+        1.1299999952316284
+      ],
+      "yaw_rad": 0.0
+    },
+    {
+      "name": "Entrance_Muster",
+      "activity": "entrance",
+      "position": [
+        0.0,
+        -2.299999952316284,
+        0.0
+      ],
+      "yaw_rad": 3.1415927410125732
+    },
+    {
+      "name": "Wait_Muster",
+      "activity": "wait",
+      "position": [
+        0.0,
+        -1.399999976158142,
+        0.0
+      ],
+      "yaw_rad": 3.1415927410125732
+    },
+    {
+      "name": "Work_Muster",
+      "activity": "work",
+      "position": [
+        0.0,
+        1.5,
+        0.0
+      ],
+      "yaw_rad": 0.0
+    },
+    {
+      "name": "Place_Luggage_Muster",
+      "activity": "placement",
+      "position": [
+        1.5,
+        -0.8999999761581421,
+        0.0
+      ],
+      "yaw_rad": 0.0
+    }
+  ],
+  "Convoy_Roadside_Rest": [
+    {
+      "name": "Rest_Patient",
+      "activity": "rest",
+      "position": [
+        -1.2999999523162842,
+        0.550000011920929,
+        0.05000000074505806
+      ],
+      "yaw_rad": 0.0
+    },
+    {
+      "name": "Entrance_RoadRest",
+      "activity": "entrance",
+      "position": [
+        0.0,
+        -2.299999952316284,
+        0.0
+      ],
+      "yaw_rad": 3.1415927410125732
+    },
+    {
+      "name": "Wait_RoadRest",
+      "activity": "wait",
+      "position": [
+        0.0,
+        -1.399999976158142,
+        0.0
+      ],
+      "yaw_rad": 3.1415927410125732
+    },
+    {
+      "name": "Work_RoadRest",
+      "activity": "work",
+      "position": [
+        0.0,
+        1.5,
+        0.0
+      ],
+      "yaw_rad": 0.0
+    },
+    {
+      "name": "Place_Luggage_RoadRest",
+      "activity": "placement",
+      "position": [
+        1.5,
+        -0.8999999761581421,
+        0.0
+      ],
+      "yaw_rad": 0.0
+    }
+  ],
+  "Temporary_Stay_Reception": [
+    {
+      "name": "Text_Arrival_Register",
+      "activity": "text_surface",
+      "position": [
+        -0.4300000071525574,
+        0.44999998807907104,
+        0.7820000052452087
+      ],
+      "yaw_rad": 0.0
+    },
+    {
+      "name": "Text_Conditions_Document",
+      "activity": "text_surface",
+      "position": [
+        0.4300000071525574,
+        0.44999998807907104,
+        0.7820000052452087
+      ],
+      "yaw_rad": 0.0
+    },
+    {
+      "name": "Entrance_Reception",
+      "activity": "entrance",
+      "position": [
+        0.0,
+        -2.299999952316284,
+        0.0
+      ],
+      "yaw_rad": 3.1415927410125732
+    },
+    {
+      "name": "Wait_Reception",
+      "activity": "wait",
+      "position": [
+        0.0,
+        -1.399999976158142,
+        0.0
+      ],
+      "yaw_rad": 3.1415927410125732
+    },
+    {
+      "name": "Work_Reception",
+      "activity": "work",
+      "position": [
+        0.0,
+        1.5,
+        0.0
+      ],
+      "yaw_rad": 0.0
+    },
+    {
+      "name": "Place_Luggage_Reception",
+      "activity": "placement",
+      "position": [
+        1.5,
+        -0.8999999761581421,
+        0.0
+      ],
+      "yaw_rad": 0.0
+    }
+  ],
+  "Arrival_Living_Layout": [
+    {
+      "name": "Rest_Arrived_Patient",
+      "activity": "rest",
+      "position": [
+        -1.350000023841858,
+        0.6000000238418579,
+        0.05000000074505806
+      ],
+      "yaw_rad": 0.0
+    },
+    {
+      "name": "Entrance_Arrival",
+      "activity": "entrance",
+      "position": [
+        0.0,
+        -2.299999952316284,
+        0.0
+      ],
+      "yaw_rad": 3.1415927410125732
+    },
+    {
+      "name": "Wait_Arrival",
+      "activity": "wait",
+      "position": [
+        0.0,
+        -1.399999976158142,
+        0.0
+      ],
+      "yaw_rad": 3.1415927410125732
+    },
+    {
+      "name": "Work_Arrival",
+      "activity": "work",
+      "position": [
+        0.0,
+        1.5,
+        0.0
+      ],
+      "yaw_rad": 0.0
+    },
+    {
+      "name": "Place_Luggage_Arrival",
+      "activity": "placement",
+      "position": [
+        1.5,
+        -0.8999999761581421,
+        0.0
+      ],
+      "yaw_rad": 0.0
+    }
+  ],
+  "Travel_Stretcher": [
+    {
+      "name": "Grip_Front_L",
+      "activity": "attachment",
+      "position": [
+        0.3400000035762787,
+        -1.1799999475479126,
+        0.18000000715255737
+      ],
+      "yaw_rad": 0.0
+    },
+    {
+      "name": "Grip_Front_R",
+      "activity": "attachment",
+      "position": [
+        -0.3400000035762787,
+        -1.1799999475479126,
+        0.18000000715255737
+      ],
+      "yaw_rad": 0.0
+    },
+    {
+      "name": "Grip_Rear_L",
+      "activity": "attachment",
+      "position": [
+        0.3400000035762787,
+        1.1799999475479126,
+        0.18000000715255737
+      ],
+      "yaw_rad": 0.0
+    },
+    {
+      "name": "Grip_Rear_R",
+      "activity": "attachment",
+      "position": [
+        -0.3400000035762787,
+        1.1799999475479126,
+        0.18000000715255737
+      ],
+      "yaw_rad": 0.0
+    },
+    {
+      "name": "Carrier_Root_Front",
+      "activity": "carrier_root",
+      "position": [
+        0.0,
+        -1.4299999475479126,
+        -0.8199999928474426
+      ],
+      "yaw_rad": 0.0
+    },
+    {
+      "name": "Carrier_Root_Rear",
+      "activity": "carrier_root",
+      "position": [
+        0.0,
+        1.4299999475479126,
+        -0.8199999928474426
+      ],
+      "yaw_rad": 0.0
+    },
+    {
+      "name": "Patient_Root",
+      "activity": "patient_root",
+      "position": [
+        0.0,
+        0.0,
+        0.12999999523162842
+      ],
+      "yaw_rad": 0.0
+    },
+    {
+      "name": "Carry_Raise_Offset",
+      "activity": "carry_offset",
+      "position": [
+        0.0,
+        0.0,
+        0.8199999928474426
+      ],
+      "yaw_rad": 0.0
+    },
+    {
+      "name": "Entrance_Stretcher",
+      "activity": "entrance",
+      "position": [
+        0.0,
+        -2.299999952316284,
+        0.0
+      ],
+      "yaw_rad": 3.1415927410125732
+    },
+    {
+      "name": "Wait_Stretcher",
+      "activity": "wait",
+      "position": [
+        0.0,
+        -1.399999976158142,
+        0.0
+      ],
+      "yaw_rad": 3.1415927410125732
+    },
+    {
+      "name": "Work_Stretcher",
+      "activity": "work",
+      "position": [
+        0.0,
+        1.5,
+        0.0
+      ],
+      "yaw_rad": 0.0
+    },
+    {
+      "name": "Place_Luggage_Stretcher",
+      "activity": "placement",
+      "position": [
+        1.5,
+        -0.8999999761581421,
+        0.0
+      ],
+      "yaw_rad": 0.0
+    }
+  ]
+}

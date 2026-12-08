@@ -1,0 +1,125 @@
+{
+  "props": [
+    {
+      "file": "Departure_Muster_Markers.glb",
+      "mesh_count": 13,
+      "markers_preserved": true,
+      "state": "before"
+    },
+    {
+      "file": "Convoy_Roadside_Rest.glb",
+      "mesh_count": 24,
+      "markers_preserved": true,
+      "state": "before"
+    },
+    {
+      "file": "Temporary_Stay_Reception.glb",
+      "mesh_count": 14,
+      "markers_preserved": true,
+      "state": "before"
+    },
+    {
+      "file": "Arrival_Living_Layout.glb",
+      "mesh_count": 126,
+      "markers_preserved": true,
+      "state": "before"
+    },
+    {
+      "file": "Arrival_Living_Layout_Prepared.glb",
+      "mesh_count": 127,
+      "markers_preserved": true,
+      "state": "prepared"
+    },
+    {
+      "file": "Travel_Stretcher.glb",
+      "mesh_count": 23,
+      "markers_preserved": true,
+      "state": "before"
+    },
+    {
+      "file": "Travel_Stretcher_Occupied.glb",
+      "mesh_count": 86,
+      "markers_preserved": true,
+      "state": "prepared"
+    }
+  ],
+  "carriers": [
+    {
+      "id": "Stretcher_Carrier_Front",
+      "bind_matrix_error": 3.635883331298828e-06,
+      "glb_hand_grip_error_m": 3.0683368864616754e-07,
+      "native_checks": [
+        {
+          "clip": "STRETCHER_Carry_Idle",
+          "hand_grip_error_m": 4.777675730550706e-07,
+          "root_error": 0,
+          "loop_error": 0.0,
+          "minimum_boot_z": 0.014001771807670593
+        },
+        {
+          "clip": "STRETCHER_Carry_Walk",
+          "hand_grip_error_m": 5.470979139413184e-07,
+          "root_error": 0,
+          "loop_error": 0.0,
+          "minimum_boot_z": 0.004000270739197731
+        }
+      ]
+    },
+    {
+      "id": "Stretcher_Carrier_Rear",
+      "bind_matrix_error": 3.635883331298828e-06,
+      "glb_hand_grip_error_m": 2.7516760397880357e-07,
+      "native_checks": [
+        {
+          "clip": "STRETCHER_Carry_Idle",
+          "hand_grip_error_m": 3.264680847556389e-07,
+          "root_error": 0,
+          "loop_error": 0.0,
+          "minimum_boot_z": 0.014001771807670593
+        },
+        {
+          "clip": "STRETCHER_Carry_Walk",
+          "hand_grip_error_m": 3.6378370570342845e-07,
+          "root_error": 0,
+          "loop_error": 0.0,
+          "minimum_boot_z": 0.004000270739197731
+        }
+      ]
+    }
+  ],
+  "transports": [
+    {
+      "mode": "Idle",
+      "glb_animations": [
+        "STRETCHER_Transport_Idle"
+      ],
+      "skin_count": 2,
+      "four_hand_grip_error_m": 5.59934801699398e-07,
+      "patient_present": true
+    },
+    {
+      "mode": "Walk",
+      "glb_animations": [
+        "STRETCHER_Transport_Walk"
+      ],
+      "skin_count": 2,
+      "four_hand_grip_error_m": 8.657582860801601e-05,
+      "patient_present": true
+    }
+  ],
+  "mobility": [
+    {
+      "id": "Refugee_Elder_Travel",
+      "glb_roundtrip": true,
+      "loop_error": 0.0,
+      "root_error": 0
+    },
+    {
+      "id": "Refugee_Injured_Travel",
+      "glb_roundtrip": true,
+      "loop_error": 0.0,
+      "root_error": 0
+    }
+  ],
+  "errors": []
+}

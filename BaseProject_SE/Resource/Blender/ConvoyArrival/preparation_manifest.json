@@ -1,0 +1,793 @@
+[
+  {
+    "id": "Departure_Muster_Markers",
+    "name_ko": "출발 집결 · 깃대·짐 자리·빈 참가 확인판",
+    "blend": "Departure_Muster_Markers.blend",
+    "glb": "Departure_Muster_Markers.glb",
+    "prepared_glb": null,
+    "swap_pairs": [],
+    "default_state": "before",
+    "modules": [
+      {
+        "name": "Muster_Flag_Pole",
+        "origin": [
+          -1.5499999523162842,
+          0.699999988079071,
+          0.0
+        ],
+        "state": "common",
+        "mesh_count": 1
+      },
+      {
+        "name": "Muster_Community_Flag",
+        "origin": [
+          -1.5499999523162842,
+          0.699999988079071,
+          0.0
+        ],
+        "state": "common",
+        "mesh_count": 4
+      },
+      {
+        "name": "Luggage_Ground_Markers",
+        "origin": [
+          1.5,
+          -0.8999999761581421,
+          0.0
+        ],
+        "state": "common",
+        "mesh_count": 4
+      },
+      {
+        "name": "Blank_Attendance_Board",
+        "origin": [
+          1.5,
+          0.800000011920929,
+          0.0
+        ],
+        "state": "common",
+        "mesh_count": 4
+      }
+    ],
+    "mesh_count": 13,
+    "markers": [
+      {
+        "name": "Text_Attendance_Surface",
+        "activity": "text_surface",
+        "position": [
+          1.5,
+          0.7369999885559082,
+          1.1299999952316284
+        ],
+        "yaw_rad": 0.0
+      },
+      {
+        "name": "Entrance_Muster",
+        "activity": "entrance",
+        "position": [
+          0.0,
+          -2.299999952316284,
+          0.0
+        ],
+        "yaw_rad": 3.1415927410125732
+      },
+      {
+        "name": "Wait_Muster",
+        "activity": "wait",
+        "position": [
+          0.0,
+          -1.399999976158142,
+          0.0
+        ],
+        "yaw_rad": 3.1415927410125732
+      },
+      {
+        "name": "Work_Muster",
+        "activity": "work",
+        "position": [
+          0.0,
+          1.5,
+          0.0
+        ],
+        "yaw_rad": 0.0
+      },
+      {
+        "name": "Place_Luggage_Muster",
+        "activity": "placement",
+        "position": [
+          1.5,
+          -0.8999999761581421,
+          0.0
+        ],
+        "yaw_rad": 0.0
+      }
+    ]
+  },
+  {
+    "id": "Convoy_Roadside_Rest",
+    "name_ko": "이동 중 휴식 · 기존 깔개·등짐·물주머니·치료 가방",
+    "blend": "Convoy_Roadside_Rest.blend",
+    "glb": "Convoy_Roadside_Rest.glb",
+    "prepared_glb": null,
+    "swap_pairs": [],
+    "default_state": "before",
+    "modules": [
+      {
+        "name": "Unfolded_Rest_Mat",
+        "origin": [
+          -1.2999999523162842,
+          0.550000011920929,
+          0.0
+        ],
+        "state": "common",
+        "mesh_count": 1
+      },
+      {
+        "name": "Set_Down_Backpack",
+        "origin": [
+          -1.350000023841858,
+          1.7000000476837158,
+          0.0
+        ],
+        "state": "common",
+        "mesh_count": 8
+      },
+      {
+        "name": "Rest_Waterskin",
+        "origin": [
+          1.2999999523162842,
+          -0.699999988079071,
+          0.0
+        ],
+        "state": "common",
+        "mesh_count": 6
+      },
+      {
+        "name": "Rest_Treatment_Bag",
+        "origin": [
+          1.2999999523162842,
+          0.800000011920929,
+          0.0
+        ],
+        "state": "common",
+        "mesh_count": 9
+      }
+    ],
+    "mesh_count": 24,
+    "markers": [
+      {
+        "name": "Rest_Patient",
+        "activity": "rest",
+        "position": [
+          -1.2999999523162842,
+          0.550000011920929,
+          0.05000000074505806
+        ],
+        "yaw_rad": 0.0
+      },
+      {
+        "name": "Entrance_RoadRest",
+        "activity": "entrance",
+        "position": [
+          0.0,
+          -2.299999952316284,
+          0.0
+        ],
+        "yaw_rad": 3.1415927410125732
+      },
+      {
+        "name": "Wait_RoadRest",
+        "activity": "wait",
+        "position": [
+          0.0,
+          -1.399999976158142,
+          0.0
+        ],
+        "yaw_rad": 3.1415927410125732
+      },
+      {
+        "name": "Work_RoadRest",
+        "activity": "work",
+        "position": [
+          0.0,
+          1.5,
+          0.0
+        ],
+        "yaw_rad": 0.0
+      },
+      {
+        "name": "Place_Luggage_RoadRest",
+        "activity": "placement",
+        "position": [
+          1.5,
+          -0.8999999761581421,
+          0.0
+        ],
+        "yaw_rad": 0.0
+      }
+    ]
+  },
+  {
+    "id": "Temporary_Stay_Reception",
+    "name_ko": "임시 체류 접수 · 빈 명부·조건 문서·받침대·나무패",
+    "blend": "Temporary_Stay_Reception.blend",
+    "glb": "Temporary_Stay_Reception.glb",
+    "prepared_glb": null,
+    "swap_pairs": [],
+    "default_state": "before",
+    "modules": [
+      {
+        "name": "Small_Reception_Stand",
+        "origin": [
+          0.0,
+          0.44999998807907104,
+          0.0
+        ],
+        "state": "common",
+        "mesh_count": 9
+      },
+      {
+        "name": "Blank_Arrival_Register",
+        "origin": [
+          -0.4300000071525574,
+          0.44999998807907104,
+          0.7699999809265137
+        ],
+        "state": "common",
+        "mesh_count": 1
+      },
+      {
+        "name": "Blank_Conditions_Document",
+        "origin": [
+          0.4300000071525574,
+          0.44999998807907104,
+          0.7699999809265137
+        ],
+        "state": "common",
+        "mesh_count": 1
+      },
+      {
+        "name": "Confirmation_Wood_Token_0",
+        "origin": [
+          -0.25,
+          -0.800000011920929,
+          0.0
+        ],
+        "state": "common",
+        "mesh_count": 1
+      },
+      {
+        "name": "Confirmation_Wood_Token_1",
+        "origin": [
+          0.0,
+          -0.800000011920929,
+          0.0
+        ],
+        "state": "common",
+        "mesh_count": 1
+      },
+      {
+        "name": "Confirmation_Wood_Token_2",
+        "origin": [
+          0.25,
+          -0.800000011920929,
+          0.0
+        ],
+        "state": "common",
+        "mesh_count": 1
+      }
+    ],
+    "mesh_count": 14,
+    "markers": [
+      {
+        "name": "Text_Arrival_Register",
+        "activity": "text_surface",
+        "position": [
+          -0.4300000071525574,
+          0.44999998807907104,
+          0.7820000052452087
+        ],
+        "yaw_rad": 0.0
+      },
+      {
+        "name": "Text_Conditions_Document",
+        "activity": "text_surface",
+        "position": [
+          0.4300000071525574,
+          0.44999998807907104,
+          0.7820000052452087
+        ],
+        "yaw_rad": 0.0
+      },
+      {
+        "name": "Entrance_Reception",
+        "activity": "entrance",
+        "position": [
+          0.0,
+          -2.299999952316284,
+          0.0
+        ],
+        "yaw_rad": 3.1415927410125732
+      },
+      {
+        "name": "Wait_Reception",
+        "activity": "wait",
+        "position": [
+          0.0,
+          -1.399999976158142,
+          0.0
+        ],
+        "yaw_rad": 3.1415927410125732
+      },
+      {
+        "name": "Work_Reception",
+        "activity": "work",
+        "position": [
+          0.0,
+          1.5,
+          0.0
+        ],
+        "yaw_rad": 0.0
+      },
+      {
+        "name": "Place_Luggage_Reception",
+        "activity": "placement",
+        "position": [
+          1.5,
+          -0.8999999761581421,
+          0.0
+        ],
+        "yaw_rad": 0.0
+      }
+    ]
+  },
+  {
+    "id": "Arrival_Living_Layout",
+    "name_ko": "도착 후 생활 · 펼친 침구·생활 짐·물통·도구 바구니",
+    "blend": "Arrival_Living_Layout.blend",
+    "glb": "Arrival_Living_Layout.glb",
+    "prepared_glb": "Arrival_Living_Layout_Prepared.glb",
+    "swap_pairs": [
+      {
+        "before": "Bedding_Before",
+        "prepared": "Bedding_Settled",
+        "origin": [
+          -1.350000023841858,
+          0.6000000238418579,
+          0.0
+        ]
+      },
+      {
+        "before": "Living_Baggage_Before",
+        "prepared": "Living_Baggage_Settled",
+        "origin": [
+          1.350000023841858,
+          0.6499999761581421,
+          0.0
+        ]
+      },
+      {
+        "before": "Water_Vessel_Before",
+        "prepared": "Water_Vessel_Settled",
+        "origin": [
+          1.350000023841858,
+          -0.75,
+          0.0
+        ]
+      },
+      {
+        "before": "Tool_Basket_Before",
+        "prepared": "Tool_Basket_Settled",
+        "origin": [
+          -1.350000023841858,
+          -0.75,
+          0.0
+        ]
+      }
+    ],
+    "default_state": "before",
+    "modules": [
+      {
+        "name": "Bedding_Before",
+        "origin": [
+          -1.350000023841858,
+          0.6000000238418579,
+          0.0
+        ],
+        "state": "before",
+        "mesh_count": 1
+      },
+      {
+        "name": "Living_Baggage_Before",
+        "origin": [
+          1.350000023841858,
+          0.6499999761581421,
+          0.0
+        ],
+        "state": "before",
+        "mesh_count": 7
+      },
+      {
+        "name": "Water_Vessel_Before",
+        "origin": [
+          1.350000023841858,
+          -0.75,
+          0.0
+        ],
+        "state": "before",
+        "mesh_count": 1
+      },
+      {
+        "name": "Tool_Basket_Before",
+        "origin": [
+          -1.350000023841858,
+          -0.75,
+          0.0
+        ],
+        "state": "before",
+        "mesh_count": 117
+      },
+      {
+        "name": "Bedding_Settled",
+        "origin": [
+          -1.350000023841858,
+          0.6000000238418579,
+          0.0
+        ],
+        "state": "prepared",
+        "mesh_count": 1
+      },
+      {
+        "name": "Living_Baggage_Settled",
+        "origin": [
+          1.350000023841858,
+          0.6499999761581421,
+          0.0
+        ],
+        "state": "prepared",
+        "mesh_count": 3
+      },
+      {
+        "name": "Water_Vessel_Settled",
+        "origin": [
+          1.350000023841858,
+          -0.75,
+          0.0
+        ],
+        "state": "prepared",
+        "mesh_count": 1
+      },
+      {
+        "name": "Settled_Pillow",
+        "origin": [
+          -1.350000023841858,
+          1.2999999523162842,
+          0.0
+        ],
+        "state": "prepared",
+        "mesh_count": 1
+      },
+      {
+        "name": "Tool_Basket_Settled",
+        "origin": [
+          -1.350000023841858,
+          -0.75,
+          0.0
+        ],
+        "state": "prepared",
+        "mesh_count": 121
+      }
+    ],
+    "mesh_count": 253,
+    "markers": [
+      {
+        "name": "Rest_Arrived_Patient",
+        "activity": "rest",
+        "position": [
+          -1.350000023841858,
+          0.6000000238418579,
+          0.05000000074505806
+        ],
+        "yaw_rad": 0.0
+      },
+      {
+        "name": "Entrance_Arrival",
+        "activity": "entrance",
+        "position": [
+          0.0,
+          -2.299999952316284,
+          0.0
+        ],
+        "yaw_rad": 3.1415927410125732
+      },
+      {
+        "name": "Wait_Arrival",
+        "activity": "wait",
+        "position": [
+          0.0,
+          -1.399999976158142,
+          0.0
+        ],
+        "yaw_rad": 3.1415927410125732
+      },
+      {
+        "name": "Work_Arrival",
+        "activity": "work",
+        "position": [
+          0.0,
+          1.5,
+          0.0
+        ],
+        "yaw_rad": 0.0
+      },
+      {
+        "name": "Place_Luggage_Arrival",
+        "activity": "placement",
+        "position": [
+          1.5,
+          -0.8999999761581421,
+          0.0
+        ],
+        "yaw_rad": 0.0
+      }
+    ]
+  },
+  {
+    "id": "Travel_Stretcher",
+    "name_ko": "운반용 들것 · 빈 상태/누운 부상자·네 손잡이",
+    "blend": "Travel_Stretcher.blend",
+    "glb": "Travel_Stretcher.glb",
+    "prepared_glb": "Travel_Stretcher_Occupied.glb",
+    "swap_pairs": [
+      {
+        "before": "Patient_Absent",
+        "prepared": "Patient_Present",
+        "origin": [
+          0.0,
+          0.0,
+          0.12999999523162842
+        ]
+      }
+    ],
+    "default_state": "before",
+    "modules": [
+      {
+        "name": "Stretcher_Longitudinal_Rails",
+        "origin": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "state": "common",
+        "mesh_count": 2
+      },
+      {
+        "name": "Stretcher_Crossbars",
+        "origin": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "state": "common",
+        "mesh_count": 2
+      },
+      {
+        "name": "Stretcher_Canvas_Bed",
+        "origin": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "state": "common",
+        "mesh_count": 1
+      },
+      {
+        "name": "Stretcher_Rail_Lashings",
+        "origin": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "state": "common",
+        "mesh_count": 10
+      },
+      {
+        "name": "Stretcher_Short_Ground_Feet",
+        "origin": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "state": "common",
+        "mesh_count": 4
+      },
+      {
+        "name": "Handle_Wrap_Front_L",
+        "origin": [
+          0.3400000035762787,
+          -1.1799999475479126,
+          0.18000000715255737
+        ],
+        "state": "common",
+        "mesh_count": 1
+      },
+      {
+        "name": "Handle_Wrap_Front_R",
+        "origin": [
+          -0.3400000035762787,
+          -1.1799999475479126,
+          0.18000000715255737
+        ],
+        "state": "common",
+        "mesh_count": 1
+      },
+      {
+        "name": "Handle_Wrap_Rear_L",
+        "origin": [
+          0.3400000035762787,
+          1.1799999475479126,
+          0.18000000715255737
+        ],
+        "state": "common",
+        "mesh_count": 1
+      },
+      {
+        "name": "Handle_Wrap_Rear_R",
+        "origin": [
+          -0.3400000035762787,
+          1.1799999475479126,
+          0.18000000715255737
+        ],
+        "state": "common",
+        "mesh_count": 1
+      },
+      {
+        "name": "Patient_Present",
+        "origin": [
+          0.0,
+          0.0,
+          0.12999999523162842
+        ],
+        "state": "prepared",
+        "mesh_count": 63
+      }
+    ],
+    "mesh_count": 86,
+    "markers": [
+      {
+        "name": "Grip_Front_L",
+        "activity": "attachment",
+        "position": [
+          0.3400000035762787,
+          -1.1799999475479126,
+          0.18000000715255737
+        ],
+        "yaw_rad": 0.0
+      },
+      {
+        "name": "Grip_Front_R",
+        "activity": "attachment",
+        "position": [
+          -0.3400000035762787,
+          -1.1799999475479126,
+          0.18000000715255737
+        ],
+        "yaw_rad": 0.0
+      },
+      {
+        "name": "Grip_Rear_L",
+        "activity": "attachment",
+        "position": [
+          0.3400000035762787,
+          1.1799999475479126,
+          0.18000000715255737
+        ],
+        "yaw_rad": 0.0
+      },
+      {
+        "name": "Grip_Rear_R",
+        "activity": "attachment",
+        "position": [
+          -0.3400000035762787,
+          1.1799999475479126,
+          0.18000000715255737
+        ],
+        "yaw_rad": 0.0
+      },
+      {
+        "name": "Carrier_Root_Front",
+        "activity": "carrier_root",
+        "position": [
+          0.0,
+          -1.4299999475479126,
+          -0.8199999928474426
+        ],
+        "yaw_rad": 0.0
+      },
+      {
+        "name": "Carrier_Root_Rear",
+        "activity": "carrier_root",
+        "position": [
+          0.0,
+          1.4299999475479126,
+          -0.8199999928474426
+        ],
+        "yaw_rad": 0.0
+      },
+      {
+        "name": "Patient_Root",
+        "activity": "patient_root",
+        "position": [
+          0.0,
+          0.0,
+          0.12999999523162842
+        ],
+        "yaw_rad": 0.0
+      },
+      {
+        "name": "Carry_Raise_Offset",
+        "activity": "carry_offset",
+        "position": [
+          0.0,
+          0.0,
+          0.8199999928474426
+        ],
+        "yaw_rad": 0.0
+      },
+      {
+        "name": "Entrance_Stretcher",
+        "activity": "entrance",
+        "position": [
+          0.0,
+          -2.299999952316284,
+          0.0
+        ],
+        "yaw_rad": 3.1415927410125732
+      },
+      {
+        "name": "Wait_Stretcher",
+        "activity": "wait",
+        "position": [
+          0.0,
+          -1.399999976158142,
+          0.0
+        ],
+        "yaw_rad": 3.1415927410125732
+      },
+      {
+        "name": "Work_Stretcher",
+        "activity": "work",
+        "position": [
+          0.0,
+          1.5,
+          0.0
+        ],
+        "yaw_rad": 0.0
+      },
+      {
+        "name": "Place_Luggage_Stretcher",
+        "activity": "placement",
+        "position": [
+          1.5,
+          -0.8999999761581421,
+          0.0
+        ],
+        "yaw_rad": 0.0
+      }
+    ],
+    "carry_root_height_m": 0.82,
+    "carrier_roots": {
+      "front": [
+        0,
+        -1.43,
+        0
+      ],
+      "rear": [
+        0,
+        1.43,
+        0
+      ]
+    },
+    "patient_baked_static": true
+  }
+]

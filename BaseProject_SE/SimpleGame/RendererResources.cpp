@@ -6,6 +6,7 @@
 #include "../Resource/Baked/SurveyLayout.h"
 #include "../Resource/Baked/PreparationLayout.h"
 #include "../Resource/Baked/CouncilLayout.h"
+#include "../Resource/Baked/ConvoyLayout.h"
 #include "GameStorage.h"
 #include "Platform.h"
 #include <fstream>
@@ -381,6 +382,30 @@ void Renderer::CommunityProp(Point feet, int asset, int direction)
         feet,
         1.f / CommunityResources::PropScales[asset],
         {1, 1, 1});
+}
+
+void Renderer::ConvoyProp(Point feet, int asset, int facing)
+{
+    if (asset >= 0 && asset < 7)
+    {
+        ResourceQuad(ConvoyResources::PropFirst[asset] + static_cast<unsigned>(std::max(0, facing) % 4),
+            feet, 1.f / ConvoyResources::PropScales[asset], {1, 1, 1});
+    }
+}
+
+void Renderer::ConvoyActor(Point feet, int kind, int facing, bool walking, float age, float gait)
+{
+    kind = std::max(0, std::min(kind, 2));
+    int asset = kind * 2 + (walking ? 1 : 0);
+    unsigned frames = walking ? 4 : 2;
+    float stride = kind == 2 ? .512f : .666667f;
+    float seconds = kind == 0 ? 2.f : kind == 1 ? 4.f : 3.f;
+    float phase = walking ? gait / stride : age / seconds;
+    phase = std::max(0.f, phase);
+    phase -= std::floor(phase);
+    unsigned sample = std::min(frames - 1, static_cast<unsigned>(phase * frames));
+    ResourceQuad(ConvoyResources::ActorFirst[asset] + (std::max(0, facing) % 4) * frames + sample,
+        feet, 1.f / ConvoyResources::ActorScales[asset], {1, 1, 1});
 }
 
 void Renderer::CouncilProp(Point feet, int asset)

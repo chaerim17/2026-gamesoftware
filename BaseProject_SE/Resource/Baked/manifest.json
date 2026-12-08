@@ -11737,6 +11737,431 @@
         0.0,
         0.0
       ]
+    },
+    "ConvoyProp0": {
+      "first": 1703,
+      "count": 4,
+      "source": "ConvoyArrival\\Departure_Muster_Markers.glb",
+      "render_scale": 0.4816828787062124,
+      "bounds": [
+        [
+          -1.5949999541044235,
+          -0.005000002682209015,
+          -0.8400000110268593
+        ],
+        [
+          2.071553997695446,
+          2.1500000953674316,
+          1.3395447731018066
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "ConvoyProp1": {
+      "first": 1707,
+      "count": 4,
+      "source": "ConvoyArrival\\Convoy_Roadside_Rest.glb",
+      "render_scale": 0.48840049387434,
+      "bounds": [
+        [
+          -1.7749999463558197,
+          -0.019999995827674866,
+          -1.8470000382512808
+        ],
+        [
+          1.6233596205711365,
+          0.6550000458955765,
+          0.7899999842047691
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "ConvoyProp2": {
+      "first": 1711,
+      "count": 4,
+      "source": "ConvoyArrival\\Temporary_Stay_Reception.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.824999988079071,
+          0.0,
+          -0.846000000834465
+        ],
+        [
+          0.824999988079071,
+          0.7759999809786677,
+          0.9300000071525574
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "ConvoyProp3": {
+      "first": 1715,
+      "count": 4,
+      "source": "ConvoyArrival\\Arrival_Living_Layout.glb",
+      "render_scale": 0.6808510482877888,
+      "bounds": [
+        [
+          -1.7500000298023224,
+          -0.02000001072883606,
+          -1.0099999606609344
+        ],
+        [
+          1.806507796049118,
+          0.5650000218302011,
+          1.020000010728836
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "ConvoyProp4": {
+      "first": 1719,
+      "count": 4,
+      "source": "ConvoyArrival\\Arrival_Living_Layout_Prepared.glb",
+      "render_scale": 0.4739336427289873,
+      "bounds": [
+        [
+          -1.8250000178813934,
+          -0.029999997466802597,
+          -1.5750000476837158
+        ],
+        [
+          1.9815540835261345,
+          0.5742686837911606,
+          1.020000010728836
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "ConvoyProp5": {
+      "first": 1723,
+      "count": 4,
+      "source": "ConvoyArrival\\Travel_Stretcher.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.39500001072883606,
+          0.015000000596046448,
+          -1.5200002193450928
+        ],
+        [
+          0.39500001072883606,
+          0.21900002658367157,
+          1.5200002193450928
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "ConvoyProp6": {
+      "first": 1727,
+      "count": 4,
+      "source": "ConvoyArrival\\Travel_Stretcher_Occupied.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.4104807376861572,
+          0.015000000596046448,
+          -1.5200002193450928
+        ],
+        [
+          0.4104807376861572,
+          0.41999995708465576,
+          1.5200002193450928
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "ConvoyTransportIdle": {
+      "first": 1731,
+      "count": 8,
+      "source": "ConvoyArrival\\Stretcher_Transport_Idle.glb",
+      "render_scale": 0.9266444089485398,
+      "bounds": [
+        [
+          -0.47920732874262806,
+          0.014001142311869037,
+          -1.5611838992013598
+        ],
+        [
+          0.47920732874262806,
+          1.794999825954439,
+          1.6329432760453741
+        ]
+      ],
+      "frames": [
+        {
+          "clip": "STRETCHER_Transport_Idle",
+          "phase": 0.0
+        },
+        {
+          "clip": "STRETCHER_Transport_Idle",
+          "phase": 0.5
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "ConvoyTransportWalk": {
+      "first": 1739,
+      "count": 16,
+      "source": "ConvoyArrival\\Stretcher_Transport_Walk.glb",
+      "render_scale": 0.8483143727972058,
+      "bounds": [
+        [
+          -0.4738764595548105,
+          0.004000737029428603,
+          -1.624476935530956
+        ],
+        [
+          0.4784286517201738,
+          1.8085720679535313,
+          1.8390775654189142
+        ]
+      ],
+      "frames": [
+        {
+          "clip": "STRETCHER_Transport_Walk",
+          "phase": 0.0
+        },
+        {
+          "clip": "STRETCHER_Transport_Walk",
+          "phase": 0.25
+        },
+        {
+          "clip": "STRETCHER_Transport_Walk",
+          "phase": 0.5
+        },
+        {
+          "clip": "STRETCHER_Transport_Walk",
+          "phase": 0.75
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "ConvoyElderIdle": {
+      "first": 1755,
+      "count": 8,
+      "source": "ConvoyArrival\\Refugee_Elder_Travel.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.43127692802841183,
+          0.014001167983172143,
+          -0.2343904823064804
+        ],
+        [
+          0.43127692802841183,
+          1.7749999630451305,
+          0.20294329214187395
+        ]
+      ],
+      "frames": [
+        {
+          "clip": "ELDER_Rest_Idle",
+          "phase": 0.0
+        },
+        {
+          "clip": "ELDER_Rest_Idle",
+          "phase": 0.5
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "ConvoyElderWalk": {
+      "first": 1763,
+      "count": 16,
+      "source": "ConvoyArrival\\Refugee_Elder_Travel.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.4193812634097005,
+          0.004000763253507235,
+          -0.22762022902110332
+        ],
+        [
+          0.4366381135957932,
+          1.7885722078000474,
+          0.4090776027653259
+        ]
+      ],
+      "frames": [
+        {
+          "clip": "ELDER_Slow_Walk",
+          "phase": 0.0
+        },
+        {
+          "clip": "ELDER_Slow_Walk",
+          "phase": 0.25
+        },
+        {
+          "clip": "ELDER_Slow_Walk",
+          "phase": 0.5
+        },
+        {
+          "clip": "ELDER_Slow_Walk",
+          "phase": 0.75
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "ConvoyInjuredIdle": {
+      "first": 1779,
+      "count": 8,
+      "source": "ConvoyArrival\\Refugee_Injured_Travel.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.3963266817393737,
+          0.004002125941610346,
+          -0.13392693139253897
+        ],
+        [
+          0.33584851289360795,
+          1.7864254841497313,
+          0.264184980944949
+        ]
+      ],
+      "frames": [
+        {
+          "clip": "SURV_Injured_Idle",
+          "phase": 0.0
+        },
+        {
+          "clip": "SURV_Injured_Idle",
+          "phase": 0.5
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "ConvoyInjuredWalk": {
+      "first": 1787,
+      "count": 16,
+      "source": "ConvoyArrival\\Refugee_Injured_Travel.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.3856487223573646,
+          0.004002125188841771,
+          -0.14617990527439575
+        ],
+        [
+          0.34884857382306855,
+          1.786318264969133,
+          0.3849254037590048
+        ]
+      ],
+      "frames": [
+        {
+          "clip": "SURV_Injured_Limp",
+          "phase": 0.0
+        },
+        {
+          "clip": "SURV_Injured_Limp",
+          "phase": 0.25
+        },
+        {
+          "clip": "SURV_Injured_Limp",
+          "phase": 0.5
+        },
+        {
+          "clip": "SURV_Injured_Limp",
+          "phase": 0.75
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
     }
   },
   "animation": {
@@ -11759,7 +12184,7 @@
       2.0
     ]
   },
-  "fingerprint": "1b3d72e696500e8d9e7fbe74f080cf25d05a7164105ea1c21af8689ca4161629",
+  "fingerprint": "e7cc9ccd2e4fcb2b07d14e9f62c03e8603f9d0a2aca1fa427749f81c7709e94f",
   "sha256": {
     "Characters\\Humanoid_TribalWarrior.glb": "16fab967c988114644985723bbd7f3925337fd3b003ecea2bc5986027050a14b",
     "Combat\\Player_Spear.glb": "14130c90a147705df027a7804b25b1f151ccda60c5e17e89d026576ee1246366",
@@ -11935,7 +12360,27 @@
     "SettlementCouncil\\Settlement_Negotiation_Records.glb": "1f0b33a4245b87a4b2aa221b0f2f868bcce30e7719f99cc3d3e2dcb80f5dc4d0",
     "SettlementCouncil\\Settlement_Negotiation_Records_Prepared.glb": "8876dbdac66c93e304c4de6c933f637c852b3a2720e6f9f9cac0bdf8ae414053",
     "SettlementCouncil\\Temporary_Stay_Boundary_Kit.glb": "c5b2406c050b32de619c0fff4f537246f417af2533e5c17813070e083d650e60",
-    "SettlementCouncil\\validation_report.json": "7b9f44f4a8d8e9d85bdca45adf70b06f250e1ff1b6012b367589bcaf024c12cb"
+    "SettlementCouncil\\validation_report.json": "7b9f44f4a8d8e9d85bdca45adf70b06f250e1ff1b6012b367589bcaf024c12cb",
+    "ConvoyArrival\\Arrival_Living_Layout.glb": "55dfab290608648e8e5017586faf384e958351b77395b1af97cd6bd2f5706885",
+    "ConvoyArrival\\Arrival_Living_Layout_Prepared.glb": "e21fb0ba289c3ba85028d463a1562a72134d6404b3954b21720740e993cd5994",
+    "ConvoyArrival\\carrier_manifest.json": "01c61af919a4037905ece605a9e22158fbbde0b8afa2e6cb619adcc918571bde",
+    "ConvoyArrival\\Convoy_Roadside_Rest.glb": "8b959e5a1bff45ab9053497d176fc54007b0143fb8bdf8805a0fccccc626c1a2",
+    "ConvoyArrival\\Departure_Muster_Markers.glb": "9bd8b6fa3c9951ad163b67050ab5aa3e251657754a67b99acdbf9cb8dc27df4f",
+    "ConvoyArrival\\mobility_manifest.json": "56850808091e5560451b98c09f35769702535afa7702cc40c7c59a13ca95c89c",
+    "ConvoyArrival\\npc_anchors.json": "a5746845977e9158a57c888b53b19288aa4863c38cd5434c4f5a50b8457e08ee",
+    "ConvoyArrival\\preparation_manifest.json": "72c807cb95fc11047a8e12e1cec68e27bd444e831f91e69ea20252a6365ed96a",
+    "ConvoyArrival\\Refugee_Elder_Travel.glb": "72beb25302d1896eed07b2193f1cc7a7184f3920079c1ab538d8fdcce5e22d01",
+    "ConvoyArrival\\Refugee_Injured_Travel.glb": "7e907a0cbd5f71e9efa07a20014a3bb20fc9d57d47a5c3588757a2d7d825e327",
+    "ConvoyArrival\\reuse_manifest.json": "8a4cbbf9faff53b32d79a75f07d1d5974891d18d94a1e0a9dff5c1772b2c2758",
+    "ConvoyArrival\\Stretcher_Carrier_Front.glb": "3cb8875dfb148b951eb91f26f0df1dda561cc4cccc723f012dff708ecaefab6c",
+    "ConvoyArrival\\Stretcher_Carrier_Rear.glb": "0193c18f9139b859fc74cde2263773f72e35c5cf868d15ed42c309f939846d80",
+    "ConvoyArrival\\Stretcher_Transport_Idle.glb": "3fe0ab72d47bf7473e70844692e5385532d85abc6e139028600afb9d009cc708",
+    "ConvoyArrival\\Stretcher_Transport_Walk.glb": "1f97a16975db3b7edbdd56be8caba5499d4060829be527ea6d6ddb1adfcce046",
+    "ConvoyArrival\\Temporary_Stay_Reception.glb": "5af9551d6313a3896509d1654fff090eef6808c94c79b57a71deb4f7363a0595",
+    "ConvoyArrival\\transport_validation_native.json": "2bb5a742440747730afb5b0e25feb13b9184e74ab4fa5dd3da4c6ef9546fa98a",
+    "ConvoyArrival\\Travel_Stretcher.glb": "b086509822a25829027a3865414f4472ad979b6f14fc58cd7aa8cd9bc08e38d7",
+    "ConvoyArrival\\Travel_Stretcher_Occupied.glb": "b7e1574f094d0ba2a900d3c51766b9b26d45079df16c6ca84f413dd4d9992593",
+    "ConvoyArrival\\validation_report.json": "ec8672c6cbee616eefdd4c6ca5aa17069b4e73e386106fc316326380a6c872ae"
   },
   "checkpoint": {
     "first": 903,
@@ -12038,5 +12483,28 @@
       0
     ]
   },
-  "council_base_fingerprint": "56d0125bfba14d370abe89c75ec56dc576d0c3a3d250acb6c90b4cfaf0869596"
+  "council_base_fingerprint": "56d0125bfba14d370abe89c75ec56dc576d0c3a3d250acb6c90b4cfaf0869596",
+  "convoy": {
+    "first": 1703,
+    "assets": [
+      "ConvoyProp0",
+      "ConvoyProp1",
+      "ConvoyProp2",
+      "ConvoyProp3",
+      "ConvoyProp4",
+      "ConvoyProp5",
+      "ConvoyProp6",
+      "ConvoyTransportIdle",
+      "ConvoyTransportWalk",
+      "ConvoyElderIdle",
+      "ConvoyElderWalk",
+      "ConvoyInjuredIdle",
+      "ConvoyInjuredWalk"
+    ],
+    "origin": [
+      6144,
+      640
+    ]
+  },
+  "convoy_base_fingerprint": "1b3d72e696500e8d9e7fbe74f080cf25d05a7164105ea1c21af8689ca4161629"
 }

@@ -1,0 +1,23 @@
+{
+  "checks": [
+    {
+      "mode": "Idle",
+      "four_hand_grip_error_m": 4.76837158203125e-07,
+      "root_drift": 0
+    },
+    {
+      "mode": "Walk",
+      "four_hand_grip_error_m": 5.470979139413184e-07,
+      "root_drift": 0
+    }
+  ],
+  "carry_raise_m": 0.82,
+  "patient_root_local": [
+    0,
+    0,
+    0.13
+  ],
+  "speed_mps": 0.5,
+  "fps": 30,
+  "walk_duration_seconds": 1.3333333333333333
+}
