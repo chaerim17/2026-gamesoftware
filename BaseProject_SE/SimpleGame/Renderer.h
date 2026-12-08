@@ -411,6 +411,7 @@ class Renderer
         bool flash = false);
     void CommunityCharacter(Point feet, int asset, int direction, int clip, float age, float gait);
     void CommunityProp(Point feet, int asset, int direction = 0);
+    void CouncilProp(Point feet, int asset);
     void PreparationProp(Point feet, int asset);
     void SurveyProp(Point feet, int asset);
     void SurveyResident(Point feet, int facing, int clip, float age, float gait);

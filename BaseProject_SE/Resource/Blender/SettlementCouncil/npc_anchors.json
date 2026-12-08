@@ -1,0 +1,290 @@
+{
+  "Main_Party_Discussion_Area": [
+    {
+      "name": "Sit_Mat_0",
+      "activity": "sit",
+      "position": [
+        -1.350000023841858,
+        0.0,
+        0.10000000149011612
+      ],
+      "yaw_rad": 1.5707963705062866
+    },
+    {
+      "name": "Sit_Mat_1",
+      "activity": "sit",
+      "position": [
+        1.350000023841858,
+        0.0,
+        0.10000000149011612
+      ],
+      "yaw_rad": -1.5707963705062866
+    },
+    {
+      "name": "Sit_Stone_0",
+      "activity": "sit",
+      "position": [
+        -0.8999999761581421,
+        1.25,
+        0.4300000071525574
+      ],
+      "yaw_rad": 0.0
+    },
+    {
+      "name": "Sit_Stone_1",
+      "activity": "sit",
+      "position": [
+        0.8999999761581421,
+        1.25,
+        0.4300000071525574
+      ],
+      "yaw_rad": 0.0
+    },
+    {
+      "name": "Sit_Chair",
+      "activity": "sit",
+      "position": [
+        0.0,
+        -1.25,
+        0.47999998927116394
+      ],
+      "yaw_rad": 3.1415927410125732
+    },
+    {
+      "name": "Place_CentralMap",
+      "activity": "placement",
+      "position": [
+        0.0,
+        0.0,
+        0.012000000104308128
+      ],
+      "yaw_rad": 0.0
+    },
+    {
+      "name": "Talk_Discussion",
+      "activity": "talk",
+      "position": [
+        0.0,
+        -2.25,
+        0.0
+      ],
+      "yaw_rad": 3.1415927410125732
+    },
+    {
+      "name": "Inspect_Council",
+      "activity": "inspect",
+      "position": [
+        0.0,
+        -2.4000000953674316,
+        0.0
+      ],
+      "yaw_rad": 3.1415927410125732
+    },
+    {
+      "name": "Work_Council",
+      "activity": "work",
+      "position": [
+        -2.1500000953674316,
+        0.0,
+        0.0
+      ],
+      "yaw_rad": 0.0
+    },
+    {
+      "name": "Handoff_Council",
+      "activity": "handoff",
+      "position": [
+        2.1500000953674316,
+        0.0,
+        0.0
+      ],
+      "yaw_rad": 3.1415927410125732
+    }
+  ],
+  "Settlement_Candidate_Tokens": [
+    {
+      "name": "Place_ValleyComparison",
+      "activity": "placement",
+      "position": [
+        -0.4000000059604645,
+        0.0,
+        0.019999999552965164
+      ],
+      "yaw_rad": 0.0
+    },
+    {
+      "name": "Place_CrossroadsComparison",
+      "activity": "placement",
+      "position": [
+        0.4000000059604645,
+        0.0,
+        0.019999999552965164
+      ],
+      "yaw_rad": 0.0
+    },
+    {
+      "name": "Inspect_CandidateComparison",
+      "activity": "inspect",
+      "position": [
+        0.0,
+        -1.5,
+        0.0
+      ],
+      "yaw_rad": 3.1415927410125732
+    },
+    {
+      "name": "Work_CandidateComparison",
+      "activity": "work",
+      "position": [
+        0.0,
+        0.8999999761581421,
+        0.0
+      ],
+      "yaw_rad": 0.0
+    },
+    {
+      "name": "Handoff_CandidateComparison",
+      "activity": "handoff",
+      "position": [
+        0.0,
+        -2.299999952316284,
+        0.0
+      ],
+      "yaw_rad": 3.1415927410125732
+    }
+  ],
+  "Settlement_Negotiation_Records": [
+    {
+      "name": "Text_Water",
+      "activity": "text_surface",
+      "position": [
+        -0.46000000834465027,
+        1.1200000047683716,
+        0.7570000290870667
+      ],
+      "yaw_rad": 0.0
+    },
+    {
+      "name": "Text_Farming",
+      "activity": "text_surface",
+      "position": [
+        0.46000000834465027,
+        1.1200000047683716,
+        0.7570000290870667
+      ],
+      "yaw_rad": 0.0
+    },
+    {
+      "name": "Text_Housing",
+      "activity": "text_surface",
+      "position": [
+        -0.46000000834465027,
+        0.6800000071525574,
+        0.7570000290870667
+      ],
+      "yaw_rad": 0.0
+    },
+    {
+      "name": "Text_Shared_Work",
+      "activity": "text_surface",
+      "position": [
+        0.46000000834465027,
+        0.6800000071525574,
+        0.7570000290870667
+      ],
+      "yaw_rad": 0.0
+    },
+    {
+      "name": "Inspect_NegotiationRecords",
+      "activity": "inspect",
+      "position": [
+        0.0,
+        -1.7999999523162842,
+        0.0
+      ],
+      "yaw_rad": 3.1415927410125732
+    },
+    {
+      "name": "Work_NegotiationRecords",
+      "activity": "work",
+      "position": [
+        0.0,
+        1.899999976158142,
+        0.0
+      ],
+      "yaw_rad": 0.0
+    },
+    {
+      "name": "Handoff_NegotiationRecords",
+      "activity": "handoff",
+      "position": [
+        1.350000023841858,
+        -1.25,
+        0.0
+      ],
+      "yaw_rad": 3.1415927410125732
+    }
+  ],
+  "Temporary_Stay_Boundary_Kit": [
+    {
+      "name": "Place_Luggage",
+      "activity": "placement",
+      "position": [
+        0.699999988079071,
+        0.75,
+        0.0
+      ],
+      "yaw_rad": 0.0
+    },
+    {
+      "name": "Rest_Available",
+      "activity": "rest",
+      "position": [
+        -0.699999988079071,
+        0.75,
+        0.019999999552965164
+      ],
+      "yaw_rad": 0.0
+    },
+    {
+      "name": "Entrance_TemporaryStay",
+      "activity": "entrance",
+      "position": [
+        0.0,
+        -1.25,
+        0.0
+      ],
+      "yaw_rad": 3.1415927410125732
+    },
+    {
+      "name": "Inspect_TemporaryStay",
+      "activity": "inspect",
+      "position": [
+        0.0,
+        -1.600000023841858,
+        0.0
+      ],
+      "yaw_rad": 3.1415927410125732
+    },
+    {
+      "name": "Work_TemporaryStay",
+      "activity": "work",
+      "position": [
+        -2.049999952316284,
+        0.44999998807907104,
+        0.0
+      ],
+      "yaw_rad": 0.0
+    },
+    {
+      "name": "Handoff_TemporaryStay",
+      "activity": "handoff",
+      "position": [
+        2.049999952316284,
+        0.44999998807907104,
+        0.0
+      ],
+      "yaw_rad": 3.1415927410125732
+    }
+  ]
+}

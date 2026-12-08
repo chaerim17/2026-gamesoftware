@@ -114,6 +114,7 @@ void LevelOne::RestartWorld()
     communityScene = CommunityScene{};
     settlementSurvey = SettlementInvestigation{};
     departurePreparation = DeparturePreparation{};
+    settlementCouncil = SettlementCouncil{};
     lakeScenery.clear();
     map.LoadFixedWorld();
     warriorCamp = WarriorCamp{};
@@ -212,6 +213,7 @@ void LevelOne::RestartWorld()
     BeginCommunityScene();
     BeginSettlementSurvey();
     BeginDeparturePreparation();
+    BeginSettlementCouncil();
     dodgeTime = dodgeCooldown = 0;
 }
 
@@ -378,7 +380,11 @@ void LevelOne::KeyDown(unsigned char raw)
 
     if (panel == Panel::Story)
     {
-        if (departurePreparation.choosing >= 0 && (key == '1' || key == '2'))
+        if (settlementCouncil.menu > 0 && key >= '1' && key <= '5')
+        {
+            ChooseSettlementCouncil(key - '0');
+        }
+        else if (departurePreparation.choosing >= 0 && (key == '1' || key == '2'))
         {
             ChooseDeparturePreparation(key - '0');
         }
@@ -392,6 +398,7 @@ void LevelOne::KeyDown(unsigned char raw)
         }
         else if (key == 27 || key == 'e')
         {
+            settlementCouncil.menu = 0;
             departurePreparation.choosing = -1;
             choosingRoute = false;
             choosingCouncil = false;
@@ -734,6 +741,10 @@ void LevelOne::UpdateEnemies(float dt)
 
 void LevelOne::Interact()
 {
+    if (InteractSettlementCouncil())
+    {
+        return;
+    }
     if (InteractDeparturePreparation())
     {
         return;
@@ -1094,6 +1105,10 @@ bool LevelOne::RespawnEnemy(Enemy& enemy)
         {
             surveyArea = surveyArea || (site.placed && Distance(point, site.position) < 7);
         }
+        for (const auto& site : settlementCouncil.sites)
+        {
+            surveyArea = surveyArea || (site.placed && Distance(point, site.position) < 7);
+        }
         if (surveyArea)
         {
             continue;
@@ -1131,6 +1146,7 @@ bool LevelOne::RespawnEnemy(Enemy& enemy)
 void LevelOne::OpenStory(const std::string& title, const std::string& text)
 {
     surveyReportPanel = false;
+    settlementCouncil.menu = 0;
     departurePreparation.choosing = -1;
     choosingCouncil = false;
     storyTitle = title;
@@ -1280,6 +1296,10 @@ int LevelOne::NearbyStorySite() const
 
 Point LevelOne::JourneyTarget() const
 {
+    if (journeyStage >= JourneyStage::DepartureReady)
+    {
+        return SettlementCouncilTarget();
+    }
     if (journeyStage >= JourneyStage::JourneyPreparation)
     {
         return DeparturePreparationTarget();
@@ -1387,8 +1407,11 @@ std::string LevelOne::JourneyObjective() const
         case JourneyStage::SurveyReturn:
             return "본대 생활 담당자에게 조사 결과 전달 / 공동 기록에 보고 남기기";
         case JourneyStage::JourneyPreparation:
-        case JourneyStage::DepartureReady:
             return DeparturePreparationObjective();
+        case JourneyStage::DepartureReady:
+        case JourneyStage::SettlementNegotiation:
+        case JourneyStage::SettlementPlanReady:
+            return SettlementCouncilObjective();
     }
 
     return "J에서 현재 여정 확인";
@@ -1879,6 +1902,11 @@ void LevelOne::RestoreJourney()
         departurePreparation.ready = 7u;
         departurePreparation.routeChecked = 63u;
         departurePreparation.sources.fill("이전 여정의 이동 준비 완료 기록 · 세부 경위 미확인");
+    }
+    if (journeyStage >= JourneyStage::SettlementNegotiation)
+    {
+        journeyStage = JourneyStage::DepartureReady;
+        journal.push_back("이전 협의 단계 기록 · 후보와 조건별 출처가 없어 본대에서 협의안을 다시 대조해야 한다.");
     }
     routeChoice = progress.savedRouteChoice;
     routeInvestigated = progress.savedRouteInvestigated;

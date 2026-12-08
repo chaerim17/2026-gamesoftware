@@ -431,6 +431,11 @@ bool LevelOne::InteractCommunityScene()
         "물통과 쉬는 자리를 살피고 있어. 다음 길이 정해질 때까지 여기서 서로 돕고 있어.",
         "서두르기보다 잠시 앉아 쉬어야겠어. 아직 함께 이동할 준비가 되지는 않았어.",
         "여기 누워 쉬고 있어. 다음 길이 안전한지 먼저 알아봐 줬으면 해."};
+    if (journeyStage >= JourneyStage::DepartureReady)
+    {
+        HearSettlementOpinion(actor);
+        return true;
+    }
     if (actor < 6)
     {
         scene.clips[actor] = 2;

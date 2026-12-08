@@ -364,6 +364,14 @@ void LevelOne::DrawWorld(Renderer& r)
             items.push_back({site.position.x + site.position.y, 29, i});
         }
     }
+    for (int i = 0; i < 6; ++i)
+    {
+        const auto& site = settlementCouncil.sites[i];
+        if (site.placed && Visible(site.position, 200))
+        {
+            items.push_back({site.position.x + site.position.y, 30, i});
+        }
+    }
     std::stable_sort(items.begin(),
         items.end(),
         [](const DrawItem& a, const DrawItem& b)
@@ -373,6 +381,11 @@ void LevelOne::DrawWorld(Renderer& r)
 
     for (const DrawItem& item : items)
     {
+        if (item.type == 30)
+        {
+            DrawSettlementCouncil(r, item.index);
+            continue;
+        }
         if (item.type == 29)
         {
             DrawDeparturePreparation(r, item.index);
@@ -1392,8 +1405,8 @@ void LevelOne::DrawPanels(Renderer& r)
         {
             r.Text(150, 258, JourneyObjective(), Gold, 1.35f, 970);
             std::string fact =
-                journeyStage == JourneyStage::DepartureReady
-                    ? "이동 준비 결과를 보고했다. 본대의 행선지·이동 부담 협의와 실제 출발은 남아 있다."
+                journeyStage >= JourneyStage::DepartureReady
+                    ? "본대 의견과 현지 조건을 대조한다. 협의안·개인 의견·전원 동의는 서로 구분한다."
                 : journeyStage == JourneyStage::JourneyPreparation
                     ? "두 후보지의 가능성과 부담을 보고했다. 본대의 출발 준비와 최종 협의는 남아 있다."
                 : journeyStage == JourneyStage::SurveyReturn
@@ -1411,7 +1424,23 @@ void LevelOne::DrawPanels(Renderer& r)
                 : journeyStage == JourneyStage::Reunited
                     ? "확인한 사실: 캠프에서 부족 일부의 생존을 확인했다. 모두와 재회한 것은 아니다."
                     : "확인한 사실: 고향의 흔적과 증언을 통해 떠난 사람들의 행방을 찾고 있다.";
-            if (journeyStage >= JourneyStage::JourneyPreparation)
+            if (journeyStage >= JourneyStage::DepartureReady)
+            {
+                int heard = 0, unknown = 0;
+                for (int actor = 0; actor < 8; ++actor)
+                {
+                    bool available = communityScene.health[actor] > 0 && !communityScene.afraid[actor];
+                    heard += available && (settlementCouncil.heard & (1u << actor)) ? 1 : 0;
+                    unknown += !available ? 1 : 0;
+                }
+                fact += "\n현재 대화 가능자 중 직접 확인 " + std::to_string(heard) +
+                    "명 / 부재·경계로 현재 의견 미확인 " + std::to_string(unknown) + "명";
+                fact += "\n협의 후보: " + std::string(settlementCouncil.candidate == 1 ? "계곡" :
+                    settlementCouncil.candidate == 2 ? "갈림길" : "미선택");
+                fact += journeyStage != JourneyStage::SettlementPlanReady ? " · 조건 대조 후 본대에 보고" :
+                    settlementCouncil.reportedDirect ? " · 생활 담당자에게 보고" : " · 공동 기록에 보고";
+            }
+            else if (journeyStage >= JourneyStage::JourneyPreparation)
             {
                 fact += "\n보급 " + std::string((departurePreparation.ready & 1u) ? "준비" : "미준비") +
                     " / 치료 도구 " + ((departurePreparation.ready & 2u) ? "준비" : "미준비") +

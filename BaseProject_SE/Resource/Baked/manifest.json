@@ -11592,6 +11592,151 @@
         0.0,
         0.0
       ]
+    },
+    "CouncilProp0": {
+      "first": 1683,
+      "count": 4,
+      "source": "SettlementCouncil\\Main_Party_Discussion_Area.glb",
+      "render_scale": 0.6816076999308674,
+      "bounds": [
+        [
+          -1.7750000357627869,
+          -0.019999995827674866,
+          -1.5299999713897705
+        ],
+        [
+          1.7750000357627869,
+          1.0299999713897705,
+          1.4850000478327274
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "CouncilProp1": {
+      "first": 1687,
+      "count": 4,
+      "source": "SettlementCouncil\\Settlement_Candidate_Tokens.glb",
+      "render_scale": 0.6527947723395322,
+      "bounds": [
+        [
+          -1.620000034570694,
+          -0.004999998956918716,
+          -0.6350000239908695
+        ],
+        [
+          1.6900000423192978,
+          1.4500000476837158,
+          0.7849999815225601
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "CouncilProp2": {
+      "first": 1691,
+      "count": 4,
+      "source": "SettlementCouncil\\Settlement_Negotiation_Records.glb",
+      "render_scale": 0.8353317192669688,
+      "bounds": [
+        [
+          -0.875,
+          0.007000000216066837,
+          -1.3459999486804008
+        ],
+        [
+          0.875,
+          0.7560000000521541,
+          1.040411128845791
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "CouncilProp3": {
+      "first": 1695,
+      "count": 4,
+      "source": "SettlementCouncil\\Temporary_Stay_Boundary_Kit.glb",
+      "render_scale": 0.5432467258397008,
+      "bounds": [
+        [
+          -1.4319999776780605,
+          -0.004999998956918716,
+          -1.5319999419152737
+        ],
+        [
+          1.4319999776780605,
+          0.5799999833106995,
+          0.6319999657571316
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "CouncilProp4": {
+      "first": 1699,
+      "count": 4,
+      "source": "SettlementCouncil\\Settlement_Negotiation_Records_Prepared.glb",
+      "render_scale": 0.8353317192669688,
+      "bounds": [
+        [
+          -0.875,
+          0.006000000052154064,
+          -1.3459999486804008
+        ],
+        [
+          0.875,
+          0.7560000000521541,
+          0.9300000220537186
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
     }
   },
   "animation": {
@@ -11614,7 +11759,7 @@
       2.0
     ]
   },
-  "fingerprint": "56d0125bfba14d370abe89c75ec56dc576d0c3a3d250acb6c90b4cfaf0869596",
+  "fingerprint": "1b3d72e696500e8d9e7fbe74f080cf25d05a7164105ea1c21af8689ca4161629",
   "sha256": {
     "Characters\\Humanoid_TribalWarrior.glb": "16fab967c988114644985723bbd7f3925337fd3b003ecea2bc5986027050a14b",
     "Combat\\Player_Spear.glb": "14130c90a147705df027a7804b25b1f151ccda60c5e17e89d026576ee1246366",
@@ -11782,7 +11927,15 @@
     "DeparturePreparation\\Travel_Food_Supply_Set_Prepared.glb": "537b9ea0bcf2537e187c0e71922cd9eaf5eb5c3a160c16fc61b0f250e3d34de7",
     "DeparturePreparation\\Travel_Medical_Tools_Set.glb": "72f24c67bea0c5ccc40814ca351ade01a02abab424f4612477f78bdbd826a406",
     "DeparturePreparation\\Travel_Plan_Records_Set.glb": "f96f20d50d8235042bbc1dd4aeb1552ea0c05d93026a48ffef70f219cff2339c",
-    "DeparturePreparation\\validation_report.json": "491c2053a63f8089bd8dff69cfb770b211403bf96061bc5584296e73b7512b27"
+    "DeparturePreparation\\validation_report.json": "491c2053a63f8089bd8dff69cfb770b211403bf96061bc5584296e73b7512b27",
+    "SettlementCouncil\\Main_Party_Discussion_Area.glb": "4cf2a512b5b178a3922ecc4f41f5bbe98009734bcd18fddb2ddda55063cd092c",
+    "SettlementCouncil\\npc_anchors.json": "68df7e76faa4a8f2f60234bd5ae6f6ca8c21e1d0439105052dc34d3e5d453fdb",
+    "SettlementCouncil\\preparation_manifest.json": "32b5db4626e70453809ab44a47d5d3a548fb223adb8567ab58f3a025d58b7a87",
+    "SettlementCouncil\\Settlement_Candidate_Tokens.glb": "bd46639a8576b4d426b553e482caa56c62028b4ba01f0e96a10d048cfaf33af7",
+    "SettlementCouncil\\Settlement_Negotiation_Records.glb": "1f0b33a4245b87a4b2aa221b0f2f868bcce30e7719f99cc3d3e2dcb80f5dc4d0",
+    "SettlementCouncil\\Settlement_Negotiation_Records_Prepared.glb": "8876dbdac66c93e304c4de6c933f637c852b3a2720e6f9f9cac0bdf8ae414053",
+    "SettlementCouncil\\Temporary_Stay_Boundary_Kit.glb": "c5b2406c050b32de619c0fff4f537246f417af2533e5c17813070e083d650e60",
+    "SettlementCouncil\\validation_report.json": "7b9f44f4a8d8e9d85bdca45adf70b06f250e1ff1b6012b367589bcaf024c12cb"
   },
   "checkpoint": {
     "first": 903,
@@ -11870,5 +12023,20 @@
       7808
     ]
   },
-  "preparation_base_fingerprint": "85af53360b23e527836f18889df3776e36f7d46cb7c2a9415524f6b2efc0a0f0"
+  "preparation_base_fingerprint": "85af53360b23e527836f18889df3776e36f7d46cb7c2a9415524f6b2efc0a0f0",
+  "council": {
+    "first": 1683,
+    "assets": [
+      "CouncilProp0",
+      "CouncilProp1",
+      "CouncilProp2",
+      "CouncilProp3",
+      "CouncilProp4"
+    ],
+    "origin": [
+      6144,
+      0
+    ]
+  },
+  "council_base_fingerprint": "56d0125bfba14d370abe89c75ec56dc576d0c3a3d250acb6c90b4cfaf0869596"
 }

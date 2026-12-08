@@ -1,0 +1,87 @@
+{
+  "assets": [
+    {
+      "id": "Main_Party_Discussion_Area",
+      "swap_pairs_same_origin": 0,
+      "activities": [
+        "handoff",
+        "inspect",
+        "placement",
+        "sit",
+        "talk",
+        "work"
+      ],
+      "roundtrips": [
+        {
+          "file": "Main_Party_Discussion_Area.glb",
+          "state": "before",
+          "mesh_count": 15,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "Settlement_Candidate_Tokens",
+      "swap_pairs_same_origin": 0,
+      "activities": [
+        "handoff",
+        "inspect",
+        "placement",
+        "work"
+      ],
+      "roundtrips": [
+        {
+          "file": "Settlement_Candidate_Tokens.glb",
+          "state": "before",
+          "mesh_count": 20,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "Settlement_Negotiation_Records",
+      "swap_pairs_same_origin": 1,
+      "activities": [
+        "handoff",
+        "inspect",
+        "text_surface",
+        "work"
+      ],
+      "roundtrips": [
+        {
+          "file": "Settlement_Negotiation_Records.glb",
+          "state": "before",
+          "mesh_count": 114,
+          "ok": true
+        },
+        {
+          "file": "Settlement_Negotiation_Records_Prepared.glb",
+          "state": "prepared",
+          "mesh_count": 21,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "Temporary_Stay_Boundary_Kit",
+      "swap_pairs_same_origin": 0,
+      "activities": [
+        "entrance",
+        "handoff",
+        "inspect",
+        "placement",
+        "rest",
+        "work"
+      ],
+      "roundtrips": [
+        {
+          "file": "Temporary_Stay_Boundary_Kit.glb",
+          "state": "before",
+          "mesh_count": 13,
+          "ok": true
+        }
+      ]
+    }
+  ],
+  "errors": []
+}

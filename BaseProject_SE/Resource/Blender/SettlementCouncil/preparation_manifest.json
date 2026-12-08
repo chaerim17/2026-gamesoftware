@@ -1,0 +1,568 @@
+[
+  {
+    "id": "Main_Party_Discussion_Area",
+    "name_ko": "본대 논의 자리 · 중앙 지도 공간",
+    "blend": "Main_Party_Discussion_Area.blend",
+    "glb": "Main_Party_Discussion_Area.glb",
+    "prepared_glb": null,
+    "swap_pairs": [],
+    "default_state": "before",
+    "modules": [
+      {
+        "name": "Small_Sitting_Mat_0",
+        "origin": [
+          -1.350000023841858,
+          0.0,
+          0.0
+        ],
+        "state": "common",
+        "mesh_count": 1
+      },
+      {
+        "name": "Small_Sitting_Mat_1",
+        "origin": [
+          1.350000023841858,
+          0.0,
+          0.0
+        ],
+        "state": "common",
+        "mesh_count": 1
+      },
+      {
+        "name": "Sitting_Stone_0",
+        "origin": [
+          -0.8999999761581421,
+          1.25,
+          0.0
+        ],
+        "state": "common",
+        "mesh_count": 1
+      },
+      {
+        "name": "Sitting_Stone_1",
+        "origin": [
+          0.8999999761581421,
+          1.25,
+          0.0
+        ],
+        "state": "common",
+        "mesh_count": 1
+      },
+      {
+        "name": "Simple_Wooden_Chair",
+        "origin": [
+          0.0,
+          -1.25,
+          0.0
+        ],
+        "state": "common",
+        "mesh_count": 11
+      }
+    ],
+    "mesh_count": 15,
+    "markers": [
+      {
+        "name": "Sit_Mat_0",
+        "activity": "sit",
+        "position": [
+          -1.350000023841858,
+          0.0,
+          0.10000000149011612
+        ],
+        "yaw_rad": 1.5707963705062866
+      },
+      {
+        "name": "Sit_Mat_1",
+        "activity": "sit",
+        "position": [
+          1.350000023841858,
+          0.0,
+          0.10000000149011612
+        ],
+        "yaw_rad": -1.5707963705062866
+      },
+      {
+        "name": "Sit_Stone_0",
+        "activity": "sit",
+        "position": [
+          -0.8999999761581421,
+          1.25,
+          0.4300000071525574
+        ],
+        "yaw_rad": 0.0
+      },
+      {
+        "name": "Sit_Stone_1",
+        "activity": "sit",
+        "position": [
+          0.8999999761581421,
+          1.25,
+          0.4300000071525574
+        ],
+        "yaw_rad": 0.0
+      },
+      {
+        "name": "Sit_Chair",
+        "activity": "sit",
+        "position": [
+          0.0,
+          -1.25,
+          0.47999998927116394
+        ],
+        "yaw_rad": 3.1415927410125732
+      },
+      {
+        "name": "Place_CentralMap",
+        "activity": "placement",
+        "position": [
+          0.0,
+          0.0,
+          0.012000000104308128
+        ],
+        "yaw_rad": 0.0
+      },
+      {
+        "name": "Talk_Discussion",
+        "activity": "talk",
+        "position": [
+          0.0,
+          -2.25,
+          0.0
+        ],
+        "yaw_rad": 3.1415927410125732
+      },
+      {
+        "name": "Inspect_Council",
+        "activity": "inspect",
+        "position": [
+          0.0,
+          -2.4000000953674316,
+          0.0
+        ],
+        "yaw_rad": 3.1415927410125732
+      },
+      {
+        "name": "Work_Council",
+        "activity": "work",
+        "position": [
+          -2.1500000953674316,
+          0.0,
+          0.0
+        ],
+        "yaw_rad": 0.0
+      },
+      {
+        "name": "Handoff_Council",
+        "activity": "handoff",
+        "position": [
+          2.1500000953674316,
+          0.0,
+          0.0
+        ],
+        "yaw_rad": 3.1415927410125732
+      }
+    ]
+  },
+  {
+    "id": "Settlement_Candidate_Tokens",
+    "name_ko": "계곡·갈림길 후보지 그림 표식과 돌·나무패",
+    "blend": "Settlement_Candidate_Tokens.blend",
+    "glb": "Settlement_Candidate_Tokens.glb",
+    "prepared_glb": null,
+    "swap_pairs": [],
+    "default_state": "before",
+    "modules": [
+      {
+        "name": "Valley_Picture_Marker",
+        "origin": [
+          -1.2000000476837158,
+          0.6000000238418579,
+          0.0
+        ],
+        "state": "common",
+        "mesh_count": 7
+      },
+      {
+        "name": "Valley_Movable_Stone",
+        "origin": [
+          -1.2000000476837158,
+          -0.6499999761581421,
+          0.0
+        ],
+        "state": "common",
+        "mesh_count": 3
+      },
+      {
+        "name": "Valley_Wooden_Tally_Tile",
+        "origin": [
+          -0.8199999928474426,
+          -0.6499999761581421,
+          0.0
+        ],
+        "state": "common",
+        "mesh_count": 1
+      },
+      {
+        "name": "Crossroads_Picture_Marker",
+        "origin": [
+          1.2000000476837158,
+          0.6000000238418579,
+          0.0
+        ],
+        "state": "common",
+        "mesh_count": 5
+      },
+      {
+        "name": "Crossroads_Movable_Stone",
+        "origin": [
+          1.2000000476837158,
+          -0.6499999761581421,
+          0.0
+        ],
+        "state": "common",
+        "mesh_count": 3
+      },
+      {
+        "name": "Crossroads_Wooden_Tally_Tile",
+        "origin": [
+          1.5800000429153442,
+          -0.6499999761581421,
+          0.0
+        ],
+        "state": "common",
+        "mesh_count": 1
+      }
+    ],
+    "mesh_count": 20,
+    "markers": [
+      {
+        "name": "Place_ValleyComparison",
+        "activity": "placement",
+        "position": [
+          -0.4000000059604645,
+          0.0,
+          0.019999999552965164
+        ],
+        "yaw_rad": 0.0
+      },
+      {
+        "name": "Place_CrossroadsComparison",
+        "activity": "placement",
+        "position": [
+          0.4000000059604645,
+          0.0,
+          0.019999999552965164
+        ],
+        "yaw_rad": 0.0
+      },
+      {
+        "name": "Inspect_CandidateComparison",
+        "activity": "inspect",
+        "position": [
+          0.0,
+          -1.5,
+          0.0
+        ],
+        "yaw_rad": 3.1415927410125732
+      },
+      {
+        "name": "Work_CandidateComparison",
+        "activity": "work",
+        "position": [
+          0.0,
+          0.8999999761581421,
+          0.0
+        ],
+        "yaw_rad": 0.0
+      },
+      {
+        "name": "Handoff_CandidateComparison",
+        "activity": "handoff",
+        "position": [
+          0.0,
+          -2.299999952316284,
+          0.0
+        ],
+        "yaw_rad": 3.1415927410125732
+      }
+    ]
+  },
+  {
+    "id": "Settlement_Negotiation_Records",
+    "name_ko": "정착 조건 협의 · 빈 기록지와 묶기 전/후 문서",
+    "blend": "Settlement_Negotiation_Records.blend",
+    "glb": "Settlement_Negotiation_Records.glb",
+    "prepared_glb": "Settlement_Negotiation_Records_Prepared.glb",
+    "swap_pairs": [
+      {
+        "before": "Document_Bundle_Unbound",
+        "prepared": "Document_Bundle_Bound",
+        "origin": [
+          0.0,
+          -0.699999988079071,
+          0.0
+        ]
+      }
+    ],
+    "default_state": "before",
+    "modules": [
+      {
+        "name": "Writing_Stand",
+        "origin": [
+          0.0,
+          0.8999999761581421,
+          0.0
+        ],
+        "state": "common",
+        "mesh_count": 9
+      },
+      {
+        "name": "Blank_Record_Water",
+        "origin": [
+          -0.46000000834465027,
+          1.1200000047683716,
+          0.75
+        ],
+        "state": "common",
+        "mesh_count": 1
+      },
+      {
+        "name": "Blank_Record_Farming",
+        "origin": [
+          0.46000000834465027,
+          1.1200000047683716,
+          0.75
+        ],
+        "state": "common",
+        "mesh_count": 1
+      },
+      {
+        "name": "Blank_Record_Housing",
+        "origin": [
+          -0.46000000834465027,
+          0.6800000071525574,
+          0.75
+        ],
+        "state": "common",
+        "mesh_count": 1
+      },
+      {
+        "name": "Blank_Record_Shared_Work",
+        "origin": [
+          0.46000000834465027,
+          0.6800000071525574,
+          0.75
+        ],
+        "state": "common",
+        "mesh_count": 1
+      },
+      {
+        "name": "Document_Bundle_Unbound",
+        "origin": [
+          0.0,
+          -0.699999988079071,
+          0.0
+        ],
+        "state": "before",
+        "mesh_count": 101
+      },
+      {
+        "name": "Document_Bundle_Bound",
+        "origin": [
+          0.0,
+          -0.699999988079071,
+          0.0
+        ],
+        "state": "prepared",
+        "mesh_count": 8
+      }
+    ],
+    "mesh_count": 122,
+    "markers": [
+      {
+        "name": "Text_Water",
+        "activity": "text_surface",
+        "position": [
+          -0.46000000834465027,
+          1.1200000047683716,
+          0.7570000290870667
+        ],
+        "yaw_rad": 0.0
+      },
+      {
+        "name": "Text_Farming",
+        "activity": "text_surface",
+        "position": [
+          0.46000000834465027,
+          1.1200000047683716,
+          0.7570000290870667
+        ],
+        "yaw_rad": 0.0
+      },
+      {
+        "name": "Text_Housing",
+        "activity": "text_surface",
+        "position": [
+          -0.46000000834465027,
+          0.6800000071525574,
+          0.7570000290870667
+        ],
+        "yaw_rad": 0.0
+      },
+      {
+        "name": "Text_Shared_Work",
+        "activity": "text_surface",
+        "position": [
+          0.46000000834465027,
+          0.6800000071525574,
+          0.7570000290870667
+        ],
+        "yaw_rad": 0.0
+      },
+      {
+        "name": "Inspect_NegotiationRecords",
+        "activity": "inspect",
+        "position": [
+          0.0,
+          -1.7999999523162842,
+          0.0
+        ],
+        "yaw_rad": 3.1415927410125732
+      },
+      {
+        "name": "Work_NegotiationRecords",
+        "activity": "work",
+        "position": [
+          0.0,
+          1.899999976158142,
+          0.0
+        ],
+        "yaw_rad": 0.0
+      },
+      {
+        "name": "Handoff_NegotiationRecords",
+        "activity": "handoff",
+        "position": [
+          1.350000023841858,
+          -1.25,
+          0.0
+        ],
+        "yaw_rad": 3.1415927410125732
+      }
+    ]
+  },
+  {
+    "id": "Temporary_Stay_Boundary_Kit",
+    "name_ko": "임시 체류 · 경계·열린 출입구·깔개·짐 자리",
+    "blend": "Temporary_Stay_Boundary_Kit.blend",
+    "glb": "Temporary_Stay_Boundary_Kit.glb",
+    "prepared_glb": null,
+    "swap_pairs": [],
+    "default_state": "before",
+    "modules": [
+      {
+        "name": "Boundary_Corner_Stakes",
+        "origin": [
+          0.0,
+          0.44999998807907104,
+          0.0
+        ],
+        "state": "common",
+        "mesh_count": 4
+      },
+      {
+        "name": "Separate_Boundary_Ropes",
+        "origin": [
+          0.0,
+          0.44999998807907104,
+          0.0
+        ],
+        "state": "common",
+        "mesh_count": 3
+      },
+      {
+        "name": "Folded_Stay_Mat",
+        "origin": [
+          -0.699999988079071,
+          0.75,
+          0.0
+        ],
+        "state": "common",
+        "mesh_count": 1
+      },
+      {
+        "name": "Luggage_Place_Marker",
+        "origin": [
+          0.699999988079071,
+          0.75,
+          0.0
+        ],
+        "state": "common",
+        "mesh_count": 5
+      }
+    ],
+    "mesh_count": 13,
+    "markers": [
+      {
+        "name": "Place_Luggage",
+        "activity": "placement",
+        "position": [
+          0.699999988079071,
+          0.75,
+          0.0
+        ],
+        "yaw_rad": 0.0
+      },
+      {
+        "name": "Rest_Available",
+        "activity": "rest",
+        "position": [
+          -0.699999988079071,
+          0.75,
+          0.019999999552965164
+        ],
+        "yaw_rad": 0.0
+      },
+      {
+        "name": "Entrance_TemporaryStay",
+        "activity": "entrance",
+        "position": [
+          0.0,
+          -1.25,
+          0.0
+        ],
+        "yaw_rad": 3.1415927410125732
+      },
+      {
+        "name": "Inspect_TemporaryStay",
+        "activity": "inspect",
+        "position": [
+          0.0,
+          -1.600000023841858,
+          0.0
+        ],
+        "yaw_rad": 3.1415927410125732
+      },
+      {
+        "name": "Work_TemporaryStay",
+        "activity": "work",
+        "position": [
+          -2.049999952316284,
+          0.44999998807907104,
+          0.0
+        ],
+        "yaw_rad": 0.0
+      },
+      {
+        "name": "Handoff_TemporaryStay",
+        "activity": "handoff",
+        "position": [
+          2.049999952316284,
+          0.44999998807907104,
+          0.0
+        ],
+        "yaw_rad": 3.1415927410125732
+      }
+    ]
+  }
+]

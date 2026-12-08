@@ -449,7 +449,10 @@ void LevelOne::ReportDeparturePreparation(bool direct)
         }
         preparation.reportKnown = true;
         preparation.reportedDirect = preparation.reportedDirect || direct;
-        journeyStage = JourneyStage::DepartureReady;
+        if (journeyStage < JourneyStage::DepartureReady)
+        {
+            journeyStage = JourneyStage::DepartureReady;
+        }
         Save();
     }
     OpenStory(ready ? "이동 준비 보고 완료" : "본대의 이동 준비 점검",

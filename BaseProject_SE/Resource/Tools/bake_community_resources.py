@@ -24,7 +24,7 @@ parser.add_argument('--output', type=Path, required=True)
 args = parser.parse_args()
 tool = Path(__file__).with_name('bake_resources.py')
 manifest = json.loads((args.output / 'manifest.json').read_text(encoding='utf-8'))
-if 'survey' in manifest or 'preparation' in manifest:
+if 'survey' in manifest or 'preparation' in manifest or 'council' in manifest:
     raise ValueError('Survey extension present; use full bake to rebuild community and survey together')
 raw = (args.output / 'world-atlas.bin').read_bytes()
 magic, width, height, count, identity = struct.unpack_from('<IIIIQ', raw)

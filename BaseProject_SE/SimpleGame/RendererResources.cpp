@@ -5,6 +5,7 @@
 #include "../Resource/Baked/CommunityLayout.h"
 #include "../Resource/Baked/SurveyLayout.h"
 #include "../Resource/Baked/PreparationLayout.h"
+#include "../Resource/Baked/CouncilLayout.h"
 #include "GameStorage.h"
 #include "Platform.h"
 #include <fstream>
@@ -380,6 +381,15 @@ void Renderer::CommunityProp(Point feet, int asset, int direction)
         feet,
         1.f / CommunityResources::PropScales[asset],
         {1, 1, 1});
+}
+
+void Renderer::CouncilProp(Point feet, int asset)
+{
+    if (asset >= 0 && asset < 5)
+    {
+        ResourceQuad(CouncilResources::PropFirst[asset], feet,
+            1.f / CouncilResources::PropScales[asset], {1, 1, 1});
+    }
 }
 
 void Renderer::PreparationProp(Point feet, int asset)

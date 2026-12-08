@@ -360,7 +360,9 @@ class LevelOne
         SettlementSurvey,
         SurveyReturn,
         JourneyPreparation,
-        DepartureReady
+        DepartureReady,
+        SettlementNegotiation,
+        SettlementPlanReady
     };
 
     JourneyStage journeyStage = JourneyStage::Ruins;
@@ -493,6 +495,30 @@ class LevelOne
     std::string DeparturePreparationObjective() const;
     Point DeparturePreparationTarget() const;
     void DrawDeparturePreparation(Renderer& renderer, int index);
+    struct SettlementCouncil
+    {
+        std::array<SurveySite, 6> sites{};
+        unsigned heard = 0, unavailable = 0;
+        int candidate = 0, menu = 0, menuRegion = -1, speaker = -2;
+        std::array<unsigned, 2> terms{}, directTerms{};
+        std::array<bool, 2> accepted{};
+        std::array<std::array<std::string, 4>, 2> sources{};
+        bool reportedDirect = false, reportKnown = false;
+    } settlementCouncil;
+    void BeginSettlementCouncil();
+    bool InteractSettlementCouncil();
+    void HearSettlementOpinion(int actor);
+    bool SettlementOpinionsReady() const;
+    bool AtSettlementCouncil() const;
+    void OpenSettlementCouncil();
+    void OpenSettlementNegotiation(int region, int speaker);
+    bool SettlementSpeakerPresent(int region, int speaker) const;
+    void ChooseSettlementCouncil(int action);
+    void ReportSettlementPlan(bool direct);
+    std::string SettlementCouncilText() const;
+    std::string SettlementCouncilObjective() const;
+    Point SettlementCouncilTarget() const;
+    void DrawSettlementCouncil(Renderer& renderer, int index);
     std::array<bool, 3> clues{};
     std::array<Point, 2> crossingSites{};
     std::vector<Point> journeyRoute;
