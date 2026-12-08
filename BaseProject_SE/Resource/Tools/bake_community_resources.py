@@ -1,4 +1,4 @@
-"""Convert refugee community and trail GLBs, keeping previous sprite IDs, pixels and metadata.
+﻿"""Convert refugee community and trail GLBs, keeping previous sprite IDs, pixels and metadata.
 
 Uses the full baker's geometry/raster functions without its top-level bake pipeline.
 No game build, launch or debug session is performed.
@@ -24,7 +24,7 @@ parser.add_argument('--output', type=Path, required=True)
 args = parser.parse_args()
 tool = Path(__file__).with_name('bake_resources.py')
 manifest = json.loads((args.output / 'manifest.json').read_text(encoding='utf-8'))
-if 'survey' in manifest:
+if 'survey' in manifest or 'preparation' in manifest:
     raise ValueError('Survey extension present; use full bake to rebuild community and survey together')
 raw = (args.output / 'world-atlas.bin').read_bytes()
 magic, width, height, count, identity = struct.unpack_from('<IIIIQ', raw)

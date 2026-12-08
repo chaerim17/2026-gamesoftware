@@ -11389,6 +11389,209 @@
         0.0,
         0.0
       ]
+    },
+    "PreparationProp0": {
+      "first": 1655,
+      "count": 4,
+      "source": "DeparturePreparation\\Travel_Food_Supply_Set.glb",
+      "render_scale": 0.5369127482413429,
+      "bounds": [
+        [
+          -1.8900000154972076,
+          -0.007387953344732523,
+          -1.274999976158142
+        ],
+        [
+          2.025000035762787,
+          0.38999998569488525,
+          1.2586638033390045
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "PreparationProp1": {
+      "first": 1659,
+      "count": 4,
+      "source": "DeparturePreparation\\Travel_Medical_Tools_Set.glb",
+      "render_scale": 0.6423659309165642,
+      "bounds": [
+        [
+          -1.6199999749660492,
+          -0.019999995827674866,
+          -0.9810855537652969
+        ],
+        [
+          1.76500004529953,
+          0.5780000016093254,
+          1.1225000144913793
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "PreparationProp2": {
+      "first": 1663,
+      "count": 4,
+      "source": "DeparturePreparation\\Luggage_Maintenance_Set.glb",
+      "render_scale": 0.6133401419922991,
+      "bounds": [
+        [
+          -1.7517812624573708,
+          -0.007387953344732523,
+          -1.2750000059604645
+        ],
+        [
+          1.8499999940395355,
+          0.28999999165534973,
+          1.3750000298023224
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "PreparationProp3": {
+      "first": 1667,
+      "count": 4,
+      "source": "DeparturePreparation\\Travel_Plan_Records_Set.glb",
+      "render_scale": 0.5612066037515344,
+      "bounds": [
+        [
+          -1.910000041127205,
+          0.0,
+          -1.1960000470280647
+        ],
+        [
+          1.9749999642372131,
+          0.7690000114962459,
+          1.3199999928474426
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "PreparationProp4": {
+      "first": 1671,
+      "count": 4,
+      "source": "DeparturePreparation\\Safe_Route_Verification_Set.glb",
+      "render_scale": 0.5661712538637165,
+      "bounds": [
+        [
+          -1.8799999952316284,
+          0.0,
+          -1.1250000298023224
+        ],
+        [
+          1.725000023841858,
+          1.350000023841858,
+          0.8430000403895974
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "PreparationProp5": {
+      "first": 1675,
+      "count": 4,
+      "source": "DeparturePreparation\\Travel_Food_Supply_Set_Prepared.glb",
+      "render_scale": 0.570750096970449,
+      "bounds": [
+        [
+          -1.870000034570694,
+          -0.0032000020146369934,
+          -1.219999998807907
+        ],
+        [
+          1.908663883805275,
+          0.499000009149313,
+          1.2586638033390045
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "PreparationProp6": {
+      "first": 1679,
+      "count": 4,
+      "source": "DeparturePreparation\\Luggage_Maintenance_Set_Prepared.glb",
+      "render_scale": 0.6133401419922991,
+      "bounds": [
+        [
+          -1.7517812624573708,
+          -0.02000001072883606,
+          -1.1599999964237213
+        ],
+        [
+          1.8499999940395355,
+          0.5650000218302011,
+          1.3750000298023224
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
     }
   },
   "animation": {
@@ -11411,7 +11614,7 @@
       2.0
     ]
   },
-  "fingerprint": "85af53360b23e527836f18889df3776e36f7d46cb7c2a9415524f6b2efc0a0f0",
+  "fingerprint": "56d0125bfba14d370abe89c75ec56dc576d0c3a3d250acb6c90b4cfaf0869596",
   "sha256": {
     "Characters\\Humanoid_TribalWarrior.glb": "16fab967c988114644985723bbd7f3925337fd3b003ecea2bc5986027050a14b",
     "Combat\\Player_Spear.glb": "14130c90a147705df027a7804b25b1f151ccda60c5e17e89d026576ee1246366",
@@ -11567,7 +11770,19 @@
     "SettlementSurvey\\settlement_records.json": "dbdcc87be493271b0d64cfaad5bf319ce6c3a7b421ecbc4316d3ccf8b9cd0d3a",
     "SettlementSurvey\\Settlement_Survey_Resident.glb": "5dc50ba58e510cc887b8b866fe688626de4a7f0141b68645b07bf1a9e706cdaf",
     "SettlementSurvey\\validation_report.json": "550a0bc8c9d9c862150d021ba17aeab16c0f4a7df677035da118cb58a5769fb3",
-    "SettlementSurvey\\Water_Source_Survey_Kit.glb": "3b9a3239b66d5c1adb642e57b107eb3856f3e5480342b9518a881d5d9bd65fd8"
+    "SettlementSurvey\\Water_Source_Survey_Kit.glb": "3b9a3239b66d5c1adb642e57b107eb3856f3e5480342b9518a881d5d9bd65fd8",
+    "DeparturePreparation\\existing_resource_reuse.json": "93a46b266daaf2b1b77f4e90931f769fccc2ebc7d6af539d90f97dcbca83f8a6",
+    "DeparturePreparation\\Luggage_Maintenance_Set.glb": "24018f9491d2a01a554722f0dee9f1dd0be0bcb527e63054838eaadcfeb00567",
+    "DeparturePreparation\\Luggage_Maintenance_Set_Prepared.glb": "b3e2bcfec0aaa58d815c68599430be5e97533d8cf32810e8e2783ed786fe74b1",
+    "DeparturePreparation\\npc_anchors.json": "4ca3b6f6c9f95ea1bdff1d15763d44e5228c5d16852b3f0c4aa45d931272083c",
+    "DeparturePreparation\\preparation_manifest.json": "583b03f79d30bb6acb3734b986db9d42b9e7defe10e2655fecf85a4a729cfaaa",
+    "DeparturePreparation\\Safe_Route_Verification_Set.glb": "b179f4f04a9c7073544435327c01dac657d5d1085d0c04844dd0cd057385f83b",
+    "DeparturePreparation\\text_surfaces.json": "ce64a98cad746ba4a5cbfa767e133494c8dcbfd7f317d93f404d7e849373c629",
+    "DeparturePreparation\\Travel_Food_Supply_Set.glb": "eb722d510090ff23def7d0dc08b606d196191de58e39676e4972ae6e1117551e",
+    "DeparturePreparation\\Travel_Food_Supply_Set_Prepared.glb": "537b9ea0bcf2537e187c0e71922cd9eaf5eb5c3a160c16fc61b0f250e3d34de7",
+    "DeparturePreparation\\Travel_Medical_Tools_Set.glb": "72f24c67bea0c5ccc40814ca351ade01a02abab424f4612477f78bdbd826a406",
+    "DeparturePreparation\\Travel_Plan_Records_Set.glb": "f96f20d50d8235042bbc1dd4aeb1552ea0c05d93026a48ffef70f219cff2339c",
+    "DeparturePreparation\\validation_report.json": "491c2053a63f8089bd8dff69cfb770b211403bf96061bc5584296e73b7512b27"
   },
   "checkpoint": {
     "first": 903,
@@ -11638,5 +11853,22 @@
       6656
     ]
   },
-  "survey_base_fingerprint": "d74141ef4dd7c3bbc69de0d17a5baf9986dadfb97fae0e1ba76a181355c19de0"
+  "survey_base_fingerprint": "d74141ef4dd7c3bbc69de0d17a5baf9986dadfb97fae0e1ba76a181355c19de0",
+  "preparation": {
+    "first": 1655,
+    "assets": [
+      "PreparationProp0",
+      "PreparationProp1",
+      "PreparationProp2",
+      "PreparationProp3",
+      "PreparationProp4",
+      "PreparationProp5",
+      "PreparationProp6"
+    ],
+    "origin": [
+      4608,
+      7808
+    ]
+  },
+  "preparation_base_fingerprint": "85af53360b23e527836f18889df3776e36f7d46cb7c2a9415524f6b2efc0a0f0"
 }

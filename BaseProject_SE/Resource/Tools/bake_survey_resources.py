@@ -24,6 +24,8 @@ parser.add_argument('--output', type=Path, required=True)
 args = parser.parse_args()
 tool = Path(__file__).with_name('bake_resources.py')
 manifest = json.loads((args.output / 'manifest.json').read_text(encoding='utf-8'))
+if 'preparation' in manifest:
+    raise ValueError('Preparation extension present; use full bake to rebuild survey and preparation together')
 raw = (args.output / 'world-atlas.bin').read_bytes()
 magic, width, height, count, identity = struct.unpack_from('<IIIIQ', raw)
 if magic != MAGIC or height != 8064 or width not in (4608, 6144):

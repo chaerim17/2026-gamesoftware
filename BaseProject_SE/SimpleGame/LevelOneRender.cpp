@@ -356,6 +356,14 @@ void LevelOne::DrawWorld(Renderer& r)
     }
     items.push_back({player.x + player.y, 4, 0});
     items.push_back({map.Camp().x + map.Camp().y, 5, 0});
+    for (int i = 0; i < 10; ++i)
+    {
+        const auto& site = departurePreparation.sites[i];
+        if (site.placed && Visible(site.position, 200))
+        {
+            items.push_back({site.position.x + site.position.y, 29, i});
+        }
+    }
     std::stable_sort(items.begin(),
         items.end(),
         [](const DrawItem& a, const DrawItem& b)
@@ -365,6 +373,11 @@ void LevelOne::DrawWorld(Renderer& r)
 
     for (const DrawItem& item : items)
     {
+        if (item.type == 29)
+        {
+            DrawDeparturePreparation(r, item.index);
+            continue;
+        }
         if (item.type == 28)
         {
             DrawSettlementSurvey(r, item.index);
@@ -1379,7 +1392,9 @@ void LevelOne::DrawPanels(Renderer& r)
         {
             r.Text(150, 258, JourneyObjective(), Gold, 1.35f, 970);
             std::string fact =
-                journeyStage == JourneyStage::JourneyPreparation
+                journeyStage == JourneyStage::DepartureReady
+                    ? "이동 준비 결과를 보고했다. 본대의 행선지·이동 부담 협의와 실제 출발은 남아 있다."
+                : journeyStage == JourneyStage::JourneyPreparation
                     ? "두 후보지의 가능성과 부담을 보고했다. 본대의 출발 준비와 최종 협의는 남아 있다."
                 : journeyStage == JourneyStage::SurveyReturn
                     ? "두 후보지의 비교 자료를 모았다. 본대에 실제로 돌아가 보고해야 한다."
@@ -1396,7 +1411,27 @@ void LevelOne::DrawPanels(Renderer& r)
                 : journeyStage == JourneyStage::Reunited
                     ? "확인한 사실: 캠프에서 부족 일부의 생존을 확인했다. 모두와 재회한 것은 아니다."
                     : "확인한 사실: 고향의 흔적과 증언을 통해 떠난 사람들의 행방을 찾고 있다.";
-            if (journeyStage >= JourneyStage::SettlementSurvey)
+            if (journeyStage >= JourneyStage::JourneyPreparation)
+            {
+                fact += "\n보급 " + std::string((departurePreparation.ready & 1u) ? "준비" : "미준비") +
+                    " / 치료 도구 " + ((departurePreparation.ready & 2u) ? "준비" : "미준비") +
+                    " / 짐 " + ((departurePreparation.ready & 4u) ? "준비" : "미준비");
+                int valley = 0, alternative = 0;
+                for (int stop = 0; stop < 3; ++stop)
+                {
+                    valley += (departurePreparation.routeChecked >> stop) & 1u;
+                    alternative += (departurePreparation.routeChecked >> (stop + 3)) & 1u;
+                }
+                fact += "\n접근로 점검: 계곡 " + std::to_string(valley) + "/3 · 갈림길 " +
+                    std::to_string(alternative) + "/3 · 당시 관찰";
+                if (journeyStage == JourneyStage::DepartureReady)
+                {
+                    fact += !departurePreparation.reportKnown ? "\n이전 준비 완료 기록 · 보고 경위 미확인" :
+                        departurePreparation.reportedDirect ? "\n준비 결과 직접 보고 · 본대는 아직 대기 중" :
+                        "\n공동 기록에 준비 결과 남김 · 전원 동의는 미확인";
+                }
+            }
+            else if (journeyStage >= JourneyStage::SettlementSurvey)
             {
                 for (int region = 0; region < 2; ++region)
                 {

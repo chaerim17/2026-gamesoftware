@@ -81,6 +81,11 @@ std::string LevelOne::CommunityReunionText(int actor) const
 void LevelOne::ReadCommunityRecord()
 {
     auto& scene = communityScene;
+    if (journeyStage >= JourneyStage::JourneyPreparation)
+    {
+        ReportDeparturePreparation(false);
+        return;
+    }
     if (journeyStage == JourneyStage::SurveyReturn || journeyStage == JourneyStage::JourneyPreparation)
     {
         ReportSettlementSurvey(false);

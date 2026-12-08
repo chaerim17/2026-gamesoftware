@@ -411,6 +411,7 @@ class Renderer
         bool flash = false);
     void CommunityCharacter(Point feet, int asset, int direction, int clip, float age, float gait);
     void CommunityProp(Point feet, int asset, int direction = 0);
+    void PreparationProp(Point feet, int asset);
     void SurveyProp(Point feet, int asset);
     void SurveyResident(Point feet, int facing, int clip, float age, float gait);
     void SurvivorCharacter(Point feet, int direction, float steps, bool walking, bool recovered);

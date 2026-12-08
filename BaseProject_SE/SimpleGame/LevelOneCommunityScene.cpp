@@ -438,6 +438,20 @@ bool LevelOne::InteractCommunityScene()
     }
     if (actor < 3)
     {
+        if (actor == 2 && journeyStage >= JourneyStage::JourneyPreparation)
+        {
+            if (journeyStage == JourneyStage::JourneyPreparation && !(departurePreparation.ready & 1u))
+            {
+                OpenStory("이동 식량 몫 마련",
+                    "1  가죽 2개를 내고 이동 식량 몫을 직접 교환한다\n"
+                    "2  공동 비축분을 정리하러 보급 자리로 간다\n\n"
+                    "짧은 이동 몫이다. 장기 정착 식량이나 전원 출발 동의는 아니다.");
+                departurePreparation.choosing = 0;
+                return true;
+            }
+            ReportDeparturePreparation(true);
+            return true;
+        }
         if (actor == 2 && (journeyStage == JourneyStage::SurveyReturn ||
                              journeyStage == JourneyStage::JourneyPreparation))
         {

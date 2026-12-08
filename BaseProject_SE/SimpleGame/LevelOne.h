@@ -359,7 +359,8 @@ class LevelOne
         CommunityCouncil,
         SettlementSurvey,
         SurveyReturn,
-        JourneyPreparation
+        JourneyPreparation,
+        DepartureReady
     };
 
     JourneyStage journeyStage = JourneyStage::Ruins;
@@ -471,6 +472,27 @@ class LevelOne
     void DrawSettlementSurvey(Renderer& renderer, int index);
     bool SurveyCanOccupy(Point position, bool ignoreActors) const;
     void HurtSurveyGuides();
+    struct DeparturePreparation
+    {
+        std::array<SurveySite, 10> sites{};
+        std::array<std::vector<Point>, 2> routes;
+        unsigned ready = 0, routeChecked = 0;
+        int choosing = -1, working = -1;
+        float workAge = 0;
+        bool reportedDirect = false, reportKnown = false;
+        std::array<std::string, 3> sources{};
+    } departurePreparation;
+    void BeginDeparturePreparation();
+    bool InteractDeparturePreparation();
+    void ChooseDeparturePreparation(int action);
+    void UpdateDeparturePreparation(float dt);
+    void ReportDeparturePreparation(bool direct);
+    bool DepartureAreaSafe(Point point) const;
+    bool DepartureRoutesReady() const;
+    std::string DeparturePreparationText() const;
+    std::string DeparturePreparationObjective() const;
+    Point DeparturePreparationTarget() const;
+    void DrawDeparturePreparation(Renderer& renderer, int index);
     std::array<bool, 3> clues{};
     std::array<Point, 2> crossingSites{};
     std::vector<Point> journeyRoute;
