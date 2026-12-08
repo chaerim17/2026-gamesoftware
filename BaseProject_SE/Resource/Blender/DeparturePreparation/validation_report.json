@@ -1,0 +1,105 @@
+{
+  "assets": [
+    {
+      "id": "Travel_Food_Supply_Set",
+      "swap_pairs_same_origin": 4,
+      "activities": [
+        "handoff",
+        "inspect",
+        "work"
+      ],
+      "roundtrips": [
+        {
+          "file": "Travel_Food_Supply_Set.glb",
+          "state": "before",
+          "mesh_count": 145,
+          "ok": true
+        },
+        {
+          "file": "Travel_Food_Supply_Set_Prepared.glb",
+          "state": "prepared",
+          "mesh_count": 202,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "Travel_Medical_Tools_Set",
+      "swap_pairs_same_origin": 0,
+      "activities": [
+        "handoff",
+        "inspect",
+        "work"
+      ],
+      "roundtrips": [
+        {
+          "file": "Travel_Medical_Tools_Set.glb",
+          "state": "before",
+          "mesh_count": 31,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "Luggage_Maintenance_Set",
+      "swap_pairs_same_origin": 1,
+      "activities": [
+        "handoff",
+        "inspect",
+        "work"
+      ],
+      "roundtrips": [
+        {
+          "file": "Luggage_Maintenance_Set.glb",
+          "state": "before",
+          "mesh_count": 110,
+          "ok": true
+        },
+        {
+          "file": "Luggage_Maintenance_Set_Prepared.glb",
+          "state": "prepared",
+          "mesh_count": 113,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "Travel_Plan_Records_Set",
+      "swap_pairs_same_origin": 0,
+      "activities": [
+        "handoff",
+        "inspect",
+        "text_surface",
+        "work"
+      ],
+      "roundtrips": [
+        {
+          "file": "Travel_Plan_Records_Set.glb",
+          "state": "before",
+          "mesh_count": 31,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "Safe_Route_Verification_Set",
+      "swap_pairs_same_origin": 0,
+      "activities": [
+        "handoff",
+        "inspect",
+        "route",
+        "text_surface",
+        "work"
+      ],
+      "roundtrips": [
+        {
+          "file": "Safe_Route_Verification_Set.glb",
+          "state": "before",
+          "mesh_count": 17,
+          "ok": true
+        }
+      ]
+    }
+  ],
+  "errors": []
+}

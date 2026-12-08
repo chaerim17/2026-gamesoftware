@@ -1,0 +1,31 @@
+{
+  "source_normal": "+Z",
+  "local_u": "+X",
+  "local_v": "+Y",
+  "surfaces": [
+    {
+      "set": "Travel_Plan_Records_Set",
+      "anchor": "Text_Map_Surface",
+      "width_m": 1.55,
+      "height_m": 0.82
+    },
+    {
+      "set": "Travel_Plan_Records_Set",
+      "anchor": "Text_Checklist_Surface",
+      "width_m": 0.54,
+      "height_m": 0.77
+    },
+    {
+      "set": "Travel_Plan_Records_Set",
+      "anchor": "Text_Record_Surface",
+      "width_m": 0.95,
+      "height_m": 0.48
+    },
+    {
+      "set": "Safe_Route_Verification_Set",
+      "anchor": "Text_ScoutMemo_Surface",
+      "width_m": 0.64,
+      "height_m": 0.43
+    }
+  ]
+}

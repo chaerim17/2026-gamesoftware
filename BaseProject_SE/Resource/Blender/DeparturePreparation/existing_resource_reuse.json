@@ -1,0 +1,45 @@
+[
+  {
+    "activity": "식량 확보·분배 확인",
+    "actors": [
+      "../RefugeeCommunity/Community_Quartermaster.glb"
+    ],
+    "set": "Travel_Food_Supply_Set"
+  },
+  {
+    "activity": "짐 정비·운반 준비",
+    "actors": [
+      "../RefugeeCommunity/Refugee_Porter.glb",
+      "../RefugeeCommunity/Community_Quartermaster.glb"
+    ],
+    "set": "Luggage_Maintenance_Set"
+  },
+  {
+    "activity": "치료·이동 부담 확인",
+    "actors": [
+      "../RefugeeCommunity/Refugee_Injured.glb",
+      "../RefugeeCommunity/Refugee_Elder.glb"
+    ],
+    "environment": [
+      "../RefugeeCommunity/Community_Temporary_Rest.glb"
+    ],
+    "set": "Travel_Medical_Tools_Set"
+  },
+  {
+    "activity": "불씨 출발 준비 확인",
+    "actors": [
+      "../RefugeeCommunity/Community_Ember_Keeper.glb"
+    ],
+    "environment": [
+      "../RefugeeCommunity/Ember_Carry_Vessel.glb"
+    ]
+  },
+  {
+    "activity": "경로 점검과 기록",
+    "environment": [
+      "../Checkpoint/Road_Checkpoint_Barricade.glb",
+      "../TrailEncounter/Pursuit_Clue_Kit.glb"
+    ],
+    "set": "Safe_Route_Verification_Set"
+  }
+]

@@ -1,0 +1,629 @@
+[
+  {
+    "id": "Travel_Food_Supply_Set",
+    "name_ko": "이동 식량 보급 · 준비 전/후",
+    "blend": "Travel_Food_Supply_Set.blend",
+    "glb": "Travel_Food_Supply_Set.glb",
+    "prepared_glb": "Travel_Food_Supply_Set_Prepared.glb",
+    "swap_pairs": [
+      {
+        "before": "Grain_Before",
+        "prepared": "Grain_Prepared",
+        "origin": [
+          -1.600000023841858,
+          0.949999988079071,
+          0.0
+        ]
+      },
+      {
+        "before": "Dried_Food_Before",
+        "prepared": "Dried_Food_Prepared",
+        "origin": [
+          1.600000023841858,
+          0.949999988079071,
+          0.0
+        ]
+      },
+      {
+        "before": "Waterskin_Before",
+        "prepared": "Waterskin_Prepared",
+        "origin": [
+          -1.600000023841858,
+          -0.949999988079071,
+          0.0
+        ]
+      },
+      {
+        "before": "Distribution_Basket_Before",
+        "prepared": "Distribution_Basket_Prepared",
+        "origin": [
+          1.600000023841858,
+          -0.949999988079071,
+          0.0
+        ]
+      }
+    ],
+    "default_state": "before",
+    "modules": [
+      {
+        "name": "Grain_Before",
+        "origin": [
+          -1.600000023841858,
+          0.949999988079071,
+          0.0
+        ],
+        "state": "before",
+        "mesh_count": 17
+      },
+      {
+        "name": "Dried_Food_Before",
+        "origin": [
+          1.600000023841858,
+          0.949999988079071,
+          0.0
+        ],
+        "state": "before",
+        "mesh_count": 6
+      },
+      {
+        "name": "Waterskin_Before",
+        "origin": [
+          -1.600000023841858,
+          -0.949999988079071,
+          0.0
+        ],
+        "state": "before",
+        "mesh_count": 5
+      },
+      {
+        "name": "Distribution_Basket_Before",
+        "origin": [
+          1.600000023841858,
+          -0.949999988079071,
+          0.0
+        ],
+        "state": "before",
+        "mesh_count": 117
+      },
+      {
+        "name": "Grain_Prepared",
+        "origin": [
+          -1.600000023841858,
+          0.949999988079071,
+          0.0
+        ],
+        "state": "prepared",
+        "mesh_count": 51
+      },
+      {
+        "name": "Dried_Food_Prepared",
+        "origin": [
+          1.600000023841858,
+          0.949999988079071,
+          0.0
+        ],
+        "state": "prepared",
+        "mesh_count": 14
+      },
+      {
+        "name": "Waterskin_Prepared",
+        "origin": [
+          -1.600000023841858,
+          -0.949999988079071,
+          0.0
+        ],
+        "state": "prepared",
+        "mesh_count": 6
+      },
+      {
+        "name": "Distribution_Basket_Prepared",
+        "origin": [
+          1.600000023841858,
+          -0.949999988079071,
+          0.0
+        ],
+        "state": "prepared",
+        "mesh_count": 131
+      }
+    ],
+    "mesh_count": 347,
+    "markers": [
+      {
+        "name": "Inspect_FoodSupply",
+        "activity": "inspect",
+        "position": [
+          0.0,
+          -1.5,
+          0.0
+        ],
+        "yaw_rad": 3.1415927410125732
+      },
+      {
+        "name": "Work_FoodSupply",
+        "activity": "work",
+        "position": [
+          0.0,
+          0.8999999761581421,
+          0.0
+        ],
+        "yaw_rad": 0.0
+      },
+      {
+        "name": "Handoff_FoodSupply",
+        "activity": "handoff",
+        "position": [
+          0.0,
+          -2.299999952316284,
+          0.0
+        ],
+        "yaw_rad": 3.1415927410125732
+      }
+    ]
+  },
+  {
+    "id": "Travel_Medical_Tools_Set",
+    "name_ko": "이동 치료 · 약초·붕대·절구·가방",
+    "blend": "Travel_Medical_Tools_Set.blend",
+    "glb": "Travel_Medical_Tools_Set.glb",
+    "prepared_glb": null,
+    "swap_pairs": [],
+    "default_state": "before",
+    "modules": [
+      {
+        "name": "Tied_Herb_Bundle",
+        "origin": [
+          -1.399999976158142,
+          0.800000011920929,
+          0.0
+        ],
+        "state": "common",
+        "mesh_count": 15
+      },
+      {
+        "name": "Bandage_Roll_0",
+        "origin": [
+          1.100000023841858,
+          0.699999988079071,
+          0.0
+        ],
+        "state": "common",
+        "mesh_count": 1
+      },
+      {
+        "name": "Bandage_Roll_1",
+        "origin": [
+          1.5,
+          0.8999999761581421,
+          0.0
+        ],
+        "state": "common",
+        "mesh_count": 1
+      },
+      {
+        "name": "Bandage_Roll_2",
+        "origin": [
+          1.7000000476837158,
+          0.6000000238418579,
+          0.0
+        ],
+        "state": "common",
+        "mesh_count": 1
+      },
+      {
+        "name": "Loose_Bandage_Strip",
+        "origin": [
+          1.399999976158142,
+          0.5,
+          0.0
+        ],
+        "state": "common",
+        "mesh_count": 1
+      },
+      {
+        "name": "Medicine_Mortar",
+        "origin": [
+          -1.399999976158142,
+          -0.8999999761581421,
+          0.0
+        ],
+        "state": "common",
+        "mesh_count": 3
+      },
+      {
+        "name": "Treatment_Leather_Bag",
+        "origin": [
+          1.399999976158142,
+          -0.8999999761581421,
+          0.0
+        ],
+        "state": "common",
+        "mesh_count": 9
+      }
+    ],
+    "mesh_count": 31,
+    "markers": [
+      {
+        "name": "Inspect_MedicalTools",
+        "activity": "inspect",
+        "position": [
+          0.0,
+          -1.5,
+          0.0
+        ],
+        "yaw_rad": 3.1415927410125732
+      },
+      {
+        "name": "Work_MedicalTools",
+        "activity": "work",
+        "position": [
+          0.0,
+          0.8999999761581421,
+          0.0
+        ],
+        "yaw_rad": 0.0
+      },
+      {
+        "name": "Handoff_MedicalTools",
+        "activity": "handoff",
+        "position": [
+          0.0,
+          -2.299999952316284,
+          0.0
+        ],
+        "yaw_rad": 3.1415927410125732
+      }
+    ]
+  },
+  {
+    "id": "Luggage_Maintenance_Set",
+    "name_ko": "짐 정비 · 풀린 짐/묶은 짐·끈·수선 도구",
+    "blend": "Luggage_Maintenance_Set.blend",
+    "glb": "Luggage_Maintenance_Set.glb",
+    "prepared_glb": "Luggage_Maintenance_Set_Prepared.glb",
+    "swap_pairs": [
+      {
+        "before": "Luggage_Before",
+        "prepared": "Luggage_Prepared",
+        "origin": [
+          0.0,
+          0.800000011920929,
+          0.0
+        ]
+      }
+    ],
+    "default_state": "before",
+    "modules": [
+      {
+        "name": "Luggage_Before",
+        "origin": [
+          0.0,
+          0.800000011920929,
+          0.0
+        ],
+        "state": "before",
+        "mesh_count": 4
+      },
+      {
+        "name": "Luggage_Prepared",
+        "origin": [
+          0.0,
+          0.800000011920929,
+          0.0
+        ],
+        "state": "prepared",
+        "mesh_count": 7
+      },
+      {
+        "name": "Coiled_Rope",
+        "origin": [
+          -1.5,
+          -0.6000000238418579,
+          0.0
+        ],
+        "state": "common",
+        "mesh_count": 97
+      },
+      {
+        "name": "Spare_Ties",
+        "origin": [
+          1.5,
+          -0.6000000238418579,
+          0.0
+        ],
+        "state": "common",
+        "mesh_count": 4
+      },
+      {
+        "name": "Repair_Tools",
+        "origin": [
+          0.0,
+          -1.100000023841858,
+          0.0
+        ],
+        "state": "common",
+        "mesh_count": 5
+      }
+    ],
+    "mesh_count": 117,
+    "markers": [
+      {
+        "name": "Inspect_Luggage",
+        "activity": "inspect",
+        "position": [
+          0.0,
+          -2.0,
+          0.0
+        ],
+        "yaw_rad": 3.1415927410125732
+      },
+      {
+        "name": "Work_Luggage",
+        "activity": "work",
+        "position": [
+          0.0,
+          1.7999999523162842,
+          0.0
+        ],
+        "yaw_rad": 0.0
+      },
+      {
+        "name": "Handoff_Luggage",
+        "activity": "handoff",
+        "position": [
+          1.2999999523162842,
+          -1.7000000476837158,
+          0.0
+        ],
+        "yaw_rad": 3.1415927410125732
+      }
+    ]
+  },
+  {
+    "id": "Travel_Plan_Records_Set",
+    "name_ko": "이동 계획 · 노선도·경유 표식·빈 준비 목록",
+    "blend": "Travel_Plan_Records_Set.blend",
+    "glb": "Travel_Plan_Records_Set.glb",
+    "prepared_glb": null,
+    "swap_pairs": [],
+    "default_state": "before",
+    "modules": [
+      {
+        "name": "Map_Support_Table",
+        "origin": [
+          0.0,
+          0.699999988079071,
+          0.0
+        ],
+        "state": "common",
+        "mesh_count": 9
+      },
+      {
+        "name": "Unfolded_Route_Map",
+        "origin": [
+          0.0,
+          0.699999988079071,
+          0.0
+        ],
+        "state": "common",
+        "mesh_count": 9
+      },
+      {
+        "name": "Waypoint_Tokens",
+        "origin": [
+          -1.600000023841858,
+          -0.550000011920929,
+          0.0
+        ],
+        "state": "common",
+        "mesh_count": 9
+      },
+      {
+        "name": "Blank_Preparation_Checklist",
+        "origin": [
+          1.649999976158142,
+          -0.44999998807907104,
+          0.0
+        ],
+        "state": "common",
+        "mesh_count": 2
+      },
+      {
+        "name": "Travel_Record_Board",
+        "origin": [
+          0.0,
+          -1.0,
+          0.0
+        ],
+        "state": "common",
+        "mesh_count": 2
+      }
+    ],
+    "mesh_count": 31,
+    "markers": [
+      {
+        "name": "Text_Map_Surface",
+        "activity": "text_surface",
+        "position": [
+          0.0,
+          0.699999988079071,
+          0.765999972820282
+        ],
+        "yaw_rad": 0.0
+      },
+      {
+        "name": "Text_Checklist_Surface",
+        "activity": "text_surface",
+        "position": [
+          1.649999976158142,
+          -0.44999998807907104,
+          0.0689999982714653
+        ],
+        "yaw_rad": 0.0
+      },
+      {
+        "name": "Text_Record_Surface",
+        "activity": "text_surface",
+        "position": [
+          0.0,
+          -1.0,
+          0.08900000154972076
+        ],
+        "yaw_rad": 0.0
+      },
+      {
+        "name": "Inspect_TravelPlan",
+        "activity": "inspect",
+        "position": [
+          0.0,
+          -1.899999976158142,
+          0.0
+        ],
+        "yaw_rad": 3.1415927410125732
+      },
+      {
+        "name": "Work_TravelPlan",
+        "activity": "work",
+        "position": [
+          0.0,
+          1.850000023841858,
+          0.0
+        ],
+        "yaw_rad": 0.0
+      },
+      {
+        "name": "Handoff_TravelPlan",
+        "activity": "handoff",
+        "position": [
+          -1.2999999523162842,
+          -1.5,
+          0.0
+        ],
+        "yaw_rad": 3.1415927410125732
+      }
+    ]
+  },
+  {
+    "id": "Safe_Route_Verification_Set",
+    "name_ko": "안전 경로 확인 · 길표식·빈 정찰 메모·위험 말뚝",
+    "blend": "Safe_Route_Verification_Set.blend",
+    "glb": "Safe_Route_Verification_Set.glb",
+    "prepared_glb": null,
+    "swap_pairs": [],
+    "default_state": "before",
+    "modules": [
+      {
+        "name": "Temporary_Route_Marker",
+        "origin": [
+          -1.5,
+          0.8500000238418579,
+          0.0
+        ],
+        "state": "common",
+        "mesh_count": 2
+      },
+      {
+        "name": "Scout_Memo_Board",
+        "origin": [
+          1.350000023841858,
+          0.8500000238418579,
+          0.0
+        ],
+        "state": "common",
+        "mesh_count": 2
+      },
+      {
+        "name": "Folded_Scout_Note",
+        "origin": [
+          1.350000023841858,
+          0.550000011920929,
+          0.0
+        ],
+        "state": "common",
+        "mesh_count": 1
+      },
+      {
+        "name": "Danger_Stake_0",
+        "origin": [
+          -0.6499999761581421,
+          -0.800000011920929,
+          0.0
+        ],
+        "state": "common",
+        "mesh_count": 4
+      },
+      {
+        "name": "Danger_Stake_1",
+        "origin": [
+          0.0,
+          -0.800000011920929,
+          0.0
+        ],
+        "state": "common",
+        "mesh_count": 4
+      },
+      {
+        "name": "Danger_Stake_2",
+        "origin": [
+          0.6499999761581421,
+          -0.800000011920929,
+          0.0
+        ],
+        "state": "common",
+        "mesh_count": 4
+      }
+    ],
+    "mesh_count": 17,
+    "markers": [
+      {
+        "name": "Text_ScoutMemo_Surface",
+        "activity": "text_surface",
+        "position": [
+          1.350000023841858,
+          0.8500000238418579,
+          0.07000000029802322
+        ],
+        "yaw_rad": 0.0
+      },
+      {
+        "name": "Route_Arrow_Target",
+        "activity": "route",
+        "position": [
+          0.0,
+          0.8500000238418579,
+          0.0
+        ],
+        "yaw_rad": 1.5707963705062866
+      },
+      {
+        "name": "Inspect_SafeRoute",
+        "activity": "inspect",
+        "position": [
+          0.0,
+          -1.600000023841858,
+          0.0
+        ],
+        "yaw_rad": 3.1415927410125732
+      },
+      {
+        "name": "Work_SafeRoute",
+        "activity": "work",
+        "position": [
+          1.350000023841858,
+          1.600000023841858,
+          0.0
+        ],
+        "yaw_rad": 0.0
+      },
+      {
+        "name": "Handoff_SafeRoute",
+        "activity": "handoff",
+        "position": [
+          -1.2999999523162842,
+          -1.399999976158142,
+          0.0
+        ],
+        "yaw_rad": 3.1415927410125732
+      }
+    ]
+  }
+]

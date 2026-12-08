@@ -1,0 +1,212 @@
+{
+  "Travel_Food_Supply_Set": [
+    {
+      "name": "Inspect_FoodSupply",
+      "activity": "inspect",
+      "position": [
+        0.0,
+        -1.5,
+        0.0
+      ],
+      "yaw_rad": 3.1415927410125732
+    },
+    {
+      "name": "Work_FoodSupply",
+      "activity": "work",
+      "position": [
+        0.0,
+        0.8999999761581421,
+        0.0
+      ],
+      "yaw_rad": 0.0
+    },
+    {
+      "name": "Handoff_FoodSupply",
+      "activity": "handoff",
+      "position": [
+        0.0,
+        -2.299999952316284,
+        0.0
+      ],
+      "yaw_rad": 3.1415927410125732
+    }
+  ],
+  "Travel_Medical_Tools_Set": [
+    {
+      "name": "Inspect_MedicalTools",
+      "activity": "inspect",
+      "position": [
+        0.0,
+        -1.5,
+        0.0
+      ],
+      "yaw_rad": 3.1415927410125732
+    },
+    {
+      "name": "Work_MedicalTools",
+      "activity": "work",
+      "position": [
+        0.0,
+        0.8999999761581421,
+        0.0
+      ],
+      "yaw_rad": 0.0
+    },
+    {
+      "name": "Handoff_MedicalTools",
+      "activity": "handoff",
+      "position": [
+        0.0,
+        -2.299999952316284,
+        0.0
+      ],
+      "yaw_rad": 3.1415927410125732
+    }
+  ],
+  "Luggage_Maintenance_Set": [
+    {
+      "name": "Inspect_Luggage",
+      "activity": "inspect",
+      "position": [
+        0.0,
+        -2.0,
+        0.0
+      ],
+      "yaw_rad": 3.1415927410125732
+    },
+    {
+      "name": "Work_Luggage",
+      "activity": "work",
+      "position": [
+        0.0,
+        1.7999999523162842,
+        0.0
+      ],
+      "yaw_rad": 0.0
+    },
+    {
+      "name": "Handoff_Luggage",
+      "activity": "handoff",
+      "position": [
+        1.2999999523162842,
+        -1.7000000476837158,
+        0.0
+      ],
+      "yaw_rad": 3.1415927410125732
+    }
+  ],
+  "Travel_Plan_Records_Set": [
+    {
+      "name": "Text_Map_Surface",
+      "activity": "text_surface",
+      "position": [
+        0.0,
+        0.699999988079071,
+        0.765999972820282
+      ],
+      "yaw_rad": 0.0
+    },
+    {
+      "name": "Text_Checklist_Surface",
+      "activity": "text_surface",
+      "position": [
+        1.649999976158142,
+        -0.44999998807907104,
+        0.0689999982714653
+      ],
+      "yaw_rad": 0.0
+    },
+    {
+      "name": "Text_Record_Surface",
+      "activity": "text_surface",
+      "position": [
+        0.0,
+        -1.0,
+        0.08900000154972076
+      ],
+      "yaw_rad": 0.0
+    },
+    {
+      "name": "Inspect_TravelPlan",
+      "activity": "inspect",
+      "position": [
+        0.0,
+        -1.899999976158142,
+        0.0
+      ],
+      "yaw_rad": 3.1415927410125732
+    },
+    {
+      "name": "Work_TravelPlan",
+      "activity": "work",
+      "position": [
+        0.0,
+        1.850000023841858,
+        0.0
+      ],
+      "yaw_rad": 0.0
+    },
+    {
+      "name": "Handoff_TravelPlan",
+      "activity": "handoff",
+      "position": [
+        -1.2999999523162842,
+        -1.5,
+        0.0
+      ],
+      "yaw_rad": 3.1415927410125732
+    }
+  ],
+  "Safe_Route_Verification_Set": [
+    {
+      "name": "Text_ScoutMemo_Surface",
+      "activity": "text_surface",
+      "position": [
+        1.350000023841858,
+        0.8500000238418579,
+        0.07000000029802322
+      ],
+      "yaw_rad": 0.0
+    },
+    {
+      "name": "Route_Arrow_Target",
+      "activity": "route",
+      "position": [
+        0.0,
+        0.8500000238418579,
+        0.0
+      ],
+      "yaw_rad": 1.5707963705062866
+    },
+    {
+      "name": "Inspect_SafeRoute",
+      "activity": "inspect",
+      "position": [
+        0.0,
+        -1.600000023841858,
+        0.0
+      ],
+      "yaw_rad": 3.1415927410125732
+    },
+    {
+      "name": "Work_SafeRoute",
+      "activity": "work",
+      "position": [
+        1.350000023841858,
+        1.600000023841858,
+        0.0
+      ],
+      "yaw_rad": 0.0
+    },
+    {
+      "name": "Handoff_SafeRoute",
+      "activity": "handoff",
+      "position": [
+        -1.2999999523162842,
+        -1.399999976158142,
+        0.0
+      ],
+      "yaw_rad": 3.1415927410125732
+    }
+  ]
+}
