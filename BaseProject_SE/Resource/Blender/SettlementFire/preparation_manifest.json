@@ -1,0 +1,788 @@
+[
+  {
+    "id": "New_Common_Hearth",
+    "name_ko": "새 공동 화덕",
+    "blend": "New_Common_Hearth.blend",
+    "glb": "New_Common_Hearth.glb",
+    "prepared_glb": "New_Common_Hearth_Prepared.glb",
+    "swap_pairs": [
+      {
+        "before": "Firewood_Unlit",
+        "prepared": "Firewood_Lit",
+        "origin": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "before": "Kindling_Unlit",
+        "prepared": "Kindling_Lit",
+        "origin": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    ],
+    "default_state": "before",
+    "modules": [
+      {
+        "name": "Stone_Hearth_Ring",
+        "origin": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "state": "common",
+        "mesh_count": 16
+      },
+      {
+        "name": "Hearth_Ash_Base",
+        "origin": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "state": "common",
+        "mesh_count": 1
+      },
+      {
+        "name": "Firewood_Unlit",
+        "origin": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "state": "before",
+        "mesh_count": 4
+      },
+      {
+        "name": "Kindling_Unlit",
+        "origin": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "state": "before",
+        "mesh_count": 7
+      },
+      {
+        "name": "Firewood_Lit",
+        "origin": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "state": "prepared",
+        "mesh_count": 4
+      },
+      {
+        "name": "Kindling_Lit",
+        "origin": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "state": "prepared",
+        "mesh_count": 7
+      }
+    ],
+    "mesh_count": 39,
+    "markers": [
+      {
+        "name": "FX_Origin",
+        "activity": "fx_attachment",
+        "position": [
+          0.0,
+          0.0,
+          0.07000000029802322
+        ],
+        "yaw_rad": 0.0
+      },
+      {
+        "name": "Approach_Hearth",
+        "activity": "entrance",
+        "position": [
+          0.0,
+          1.850000023841858,
+          0.0
+        ],
+        "yaw_rad": 3.1415927410125732
+      },
+      {
+        "name": "Work_Hearth",
+        "activity": "work",
+        "position": [
+          0.0,
+          1.100000023841858,
+          0.0
+        ],
+        "yaw_rad": 0.0
+      },
+      {
+        "name": "Handoff_Ember",
+        "activity": "handoff",
+        "position": [
+          -0.3499999940395355,
+          0.7799999713897705,
+          0.0
+        ],
+        "yaw_rad": 0.0
+      },
+      {
+        "name": "Place_Ember_Target",
+        "activity": "placement",
+        "position": [
+          0.05000000074505806,
+          0.33000001311302185,
+          0.11999999731779099
+        ],
+        "yaw_rad": 0.0
+      },
+      {
+        "name": "Talk_Hearth",
+        "activity": "talk",
+        "position": [
+          1.399999976158142,
+          0.0,
+          0.0
+        ],
+        "yaw_rad": -1.5707963705062866
+      },
+      {
+        "name": "Sit_Hearth_0",
+        "activity": "sit",
+        "position": [
+          -1.100000023841858,
+          0.6499999761581421,
+          0.10000000149011612
+        ],
+        "yaw_rad": 1.5707963705062866
+      },
+      {
+        "name": "Sit_Hearth_1",
+        "activity": "sit",
+        "position": [
+          1.100000023841858,
+          0.6499999761581421,
+          0.10000000149011612
+        ],
+        "yaw_rad": -1.5707963705062866
+      },
+      {
+        "name": "Sit_Hearth_2",
+        "activity": "sit",
+        "position": [
+          0.0,
+          -1.2000000476837158,
+          0.10000000149011612
+        ],
+        "yaw_rad": 3.1415927410125732
+      }
+    ]
+  },
+  {
+    "id": "Ember_Transfer_Tools",
+    "name_ko": "불씨 옮기기 도구",
+    "blend": "Ember_Transfer_Tools.blend",
+    "glb": "Ember_Transfer_Tools.glb",
+    "prepared_glb": null,
+    "swap_pairs": [],
+    "default_state": "before",
+    "modules": [
+      {
+        "name": "Ember_Receiving_Tray",
+        "origin": [
+          -1.0,
+          0.0,
+          0.0
+        ],
+        "state": "common",
+        "mesh_count": 1
+      },
+      {
+        "name": "Long_Ember_Tongs",
+        "origin": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "state": "common",
+        "mesh_count": 5
+      },
+      {
+        "name": "Small_Transfer_Bowl",
+        "origin": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "state": "common",
+        "mesh_count": 1
+      },
+      {
+        "name": "Vessel_Set_Down_Stones",
+        "origin": [
+          0.0,
+          1.0499999523162842,
+          0.0
+        ],
+        "state": "common",
+        "mesh_count": 4
+      }
+    ],
+    "mesh_count": 11,
+    "markers": [
+      {
+        "name": "Grip_Tongs",
+        "activity": "attachment",
+        "position": [
+          0.0,
+          0.0,
+          0.02500000037252903
+        ],
+        "yaw_rad": 0.0
+      },
+      {
+        "name": "Tip_Tongs",
+        "activity": "attachment",
+        "position": [
+          0.0,
+          0.5600000023841858,
+          0.02500000037252903
+        ],
+        "yaw_rad": 0.0
+      },
+      {
+        "name": "Place_Existing_Vessel",
+        "activity": "placement",
+        "position": [
+          0.0,
+          1.0499999523162842,
+          0.0
+        ],
+        "yaw_rad": 0.0
+      },
+      {
+        "name": "Grip_Small_Bowl",
+        "activity": "attachment",
+        "position": [
+          1.0,
+          0.0,
+          0.10000000149011612
+        ],
+        "yaw_rad": 0.0
+      },
+      {
+        "name": "Inspect_EmberTools",
+        "activity": "inspect",
+        "position": [
+          0.0,
+          -1.5,
+          0.0
+        ],
+        "yaw_rad": 3.1415927410125732
+      },
+      {
+        "name": "Work_EmberTools",
+        "activity": "work",
+        "position": [
+          0.0,
+          0.8999999761581421,
+          0.0
+        ],
+        "yaw_rad": 0.0
+      },
+      {
+        "name": "Handoff_EmberTools",
+        "activity": "handoff",
+        "position": [
+          0.0,
+          -2.299999952316284,
+          0.0
+        ],
+        "yaw_rad": 3.1415927410125732
+      }
+    ]
+  },
+  {
+    "id": "Settlement_Pledge_Records",
+    "name_ko": "정착 약속 기록",
+    "blend": "Settlement_Pledge_Records.blend",
+    "glb": "Settlement_Pledge_Records.glb",
+    "prepared_glb": "Settlement_Pledge_Records_Prepared.glb",
+    "swap_pairs": [
+      {
+        "before": "Pledge_Documents_Open",
+        "prepared": "Pledge_Documents_Bound",
+        "origin": [
+          0.0,
+          -0.6499999761581421,
+          0.0
+        ]
+      }
+    ],
+    "default_state": "before",
+    "modules": [
+      {
+        "name": "Pledge_Writing_Table",
+        "origin": [
+          0.0,
+          0.8999999761581421,
+          0.0
+        ],
+        "state": "common",
+        "mesh_count": 9
+      },
+      {
+        "name": "Blank_Pledge_Water",
+        "origin": [
+          -0.4399999976158142,
+          1.100000023841858,
+          0.75
+        ],
+        "state": "common",
+        "mesh_count": 1
+      },
+      {
+        "name": "Blank_Pledge_Farming",
+        "origin": [
+          0.4399999976158142,
+          1.100000023841858,
+          0.75
+        ],
+        "state": "common",
+        "mesh_count": 1
+      },
+      {
+        "name": "Blank_Pledge_Housing",
+        "origin": [
+          -0.4399999976158142,
+          0.699999988079071,
+          0.75
+        ],
+        "state": "common",
+        "mesh_count": 1
+      },
+      {
+        "name": "Blank_Pledge_Shared_Work",
+        "origin": [
+          0.4399999976158142,
+          0.699999988079071,
+          0.75
+        ],
+        "state": "common",
+        "mesh_count": 1
+      },
+      {
+        "name": "Pledge_Documents_Open",
+        "origin": [
+          0.0,
+          -0.6499999761581421,
+          0.0
+        ],
+        "state": "before",
+        "mesh_count": 4
+      },
+      {
+        "name": "Pledge_Documents_Bound",
+        "origin": [
+          0.0,
+          -0.6499999761581421,
+          0.0
+        ],
+        "state": "prepared",
+        "mesh_count": 7
+      }
+    ],
+    "mesh_count": 24,
+    "markers": [
+      {
+        "name": "Text_Pledge_Water",
+        "activity": "text_surface",
+        "position": [
+          -0.4399999976158142,
+          1.100000023841858,
+          0.7580000162124634
+        ],
+        "yaw_rad": 0.0
+      },
+      {
+        "name": "Text_Pledge_Farming",
+        "activity": "text_surface",
+        "position": [
+          0.4399999976158142,
+          1.100000023841858,
+          0.7580000162124634
+        ],
+        "yaw_rad": 0.0
+      },
+      {
+        "name": "Text_Pledge_Housing",
+        "activity": "text_surface",
+        "position": [
+          -0.4399999976158142,
+          0.699999988079071,
+          0.7580000162124634
+        ],
+        "yaw_rad": 0.0
+      },
+      {
+        "name": "Text_Pledge_Shared_Work",
+        "activity": "text_surface",
+        "position": [
+          0.4399999976158142,
+          0.699999988079071,
+          0.7580000162124634
+        ],
+        "yaw_rad": 0.0
+      },
+      {
+        "name": "Inspect_PledgeRecords",
+        "activity": "inspect",
+        "position": [
+          0.0,
+          -1.600000023841858,
+          0.0
+        ],
+        "yaw_rad": 3.1415927410125732
+      },
+      {
+        "name": "Work_PledgeRecords",
+        "activity": "work",
+        "position": [
+          0.0,
+          1.899999976158142,
+          0.0
+        ],
+        "yaw_rad": 0.0
+      },
+      {
+        "name": "Handoff_PledgeRecords",
+        "activity": "handoff",
+        "position": [
+          1.2999999523162842,
+          -1.2000000476837158,
+          0.0
+        ],
+        "yaw_rad": 3.1415927410125732
+      }
+    ]
+  },
+  {
+    "id": "Life_Begins_Props",
+    "name_ko": "생활 시작 소품",
+    "blend": "Life_Begins_Props.blend",
+    "glb": "Life_Begins_Props.glb",
+    "prepared_glb": "Life_Begins_Props_Prepared.glb",
+    "swap_pairs": [
+      {
+        "before": "Cooking_Rack_Unsorted",
+        "prepared": "Cooking_Rack_Organized",
+        "origin": [
+          -1.600000023841858,
+          0.699999988079071,
+          0.0
+        ]
+      },
+      {
+        "before": "Water_Storage_Unsorted",
+        "prepared": "Water_Storage_Organized",
+        "origin": [
+          1.5,
+          0.75,
+          0.0
+        ]
+      },
+      {
+        "before": "Work_Tools_Unsorted",
+        "prepared": "Work_Tools_Organized",
+        "origin": [
+          -1.5,
+          -0.8999999761581421,
+          0.0
+        ]
+      },
+      {
+        "before": "Personal_Items_Unsorted",
+        "prepared": "Personal_Items_Organized",
+        "origin": [
+          1.5,
+          -0.8999999761581421,
+          0.0
+        ]
+      }
+    ],
+    "default_state": "before",
+    "modules": [
+      {
+        "name": "Cooking_Rack_Unsorted",
+        "origin": [
+          -1.600000023841858,
+          0.699999988079071,
+          0.0
+        ],
+        "state": "before",
+        "mesh_count": 6
+      },
+      {
+        "name": "Water_Storage_Unsorted",
+        "origin": [
+          1.5,
+          0.75,
+          0.0
+        ],
+        "state": "before",
+        "mesh_count": 2
+      },
+      {
+        "name": "Work_Tools_Unsorted",
+        "origin": [
+          -1.5,
+          -0.8999999761581421,
+          0.0
+        ],
+        "state": "before",
+        "mesh_count": 6
+      },
+      {
+        "name": "Personal_Items_Unsorted",
+        "origin": [
+          1.5,
+          -0.8999999761581421,
+          0.0
+        ],
+        "state": "before",
+        "mesh_count": 1
+      },
+      {
+        "name": "Cooking_Rack_Organized",
+        "origin": [
+          -1.600000023841858,
+          0.699999988079071,
+          0.0
+        ],
+        "state": "prepared",
+        "mesh_count": 9
+      },
+      {
+        "name": "Water_Storage_Organized",
+        "origin": [
+          1.5,
+          0.75,
+          0.0
+        ],
+        "state": "prepared",
+        "mesh_count": 6
+      },
+      {
+        "name": "Work_Tools_Organized",
+        "origin": [
+          -1.5,
+          -0.8999999761581421,
+          0.0
+        ],
+        "state": "prepared",
+        "mesh_count": 9
+      },
+      {
+        "name": "Personal_Items_Organized",
+        "origin": [
+          1.5,
+          -0.8999999761581421,
+          0.0
+        ],
+        "state": "prepared",
+        "mesh_count": 98
+      }
+    ],
+    "mesh_count": 137,
+    "markers": [
+      {
+        "name": "Inspect_LifeBegins",
+        "activity": "inspect",
+        "position": [
+          0.0,
+          -1.5,
+          0.0
+        ],
+        "yaw_rad": 3.1415927410125732
+      },
+      {
+        "name": "Work_LifeBegins",
+        "activity": "work",
+        "position": [
+          0.0,
+          0.8999999761581421,
+          0.0
+        ],
+        "yaw_rad": 0.0
+      },
+      {
+        "name": "Handoff_LifeBegins",
+        "activity": "handoff",
+        "position": [
+          0.0,
+          -2.299999952316284,
+          0.0
+        ],
+        "yaw_rad": 3.1415927410125732
+      }
+    ]
+  },
+  {
+    "id": "Fireside_Common_Seats",
+    "name_ko": "불가의 공동 자리",
+    "blend": "Fireside_Common_Seats.blend",
+    "glb": "Fireside_Common_Seats.glb",
+    "prepared_glb": null,
+    "swap_pairs": [],
+    "default_state": "before",
+    "modules": [
+      {
+        "name": "Fireside_Mat_0",
+        "origin": [
+          -1.350000023841858,
+          0.0,
+          0.0
+        ],
+        "state": "common",
+        "mesh_count": 1
+      },
+      {
+        "name": "Fireside_Mat_1",
+        "origin": [
+          1.350000023841858,
+          0.0,
+          0.0
+        ],
+        "state": "common",
+        "mesh_count": 1
+      },
+      {
+        "name": "Fireside_Stone_0",
+        "origin": [
+          -0.8500000238418579,
+          1.25,
+          0.0
+        ],
+        "state": "common",
+        "mesh_count": 1
+      },
+      {
+        "name": "Fireside_Stone_1",
+        "origin": [
+          0.8500000238418579,
+          1.25,
+          0.0
+        ],
+        "state": "common",
+        "mesh_count": 1
+      },
+      {
+        "name": "Small_Fireside_Baggage",
+        "origin": [
+          -1.7999999523162842,
+          1.2000000476837158,
+          0.0
+        ],
+        "state": "common",
+        "mesh_count": 1
+      }
+    ],
+    "mesh_count": 5,
+    "markers": [
+      {
+        "name": "Sit_Mat_0",
+        "activity": "sit",
+        "position": [
+          -1.350000023841858,
+          0.0,
+          0.10000000149011612
+        ],
+        "yaw_rad": 1.5707963705062866
+      },
+      {
+        "name": "Sit_Mat_1",
+        "activity": "sit",
+        "position": [
+          1.350000023841858,
+          0.0,
+          0.10000000149011612
+        ],
+        "yaw_rad": -1.5707963705062866
+      },
+      {
+        "name": "Sit_Stone_0",
+        "activity": "sit",
+        "position": [
+          -0.8500000238418579,
+          1.25,
+          0.4300000071525574
+        ],
+        "yaw_rad": 0.0
+      },
+      {
+        "name": "Sit_Stone_1",
+        "activity": "sit",
+        "position": [
+          0.8500000238418579,
+          1.25,
+          0.4300000071525574
+        ],
+        "yaw_rad": 0.0
+      },
+      {
+        "name": "Empty_Community_Seat",
+        "activity": "sit",
+        "position": [
+          0.0,
+          -1.25,
+          0.029999999329447746
+        ],
+        "yaw_rad": 3.1415927410125732
+      },
+      {
+        "name": "Place_Hearth_Center",
+        "activity": "placement",
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "yaw_rad": 0.0
+      },
+      {
+        "name": "Inspect_Fireside",
+        "activity": "inspect",
+        "position": [
+          0.0,
+          -2.0,
+          0.0
+        ],
+        "yaw_rad": 3.1415927410125732
+      },
+      {
+        "name": "Work_Fireside",
+        "activity": "work",
+        "position": [
+          -2.0,
+          0.0,
+          0.0
+        ],
+        "yaw_rad": 0.0
+      },
+      {
+        "name": "Handoff_Fireside",
+        "activity": "handoff",
+        "position": [
+          2.0,
+          0.0,
+          0.0
+        ],
+        "yaw_rad": 3.1415927410125732
+      }
+    ]
+  }
+]

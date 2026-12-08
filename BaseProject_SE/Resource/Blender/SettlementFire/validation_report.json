@@ -1,0 +1,140 @@
+{
+  "props": [
+    {
+      "id": "New_Common_Hearth",
+      "same_origin_pairs": 2,
+      "markers": 9
+    },
+    {
+      "id": "Ember_Transfer_Tools",
+      "same_origin_pairs": 0,
+      "markers": 7
+    },
+    {
+      "id": "Settlement_Pledge_Records",
+      "same_origin_pairs": 1,
+      "markers": 7
+    },
+    {
+      "id": "Life_Begins_Props",
+      "same_origin_pairs": 4,
+      "markers": 3
+    },
+    {
+      "id": "Fireside_Common_Seats",
+      "same_origin_pairs": 0,
+      "markers": 9
+    }
+  ],
+  "glb_roundtrips": [
+    {
+      "file": "Ember_Interaction_Reusable_Actions.glb",
+      "meshes": 64,
+      "animations": 2,
+      "ok": true
+    },
+    {
+      "file": "Ember_Keeper_Interaction.glb",
+      "meshes": 163,
+      "animations": 1,
+      "ok": true
+    },
+    {
+      "file": "Ember_Keeper_Tend.glb",
+      "meshes": 163,
+      "animations": 1,
+      "ok": true
+    },
+    {
+      "file": "Ember_Transfer_Tools.glb",
+      "meshes": 11,
+      "animations": 0,
+      "ok": true
+    },
+    {
+      "file": "FireFX_Catching.glb",
+      "meshes": 17,
+      "animations": 1,
+      "ok": true
+    },
+    {
+      "file": "FireFX_Embers.glb",
+      "meshes": 11,
+      "animations": 1,
+      "ok": true
+    },
+    {
+      "file": "FireFX_Steady.glb",
+      "meshes": 21,
+      "animations": 1,
+      "ok": true
+    },
+    {
+      "file": "Fireside_Common_Seats.glb",
+      "meshes": 5,
+      "animations": 0,
+      "ok": true
+    },
+    {
+      "file": "Life_Begins_Props.glb",
+      "meshes": 15,
+      "animations": 0,
+      "ok": true
+    },
+    {
+      "file": "Life_Begins_Props_Prepared.glb",
+      "meshes": 122,
+      "animations": 0,
+      "ok": true
+    },
+    {
+      "file": "New_Common_Hearth.glb",
+      "meshes": 28,
+      "animations": 0,
+      "ok": true
+    },
+    {
+      "file": "New_Common_Hearth_Catching.glb",
+      "meshes": 45,
+      "animations": 1,
+      "ok": true
+    },
+    {
+      "file": "New_Common_Hearth_Embers.glb",
+      "meshes": 39,
+      "animations": 1,
+      "ok": true
+    },
+    {
+      "file": "New_Common_Hearth_Prepared.glb",
+      "meshes": 28,
+      "animations": 0,
+      "ok": true
+    },
+    {
+      "file": "New_Common_Hearth_Steady.glb",
+      "meshes": 49,
+      "animations": 1,
+      "ok": true
+    },
+    {
+      "file": "Settlement_Pledge_Records.glb",
+      "meshes": 17,
+      "animations": 0,
+      "ok": true
+    },
+    {
+      "file": "Settlement_Pledge_Records_Prepared.glb",
+      "meshes": 20,
+      "animations": 0,
+      "ok": true
+    }
+  ],
+  "animation_checks": {
+    "imported_ember_place_error_m": 0.0,
+    "root_translation_max": 0,
+    "left_grip_error_max": 1.1920928955078125e-07,
+    "arm_joint_gap_max": 2.666641796853137e-07
+  },
+  "passed": true
+}

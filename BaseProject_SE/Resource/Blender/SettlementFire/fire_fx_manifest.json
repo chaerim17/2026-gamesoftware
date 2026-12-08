@@ -1,0 +1,71 @@
+[
+  {
+    "state": "Embers",
+    "blend": "FireFX_Embers.blend",
+    "glb": "FireFX_Embers.glb",
+    "full_hearth_glb": "New_Common_Hearth_Embers.glb",
+    "components": {
+      "Flames": "FX_Embers_Flames",
+      "Smoke": "FX_Embers_Smoke",
+      "Glow": "FX_Embers_Glow"
+    },
+    "loop_seconds": 2,
+    "frames": [
+      1,
+      61
+    ],
+    "max_loop_error": 0.0,
+    "hearth_fx_offset": [
+      0,
+      0,
+      0.07
+    ],
+    "point_light_watts": 4
+  },
+  {
+    "state": "Catching",
+    "blend": "FireFX_Catching.blend",
+    "glb": "FireFX_Catching.glb",
+    "full_hearth_glb": "New_Common_Hearth_Catching.glb",
+    "components": {
+      "Flames": "FX_Catching_Flames",
+      "Smoke": "FX_Catching_Smoke",
+      "Glow": "FX_Catching_Glow"
+    },
+    "loop_seconds": 2,
+    "frames": [
+      1,
+      61
+    ],
+    "max_loop_error": 4.408728404608808e-17,
+    "hearth_fx_offset": [
+      0,
+      0,
+      0.07
+    ],
+    "point_light_watts": 12
+  },
+  {
+    "state": "Steady",
+    "blend": "FireFX_Steady.blend",
+    "glb": "FireFX_Steady.glb",
+    "full_hearth_glb": "New_Common_Hearth_Steady.glb",
+    "components": {
+      "Flames": "FX_Steady_Flames",
+      "Smoke": "FX_Steady_Smoke",
+      "Glow": "FX_Steady_Glow"
+    },
+    "loop_seconds": 2,
+    "frames": [
+      1,
+      61
+    ],
+    "max_loop_error": 4.408728404608808e-17,
+    "hearth_fx_offset": [
+      0,
+      0,
+      0.07
+    ],
+    "point_light_watts": 25
+  }
+]
