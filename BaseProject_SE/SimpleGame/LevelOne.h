@@ -696,6 +696,34 @@ class LevelOne
     bool InteractNorthwestOutpost();
     void DrawNorthwestOutpost(Renderer& renderer, int index);
     bool NorthwestReserved(Point point, float margin = 0) const;
+    enum class BanditState { Idle, Alert, Chase, Prepare, Strike, Recover, Hit, Return, Dead };
+    struct BanditActor
+    {
+        Point position = {}, home = {}, returnPoint = {};
+        BanditState state = BanditState::Idle;
+        int health = 0, clip = 0, facing = 0;
+        float age = 0, gait = 0, cooldown = 0, repath = 0, flash = 0, respawn = 0;
+        bool attackHit = false;
+        std::vector<Point> route;
+        size_t step = 0;
+    };
+
+    struct BanditCamp
+    {
+        bool placed = false, discovered = false;
+        Point origin = {}, entrance = {}, exit = {};
+        std::vector<SceneProp> props;
+        std::vector<BanditActor> actors;
+    } banditCamp;
+
+    void BeginBanditCamp();
+    void UpdateBanditCamp(float dt);
+    void SetBanditState(BanditActor& actor, BanditState state, int clip);
+    void MoveBandit(BanditActor& actor, Point goal, float speed, float dt);
+    bool BanditCanOccupy(Point point, bool ignoreActors) const;
+    bool BanditThreatNear(Point point) const;
+    void HurtBandits();
+    void DrawBanditCamp(Renderer& renderer, int index);
     bool WildlifeHomeFits(Point point, int species) const;
     bool WildlifeCanOccupy(Point point, bool ignoreAnimals) const;
     bool WildlifeThreatNear(Point point) const;

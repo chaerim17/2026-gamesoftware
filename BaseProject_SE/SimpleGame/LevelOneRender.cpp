@@ -424,6 +424,12 @@ void LevelOne::DrawWorld(Renderer& r)
         if (Visible(northwestRegion.props[i].position, 350))
             items.push_back(
                 {northwestRegion.props[i].position.x + northwestRegion.props[i].position.y, 36, i});
+    for (int i = 0; i < static_cast<int>(banditCamp.props.size()); ++i)
+        if (Visible(banditCamp.props[i].position, 700))
+            items.push_back({banditCamp.props[i].position.x + banditCamp.props[i].position.y, 37, i});
+    for (int i = 0; i < static_cast<int>(banditCamp.actors.size()); ++i)
+        if (Visible(banditCamp.actors[i].position))
+            items.push_back({banditCamp.actors[i].position.x + banditCamp.actors[i].position.y, 37, 6 + i});
     std::stable_sort(items.begin(),
         items.end(),
         [](const DrawItem& a, const DrawItem& b)
@@ -433,6 +439,11 @@ void LevelOne::DrawWorld(Renderer& r)
 
     for (const DrawItem& item : items)
     {
+        if (item.type == 37)
+        {
+            DrawBanditCamp(r, item.index);
+            continue;
+        }
         if (item.type == 36)
         {
             DrawNorthwestOutpost(r, item.index);
@@ -1040,6 +1051,30 @@ void LevelOne::DrawMap(Renderer& r)
         if (clear)
         {
             Point p = position(animal.position);
+            r.Ellipse(p.x, p.y, 2, 2, {.88f, .34f, .23f}, 6);
+        }
+    }
+    for (const auto& actor : banditCamp.actors)
+    {
+        float distance = Distance(player, actor.position);
+        if (actor.health <= 0 || distance > 12 || !MapExplored(actor.position) ||
+            !map.ClearLine(player, actor.position))
+            continue;
+        bool clear = true;
+        for (float t = .5f; t < distance; t += .5f)
+        {
+            Point sample = {player.x + (actor.position.x - player.x) * t / distance,
+                player.y + (actor.position.y - player.y) * t / distance};
+            int cell = map.Index(sample);
+            if (cell >= 0 && map.At(cell) == LevelMap::Tile::Tree)
+            {
+                clear = false;
+                break;
+            }
+        }
+        if (clear)
+        {
+            Point p = position(actor.position);
             r.Ellipse(p.x, p.y, 2, 2, {.88f, .34f, .23f}, 6);
         }
     }
@@ -1886,13 +1921,18 @@ void LevelOne::DrawWorldMap(Renderer& r)
             Point p = position(npc.position);
             r.Ellipse(p.x, p.y, 1.5f, 1.5f, {.35f, .72f, 1.f}, 6);
         }
+    for (const auto& actor:banditCamp.actors)
+        if (actor.health>0)
+        {
+            Point p=position(actor.position);r.Ellipse(p.x,p.y,1.8f,1.8f,{.9f,.32f,.25f},6);
+        }
     const int order[] = {0, 1, 2, 3, 4};
     // 1단계에서는 실제 건물 아이콘 대신 개발용 지도에 확보한 부지와 내부 접근 동선만 표시함.
     if (northwestRegion.placed)
     {
         const Color plotColor(.45f, .78f, .9f);
         const char* names[] = {
-            northwestRegion.outpostReady ? "버려진 초소" : "초소 터", "야영지 터", "산성 터", "전투장"};
+            northwestRegion.outpostReady ? "버려진 초소" : "초소 터", banditCamp.placed ? "산적 야영지" : "야영지 터", "산성 터", "전투장"};
         for (const auto& path : northwestRegion.paths)
             for (size_t i = 1; i < path.size(); ++i)
                 r.Line(position(path[i - 1]), position(path[i]), 1, plotColor);
@@ -1910,7 +1950,8 @@ void LevelOne::DrawWorldMap(Renderer& r)
                 Point p = position(site);
                 r.Text(p.x - 12, p.y + 3, names[i], plotColor, .7f);
             }
-            else r.Text(b.x + 3, a.y, names[i], plotColor, .8f);
+            else
+                r.Text(b.x + 3, a.y, names[i], plotColor, .8f);
         }
     }
     for (const auto& animal : wildlife)

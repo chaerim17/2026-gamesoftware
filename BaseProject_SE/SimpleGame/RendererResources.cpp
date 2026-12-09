@@ -11,6 +11,7 @@
 #include "../Resource/Baked/SettledLayout.h"
 #include "../Resource/Baked/WildlifeLayout.h"
 #include "../Resource/Baked/BorderPostLayout.h"
+#include "../Resource/Baked/BanditCampLayout.h"
 #include "GameStorage.h"
 #include "Platform.h"
 #include <fstream>
@@ -58,6 +59,33 @@ void Renderer::BorderPostProp(Point feet, int asset)
         return;
     ResourceQuad(
         BorderPostResources::First[asset], feet, 1.f / BorderPostResources::Scales[asset], {1, 1, 1});
+}
+
+void Renderer::BanditProp(Point feet, int asset)
+{
+    if (asset < 0 || asset >= 6)
+        return;
+    ResourceQuad(
+        BanditCampResources::PropFirst[asset], feet, 1.f / BanditCampResources::PropScales[asset], {1, 1, 1});
+}
+
+void Renderer::BanditCharacter(Point feet, int direction, int clip, float age, float gait, float flash)
+{
+    if (direction < 0 || direction > 3 || clip < 0 || clip > 8)
+        return;
+    const auto& animation = BanditCampResources::Clips[clip];
+    float phase =
+        animation.speed > 0 ? gait / (animation.speed * animation.seconds) : age / animation.seconds;
+    if (animation.loop)
+        phase -= std::floor(phase);
+    else
+        phase = std::min(1.f, std::max(0.f, phase));
+    unsigned frame = std::min(animation.frames - 1, static_cast<unsigned>(phase * animation.frames));
+    ResourceQuad(BanditCampResources::ActorFirst[direction] + animation.offset + frame,
+        feet,
+        1.f / BanditCampResources::ActorScales[direction],
+        {1, 1, 1},
+        flash > 0);
 }
 
 bool Renderer::LoadResourceAssets()

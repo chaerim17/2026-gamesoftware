@@ -45,6 +45,7 @@
     <ClCompile Include="LevelOneCheckpoint.cpp" />
     <ClCompile Include="LevelOneCommunityScene.cpp" />
     <ClCompile Include="LevelOneMainReunion.cpp" />
+    <ClCompile Include="LevelOneBanditCamp.cpp" />
     <ClCompile Include="LevelOneNorthwest.cpp" />
     <ClCompile Include="LevelOneWildlife.cpp" />
     <ClCompile Include="LevelOneSettledLife.cpp" />
@@ -79,6 +80,7 @@
     <ClInclude Include="WorldSettings.h" />
     <ClInclude Include="LevelMap.h" />
     <ClInclude Include="WildlifeSettings.h" />
+    <ClInclude Include="BanditSettings.h" />
     <ClInclude Include="LevelOne.h" />
     <ClInclude Include="Renderer.h" />
     <ClInclude Include="Tutorial.h" />

@@ -169,7 +169,7 @@ void LevelOne::BeginDeparturePreparation()
 
 bool LevelOne::DepartureAreaSafe(Point point) const
 {
-    if (WildlifeThreatNear(point))
+    if (WildlifeThreatNear(point) || BanditThreatNear(point))
         return false;
     for (const auto& enemy : enemies)
     {

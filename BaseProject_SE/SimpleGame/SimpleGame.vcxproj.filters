@@ -22,6 +22,7 @@
     <ClCompile Include="LevelOneCheckpoint.cpp"><Filter>소스 파일</Filter></ClCompile>
     <ClCompile Include="LevelOneCommunityScene.cpp"><Filter>소스 파일</Filter></ClCompile>
     <ClCompile Include="LevelOneMainReunion.cpp"><Filter>소스 파일</Filter></ClCompile>
+    <ClCompile Include="LevelOneBanditCamp.cpp"><Filter>소스 파일</Filter></ClCompile>
     <ClCompile Include="LevelOneNorthwest.cpp"><Filter>소스 파일</Filter></ClCompile>
     <ClCompile Include="LevelOneWildlife.cpp"><Filter>소스 파일</Filter></ClCompile>
     <ClCompile Include="LevelOneSettledLife.cpp"><Filter>소스 파일</Filter></ClCompile>
@@ -51,6 +52,7 @@
       <Filter>헤더 파일</Filter>
     </ClInclude>
     <ClInclude Include="WildlifeSettings.h"><Filter>헤더 파일</Filter></ClInclude>
+    <ClInclude Include="BanditSettings.h"><Filter>헤더 파일</Filter></ClInclude>
     <ClInclude Include="LevelOne.h">
       <Filter>헤더 파일</Filter>
     </ClInclude>

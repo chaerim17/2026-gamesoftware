@@ -415,6 +415,8 @@ class Renderer
     void WildProp(Point feet, int asset);
     void WildCave(Point feet);
     void BorderPostProp(Point feet, int asset);
+    void BanditProp(Point feet, int asset);
+    void BanditCharacter(Point feet, int direction, int clip, float age, float gait, float flash);
     void SettledProp(Point feet, int asset);
     void SettledAction(Point feet, int action, float age);
     void FinaleProp(Point feet, int asset, int fire, float age);

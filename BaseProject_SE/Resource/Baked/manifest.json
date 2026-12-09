@@ -13956,6 +13956,422 @@
         0.0,
         0.0
       ]
+    },
+    "BanditCamp0": {
+      "first": 2529,
+      "count": 1,
+      "source": "BanditCamp\\Bandit_Tent_A.glb",
+      "render_scale": 0.851592940631145,
+      "bounds": [
+        [
+          -2.5240000002086163,
+          0.0,
+          -1.8740000240504742
+        ],
+        [
+          2.5240000002086163,
+          2.2300000190734863,
+          1.8740000240504742
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "BanditCamp1": {
+      "first": 2530,
+      "count": 1,
+      "source": "BanditCamp\\Bandit_Camp_Hearth.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.745219498872757,
+          -0.017903804779052734,
+          -0.7150384858250618
+        ],
+        [
+          1.3265740424394608,
+          1.3679038286209106,
+          0.7150384858250618
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "BanditCamp2": {
+      "first": 2531,
+      "count": 1,
+      "source": "BanditCamp\\Bandit_Supply_Stores.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -1.2249999940395355,
+          -0.00921928882598877,
+          -1.6930233240127563
+        ],
+        [
+          1.2426587045192719,
+          1.9900000095367432,
+          0.800000011920929
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "BanditCamp3": {
+      "first": 2532,
+      "count": 1,
+      "source": "BanditCamp\\Bandit_Camp_Life.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -1.4749999642372131,
+          0.0,
+          -1.2050000205636024
+        ],
+        [
+          1.524999976158142,
+          0.7979999706149101,
+          1.2599999755620956
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "BanditCamp4": {
+      "first": 2533,
+      "count": 1,
+      "source": "BanditCamp\\Bandit_Camp_Boundary.glb",
+      "render_scale": 0.1965799814049261,
+      "bounds": [
+        [
+          -9.5,
+          0.0,
+          -9.634999923408031
+        ],
+        [
+          9.5,
+          1.649999976158142,
+          10.100000001490116
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "BanditCamp5": {
+      "first": 2534,
+      "count": 1,
+      "source": "BanditCamp\\Bandit_Tent_B.glb",
+      "render_scale": 0.9141496302046856,
+      "bounds": [
+        [
+          -2.224000047892332,
+          0.0,
+          -1.8740000240504742
+        ],
+        [
+          2.224000047892332,
+          1.7300000190734863,
+          1.8740000240504742
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "BanditActorFront": {
+      "first": 2535,
+      "count": 48,
+      "source": "BanditCamp\\Common_Bandit.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.43652502616787836,
+          0.014001174298883992,
+          -0.21756672859191895
+        ],
+        [
+          0.38479534227180645,
+          1.8515746622857971,
+          0.33215656148225103
+        ]
+      ],
+      "frames": [
+        {
+          "clip": "BANDIT_Idle",
+          "phase": 0.0
+        },
+        {
+          "clip": "BANDIT_Idle",
+          "phase": 0.5
+        },
+        {
+          "clip": "BANDIT_Walk",
+          "phase": 0.0
+        },
+        {
+          "clip": "BANDIT_Walk",
+          "phase": 0.3333333333333333
+        },
+        {
+          "clip": "BANDIT_Walk",
+          "phase": 0.6666666666666666
+        },
+        {
+          "clip": "BANDIT_Run",
+          "phase": 0.0
+        },
+        {
+          "clip": "BANDIT_Run",
+          "phase": 0.3333333333333333
+        },
+        {
+          "clip": "BANDIT_Run",
+          "phase": 0.6666666666666666
+        },
+        {
+          "clip": "BANDIT_Alert",
+          "phase": 0.0
+        },
+        {
+          "clip": "BANDIT_Alert",
+          "phase": 1.0
+        },
+        {
+          "clip": "BANDIT_Attack_Prepare",
+          "phase": 0.0
+        },
+        {
+          "clip": "BANDIT_Attack_Prepare",
+          "phase": 1.0
+        },
+        {
+          "clip": "BANDIT_Attack_Strike",
+          "phase": 0.0
+        },
+        {
+          "clip": "BANDIT_Attack_Strike",
+          "phase": 0.3333333333333333
+        },
+        {
+          "clip": "BANDIT_Attack_Strike",
+          "phase": 0.6666666666666666
+        },
+        {
+          "clip": "BANDIT_Attack_Strike",
+          "phase": 1.0
+        },
+        {
+          "clip": "BANDIT_Attack_Recover",
+          "phase": 0.0
+        },
+        {
+          "clip": "BANDIT_Attack_Recover",
+          "phase": 1.0
+        },
+        {
+          "clip": "BANDIT_Hit",
+          "phase": 0.0
+        },
+        {
+          "clip": "BANDIT_Hit",
+          "phase": 1.0
+        },
+        {
+          "clip": "BANDIT_Death",
+          "phase": 0.0
+        },
+        {
+          "clip": "BANDIT_Death",
+          "phase": 0.3333333333333333
+        },
+        {
+          "clip": "BANDIT_Death",
+          "phase": 0.6666666666666666
+        },
+        {
+          "clip": "BANDIT_Death",
+          "phase": 1.0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "BanditActorBack": {
+      "first": 2583,
+      "count": 48,
+      "source": "BanditCamp\\Common_Bandit.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.43652502616787836,
+          0.014001174298883992,
+          -0.21756672859191895
+        ],
+        [
+          0.38479534227180645,
+          1.8515746622857971,
+          0.33215656148225103
+        ]
+      ],
+      "frames": [
+        {
+          "clip": "BANDIT_Idle",
+          "phase": 0.0
+        },
+        {
+          "clip": "BANDIT_Idle",
+          "phase": 0.5
+        },
+        {
+          "clip": "BANDIT_Walk",
+          "phase": 0.0
+        },
+        {
+          "clip": "BANDIT_Walk",
+          "phase": 0.3333333333333333
+        },
+        {
+          "clip": "BANDIT_Walk",
+          "phase": 0.6666666666666666
+        },
+        {
+          "clip": "BANDIT_Run",
+          "phase": 0.0
+        },
+        {
+          "clip": "BANDIT_Run",
+          "phase": 0.3333333333333333
+        },
+        {
+          "clip": "BANDIT_Run",
+          "phase": 0.6666666666666666
+        },
+        {
+          "clip": "BANDIT_Alert",
+          "phase": 0.0
+        },
+        {
+          "clip": "BANDIT_Alert",
+          "phase": 1.0
+        },
+        {
+          "clip": "BANDIT_Attack_Prepare",
+          "phase": 0.0
+        },
+        {
+          "clip": "BANDIT_Attack_Prepare",
+          "phase": 1.0
+        },
+        {
+          "clip": "BANDIT_Attack_Strike",
+          "phase": 0.0
+        },
+        {
+          "clip": "BANDIT_Attack_Strike",
+          "phase": 0.3333333333333333
+        },
+        {
+          "clip": "BANDIT_Attack_Strike",
+          "phase": 0.6666666666666666
+        },
+        {
+          "clip": "BANDIT_Attack_Strike",
+          "phase": 1.0
+        },
+        {
+          "clip": "BANDIT_Attack_Recover",
+          "phase": 0.0
+        },
+        {
+          "clip": "BANDIT_Attack_Recover",
+          "phase": 1.0
+        },
+        {
+          "clip": "BANDIT_Hit",
+          "phase": 0.0
+        },
+        {
+          "clip": "BANDIT_Hit",
+          "phase": 1.0
+        },
+        {
+          "clip": "BANDIT_Death",
+          "phase": 0.0
+        },
+        {
+          "clip": "BANDIT_Death",
+          "phase": 0.3333333333333333
+        },
+        {
+          "clip": "BANDIT_Death",
+          "phase": 0.6666666666666666
+        },
+        {
+          "clip": "BANDIT_Death",
+          "phase": 1.0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
     }
   },
   "animation": {
@@ -13978,7 +14394,7 @@
       2.0
     ]
   },
-  "fingerprint": "fa0d023d327c21ed6bc644a7839a18d9f6d05c994bbefd60f8928b61d9cf47f7",
+  "fingerprint": "86cc8b3b842dc8a4c27e6f96fbe7f1f1d90288786ae79d71eee39854128c42fa",
   "sha256": {
     "Characters\\Humanoid_TribalWarrior.glb": "16fab967c988114644985723bbd7f3925337fd3b003ecea2bc5986027050a14b",
     "Combat\\Player_Spear.glb": "14130c90a147705df027a7804b25b1f151ccda60c5e17e89d026576ee1246366",
@@ -14257,7 +14673,30 @@
     "RuinedBorderPost\\Ruined_Border_Outpost.glb": "2450262d399cc5b57042b4d7d053a912f414caaa9f001670d3e51bb9d71c001c",
     "RuinedBorderPost\\Ruined_Border_Outpost_Collision.glb": "f1e8a9fc28ec56962c982ca2a03cff0d3504cd610bb43ae81335ae23ec841ec0",
     "RuinedBorderPost\\site_layout.json": "ca4bf6c66fdda265bd6ab3ff3ceea77a5c5d7e78f077269a5e74f9a2a0978d04",
-    "RuinedBorderPost\\validation_report.json": "5fb42246e17ec72a2d901085295af23b55e197beaad23b1218c885d0c4c40a50"
+    "RuinedBorderPost\\validation_report.json": "5fb42246e17ec72a2d901085295af23b55e197beaad23b1218c885d0c4c40a50",
+    "BanditCamp\\animation_timing.csv": "28621ba8d618dc7c2093f5cd52ef90399d635a3d8495edd73b98556c4b8012d8",
+    "BanditCamp\\asset_manifest.json": "0b994e07ae0ebb7f18929c387ca28ae4e551a739d213b48aef39d8454e178d94",
+    "BanditCamp\\attack_timing.csv": "70d7400ce06105874eb17c663710aebc57f6a2d684a6f86ceb612c5a576a27e3",
+    "BanditCamp\\Bandit_Camp_Boundary.glb": "ae705db2aee874bd789ae79fd15fc2ce7109afc41b28ab854a1b3e845e1d71c6",
+    "BanditCamp\\Bandit_Camp_Boundary_Collision.glb": "67b347353a07aa0189c862ddbae073cf8b917a29407fbf4a81ddf72296e26659",
+    "BanditCamp\\Bandit_Camp_Hearth.glb": "b855ffc1e56bae66ab58ce3dddc06a4b746061754f1100a46ec261c1f3b21fa3",
+    "BanditCamp\\Bandit_Camp_Hearth_Collision.glb": "8989e9772b3eff886c782133a248994d0d9a2607c4526caf6c6f03ec7dd5a29f",
+    "BanditCamp\\Bandit_Camp_Life.glb": "93a8bd4166976281775df4dad7c2959df23d0cd3b9c29cca5ec3c542cf793eba",
+    "BanditCamp\\Bandit_Camp_Life_Collision.glb": "eb714f0856ae81014a8a39f72417a3287ea6182ee197c521e8ec7be58df09605",
+    "BanditCamp\\Bandit_Camp_Site.glb": "052a10cb487b4c14920c7a1c3e96956ad222099792fc4d0685557d05fac6d32d",
+    "BanditCamp\\Bandit_Camp_Site_Collision.glb": "b9ad83965281faf457d3147bc1f88537cd9df038897c579c16cc48fdafbd2eb3",
+    "BanditCamp\\bandit_manifest.json": "10e46af15c1bdd9e10aa1319a029fa40547a5d21051f0195c4a82b3fb96c1b32",
+    "BanditCamp\\Bandit_Supply_Stores.glb": "b17478130f8c3a69970e5a860f5cbead26db250b94e125aa8f3862fe61bddf05",
+    "BanditCamp\\Bandit_Supply_Stores_Collision.glb": "e3c3dcd270f231e4b6658cbd106d816c1029c88aae98d485a94e8320f483431d",
+    "BanditCamp\\Bandit_Sword.glb": "7b6847a3e2c5e592a89414cb2d7b89dad02b727cc12035b6f08c725697a29a2d",
+    "BanditCamp\\Bandit_Tent_A.glb": "5b15a228a3c142f09adb8f3345b7c1a6db31a6219d2876fdb8be6d2d0e099550",
+    "BanditCamp\\Bandit_Tent_A_Collision.glb": "0dc2caf6474bc2ca2cb39ee22332d86e97011515812dcde3a846828a8b90eb81",
+    "BanditCamp\\Bandit_Tent_B.glb": "8267fc4a38e978be2dc100d8325f9b5cc3a9af9c2654c066f1219b09fea4da77",
+    "BanditCamp\\Bandit_Tent_B_Collision.glb": "674e9252bb05d2a6d69f456e7f3ca4937b9c54f7c99396076e0890d7774a8ee6",
+    "BanditCamp\\Common_Bandit.glb": "2ea45534ad2ee34d52d9c76465423e8a471c9c02d25dfc7a4e959f9ea4e8df81",
+    "BanditCamp\\Common_Bandit_Collision.glb": "70e6a803cd83b22ef32480177c07a3f00dbe092f997d95a7d74be643cc5fa16a",
+    "BanditCamp\\site_layout.json": "95468ba282c31ec491c332e0afbf10fbd6f8e007d034c666a6de2f2bf8be17a8",
+    "BanditCamp\\validation_report.json": "0483e2fd08d3e07ae5480b37a800569cbe245bb0fd9651802913341dd55c3720"
   },
   "checkpoint": {
     "first": 903,
@@ -14458,5 +14897,19 @@
     ],
     "game_axis": "-BlenderX,+BlenderY"
   },
-  "border_post_base_fingerprint": "1454926b7c2b8d18e93a6682a2a585fa378170d83686063bdb906bd6355b47c1"
+  "border_post_base_fingerprint": "1454926b7c2b8d18e93a6682a2a585fa378170d83686063bdb906bd6355b47c1",
+  "bandit_camp": {
+    "first": 2529,
+    "assets": [
+      "BanditCamp0",
+      "BanditCamp1",
+      "BanditCamp2",
+      "BanditCamp3",
+      "BanditCamp4",
+      "BanditCamp5",
+      "BanditActorFront",
+      "BanditActorBack"
+    ]
+  },
+  "bandit_camp_base_fingerprint": "fa0d023d327c21ed6bc644a7839a18d9f6d05c994bbefd60f8928b61d9cf47f7"
 }

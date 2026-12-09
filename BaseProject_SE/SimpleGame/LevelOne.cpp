@@ -123,6 +123,7 @@ void LevelOne::RestartWorld(const std::function<void(const char*)>& loading)
     bearCaves.clear();
     activeBearCave = -1;
     northwestRegion = NorthwestRegion{};
+    banditCamp = BanditCamp{};
     random.seed(LevelMap::LayoutSeed);
     checkpoint = Checkpoint{};
     communityScene = CommunityScene{};
@@ -255,6 +256,8 @@ void LevelOne::RestartWorld(const std::function<void(const char*)>& loading)
     BeginNorthwestRegion();
     report("북서쪽 버려진 초소와 진입 흔적 배치");
     BeginNorthwestOutpost();
+    report("북서쪽 산적 야영지와 경비 배치");
+    BeginBanditCamp();
     report("야생 동물과 곰의 굴 배치");
     BeginWildlife();
     dodgeTime = dodgeCooldown = 0;
@@ -667,6 +670,7 @@ void LevelOne::ResolveAttack()
     HurtWildlife();
     if (bearCave.inside)
         return;
+    HurtBandits();
     HurtCampGuard();
     HurtCheckpoint();
     HurtCommunityScene();
@@ -1125,6 +1129,7 @@ void LevelOne::Update(float dt)
         return;
     }
     UpdateWildlife(dt);
+    UpdateBanditCamp(dt);
     if (health <= 0)
         return;
     pathTimer -= dt;
