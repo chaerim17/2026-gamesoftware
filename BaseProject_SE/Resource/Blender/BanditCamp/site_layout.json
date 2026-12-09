@@ -1,0 +1,146 @@
+{
+  "cell_size_m": 1,
+  "bounds": {
+    "x": [
+      -13,
+      13
+    ],
+    "y": [
+      -11,
+      11
+    ]
+  },
+  "south_axis": "+Y",
+  "entry_direction": [
+    0,
+    -1,
+    0
+  ],
+  "clear_corridor": {
+    "x": [
+      -1.8,
+      1.8
+    ],
+    "y": [
+      -11,
+      11
+    ],
+    "width_cells": 3.6
+  },
+  "clear_combat_area": {
+    "x": [
+      -10,
+      -2.5
+    ],
+    "y": [
+      -5,
+      4
+    ],
+    "size_cells": [
+      7.5,
+      9
+    ]
+  },
+  "props": [
+    {
+      "id": "Bandit_Tent_A",
+      "placement": [
+        -7,
+        -8,
+        0
+      ]
+    },
+    {
+      "id": "Bandit_Camp_Hearth",
+      "placement": [
+        6,
+        5,
+        0
+      ]
+    },
+    {
+      "id": "Bandit_Supply_Stores",
+      "placement": [
+        8,
+        -1,
+        0
+      ]
+    },
+    {
+      "id": "Bandit_Camp_Life",
+      "placement": [
+        -7,
+        7,
+        0
+      ]
+    },
+    {
+      "id": "Bandit_Camp_Boundary",
+      "placement": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "Bandit_Tent_B",
+      "placement": [
+        7,
+        -7.5,
+        0
+      ]
+    }
+  ],
+  "anchors": [
+    {
+      "name": "Entrance_South",
+      "position": [
+        0.0,
+        10.300000190734863,
+        0.0
+      ],
+      "yaw_rad": 0.0,
+      "activity": "entrance"
+    },
+    {
+      "name": "Exit_Inside",
+      "position": [
+        0.0,
+        -10.300000190734863,
+        0.0
+      ],
+      "yaw_rad": 0.0,
+      "activity": "exit"
+    },
+    {
+      "name": "Bandit_Wait",
+      "position": [
+        -6.199999809265137,
+        -2.0,
+        0.0
+      ],
+      "yaw_rad": 3.1415927410125732,
+      "activity": "enemy_wait"
+    },
+    {
+      "name": "Bandit_Return",
+      "position": [
+        -6.199999809265137,
+        -1.0,
+        0.0
+      ],
+      "yaw_rad": 3.1415927410125732,
+      "activity": "return"
+    },
+    {
+      "name": "Combat_Center",
+      "position": [
+        -6.199999809265137,
+        0.0,
+        0.0
+      ],
+      "yaw_rad": 0.0,
+      "activity": "combat"
+    }
+  ]
+}

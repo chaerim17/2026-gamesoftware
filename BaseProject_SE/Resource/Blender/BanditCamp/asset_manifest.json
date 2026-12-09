@@ -1,0 +1,482 @@
+[
+  {
+    "id": "Bandit_Tent_A",
+    "name_ko": "낡은 산적 천막 A",
+    "blend": "Bandit_Tent_A.blend",
+    "glb": "Bandit_Tent_A.glb",
+    "collision_glb": "Bandit_Tent_A_Collision.glb",
+    "placement": [
+      -7,
+      -8,
+      0
+    ],
+    "local_bounds": [
+      [
+        -2.5239999294281006,
+        -1.874000072479248,
+        0.0
+      ],
+      [
+        2.5239999294281006,
+        1.874000072479248,
+        2.2300000190734863
+      ]
+    ],
+    "mesh_count": 22,
+    "modules": [
+      "Tent_Canvas_Roof",
+      "Tent_Back_Canvas",
+      "Split_Entrance_Canvas",
+      "Tent_Poles",
+      "Tent_Ropes_And_Stakes",
+      "Canvas_Repair_Patch"
+    ],
+    "colliders": [
+      {
+        "name": "COL_Tent_Body",
+        "center": [
+          0.0,
+          0.0,
+          1.0750000476837158
+        ],
+        "dimensions": [
+          4.0,
+          3.299999952316284,
+          2.1500000953674316
+        ],
+        "yaw": 0.0
+      }
+    ],
+    "markers": [
+      {
+        "name": "Inspect_Bandit_Tent_A",
+        "activity": "inspect",
+        "position": [
+          0.0,
+          2.6500000953674316,
+          0.0
+        ],
+        "yaw_rad": 0.0
+      }
+    ]
+  },
+  {
+    "id": "Bandit_Camp_Hearth",
+    "name_ko": "산적 야영지 화덕과 취사도구",
+    "blend": "Bandit_Camp_Hearth.blend",
+    "glb": "Bandit_Camp_Hearth.glb",
+    "collision_glb": "Bandit_Camp_Hearth_Collision.glb",
+    "placement": [
+      6,
+      5,
+      0
+    ],
+    "local_bounds": [
+      [
+        -0.7452194690704346,
+        -0.7150384783744812,
+        -0.017903804779052734
+      ],
+      [
+        1.3265740871429443,
+        0.7150384783744812,
+        1.3679038286209106
+      ]
+    ],
+    "mesh_count": 27,
+    "modules": [
+      "Stone_Hearth",
+      "Cooking_Tripod",
+      "Hanging_Cook_Pot",
+      "Cooking_Utensils"
+    ],
+    "colliders": [
+      {
+        "name": "COL_Hearth_Ring",
+        "center": [
+          0.0,
+          0.0,
+          0.15000000596046448
+        ],
+        "dimensions": [
+          1.5499999523162842,
+          1.5499999523162842,
+          0.30000001192092896
+        ],
+        "yaw": 0.0
+      }
+    ],
+    "markers": [
+      {
+        "name": "Work_Cooking",
+        "activity": "work",
+        "position": [
+          0.0,
+          1.399999976158142,
+          0.0
+        ],
+        "yaw_rad": 0.0
+      },
+      {
+        "name": "Inspect_Hearth",
+        "activity": "inspect",
+        "position": [
+          -1.399999976158142,
+          0.0,
+          0.0
+        ],
+        "yaw_rad": 1.5707963705062866
+      }
+    ]
+  },
+  {
+    "id": "Bandit_Supply_Stores",
+    "name_ko": "산적 보급 상자 자루 물통 무기 거치대",
+    "blend": "Bandit_Supply_Stores.blend",
+    "glb": "Bandit_Supply_Stores.glb",
+    "collision_glb": "Bandit_Supply_Stores_Collision.glb",
+    "placement": [
+      8,
+      -1,
+      0
+    ],
+    "local_bounds": [
+      [
+        -1.225000023841858,
+        -0.800000011920929,
+        -0.00921928882598877
+      ],
+      [
+        1.2426587343215942,
+        1.6930233240127563,
+        1.9900000095367432
+      ]
+    ],
+    "mesh_count": 21,
+    "modules": [
+      "Supply_Crates",
+      "Ration_Sacks",
+      "Water_Storage",
+      "Weapon_Rack"
+    ],
+    "colliders": [
+      {
+        "name": "COL_Crates",
+        "center": [
+          -0.75,
+          0.0,
+          0.5600000023841858
+        ],
+        "dimensions": [
+          1.0,
+          0.8600000143051147,
+          1.1200000047683716
+        ],
+        "yaw": 0.0
+      },
+      {
+        "name": "COL_Sacks",
+        "center": [
+          0.8500000238418579,
+          -0.550000011920929,
+          0.3199999928474426
+        ],
+        "dimensions": [
+          1.2000000476837158,
+          0.8500000238418579,
+          0.6399999856948853
+        ],
+        "yaw": 0.0
+      },
+      {
+        "name": "COL_Water_Jar",
+        "center": [
+          0.699999988079071,
+          0.6000000238418579,
+          0.3499999940395355
+        ],
+        "dimensions": [
+          0.6800000071525574,
+          0.6800000071525574,
+          0.699999988079071
+        ],
+        "yaw": 0.0
+      },
+      {
+        "name": "COL_Weapon_Rack",
+        "center": [
+          0.0,
+          1.5499999523162842,
+          0.800000011920929
+        ],
+        "dimensions": [
+          1.899999976158142,
+          0.6499999761581421,
+          1.600000023841858
+        ],
+        "yaw": 0.0
+      }
+    ],
+    "markers": [
+      {
+        "name": "Inspect_Supplies",
+        "activity": "inspect",
+        "position": [
+          -2.0,
+          0.0,
+          0.0
+        ],
+        "yaw_rad": -1.5707963705062866
+      }
+    ]
+  },
+  {
+    "id": "Bandit_Camp_Life",
+    "name_ko": "침구 의자 작업대 흩어진 식기",
+    "blend": "Bandit_Camp_Life.blend",
+    "glb": "Bandit_Camp_Life.glb",
+    "collision_glb": "Bandit_Camp_Life_Collision.glb",
+    "placement": [
+      -7,
+      7,
+      0
+    ],
+    "local_bounds": [
+      [
+        -1.4749999046325684,
+        -1.2599999904632568,
+        0.0
+      ],
+      [
+        1.524999976158142,
+        1.2050000429153442,
+        0.7979999780654907
+      ]
+    ],
+    "mesh_count": 25,
+    "modules": [
+      "Unfolded_Bedding",
+      "Work_Table",
+      "Camp_Seat",
+      "Scattered_Dishes"
+    ],
+    "colliders": [
+      {
+        "name": "COL_Work_Table",
+        "center": [
+          0.8999999761581421,
+          0.0,
+          0.38999998569488525
+        ],
+        "dimensions": [
+          1.350000023841858,
+          0.8500000238418579,
+          0.7799999713897705
+        ],
+        "yaw": 0.0
+      },
+      {
+        "name": "COL_Camp_Seat",
+        "center": [
+          0.75,
+          1.0,
+          0.25
+        ],
+        "dimensions": [
+          0.7400000095367432,
+          0.5,
+          0.5
+        ],
+        "yaw": 0.0
+      }
+    ],
+    "markers": [
+      {
+        "name": "Sit_Camp_Seat",
+        "activity": "sit",
+        "position": [
+          0.75,
+          1.0,
+          0.48500001430511475
+        ],
+        "yaw_rad": 0.0
+      },
+      {
+        "name": "Work_Repair_Table",
+        "activity": "work",
+        "position": [
+          0.8999999761581421,
+          -0.949999988079071,
+          0.0
+        ],
+        "yaw_rad": 3.1415927410125732
+      }
+    ]
+  },
+  {
+    "id": "Bandit_Camp_Boundary",
+    "name_ko": "짧은 목책 말뚝 경고 표식",
+    "blend": "Bandit_Camp_Boundary.blend",
+    "glb": "Bandit_Camp_Boundary.glb",
+    "collision_glb": "Bandit_Camp_Boundary_Collision.glb",
+    "placement": [
+      0,
+      0,
+      0
+    ],
+    "local_bounds": [
+      [
+        -9.5,
+        -10.100000381469727,
+        0.0
+      ],
+      [
+        9.5,
+        9.635000228881836,
+        1.649999976158142
+      ]
+    ],
+    "mesh_count": 50,
+    "modules": [
+      "Short_Palisade_0",
+      "Short_Palisade_1",
+      "Short_Palisade_2",
+      "Short_Palisade_3",
+      "Camp_Warning_Poles"
+    ],
+    "colliders": [
+      {
+        "name": "COL_Short_Palisade_0",
+        "center": [
+          -8.0,
+          9.5,
+          0.7200000286102295
+        ],
+        "dimensions": [
+          3.25,
+          0.36000001430511475,
+          1.440000057220459
+        ],
+        "yaw": 0.0
+      },
+      {
+        "name": "COL_Short_Palisade_1",
+        "center": [
+          8.0,
+          9.5,
+          0.7200000286102295
+        ],
+        "dimensions": [
+          3.25,
+          0.36000001430511475,
+          1.440000057220459
+        ],
+        "yaw": 0.0
+      },
+      {
+        "name": "COL_Short_Palisade_2",
+        "center": [
+          -8.0,
+          -10.0,
+          0.7200000286102295
+        ],
+        "dimensions": [
+          3.25,
+          0.36000001430511475,
+          1.440000057220459
+        ],
+        "yaw": 0.0
+      },
+      {
+        "name": "COL_Short_Palisade_3",
+        "center": [
+          8.0,
+          -10.0,
+          0.7200000286102295
+        ],
+        "dimensions": [
+          3.25,
+          0.36000001430511475,
+          1.440000057220459
+        ],
+        "yaw": 0.0
+      },
+      {
+        "name": "COL_Warning_Pole",
+        "center": [
+          4.0,
+          9.5,
+          0.8500000238418579
+        ],
+        "dimensions": [
+          0.15000000596046448,
+          0.15000000596046448,
+          1.7000000476837158
+        ],
+        "yaw": 0.0
+      }
+    ],
+    "markers": []
+  },
+  {
+    "id": "Bandit_Tent_B",
+    "name_ko": "낡은 산적 천막 B",
+    "blend": "Bandit_Tent_B.blend",
+    "glb": "Bandit_Tent_B.glb",
+    "collision_glb": "Bandit_Tent_B_Collision.glb",
+    "placement": [
+      7,
+      -7.5,
+      0
+    ],
+    "local_bounds": [
+      [
+        -2.2239999771118164,
+        -1.874000072479248,
+        0.0
+      ],
+      [
+        2.2239999771118164,
+        1.874000072479248,
+        1.7300000190734863
+      ]
+    ],
+    "mesh_count": 22,
+    "modules": [
+      "Tent_Canvas_Roof",
+      "Tent_Back_Canvas",
+      "Split_Entrance_Canvas",
+      "Tent_Poles",
+      "Tent_Ropes_And_Stakes",
+      "Canvas_Repair_Patch"
+    ],
+    "colliders": [
+      {
+        "name": "COL_Tent_Body",
+        "center": [
+          0.0,
+          0.0,
+          0.824999988079071
+        ],
+        "dimensions": [
+          3.4000000953674316,
+          3.299999952316284,
+          1.649999976158142
+        ],
+        "yaw": 0.0
+      }
+    ],
+    "markers": [
+      {
+        "name": "Inspect_Bandit_Tent_B",
+        "activity": "inspect",
+        "position": [
+          0.0,
+          2.6500000953674316,
+          0.0
+        ],
+        "yaw_rad": 0.0
+      }
+    ]
+  }
+]

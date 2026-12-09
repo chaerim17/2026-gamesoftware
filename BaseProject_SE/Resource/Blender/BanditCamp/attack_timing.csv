@@ -1,0 +1,8 @@
+﻿clip,event,frame_30fps,local_seconds,sequence_seconds
+BANDIT_Attack_Prepare,Windup_Start,1,0.0,0.0
+BANDIT_Attack_Prepare,Attack_Ready,19,0.6,0.6
+BANDIT_Attack_Strike,Hit_Window_Open,2,0.0333,0.6333
+BANDIT_Attack_Strike,Hit_Peak,7,0.2,0.8
+BANDIT_Attack_Strike,Hit_Window_Close,12,0.3667,0.9667
+BANDIT_Attack_Recover,Recovery_Start,1,0.0,1.0
+BANDIT_Attack_Recover,Recovery_End,25,0.8,1.8

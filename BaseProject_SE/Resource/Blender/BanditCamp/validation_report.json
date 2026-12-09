@@ -1,0 +1,126 @@
+{
+  "site": {
+    "all_meshes_inside_26x22": true,
+    "central_passage_width": 3.6,
+    "empty_combat_space": [
+      7.5,
+      9
+    ],
+    "checked_objects": 181,
+    "minimum_marker_clearance_m": 0.5249997973442078
+  },
+  "actor": {
+    "skeleton_matches_existing": true,
+    "clips": 9,
+    "root_translation_max": 0,
+    "loop_error": 0,
+    "marker_attachment_error_max": 1.4600096599955427e-07,
+    "attack_transition_error": 0,
+    "corpse_ground_min_z": 0.004000186920166016
+  },
+  "roundtrips": [
+    {
+      "file": "Bandit_Camp_Boundary.glb",
+      "meshes": 50,
+      "animations": 0,
+      "ok": true
+    },
+    {
+      "file": "Bandit_Camp_Boundary_Collision.glb",
+      "meshes": 5,
+      "animations": 0,
+      "ok": true
+    },
+    {
+      "file": "Bandit_Camp_Hearth.glb",
+      "meshes": 27,
+      "animations": 0,
+      "ok": true
+    },
+    {
+      "file": "Bandit_Camp_Hearth_Collision.glb",
+      "meshes": 1,
+      "animations": 0,
+      "ok": true
+    },
+    {
+      "file": "Bandit_Camp_Life.glb",
+      "meshes": 25,
+      "animations": 0,
+      "ok": true
+    },
+    {
+      "file": "Bandit_Camp_Life_Collision.glb",
+      "meshes": 2,
+      "animations": 0,
+      "ok": true
+    },
+    {
+      "file": "Bandit_Camp_Site.glb",
+      "meshes": 167,
+      "animations": 0,
+      "ok": true
+    },
+    {
+      "file": "Bandit_Camp_Site_Collision.glb",
+      "meshes": 14,
+      "animations": 0,
+      "ok": true
+    },
+    {
+      "file": "Bandit_Supply_Stores.glb",
+      "meshes": 21,
+      "animations": 0,
+      "ok": true
+    },
+    {
+      "file": "Bandit_Supply_Stores_Collision.glb",
+      "meshes": 4,
+      "animations": 0,
+      "ok": true
+    },
+    {
+      "file": "Bandit_Sword.glb",
+      "meshes": 1,
+      "animations": 0,
+      "ok": true
+    },
+    {
+      "file": "Bandit_Tent_A.glb",
+      "meshes": 22,
+      "animations": 0,
+      "ok": true
+    },
+    {
+      "file": "Bandit_Tent_A_Collision.glb",
+      "meshes": 1,
+      "animations": 0,
+      "ok": true
+    },
+    {
+      "file": "Bandit_Tent_B.glb",
+      "meshes": 22,
+      "animations": 0,
+      "ok": true
+    },
+    {
+      "file": "Bandit_Tent_B_Collision.glb",
+      "meshes": 1,
+      "animations": 0,
+      "ok": true
+    },
+    {
+      "file": "Common_Bandit.glb",
+      "meshes": 93,
+      "animations": 9,
+      "ok": true
+    },
+    {
+      "file": "Common_Bandit_Collision.glb",
+      "meshes": 1,
+      "animations": 0,
+      "ok": true
+    }
+  ],
+  "passed": true
+}

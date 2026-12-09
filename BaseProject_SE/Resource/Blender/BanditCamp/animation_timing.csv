@@ -1,0 +1,10 @@
+﻿clip,frames,seconds,loop,nominal_speed_mps
+BANDIT_Idle,"[1, 61]",2.0,True,0
+BANDIT_Walk,"[1, 31]",1.0,True,0.6667
+BANDIT_Run,"[1, 21]",0.6667,True,2.925
+BANDIT_Alert,"[1, 61]",2.0,False,0
+BANDIT_Attack_Prepare,"[1, 19]",0.6,False,0
+BANDIT_Attack_Strike,"[1, 13]",0.4,False,0
+BANDIT_Attack_Recover,"[1, 25]",0.8,False,0
+BANDIT_Hit,"[1, 19]",0.6,False,0
+BANDIT_Death,"[1, 61]",2.0,False,0
