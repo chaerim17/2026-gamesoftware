@@ -101,6 +101,7 @@ bool LevelOne::WildlifeHomeFits(Point point, int species) const
 void LevelOne::BeginWildlife()
 {
     wildlife.clear();
+    wildlifeHabitats.clear();
     wildlifeProps.clear();
     bearCave = BearCave{};
     std::mt19937 ecology(LevelMap::LayoutSeed ^ 0xB3A412u);
@@ -239,6 +240,7 @@ void LevelOne::BeginWildlife()
                     placeProp(trace, species);
                 }
             }
+            size_t before = wildlife.size();
             for (int member = 0; member < groupSize; ++member)
             {
                 bool placed = false;
@@ -273,6 +275,8 @@ void LevelOne::BeginWildlife()
                     continue;
                 }
             }
+            if (wildlife.size() > before)
+                wildlifeHabitats.push_back({home, species, false});
         }
     }
 }
@@ -637,6 +641,10 @@ void LevelOne::UpdateWildlife(float dt)
             "큰 발자국과 상처 난 나무 너머에서 동굴을 발견했다. 메인 여정과 별개로 탐험하며 입구로 철수할 수 있다.");
         Notice("곰의 굴 발견 · 입구에서 E로 진입 · 강한 적 주의");
     }
+    for (auto& habitat : wildlifeHabitats)
+        if (!habitat.discovered && Distance(player, habitat.position) < 12 &&
+            map.ClearLine(player, habitat.position))
+            habitat.discovered = true;
     for (auto& animal : wildlife)
     {
         if (animal.health <= 0)

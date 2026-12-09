@@ -11,6 +11,33 @@ namespace
     const Color Cream(.91f, .86f, .72f);
     const Color Gold(.94f, .69f, .34f);
 
+    Color WildlifeMapColor(int species)
+    {
+        return species == 0   ? Color(.55f, .88f, .48f)
+               : species == 1 ? Color(1.f, .63f, .25f)
+                              : Color(.95f, .35f, .32f);
+    }
+
+    const char* WildlifeMapName(int species)
+    {
+        return species == 0 ? "사슴" : species == 1 ? "멧돼지" : "곰";
+    }
+
+    void CaveMapMarker(Renderer& r, Point p, bool cleared, bool claimed, bool compact)
+    {
+        Color color = claimed   ? Color(.58f, .65f, .65f)
+                      : cleared ? Color(.5f, .9f, .65f)
+                                : Color(1.f, .65f, .3f);
+        r.Triangle({p.x, p.y - 6}, {p.x - 6, p.y + 4}, {p.x + 6, p.y + 4}, color);
+        r.Rect(p.x - 2, p.y, 4, 4, Ink);
+        const char* label = claimed   ? "곰의 굴 · 회수 완료"
+                            : cleared ? "곰의 굴 · 보상 남음"
+                                      : "곰의 굴 · 미처치";
+        if (compact)
+            label = claimed ? "굴·완료" : cleared ? "굴·보상" : "굴";
+        r.Text(p.x + 7, p.y - 9, label, color, compact ? .75f : .9f);
+    }
+
     void Bar(Renderer& r, float x, float y, float width, float height, float fraction, Color color)
     {
         r.Rect(x, y, width, height, {.10f, .13f, .12f});
@@ -998,6 +1025,32 @@ void LevelOne::DrawMap(Renderer& r)
             r.Ellipse(p.x, p.y, 2, 2, {.88f, .34f, .23f}, 6);
         }
     }
+    for (const auto& animal : wildlife)
+    {
+        float distance = Distance(player, animal.position);
+        if (animal.health <= 0 || distance > 12 || !MapExplored(animal.position) ||
+            !map.ClearLine(player, animal.position))
+            continue;
+        bool clear = true;
+        for (float t = .5f; t < distance; t += .5f)
+        {
+            Point sample = {player.x + (animal.position.x - player.x) * t / distance,
+                player.y + (animal.position.y - player.y) * t / distance};
+            int cell = map.Index(sample);
+            if (cell >= 0 && map.At(cell) == LevelMap::Tile::Tree)
+            {
+                clear = false;
+                break;
+            }
+        }
+        if (clear)
+        {
+            Point p = position(animal.position);
+            r.Ellipse(p.x, p.y, 2.5f, 2.5f, WildlifeMapColor(animal.species), 8);
+        }
+    }
+    if (bearCave.placed && bearCave.discovered)
+        CaveMapMarker(r, position(bearCave.position), bearCave.cleared, bearCave.claimed, true);
     for (size_t i = 0; i < map.Villages().size(); ++i)
     {
         const auto& village = map.Villages()[i];
@@ -1048,7 +1101,7 @@ void LevelOne::DrawMap(Renderer& r)
     }
     Point hero = position(player);
     r.Ellipse(hero.x, hero.y, 3, 3, Cream, 8);
-    r.Text(1054, 207, "발견한 지형 / 가까운 적만 표시", Cream, 1.f);
+    r.Text(1054, 207, "발견 지형·굴 / 근처 적·동물", Cream, .9f);
 }
 
 void LevelOne::DrawHud(Renderer& r)
@@ -1835,6 +1888,16 @@ void LevelOne::DrawWorldMap(Renderer& r)
             r.Ellipse(p.x, p.y, 1.5f, 1.5f, {.35f, .72f, 1.f}, 6);
         }
     const int order[] = {0, 1, 2, 3, 4};
+    for (const auto& habitat : wildlifeHabitats)
+        if (habitat.discovered)
+        {
+            Point p = position(habitat.position);
+            Color color = WildlifeMapColor(habitat.species);
+            r.Ellipse(p.x, p.y, 4, 4, color, 10);
+            r.Text(p.x + 6, p.y - 9, WildlifeMapName(habitat.species), color, .85f);
+        }
+    if (bearCave.placed && bearCave.discovered)
+        CaveMapMarker(r, position(bearCave.position), bearCave.cleared, bearCave.claimed, false);
     r.Text(760, 113, "마을과 탐험 지점", Gold, 1.4f);
     for (int i = 0; i < 5; ++i)
     {
@@ -1869,9 +1932,9 @@ void LevelOne::DrawWorldMap(Renderer& r)
     r.Text(760, 447, village >= 0 ? map.Villages()[village].name : "마을 바깥 탐험 지역", Cream, 1.1f);
     r.Text(760,
         510,
-        "금색·흰색: 내 위치와 바라보는 방향\n파란 점: 살아 있는 NPC\n붉은 점: 살아 있는 적\n보라색: 감시탑·쉼터·고목\n갈색: 마을 길과 건물",
+        "금색·흰색: 내 위치와 바라보는 방향\n파란 점: 살아 있는 NPC\n붉은 점: 기존 적 / 보라색: 탐험 지점\n갈색: 마을 길과 건물\n발견 서식지: 연두 사슴·주황 멧돼지·빨강 곰\n동굴: 주황 미처치·초록 보상 남음·회색 완료",
         Cream,
         1.05f,
         470);
-    r.Text(45, 750, "지도 표시만 전체 공개합니다. 탐험 기록과 저장 상태는 바꾸지 않습니다.", Cream, 1.f);
+    r.Text(45, 750, "기존 지형은 전체 공개 · 신규 서식지·동굴은 발견 후 표시 · 지도 열기로 발견되지 않습니다.", Cream, 1.f);
 }

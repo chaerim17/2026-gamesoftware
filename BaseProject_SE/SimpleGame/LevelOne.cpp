@@ -110,6 +110,7 @@ bool LevelOne::Visible(Point p, float margin) const
 void LevelOne::RestartWorld()
 {
     wildlife.clear();
+    wildlifeHabitats.clear();
     wildlifeProps.clear();
     bearCave = BearCave{};
     random.seed(LevelMap::LayoutSeed);
