@@ -678,6 +678,11 @@ class LevelOne
     struct NorthwestRegion
     {
         bool placed = false;
+        bool outpostReady = false, discovered = false;
+        unsigned inspected = 0;
+        std::array<Point, 5> inspections{};
+        std::array<bool, 5> inspectionAvailable{};
+        std::vector<SceneProp> props;
         Point center = {}, entrance = {};
         std::array<Point, 4> sites{}, halfSizes{};
         std::vector<Point> approach;
@@ -685,6 +690,11 @@ class LevelOne
     } northwestRegion;
 
     void BeginNorthwestRegion();
+    void BeginNorthwestOutpost();
+    void UpdateNorthwestOutpost();
+    int NearbyNorthwestInspect() const;
+    bool InteractNorthwestOutpost();
+    void DrawNorthwestOutpost(Renderer& renderer, int index);
     bool NorthwestReserved(Point point, float margin = 0) const;
     bool WildlifeHomeFits(Point point, int species) const;
     bool WildlifeCanOccupy(Point point, bool ignoreAnimals) const;

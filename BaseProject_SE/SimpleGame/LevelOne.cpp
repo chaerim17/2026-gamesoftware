@@ -253,6 +253,8 @@ void LevelOne::RestartWorld(const std::function<void(const char*)>& loading)
     BeginSettledLife();
     report("북서쪽 초소·야영지·산성 공간 확보");
     BeginNorthwestRegion();
+    report("북서쪽 버려진 초소와 진입 흔적 배치");
+    BeginNorthwestOutpost();
     report("야생 동물과 곰의 굴 배치");
     BeginWildlife();
     dodgeTime = dodgeCooldown = 0;
@@ -808,6 +810,8 @@ void LevelOne::Interact()
 {
     if (InteractBearCave())
         return;
+    if (InteractNorthwestOutpost())
+        return;
     if (InteractSettledLife())
     {
         return;
@@ -1159,6 +1163,7 @@ void LevelOne::Update(float dt)
     UpdateDeparturePreparation(dt);
     UpdateVillageActivities();
     UpdateExploration(dt);
+    UpdateNorthwestOutpost();
     UpdateLakeEncounter(dt);
     UpdateBypassTrail();
     float blend = 1 - std::exp(-dt * 6);

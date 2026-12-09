@@ -13811,6 +13811,151 @@
         0.0,
         0.0
       ]
+    },
+    "BorderPost0": {
+      "first": 2524,
+      "count": 1,
+      "source": "RuinedBorderPost\\Ruined_Border_Outpost.glb",
+      "render_scale": 0.47196305532283533,
+      "bounds": [
+        [
+          -5.630000185719512,
+          -0.019999995827674866,
+          -1.0127648738437292
+        ],
+        [
+          5.4234787076711655,
+          2.2500831559300423,
+          3.7799999713897705
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "BorderPost1": {
+      "first": 2525,
+      "count": 1,
+      "source": "RuinedBorderPost\\Old_Damaged_Cart.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -1.055941104888916,
+          -0.0158846415579319,
+          -2.155109703540802
+        ],
+        [
+          1.0699999779462814,
+          1.4352140747788131,
+          1.655218754780302
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "BorderPost2": {
+      "first": 2526,
+      "count": 1,
+      "source": "RuinedBorderPost\\Abandoned_Torn_Baggage.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.8400000035762787,
+          0.0,
+          -0.4350000023841858
+        ],
+        [
+          0.816008947789669,
+          0.47999998927116394,
+          1.1247699856758118
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "BorderPost3": {
+      "first": 2527,
+      "count": 1,
+      "source": "RuinedBorderPost\\Forest_Danger_Warnings.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.6199999898672104,
+          -0.0028564929962158203,
+          -0.7000054866075516
+        ],
+        [
+          0.47026636078953743,
+          2.1020946502685547,
+          0.055000558495521545
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "BorderPost4": {
+      "first": 2528,
+      "count": 1,
+      "source": "RuinedBorderPost\\Forest_Path_Traces.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.5113189518451691,
+          -0.0010000001639127731,
+          -1.330672203134459
+        ],
+        [
+          0.5397961065453953,
+          0.06199919618666172,
+          1.3299999982118607
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
     }
   },
   "animation": {
@@ -13833,7 +13978,7 @@
       2.0
     ]
   },
-  "fingerprint": "1454926b7c2b8d18e93a6682a2a585fa378170d83686063bdb906bd6355b47c1",
+  "fingerprint": "fa0d023d327c21ed6bc644a7839a18d9f6d05c994bbefd60f8928b61d9cf47f7",
   "sha256": {
     "Characters\\Humanoid_TribalWarrior.glb": "16fab967c988114644985723bbd7f3925337fd3b003ecea2bc5986027050a14b",
     "Combat\\Player_Spear.glb": "14130c90a147705df027a7804b25b1f151ccda60c5e17e89d026576ee1246366",
@@ -14100,7 +14245,19 @@
     "WildlifeCave\\Wild_Bear.glb": "052e3f2b33ad1aaaa6ffddbc6b65155bcb17b5cc9f98762920e3a3111f0bd0ca",
     "WildlifeCave\\Wild_Bear_Collision.glb": "e72251ef35cbfe0f2886f20c7b01a8f0a77257e5300afcdfc6778fa171e8f136",
     "WildlifeCave\\Wild_Boar.glb": "32f77108d36febb05a5a3a9e96f19020097881eb7ddb36da2607b8ef1f6ceb60",
-    "WildlifeCave\\Wild_Boar_Collision.glb": "1c61493c2551c856bb179b6dacbdba91c690130cd273bfad708bd0cc4af416b6"
+    "WildlifeCave\\Wild_Boar_Collision.glb": "1c61493c2551c856bb179b6dacbdba91c690130cd273bfad708bd0cc4af416b6",
+    "RuinedBorderPost\\Abandoned_Torn_Baggage.glb": "93df694d06d8be0970f5348d28ab3271758038b2df7e847917a13b34deb17c3b",
+    "RuinedBorderPost\\asset_manifest.json": "0aa02e920ede7f49128cbd4546e8c5f8012be0739074b8846cfb4e923572560b",
+    "RuinedBorderPost\\Border_Post_Site.glb": "f5211159175a5092595434ed98a19318ff5951f50e111ae4841c45b5fb7d18b3",
+    "RuinedBorderPost\\Border_Post_Site_Collision.glb": "1549a7247ce518067d7a3416db98f2c3f0c172eb66dbb20bdd7f456a0c1dc1c7",
+    "RuinedBorderPost\\Forest_Danger_Warnings.glb": "7dadd1b0fae8166fed8303615b8711544e02848df006ec1eb4d63fb8f7b7e8c2",
+    "RuinedBorderPost\\Forest_Path_Traces.glb": "71890a84ce015fe6e2f94399a876936f848ccff7e6866ebb335a095450db1140",
+    "RuinedBorderPost\\Old_Damaged_Cart.glb": "c64dac9cef91fe0d2c067ea97a09a597d27f35903d10da8b4f0eae77737bc2cf",
+    "RuinedBorderPost\\Old_Damaged_Cart_Collision.glb": "a7467080202467ea22b3875feb2aeaa7bebcbfb0ae951ad589973ea055a4bc18",
+    "RuinedBorderPost\\Ruined_Border_Outpost.glb": "2450262d399cc5b57042b4d7d053a912f414caaa9f001670d3e51bb9d71c001c",
+    "RuinedBorderPost\\Ruined_Border_Outpost_Collision.glb": "f1e8a9fc28ec56962c982ca2a03cff0d3504cd610bb43ae81335ae23ec841ec0",
+    "RuinedBorderPost\\site_layout.json": "ca4bf6c66fdda265bd6ab3ff3ceea77a5c5d7e78f077269a5e74f9a2a0978d04",
+    "RuinedBorderPost\\validation_report.json": "5fb42246e17ec72a2d901085295af23b55e197beaad23b1218c885d0c4c40a50"
   },
   "checkpoint": {
     "first": 903,
@@ -14289,5 +14446,17 @@
       "WildCave"
     ]
   },
-  "wildlife_base_fingerprint": "35e8dfa8eab7261085cd46db1d33ea4810029e60266c9576dddc58937bc5b0d6"
+  "wildlife_base_fingerprint": "35e8dfa8eab7261085cd46db1d33ea4810029e60266c9576dddc58937bc5b0d6",
+  "border_post": {
+    "first": 2524,
+    "assets": [
+      "BorderPost0",
+      "BorderPost1",
+      "BorderPost2",
+      "BorderPost3",
+      "BorderPost4"
+    ],
+    "game_axis": "-BlenderX,+BlenderY"
+  },
+  "border_post_base_fingerprint": "1454926b7c2b8d18e93a6682a2a585fa378170d83686063bdb906bd6355b47c1"
 }

@@ -1,5 +1,6 @@
 ﻿#include "stdafx.h"
 #include "LevelOne.h"
+#include "../Resource/Baked/BorderPostLayout.h"
 #include <algorithm>
 #include <cmath>
 #include <utility>
@@ -10,6 +11,137 @@ namespace
     {
         return std::fabs(point.x - center.x) <= half.x + margin &&
                std::fabs(point.y - center.y) <= half.y + margin;
+    }
+}
+
+void LevelOne::BeginNorthwestOutpost()
+{
+    auto& region = northwestRegion;
+    if (!region.placed)
+        return;
+    Point origin = region.sites[0];
+    for (int asset = 0; asset < 5; ++asset)
+    {
+        auto offset = BorderPostResources::Offsets[asset];
+        Point point = {origin.x + offset.x, origin.y + offset.y};
+        region.props.push_back({point, asset, 0});
+        auto span = BorderPostResources::Spans[asset];
+        for (unsigned i = 0; i < span.count; ++i)
+        {
+            const auto& box = BorderPostResources::Collisions[span.first + i];
+            map.PlaceStaticObstacle({point.x + box.x, point.y + box.y}, {box.hx, box.hy}, box.angle);
+        }
+    }
+    // 조사 마커의 제작 여유가 게임의 몸체 반경보다 작을 때만 가까운 빈 위치로 옮김.
+    for (int asset = 0; asset < 5; ++asset)
+    {
+        auto offset = BorderPostResources::Offsets[asset], marker = BorderPostResources::Inspect[asset];
+        Point desired = {origin.x + offset.x + marker.x, origin.y + offset.y + marker.y};
+        region.inspections[asset] = desired;
+        region.inspectionAvailable[asset] = map.CanOccupy(desired);
+        if (!region.inspectionAvailable[asset])
+            for (int cell : map.NearbyOpenCells(desired, 2.5f))
+            {
+                Point point = map.Center(cell);
+                if (map.CanOccupy(point) && WithinPlot(point, origin, region.halfSizes[0], 2))
+                {
+                    region.inspections[asset] = point;
+                    region.inspectionAvailable[asset] = true;
+                    break;
+                }
+            }
+    }
+    auto entry = BorderPostResources::Entrance_South, exit = BorderPostResources::Exit_Inside;
+    Point entrance = {origin.x + entry.x, origin.y + entry.y};
+    Point inside = {origin.x + exit.x, origin.y + exit.y};
+    if (!map.CanOccupy(entrance) || !map.CanOccupy(inside))
+        return;
+    auto approach = map.FindPath(map.Camp(), entrance);
+    auto passage = map.FindPath(entrance, inside);
+    if (approach.empty() || passage.empty())
+        return;
+    std::vector<std::vector<Point>> paths;
+    paths.push_back(std::move(passage));
+    Point previous = inside;
+    for (size_t i = 1; i < region.sites.size(); ++i)
+    {
+        auto path = map.FindPath(previous, region.sites[i]);
+        if (path.empty())
+            return;
+        paths.push_back(std::move(path));
+        previous = region.sites[i];
+    }
+    region.entrance = entrance;
+    region.approach = std::move(approach);
+    region.paths = std::move(paths);
+    region.outpostReady = true;
+}
+
+void LevelOne::UpdateNorthwestOutpost()
+{
+    auto& region = northwestRegion;
+    if (!region.outpostReady || region.discovered || bearCave.inside || health <= 0)
+        return;
+    if (Distance(player, region.entrance) < 14 && map.ClearLine(player, region.entrance))
+    {
+        region.discovered = true;
+        journal.push_back(
+            "북서쪽 버려진 초소: 무너진 벽과 파손된 수레를 발견했다. 짐과 이동 흔적은 숲 안쪽으로 이어진다.");
+        Notice("버려진 경계초소 발견 · 가까운 짐과 흔적에서 E로 살펴보기");
+    }
+}
+
+int LevelOne::NearbyNorthwestInspect() const
+{
+    if (!northwestRegion.outpostReady || bearCave.inside)
+        return -1;
+    int nearest = -1;
+    float best = 2.2f;
+    for (int i = 0; i < 5; ++i)
+    {
+        Point point = northwestRegion.inspections[i];
+        float distance = Distance(player, point);
+        if (northwestRegion.inspectionAvailable[i] && distance < best && map.ClearLine(player, point))
+        {
+            nearest = i;
+            best = distance;
+        }
+    }
+    return nearest;
+}
+
+bool LevelOne::InteractNorthwestOutpost()
+{
+    int asset = NearbyNorthwestInspect();
+    if (asset < 0 || health <= 0)
+        return false;
+    UpdateNorthwestOutpost();
+    const char* descriptions[] = {
+        "북서 초소: 무너진 벽과 지붕 잔해가 남아 있다. 중앙 통로를 지나 숲 안쪽으로 갈 수 있다.",
+        "북서 초소의 수레: 차축과 바퀴가 망가져 멈춰 있다. 끌고 간 자국이 숲길에 남아 있다.",
+        "북서 초소의 짐: 찢어진 자루와 풀린 밧줄이 흩어져 있다. 주인은 보이지 않는다.",
+        "북서 초소의 경고: 부러진 표지판과 나무의 칼자국, 걸린 천이 남아 있다. 안쪽으로 갈수록 주의가 필요하다.",
+        "북서 초소의 흔적: 사람 발자국과 바퀴 자국, 꺾인 가지가 숲 안쪽으로 이어진다. 누구의 흔적인지는 아직 알 수 없다."};
+    unsigned bit = 1u << asset;
+    if ((northwestRegion.inspected & bit) == 0)
+    {
+        northwestRegion.inspected |= bit;
+        journal.push_back(descriptions[asset]);
+    }
+    Notice(descriptions[asset]);
+    return true;
+}
+
+void LevelOne::DrawNorthwestOutpost(Renderer& r, int index)
+{
+    if (index < 0 || index >= static_cast<int>(northwestRegion.props.size()))
+        return;
+    const auto& prop = northwestRegion.props[index];
+    r.BorderPostProp(Project(prop.position), prop.asset);
+    if (NearbyNorthwestInspect() == prop.asset && health > 0)
+    {
+        Point p = Project(northwestRegion.inspections[prop.asset]);
+        r.Text(p.x - 48, p.y - 35, "[E] 살펴보기", {.94f, .79f, .52f}, 1.f);
     }
 }
 

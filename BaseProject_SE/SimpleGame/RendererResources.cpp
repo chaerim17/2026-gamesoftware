@@ -10,6 +10,7 @@
 #include "../Resource/Baked/FinaleLayout.h"
 #include "../Resource/Baked/SettledLayout.h"
 #include "../Resource/Baked/WildlifeLayout.h"
+#include "../Resource/Baked/BorderPostLayout.h"
 #include "GameStorage.h"
 #include "Platform.h"
 #include <fstream>
@@ -49,6 +50,14 @@ void Renderer::WildProp(Point feet, int asset)
 void Renderer::WildCave(Point feet)
 {
     ResourceQuad(WildlifeResources::Cave, feet, 1.f / WildlifeResources::CaveScale, {1, 1, 1});
+}
+
+void Renderer::BorderPostProp(Point feet, int asset)
+{
+    if (asset < 0 || asset >= 5)
+        return;
+    ResourceQuad(
+        BorderPostResources::First[asset], feet, 1.f / BorderPostResources::Scales[asset], {1, 1, 1});
 }
 
 bool Renderer::LoadResourceAssets()

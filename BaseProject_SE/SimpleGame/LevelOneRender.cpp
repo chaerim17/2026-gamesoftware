@@ -420,6 +420,10 @@ void LevelOne::DrawWorld(Renderer& r)
     for (int i = 0; i < static_cast<int>(wildlifeProps.size()); ++i)
         if (Visible(wildlifeProps[i].position, 300))
             items.push_back({wildlifeProps[i].position.x + wildlifeProps[i].position.y, 35, i});
+    for (int i = 0; i < static_cast<int>(northwestRegion.props.size()); ++i)
+        if (Visible(northwestRegion.props[i].position, 350))
+            items.push_back(
+                {northwestRegion.props[i].position.x + northwestRegion.props[i].position.y, 36, i});
     std::stable_sort(items.begin(),
         items.end(),
         [](const DrawItem& a, const DrawItem& b)
@@ -429,6 +433,11 @@ void LevelOne::DrawWorld(Renderer& r)
 
     for (const DrawItem& item : items)
     {
+        if (item.type == 36)
+        {
+            DrawNorthwestOutpost(r, item.index);
+            continue;
+        }
         if (item.type == 34)
         {
             DrawWildlife(r, item.index);
@@ -1882,7 +1891,8 @@ void LevelOne::DrawWorldMap(Renderer& r)
     if (northwestRegion.placed)
     {
         const Color plotColor(.45f, .78f, .9f);
-        const char* names[] = {"초소 터", "야영지 터", "산성 터", "전투장"};
+        const char* names[] = {
+            northwestRegion.outpostReady ? "버려진 초소" : "초소 터", "야영지 터", "산성 터", "전투장"};
         for (const auto& path : northwestRegion.paths)
             for (size_t i = 1; i < path.size(); ++i)
                 r.Line(position(path[i - 1]), position(path[i]), 1, plotColor);
