@@ -1,0 +1,74 @@
+{
+  "units": "meters",
+  "cell_size_m": 1.0,
+  "cell_size_note": "authoring convention: one placement cell = one meter; game ExplorationCellSize is fog/discovery spacing, not model scale",
+  "site_bounds": {
+    "x": [
+      -6,
+      6
+    ],
+    "y": [
+      -5,
+      5
+    ]
+  },
+  "south_axis": "+Y",
+  "entrance_travel_direction": [
+    0,
+    -1,
+    0
+  ],
+  "clear_corridor": {
+    "x": [
+      -1.7,
+      1.7
+    ],
+    "y": [
+      -5,
+      5
+    ],
+    "width_cells": 3.4
+  },
+  "modules": [
+    {
+      "id": "Ruined_Border_Outpost",
+      "placement": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "Old_Damaged_Cart",
+      "placement": [
+        3.65,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "Abandoned_Torn_Baggage",
+      "placement": [
+        -3.7,
+        2.3,
+        0
+      ]
+    },
+    {
+      "id": "Forest_Danger_Warnings",
+      "placement": [
+        4.65,
+        3.3,
+        0
+      ]
+    },
+    {
+      "id": "Forest_Path_Traces",
+      "placement": [
+        2.55,
+        -2.6,
+        0
+      ]
+    }
+  ]
+}

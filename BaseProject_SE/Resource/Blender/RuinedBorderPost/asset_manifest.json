@@ -1,0 +1,353 @@
+[
+  {
+    "id": "Ruined_Border_Outpost",
+    "name_ko": "무너진 경계초소",
+    "blend": "Ruined_Border_Outpost.blend",
+    "glb": "Ruined_Border_Outpost.glb",
+    "collision_glb": "Ruined_Border_Outpost_Collision.glb",
+    "placement": [
+      0,
+      0,
+      0
+    ],
+    "local_bounds": [
+      [
+        -5.630000114440918,
+        -3.7799999713897705,
+        -0.019999995827674866
+      ],
+      [
+        5.423478603363037,
+        1.012764573097229,
+        2.2500832080841064
+      ]
+    ],
+    "mesh_count": 98,
+    "modules": [
+      "West_Low_Wall",
+      "West_Inner_Wall",
+      "East_Wall_Remnant",
+      "Broken_Timber_Posts",
+      "Collapsed_Roof_Frame",
+      "Loose_Masonry",
+      "Boundary_Post_Sign"
+    ],
+    "colliders": [
+      {
+        "name": "COL_West_Low_Wall",
+        "center": [
+          -5.349999904632568,
+          -1.25,
+          0.4000000059604645
+        ],
+        "dimensions": [
+          4.579999923706055,
+          0.5600000023841858,
+          0.800000011920929
+        ],
+        "yaw": 1.5707963705062866
+      },
+      {
+        "name": "COL_West_Inner_Wall",
+        "center": [
+          -3.9000000953674316,
+          -3.5,
+          0.4000000059604645
+        ],
+        "dimensions": [
+          3.130000114440918,
+          0.5600000023841858,
+          0.800000011920929
+        ],
+        "yaw": 0.0
+      },
+      {
+        "name": "COL_East_Wall_Remnant",
+        "center": [
+          3.9000000953674316,
+          -3.5,
+          0.4000000059604645
+        ],
+        "dimensions": [
+          3.0799999237060547,
+          0.5600000023841858,
+          0.800000011920929
+        ],
+        "yaw": 0.0
+      }
+    ],
+    "markers": [
+      {
+        "name": "Entrance_South",
+        "activity": "entrance",
+        "position": [
+          0.0,
+          4.599999904632568,
+          0.0
+        ],
+        "yaw_rad": 3.1415927410125732
+      },
+      {
+        "name": "Inspect_Outpost",
+        "activity": "inspect",
+        "position": [
+          -1.25,
+          -0.3499999940395355,
+          0.0
+        ],
+        "yaw_rad": 1.5707963705062866
+      },
+      {
+        "name": "Exit_Inside",
+        "activity": "exit",
+        "position": [
+          0.0,
+          -4.599999904632568,
+          0.0
+        ],
+        "yaw_rad": 0.0
+      },
+      {
+        "name": "Wait_Entry",
+        "activity": "wait",
+        "position": [
+          0.0,
+          3.700000047683716,
+          0.0
+        ],
+        "yaw_rad": 0.0
+      }
+    ]
+  },
+  {
+    "id": "Old_Damaged_Cart",
+    "name_ko": "파손된 오래된 수레",
+    "blend": "Old_Damaged_Cart.blend",
+    "glb": "Old_Damaged_Cart.glb",
+    "collision_glb": "Old_Damaged_Cart_Collision.glb",
+    "placement": [
+      3.65,
+      0,
+      0
+    ],
+    "local_bounds": [
+      [
+        -1.055941104888916,
+        -1.6552187204360962,
+        -0.0158846415579319
+      ],
+      [
+        1.0699999332427979,
+        2.1551096439361572,
+        1.4352140426635742
+      ]
+    ],
+    "mesh_count": 72,
+    "modules": [
+      "Tilted_Cargo_Bed",
+      "Old_Axle",
+      "Left_Whole_Wheel",
+      "Right_Broken_Wheel",
+      "Cart_Debris"
+    ],
+    "colliders": [
+      {
+        "name": "COL_Cart_Main_Body",
+        "center": [
+          0.0,
+          0.0,
+          0.8299999833106995
+        ],
+        "dimensions": [
+          1.7799999713897705,
+          1.9500000476837158,
+          1.0499999523162842
+        ],
+        "yaw": 0.0
+      },
+      {
+        "name": "COL_Left_Wheel",
+        "center": [
+          -0.9399999976158142,
+          0.0,
+          0.6200000047683716
+        ],
+        "dimensions": [
+          0.23000000417232513,
+          1.25,
+          1.25
+        ],
+        "yaw": 0.0
+      },
+      {
+        "name": "COL_Right_Wheel",
+        "center": [
+          0.9599999785423279,
+          0.0,
+          0.46000000834465027
+        ],
+        "dimensions": [
+          0.23000000417232513,
+          0.8999999761581421,
+          0.8999999761581421
+        ],
+        "yaw": 0.0
+      },
+      {
+        "name": "COL_Shafts",
+        "center": [
+          0.0,
+          1.5,
+          0.3700000047683716
+        ],
+        "dimensions": [
+          1.2999999523162842,
+          1.25,
+          0.36000001430511475
+        ],
+        "yaw": 0.0
+      }
+    ],
+    "markers": [
+      {
+        "name": "Inspect_Cart",
+        "activity": "inspect",
+        "position": [
+          -1.850000023841858,
+          0.4000000059604645,
+          0.0
+        ],
+        "yaw_rad": -1.5707963705062866
+      }
+    ]
+  },
+  {
+    "id": "Abandoned_Torn_Baggage",
+    "name_ko": "버려진 짐과 풀린 밧줄",
+    "blend": "Abandoned_Torn_Baggage.blend",
+    "glb": "Abandoned_Torn_Baggage.glb",
+    "collision_glb": null,
+    "placement": [
+      -3.7,
+      2.3,
+      0
+    ],
+    "local_bounds": [
+      [
+        -0.8400000333786011,
+        -1.124769926071167,
+        0.0
+      ],
+      [
+        0.8160089254379272,
+        0.4350000023841858,
+        0.47999998927116394
+      ]
+    ],
+    "mesh_count": 131,
+    "modules": [
+      "Ripped_Grain_Sack",
+      "Old_Open_Crate",
+      "Unbound_Rope"
+    ],
+    "colliders": [],
+    "markers": [
+      {
+        "name": "Inspect_Baggage",
+        "activity": "inspect",
+        "position": [
+          1.0,
+          -1.149999976158142,
+          0.0
+        ],
+        "yaw_rad": 3.1415927410125732
+      }
+    ]
+  },
+  {
+    "id": "Forest_Danger_Warnings",
+    "name_ko": "부러진 경고판 칼자국 뜯긴 천",
+    "blend": "Forest_Danger_Warnings.blend",
+    "glb": "Forest_Danger_Warnings.glb",
+    "collision_glb": null,
+    "placement": [
+      4.65,
+      3.3,
+      0
+    ],
+    "local_bounds": [
+      [
+        -0.6200000047683716,
+        -0.055000558495521545,
+        -0.0028564929962158203
+      ],
+      [
+        0.4702663719654083,
+        0.7000054717063904,
+        2.1020946502685547
+      ]
+    ],
+    "mesh_count": 9,
+    "modules": [
+      "Broken_Warning_Sign",
+      "Knife_Marked_Tree",
+      "Torn_Warning_Cloth"
+    ],
+    "colliders": [],
+    "markers": [
+      {
+        "name": "Inspect_Warnings",
+        "activity": "inspect",
+        "position": [
+          -0.75,
+          -0.4000000059604645,
+          0.0
+        ],
+        "yaw_rad": -1.5707963705062866
+      }
+    ]
+  },
+  {
+    "id": "Forest_Path_Traces",
+    "name_ko": "숲길 발자국 바퀴 자국 꺾인 가지",
+    "blend": "Forest_Path_Traces.blend",
+    "glb": "Forest_Path_Traces.glb",
+    "collision_glb": null,
+    "placement": [
+      2.55,
+      -2.6,
+      0
+    ],
+    "local_bounds": [
+      [
+        -0.5113189220428467,
+        -1.3300000429153442,
+        -0.0010000001639127731
+      ],
+      [
+        0.5397961139678955,
+        1.3306721448898315,
+        0.06199919432401657
+      ]
+    ],
+    "mesh_count": 21,
+    "modules": [
+      "Human_Footprints",
+      "Wheel_Ruts",
+      "Snapped_Trail_Branch"
+    ],
+    "colliders": [],
+    "markers": [
+      {
+        "name": "Inspect_Path_Traces",
+        "activity": "inspect",
+        "position": [
+          -0.8500000238418579,
+          0.0,
+          0.0
+        ],
+        "yaw_rad": -1.5707963705062866
+      }
+    ]
+  }
+]

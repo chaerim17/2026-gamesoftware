@@ -1,0 +1,116 @@
+{
+  "site_bounds": {
+    "x": [
+      -6,
+      6
+    ],
+    "y": [
+      -5,
+      5
+    ]
+  },
+  "clear_corridor_width_cells": 3.4,
+  "assets": [
+    {
+      "id": "Ruined_Border_Outpost",
+      "placement": [
+        0,
+        0,
+        0
+      ],
+      "visual_meshes": 98,
+      "collision_boxes": 3
+    },
+    {
+      "id": "Old_Damaged_Cart",
+      "placement": [
+        3.65,
+        0,
+        0
+      ],
+      "visual_meshes": 72,
+      "collision_boxes": 4
+    },
+    {
+      "id": "Abandoned_Torn_Baggage",
+      "placement": [
+        -3.7,
+        2.3,
+        0
+      ],
+      "visual_meshes": 131,
+      "collision_boxes": 0
+    },
+    {
+      "id": "Forest_Danger_Warnings",
+      "placement": [
+        4.65,
+        3.3,
+        0
+      ],
+      "visual_meshes": 9,
+      "collision_boxes": 0
+    },
+    {
+      "id": "Forest_Path_Traces",
+      "placement": [
+        2.55,
+        -2.6,
+        0
+      ],
+      "visual_meshes": 21,
+      "collision_boxes": 0
+    }
+  ],
+  "roundtrips": [
+    {
+      "file": "Abandoned_Torn_Baggage.glb",
+      "meshes": 131,
+      "ok": true
+    },
+    {
+      "file": "Border_Post_Site.glb",
+      "meshes": 331,
+      "ok": true
+    },
+    {
+      "file": "Border_Post_Site_Collision.glb",
+      "meshes": 7,
+      "ok": true
+    },
+    {
+      "file": "Forest_Danger_Warnings.glb",
+      "meshes": 9,
+      "ok": true
+    },
+    {
+      "file": "Forest_Path_Traces.glb",
+      "meshes": 21,
+      "ok": true
+    },
+    {
+      "file": "Old_Damaged_Cart.glb",
+      "meshes": 72,
+      "ok": true
+    },
+    {
+      "file": "Old_Damaged_Cart_Collision.glb",
+      "meshes": 4,
+      "ok": true
+    },
+    {
+      "file": "Ruined_Border_Outpost.glb",
+      "meshes": 98,
+      "ok": true
+    },
+    {
+      "file": "Ruined_Border_Outpost_Collision.glb",
+      "meshes": 3,
+      "ok": true
+    }
+  ],
+  "marker_min_collider_clearance_m": 0.7749998569488525,
+  "visual_meshes_in_site": 331,
+  "collision_boxes": 7,
+  "passed": true
+}
