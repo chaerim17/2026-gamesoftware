@@ -367,7 +367,11 @@ class LevelOne
         ConvoyTravel,
         ConvoyRest,
         ConvoyArrival,
-        TemporaryStayReady
+        TemporaryStayReady,
+        SettlementPledge,
+        EmberTransfer,
+        HearthSteady,
+        JourneyComplete
     };
 
     JourneyStage journeyStage = JourneyStage::Ruins;
@@ -564,6 +568,36 @@ class LevelOne
     std::string ConvoyJourneyText() const;
     std::string ConvoyJourneyObjective() const;
     Point ConvoyJourneyTarget() const;
+    struct SettlementFinale
+    {
+        std::array<SurveySite, 10> sites{};
+        unsigned answered = 0, settlers = 0, hostTerms = 0;
+        int menu = 0, actor = -1, speaker = -2, hostSpeaker = -2;
+        int emberSource = 0, performer = -1, fire = 0, working = -1;
+        float age = 0, workAge = 0;
+        bool toolsReady = false, lifeReady = false, acting = false, paused = false;
+        std::vector<Point> route;
+        size_t step = 0;
+        std::string hostSource, ending;
+    } settlementFinale;
+    void BeginSettlementFinale();
+    bool InteractSettlementFinale();
+    bool FinaleHostValid() const;
+    bool FinalePeopleReady() const;
+    bool AtFinaleSite(int slot) const;
+    bool AtFinalePerson(int actor) const;
+    void OpenSettlementFinale();
+    void OpenFinalePerson(int actor);
+    void OpenFinaleHost(int speaker);
+    void ChooseSettlementFinale(int action);
+    bool StartFinaleFire();
+    void UpdateSettlementFinale(float dt);
+    void CompleteSettlementFinale();
+    bool DrawFinaleMember(Renderer& renderer, int actor);
+    void DrawSettlementFinale(Renderer& renderer, int index);
+    std::string SettlementFinaleText() const;
+    std::string SettlementFinaleObjective() const;
+    Point SettlementFinaleTarget() const;
     std::array<bool, 3> clues{};
     std::array<Point, 2> crossingSites{};
     std::vector<Point> journeyRoute;

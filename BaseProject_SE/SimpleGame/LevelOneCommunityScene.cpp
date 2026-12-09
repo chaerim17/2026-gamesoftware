@@ -558,6 +558,10 @@ void LevelOne::DrawCommunityScene(Renderer& r, int index)
     {
         return;
     }
+    if (DrawFinaleMember(r, static_cast<int>(actor)))
+    {
+        return;
+    }
     if (DrawConvoyMember(r, static_cast<int>(actor)))
     {
         return;

@@ -81,6 +81,11 @@ std::string LevelOne::CommunityReunionText(int actor) const
 void LevelOne::ReadCommunityRecord()
 {
     auto& scene = communityScene;
+    if (journeyStage >= JourneyStage::TemporaryStayReady)
+    {
+        OpenSettlementFinale();
+        return;
+    }
     if (journeyStage >= JourneyStage::SettlementPlanReady)
     {
         OpenConvoyJourney();

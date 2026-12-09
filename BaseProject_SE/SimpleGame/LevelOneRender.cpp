@@ -380,6 +380,14 @@ void LevelOne::DrawWorld(Renderer& r)
             items.push_back({site.position.x + site.position.y, 31, i});
         }
     }
+    for (int i = 0; i < 10; ++i)
+    {
+        const auto& site = settlementFinale.sites[i];
+        if (site.placed && Visible(site.position, 200))
+        {
+            items.push_back({site.position.x + site.position.y, 32, i});
+        }
+    }
     std::stable_sort(items.begin(),
         items.end(),
         [](const DrawItem& a, const DrawItem& b)
@@ -389,6 +397,11 @@ void LevelOne::DrawWorld(Renderer& r)
 
     for (const DrawItem& item : items)
     {
+        if (item.type == 32)
+        {
+            DrawSettlementFinale(r, item.index);
+            continue;
+        }
         if (item.type == 31)
         {
             DrawConvoyJourney(r, item.index);
@@ -1418,7 +1431,9 @@ void LevelOne::DrawPanels(Renderer& r)
         {
             r.Text(150, 258, JourneyObjective(), Gold, 1.35f, 970);
             std::string fact =
-                journeyStage >= JourneyStage::SettlementPlanReady
+                journeyStage >= JourneyStage::TemporaryStayReady
+                    ? "실제로 도착한 사람들의 답과 현지 생활 약속을 남기고, 새 화덕의 불로 여정을 마무리한다."
+                : journeyStage >= JourneyStage::SettlementPlanReady
                     ? "참가 답변과 현지 임시 수용을 확인한 사람만 이동한다. 도착과 영구 정착은 구분한다."
                 : journeyStage >= JourneyStage::DepartureReady
                     ? "본대 의견과 현지 조건을 대조한다. 협의안·개인 의견·전원 동의는 서로 구분한다."
@@ -1439,7 +1454,23 @@ void LevelOne::DrawPanels(Renderer& r)
                 : journeyStage == JourneyStage::Reunited
                     ? "확인한 사실: 캠프에서 부족 일부의 생존을 확인했다. 모두와 재회한 것은 아니다."
                     : "확인한 사실: 고향의 흔적과 증언을 통해 떠난 사람들의 행방을 찾고 있다.";
-            if (journeyStage >= JourneyStage::SettlementPlanReady)
+            if (journeyStage >= JourneyStage::TemporaryStayReady)
+            {
+                int settled = 0, waiting = 0;
+                for (int actor = 0; actor < 8; ++actor)
+                {
+                    if (ConvoyMember(actor) && communityScene.health[actor] > 0 && !communityScene.afraid[actor] &&
+                        (settlementFinale.answered & (1u << actor)))
+                    {
+                        (settlementFinale.settlers & (1u << actor)) ? ++settled : ++waiting;
+                    }
+                }
+                fact += "\n함께 살아볼 답변 " + std::to_string(settled) + "명 / 임시 체류 답변 " + std::to_string(waiting) + "명";
+                fact += "\n불씨: " + std::string(settlementFinale.emberSource == 1 ? "고향 불씨 한 몫" :
+                    settlementFinale.emberSource == 2 ? "보존 미확인 · 새 불 선택" : "전달 경위 미확인");
+                fact += " · 화덕 " + std::string(settlementFinale.fire == 3 ? "안정" : "준비·작업 중");
+            }
+            else if (journeyStage >= JourneyStage::SettlementPlanReady)
             {
                 int joining = 0, answered = 0;
                 for (int actor = 0; actor < 8; ++actor)

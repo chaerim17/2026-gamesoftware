@@ -12162,6 +12162,463 @@
         0.0,
         0.0
       ]
+    },
+    "FinaleProp0": {
+      "first": 1803,
+      "count": 4,
+      "source": "SettlementFire\\New_Common_Hearth.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.7321692407131195,
+          -0.019999995827674866,
+          -0.7199999690055847
+        ],
+        [
+          0.7321692407131195,
+          0.23999999463558197,
+          0.7199999690055847
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "FinaleProp1": {
+      "first": 1807,
+      "count": 4,
+      "source": "SettlementFire\\Ember_Transfer_Tools.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -1.2000000029802322,
+          -0.004999998956918716,
+          -1.3140255697071552
+        ],
+        [
+          1.1299999952316284,
+          0.12999999523162842,
+          0.20000000298023224
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "FinaleProp2": {
+      "first": 1811,
+      "count": 4,
+      "source": "SettlementFire\\Settlement_Pledge_Records.glb",
+      "render_scale": 0.8520124508790748,
+      "bounds": [
+        [
+          -0.8500000238418579,
+          0.008999999612569809,
+          -1.3210000023245811
+        ],
+        [
+          0.8500000238418579,
+          0.7560000000521541,
+          0.9649999886751175
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "FinaleProp3": {
+      "first": 1815,
+      "count": 4,
+      "source": "SettlementFire\\Life_Begins_Props.glb",
+      "render_scale": 0.5417607402865082,
+      "bounds": [
+        [
+          -1.9626098424196243,
+          -0.019999995827674866,
+          -1.0080511942505836
+        ],
+        [
+          1.9700000286102295,
+          0.48000000417232513,
+          1.25
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "FinaleProp4": {
+      "first": 1819,
+      "count": 4,
+      "source": "SettlementFire\\Fireside_Common_Seats.glb",
+      "render_scale": 0.5160394272407511,
+      "bounds": [
+        [
+          -2.018743261694908,
+          -0.02000001072883606,
+          -1.5299999713897705
+        ],
+        [
+          1.7500000298023224,
+          0.4399999976158142,
+          0.550000011920929
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "FinaleProp5": {
+      "first": 1823,
+      "count": 4,
+      "source": "SettlementFire\\New_Common_Hearth_Prepared.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.7321692407131195,
+          -0.019999995827674866,
+          -0.7199999690055847
+        ],
+        [
+          0.7321692407131195,
+          0.23999999463558197,
+          0.7199999690055847
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "FinaleProp6": {
+      "first": 1827,
+      "count": 4,
+      "source": "SettlementFire\\Settlement_Pledge_Records_Prepared.glb",
+      "render_scale": 0.8520124508790748,
+      "bounds": [
+        [
+          -0.8500000238418579,
+          0.008999999612569809,
+          -1.3210000023245811
+        ],
+        [
+          0.8500000238418579,
+          0.7560000000521541,
+          0.8800000101327896
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "FinaleProp7": {
+      "first": 1831,
+      "count": 4,
+      "source": "SettlementFire\\Life_Begins_Props_Prepared.glb",
+      "render_scale": 0.5252790666882993,
+      "bounds": [
+        [
+          -2.25,
+          0.0,
+          -0.9500000029802322
+        ],
+        [
+          2.0949999541044235,
+          1.4500000476837158,
+          1.1287233270704746
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "FinaleFire0": {
+      "first": 1835,
+      "count": 12,
+      "source": "SettlementFire\\New_Common_Hearth_Embers.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.7321692407131195,
+          -0.019999995827674866,
+          -0.7199999690055847
+        ],
+        [
+          0.7321692407131195,
+          0.7528915843854307,
+          0.7199999690055847
+        ]
+      ],
+      "frames": [
+        {
+          "clip": "New_Common_Hearth_Embers_Loop",
+          "phase": 0.0
+        },
+        {
+          "clip": "New_Common_Hearth_Embers_Loop",
+          "phase": 0.3333333333333333
+        },
+        {
+          "clip": "New_Common_Hearth_Embers_Loop",
+          "phase": 0.6666666666666666
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "FinaleFire1": {
+      "first": 1847,
+      "count": 12,
+      "source": "SettlementFire\\New_Common_Hearth_Catching.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.7321692407131195,
+          -0.019999995827674866,
+          -0.7199999690055847
+        ],
+        [
+          0.7321692407131195,
+          1.123370620709153,
+          0.7199999690055847
+        ]
+      ],
+      "frames": [
+        {
+          "clip": "New_Common_Hearth_Catching_Loop",
+          "phase": 0.0
+        },
+        {
+          "clip": "New_Common_Hearth_Catching_Loop",
+          "phase": 0.3333333333333333
+        },
+        {
+          "clip": "New_Common_Hearth_Catching_Loop",
+          "phase": 0.6666666666666666
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "FinaleFire2": {
+      "first": 1859,
+      "count": 12,
+      "source": "SettlementFire\\New_Common_Hearth_Steady.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.7321692407131195,
+          -0.019999995827674866,
+          -0.7199999690055847
+        ],
+        [
+          0.7321692407131195,
+          1.123370620709153,
+          0.7199999690055847
+        ]
+      ],
+      "frames": [
+        {
+          "clip": "New_Common_Hearth_Steady_Loop",
+          "phase": 0.0
+        },
+        {
+          "clip": "New_Common_Hearth_Steady_Loop",
+          "phase": 0.3333333333333333
+        },
+        {
+          "clip": "New_Common_Hearth_Steady_Loop",
+          "phase": 0.6666666666666666
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "FinaleAction0": {
+      "first": 1871,
+      "count": 48,
+      "source": "SettlementFire\\Ember_Keeper_Interaction.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.3728253822773695,
+          0.0040003970670974085,
+          -0.19883453845977786
+        ],
+        [
+          0.4420030968094692,
+          1.8099998226918736,
+          0.5018462967127562
+        ]
+      ],
+      "frames": [
+        {
+          "clip": "EMBER_Transfer",
+          "phase": 0.0
+        },
+        {
+          "clip": "EMBER_Transfer",
+          "phase": 0.225
+        },
+        {
+          "clip": "EMBER_Transfer",
+          "phase": 0.3625
+        },
+        {
+          "clip": "EMBER_Transfer",
+          "phase": 0.4375
+        },
+        {
+          "clip": "EMBER_Transfer",
+          "phase": 0.5
+        },
+        {
+          "clip": "EMBER_Transfer",
+          "phase": 0.5625
+        },
+        {
+          "clip": "EMBER_Transfer",
+          "phase": 0.6041666666666666
+        },
+        {
+          "clip": "EMBER_Transfer",
+          "phase": 0.6625
+        },
+        {
+          "clip": "EMBER_Transfer",
+          "phase": 0.775
+        },
+        {
+          "clip": "EMBER_Transfer",
+          "phase": 0.875
+        },
+        {
+          "clip": "EMBER_Transfer",
+          "phase": 0.9791666666666666
+        },
+        {
+          "clip": "EMBER_Transfer",
+          "phase": 1.0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "FinaleAction1": {
+      "first": 1919,
+      "count": 16,
+      "source": "SettlementFire\\Ember_Keeper_Tend.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.5539750307798386,
+          0.0040003970670974085,
+          -0.19883453845977786
+        ],
+        [
+          0.44225728184238877,
+          1.8099998226918736,
+          0.7899999786168337
+        ]
+      ],
+      "frames": [
+        {
+          "clip": "EMBER_Tend",
+          "phase": 0.0
+        },
+        {
+          "clip": "EMBER_Tend",
+          "phase": 0.3333333333333333
+        },
+        {
+          "clip": "EMBER_Tend",
+          "phase": 0.5
+        },
+        {
+          "clip": "EMBER_Tend",
+          "phase": 1.0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
     }
   },
   "animation": {
@@ -12184,7 +12641,7 @@
       2.0
     ]
   },
-  "fingerprint": "e7cc9ccd2e4fcb2b07d14e9f62c03e8603f9d0a2aca1fa427749f81c7709e94f",
+  "fingerprint": "06fde55c8591887dbd13f8ba7a709d527447d5b9c87c0f4562e08eff28b68113",
   "sha256": {
     "Characters\\Humanoid_TribalWarrior.glb": "16fab967c988114644985723bbd7f3925337fd3b003ecea2bc5986027050a14b",
     "Combat\\Player_Spear.glb": "14130c90a147705df027a7804b25b1f151ccda60c5e17e89d026576ee1246366",
@@ -12380,7 +12837,28 @@
     "ConvoyArrival\\transport_validation_native.json": "2bb5a742440747730afb5b0e25feb13b9184e74ab4fa5dd3da4c6ef9546fa98a",
     "ConvoyArrival\\Travel_Stretcher.glb": "b086509822a25829027a3865414f4472ad979b6f14fc58cd7aa8cd9bc08e38d7",
     "ConvoyArrival\\Travel_Stretcher_Occupied.glb": "b7e1574f094d0ba2a900d3c51766b9b26d45079df16c6ca84f413dd4d9992593",
-    "ConvoyArrival\\validation_report.json": "ec8672c6cbee616eefdd4c6ca5aa17069b4e73e386106fc316326380a6c872ae"
+    "ConvoyArrival\\validation_report.json": "ec8672c6cbee616eefdd4c6ca5aa17069b4e73e386106fc316326380a6c872ae",
+    "SettlementFire\\Ember_Interaction_Reusable_Actions.glb": "18c8699b97b1013ee7d6419bfefaec7fa2ad84ec809d198b675671fd69c5c07c",
+    "SettlementFire\\Ember_Keeper_Interaction.glb": "8e0c17c15e2de36280414fc08bfecc136c4fb1013508c95c6065f91b4614f41b",
+    "SettlementFire\\Ember_Keeper_Tend.glb": "5152e8c88ea6905a7eafc205034d947ef3ff0c9d69e69b410adf5e462bac722d",
+    "SettlementFire\\Ember_Transfer_Tools.glb": "3d77b6be01b791e201206b254cc2e978f19c134ed3f54200b321c9e1d6ea3130",
+    "SettlementFire\\FireFX_Catching.glb": "0cb944e15c318538ab4293bd5fb64b14dae883abfb0e9ac0df76c5b4b23f8408",
+    "SettlementFire\\FireFX_Embers.glb": "37bd5f86cd224827a3e1695e21d5277b0c2c79ae5fbb4c4c4c11e92f8bf0fe81",
+    "SettlementFire\\FireFX_Steady.glb": "129738466f7204768496ba72ea52f33f455d936c93920ce2ee697973da025783",
+    "SettlementFire\\Fireside_Common_Seats.glb": "08d862a6974c957cbea25979aaf74fb938509fe14dce492c1f1c7117156838fe",
+    "SettlementFire\\fire_fx_manifest.json": "4ebb6129903a8d598f2a415afee49d527eae88c9281b9f2ac8f20b819a01de57",
+    "SettlementFire\\interaction_manifest.json": "9d7ed8de6e9eec67c73efd4d25c5f6fc5b9821af0be7a13d1ab67c9aeab0a760",
+    "SettlementFire\\Life_Begins_Props.glb": "aa0d039b370deca55ca12c780a674b93792101769738b00f1c01b6ce85dd3604",
+    "SettlementFire\\Life_Begins_Props_Prepared.glb": "5759d9af13befd49d3435792dbaef2e4170ae3ab9e624f2bda56a5367b940e6d",
+    "SettlementFire\\New_Common_Hearth.glb": "eb8de64b2d15519cb8d5cbad4db3e3d1220fea5009dd8c38a5732b84d2a19aa4",
+    "SettlementFire\\New_Common_Hearth_Catching.glb": "0565653fdb66636dc2f6933d18aa068c376d5ad6be0e90e15c4ad47a4f6b2972",
+    "SettlementFire\\New_Common_Hearth_Embers.glb": "b73227278079471f29bcde0f6c91f0e443536798050861d89fd57d46a79ba827",
+    "SettlementFire\\New_Common_Hearth_Prepared.glb": "f283952c881bd26162755b200c816e91f2dcf2fa570df5659f1524246e455ce4",
+    "SettlementFire\\New_Common_Hearth_Steady.glb": "007e848c1b2666414bb10b332317656a14e9411270a3393696f43d659be342f3",
+    "SettlementFire\\preparation_manifest.json": "379e6c3df8cf6c7b605ab9fabde48d00e73fdc525608cb092331c37480567841",
+    "SettlementFire\\Settlement_Pledge_Records.glb": "24a50a8553b6a82c85b30d846034ed66f27a4fedefaf033707598ba7e2e0fc31",
+    "SettlementFire\\Settlement_Pledge_Records_Prepared.glb": "f8b13f3150c194561aebf0a021fef4449c90d92c3b7ca690642fb16103d15404",
+    "SettlementFire\\validation_report.json": "e6606aa647e54d00c500a3040c7077c8f4d7c4fb54d937f118503928f8d51122"
   },
   "checkpoint": {
     "first": 903,
@@ -12506,5 +12984,28 @@
       640
     ]
   },
-  "convoy_base_fingerprint": "1b3d72e696500e8d9e7fbe74f080cf25d05a7164105ea1c21af8689ca4161629"
+  "convoy_base_fingerprint": "1b3d72e696500e8d9e7fbe74f080cf25d05a7164105ea1c21af8689ca4161629",
+  "finale": {
+    "first": 1803,
+    "assets": [
+      "FinaleProp0",
+      "FinaleProp1",
+      "FinaleProp2",
+      "FinaleProp3",
+      "FinaleProp4",
+      "FinaleProp5",
+      "FinaleProp6",
+      "FinaleProp7",
+      "FinaleFire0",
+      "FinaleFire1",
+      "FinaleFire2",
+      "FinaleAction0",
+      "FinaleAction1"
+    ],
+    "origin": [
+      6144,
+      3840
+    ]
+  },
+  "finale_base_fingerprint": "e7cc9ccd2e4fcb2b07d14e9f62c03e8603f9d0a2aca1fa427749f81c7709e94f"
 }

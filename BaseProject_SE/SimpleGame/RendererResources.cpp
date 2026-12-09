@@ -7,6 +7,7 @@
 #include "../Resource/Baked/PreparationLayout.h"
 #include "../Resource/Baked/CouncilLayout.h"
 #include "../Resource/Baked/ConvoyLayout.h"
+#include "../Resource/Baked/FinaleLayout.h"
 #include "GameStorage.h"
 #include "Platform.h"
 #include <fstream>
@@ -382,6 +383,41 @@ void Renderer::CommunityProp(Point feet, int asset, int direction)
         feet,
         1.f / CommunityResources::PropScales[asset],
         {1, 1, 1});
+}
+
+void Renderer::FinaleProp(Point feet, int asset, int fire, float age)
+{
+    if (asset < 0 || asset >= 8)
+    {
+        return;
+    }
+    if (asset == 0 && fire > 0)
+    {
+        int state = std::max(0, std::min(fire - 1, 2));
+        float phase = std::max(0.f, age) / 2.f;
+        phase -= std::floor(phase);
+        unsigned sample = std::min(2u, static_cast<unsigned>(phase * 3));
+        ResourceQuad(FinaleResources::ExtraFirst[state] + sample, feet,
+            1.f / FinaleResources::ExtraScales[state], {1, 1, 1});
+    }
+    else
+    {
+        ResourceQuad(FinaleResources::PropFirst[asset], feet,
+            1.f / FinaleResources::PropScales[asset], {1, 1, 1});
+    }
+}
+
+void Renderer::FinaleAction(Point feet, bool tend, float age)
+{
+    unsigned slot = tend ? 4u : 3u, count = tend ? 4u : 12u;
+    const float* times = tend ? FinaleResources::TendTimes : FinaleResources::TransferTimes;
+    unsigned sample = 0;
+    while (sample + 1 < count && age >= times[sample + 1])
+    {
+        ++sample;
+    }
+    ResourceQuad(FinaleResources::ExtraFirst[slot] + sample, feet,
+        1.f / FinaleResources::ExtraScales[slot], {1, 1, 1});
 }
 
 void Renderer::ConvoyProp(Point feet, int asset, int facing)
