@@ -674,6 +674,18 @@ class LevelOne
 
     std::vector<SceneProp> wildlifeProps;
     void BeginWildlife();
+
+    struct NorthwestRegion
+    {
+        bool placed = false;
+        Point center = {}, entrance = {};
+        std::array<Point, 4> sites{}, halfSizes{};
+        std::vector<Point> approach;
+        std::vector<std::vector<Point>> paths;
+    } northwestRegion;
+
+    void BeginNorthwestRegion();
+    bool NorthwestReserved(Point point, float margin = 0) const;
     bool WildlifeHomeFits(Point point, int species) const;
     bool WildlifeCanOccupy(Point point, bool ignoreAnimals) const;
     bool WildlifeThreatNear(Point point) const;

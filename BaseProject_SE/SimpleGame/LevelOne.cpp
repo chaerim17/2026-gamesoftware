@@ -122,6 +122,7 @@ void LevelOne::RestartWorld(const std::function<void(const char*)>& loading)
     bearCave = BearCave{};
     bearCaves.clear();
     activeBearCave = -1;
+    northwestRegion = NorthwestRegion{};
     random.seed(LevelMap::LayoutSeed);
     checkpoint = Checkpoint{};
     communityScene = CommunityScene{};
@@ -250,6 +251,8 @@ void LevelOne::RestartWorld(const std::function<void(const char*)>& loading)
     BeginSettlementFinale();
     report("정착 후 생활 장소 배치");
     BeginSettledLife();
+    report("북서쪽 초소·야영지·산성 공간 확보");
+    BeginNorthwestRegion();
     report("야생 동물과 곰의 굴 배치");
     BeginWildlife();
     dodgeTime = dodgeCooldown = 0;
@@ -1187,6 +1190,8 @@ bool LevelOne::RespawnEnemy(Enemy& enemy)
     for (size_t i = 0; i < monsterSpawns.size(); ++i)
     {
         Point point = monsterSpawns[(start + i) % monsterSpawns.size()];
+        if (NorthwestReserved(point, 2.f))
+            continue;
         if (checkpoint.placed && Distance(point, checkpoint.center) < 19)
         {
             continue;

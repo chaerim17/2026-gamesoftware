@@ -1878,6 +1878,31 @@ void LevelOne::DrawWorldMap(Renderer& r)
             r.Ellipse(p.x, p.y, 1.5f, 1.5f, {.35f, .72f, 1.f}, 6);
         }
     const int order[] = {0, 1, 2, 3, 4};
+    // 1단계에서는 실제 건물 아이콘 대신 개발용 지도에 확보한 부지와 내부 접근 동선만 표시함.
+    if (northwestRegion.placed)
+    {
+        const Color plotColor(.45f, .78f, .9f);
+        const char* names[] = {"초소 터", "야영지 터", "산성 터", "전투장"};
+        for (const auto& path : northwestRegion.paths)
+            for (size_t i = 1; i < path.size(); ++i)
+                r.Line(position(path[i - 1]), position(path[i]), 1, plotColor);
+        for (size_t i = 0; i < northwestRegion.sites.size(); ++i)
+        {
+            Point site = northwestRegion.sites[i], half = northwestRegion.halfSizes[i];
+            Point a = position({site.x - half.x, site.y - half.y});
+            Point b = position({site.x + half.x, site.y + half.y});
+            r.Line(a, {b.x, a.y}, 1, plotColor);
+            r.Line({b.x, a.y}, b, 1, plotColor);
+            r.Line(b, {a.x, b.y}, 1, plotColor);
+            r.Line({a.x, b.y}, a, 1, plotColor);
+            if (i == 3)
+            {
+                Point p = position(site);
+                r.Text(p.x - 12, p.y + 3, names[i], plotColor, .7f);
+            }
+            else r.Text(b.x + 3, a.y, names[i], plotColor, .8f);
+        }
+    }
     for (const auto& animal : wildlife)
     {
         if (animal.health <= 0)
@@ -1915,6 +1940,11 @@ void LevelOne::DrawWorldMap(Renderer& r)
     r.Line(hero, {hero.x + direction.x * 15, hero.y + direction.y * 15}, 3, Gold);
     r.Text(hero.x + 10, hero.y - 22, "현재 위치", Gold, 1.f);
     r.Text(760, 365, "현재 위치", Gold, 1.5f);
+    r.Text(760,
+        330,
+        northwestRegion.placed ? "북서 산성 권역 · 공간 확보" : "북서 산성 권역 · 배치 공간 없음",
+        Cream,
+        1.f);
     char coordinates[96];
     std::snprintf(coordinates,
         sizeof(coordinates),

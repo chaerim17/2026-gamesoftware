@@ -22,6 +22,8 @@ namespace
 
 bool LevelOne::WildlifeHomeFits(Point point, int species) const
 {
+    if (NorthwestReserved(point, 8.f))
+        return false;
     int cell = map.Index(point);
     if (cell < 0 || map.VillageAt(point) >= 0 || !map.CanOccupy(point) ||
         map.GroundAt(cell) != LevelMap::Tile::Grass || std::fabs(point.x) > LevelMap::Width * .5f - 12 ||
@@ -140,6 +142,11 @@ void LevelOne::BeginWildlife()
         Point direction = Normalize({b.x - a.x, b.y - a.y});
         float offset = slot % 2 == 0 ? 75.f : -75.f;
         Point desired = {(a.x + b.x) * .5f - direction.y * offset, (a.y + b.y) * .5f + direction.x * offset};
+        // 두 번째 굴은 산성 건물 자리와 떨어진 북서쪽 숲에 둠.
+        if (slot == 1)
+            desired = northwestRegion.placed
+                          ? Point{northwestRegion.center.x - 75, northwestRegion.center.y + 5}
+                          : Point{-315.f, -175.f};
         BearCave cave;
         float best = WildlifeSettings::CaveSearchRadius;
         auto bounds = WildlifeResources::PropBounds[0];
@@ -148,6 +155,8 @@ void LevelOne::BeginWildlife()
         {
             Point point = map.Center(cell);
             float distance = Distance(point, desired);
+            if (slot == 1 && (point.x > -150 || point.y > -65))
+                continue;
             if (distance >= best || !WildlifeHomeFits(point, 0))
             {
                 continue;
