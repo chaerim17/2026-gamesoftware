@@ -1,0 +1,254 @@
+{
+  "animals": [
+    {
+      "id": "Wild_Boar",
+      "clips": 11,
+      "root_translation_max_new_clips": 0,
+      "loop_error": 0,
+      "limb_joint_gap_max": 2.4027400458748785e-07,
+      "corpse_ground_min_z": 0.0040000081062316895
+    },
+    {
+      "id": "Wild_Bear",
+      "clips": 11,
+      "root_translation_max_new_clips": 0,
+      "loop_error": 0,
+      "limb_joint_gap_max": 2.5981062314156735e-07,
+      "corpse_ground_min_z": 0.003999888896942139
+    },
+    {
+      "id": "Bear_Boss",
+      "clips": 16,
+      "root_translation_max_new_clips": 0,
+      "loop_error": 0,
+      "limb_joint_gap_max": 2.6656007498500226e-07,
+      "corpse_ground_min_z": 0.003999888896942139
+    },
+    {
+      "id": "Forest_Deer_Expanded",
+      "clips": 20,
+      "root_translation_max_new_clips": 0,
+      "loop_error": 0,
+      "limb_joint_gap_max": 0,
+      "corpse_ground_min_z": 0.004000186920166016
+    }
+  ],
+  "cave": [
+    {
+      "id": "Bear_Cave_Entrance",
+      "collision_boxes": 3,
+      "swap_pairs_same_origin": 0
+    },
+    {
+      "id": "Bear_Cave_Interior_Kit",
+      "collision_boxes": 13,
+      "swap_pairs_same_origin": 0
+    },
+    {
+      "id": "Bear_Cave_Entry_Corridor",
+      "collision_boxes": 4,
+      "swap_pairs_same_origin": 0
+    },
+    {
+      "id": "Bear_Cave_Boss_Props",
+      "collision_boxes": 1,
+      "swap_pairs_same_origin": 0
+    },
+    {
+      "id": "Bear_Cave_Reward_Cache",
+      "collision_boxes": 1,
+      "swap_pairs_same_origin": 1
+    },
+    {
+      "id": "Boar_Habitat_Traces",
+      "collision_boxes": 0,
+      "swap_pairs_same_origin": 0
+    },
+    {
+      "id": "Bear_Habitat_Traces",
+      "collision_boxes": 1,
+      "swap_pairs_same_origin": 0
+    },
+    {
+      "id": "Cave_Approach_Warnings",
+      "collision_boxes": 0,
+      "swap_pairs_same_origin": 0
+    },
+    {
+      "id": "Bear_Cave_Encounter",
+      "collision_boxes": 15,
+      "swap_pairs_same_origin": 0
+    }
+  ],
+  "roundtrips": [
+    {
+      "file": "Bear_Boss.glb",
+      "meshes": 83,
+      "animations": 16,
+      "ok": true
+    },
+    {
+      "file": "Bear_Boss_Collision.glb",
+      "meshes": 1,
+      "animations": 0,
+      "ok": true
+    },
+    {
+      "file": "Bear_Cave_Boss_Props.glb",
+      "meshes": 55,
+      "animations": 0,
+      "ok": true
+    },
+    {
+      "file": "Bear_Cave_Boss_Props_Collision.glb",
+      "meshes": 1,
+      "animations": 0,
+      "ok": true
+    },
+    {
+      "file": "Bear_Cave_Encounter.glb",
+      "meshes": 294,
+      "animations": 0,
+      "ok": true
+    },
+    {
+      "file": "Bear_Cave_Encounter_Collision.glb",
+      "meshes": 15,
+      "animations": 0,
+      "ok": true
+    },
+    {
+      "file": "Bear_Cave_Encounter_Cutaway.glb",
+      "meshes": 262,
+      "animations": 0,
+      "ok": true
+    },
+    {
+      "file": "Bear_Cave_Entrance.glb",
+      "meshes": 18,
+      "animations": 0,
+      "ok": true
+    },
+    {
+      "file": "Bear_Cave_Entrance_Collision.glb",
+      "meshes": 3,
+      "animations": 0,
+      "ok": true
+    },
+    {
+      "file": "Bear_Cave_Entry_Corridor.glb",
+      "meshes": 49,
+      "animations": 0,
+      "ok": true
+    },
+    {
+      "file": "Bear_Cave_Entry_Corridor_Collision.glb",
+      "meshes": 4,
+      "animations": 0,
+      "ok": true
+    },
+    {
+      "file": "Bear_Cave_Interior_Kit.glb",
+      "meshes": 52,
+      "animations": 0,
+      "ok": true
+    },
+    {
+      "file": "Bear_Cave_Interior_Kit_Collision.glb",
+      "meshes": 13,
+      "animations": 0,
+      "ok": true
+    },
+    {
+      "file": "Bear_Cave_Reward_Cache.glb",
+      "meshes": 10,
+      "animations": 0,
+      "ok": true
+    },
+    {
+      "file": "Bear_Cave_Reward_Cache_Collision.glb",
+      "meshes": 1,
+      "animations": 0,
+      "ok": true
+    },
+    {
+      "file": "Bear_Cave_Reward_Cache_Prepared.glb",
+      "meshes": 18,
+      "animations": 0,
+      "ok": true
+    },
+    {
+      "file": "Bear_Habitat_Traces.glb",
+      "meshes": 41,
+      "animations": 0,
+      "ok": true
+    },
+    {
+      "file": "Bear_Habitat_Traces_Collision.glb",
+      "meshes": 1,
+      "animations": 0,
+      "ok": true
+    },
+    {
+      "file": "Boar_Habitat_Traces.glb",
+      "meshes": 27,
+      "animations": 0,
+      "ok": true
+    },
+    {
+      "file": "Boar_Habitat_Traces_Collision.glb",
+      "meshes": 0,
+      "animations": 0,
+      "ok": true
+    },
+    {
+      "file": "Cave_Approach_Warnings.glb",
+      "meshes": 25,
+      "animations": 0,
+      "ok": true
+    },
+    {
+      "file": "Cave_Approach_Warnings_Collision.glb",
+      "meshes": 0,
+      "animations": 0,
+      "ok": true
+    },
+    {
+      "file": "Forest_Deer_Expanded.glb",
+      "meshes": 48,
+      "animations": 20,
+      "ok": true
+    },
+    {
+      "file": "Forest_Deer_Expanded_Collision.glb",
+      "meshes": 1,
+      "animations": 0,
+      "ok": true
+    },
+    {
+      "file": "Wild_Bear.glb",
+      "meshes": 76,
+      "animations": 11,
+      "ok": true
+    },
+    {
+      "file": "Wild_Bear_Collision.glb",
+      "meshes": 1,
+      "animations": 0,
+      "ok": true
+    },
+    {
+      "file": "Wild_Boar.glb",
+      "meshes": 47,
+      "animations": 11,
+      "ok": true
+    },
+    {
+      "file": "Wild_Boar_Collision.glb",
+      "meshes": 1,
+      "animations": 0,
+      "ok": true
+    }
+  ],
+  "passed": true
+}

@@ -1,0 +1,1435 @@
+[
+  {
+    "id": "Bear_Cave_Entrance",
+    "name_ko": "곰 동굴 야외 입구",
+    "blend": "Bear_Cave_Entrance.blend",
+    "glb": "Bear_Cave_Entrance.glb",
+    "prepared_glb": null,
+    "swap_pairs": [],
+    "default_state": "before",
+    "modules": [
+      {
+        "name": "Outdoor_Entrance_Cliff",
+        "origin": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "state": "common",
+        "mesh_count": 6
+      },
+      {
+        "name": "Outdoor_Entrance_Rock_Arch",
+        "origin": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "state": "common",
+        "mesh_count": 9
+      },
+      {
+        "name": "Outdoor_Entrance_Dark_Inner_Sides",
+        "origin": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "state": "common",
+        "mesh_count": 3
+      }
+    ],
+    "mesh_count": 18,
+    "markers": [
+      {
+        "name": "Entrance_Outside",
+        "activity": "entrance",
+        "position": [
+          0.0,
+          -2.0,
+          0.0
+        ],
+        "yaw_rad": 3.1415927410125732
+      },
+      {
+        "name": "Entrance_Inside",
+        "activity": "route",
+        "position": [
+          0.0,
+          2.0,
+          0.0
+        ],
+        "yaw_rad": 3.1415927410125732
+      },
+      {
+        "name": "Exit_Retreat",
+        "activity": "exit",
+        "position": [
+          0.0,
+          -3.5,
+          0.0
+        ],
+        "yaw_rad": 0.0
+      },
+      {
+        "name": "Wait_Entrance",
+        "activity": "wait",
+        "position": [
+          1.7999999523162842,
+          -2.5999999046325684,
+          0.0
+        ],
+        "yaw_rad": 0.0
+      }
+    ],
+    "collision_glb": "Bear_Cave_Entrance_Collision.glb",
+    "colliders": [
+      {
+        "name": "COL_Outdoor_Entrance_Pier_-1",
+        "center": [
+          -3.450000047683716,
+          0.0,
+          1.7999999523162842
+        ],
+        "dimensions": [
+          2.4000000953674316,
+          2.0,
+          3.5999999046325684
+        ],
+        "yaw": 0.0
+      },
+      {
+        "name": "COL_Outdoor_Entrance_Pier_1",
+        "center": [
+          3.450000047683716,
+          0.0,
+          1.7999999523162842
+        ],
+        "dimensions": [
+          2.4000000953674316,
+          2.0,
+          3.5999999046325684
+        ],
+        "yaw": 0.0
+      },
+      {
+        "name": "COL_Outdoor_Entrance_Lintel",
+        "center": [
+          0.0,
+          0.0,
+          3.6500000953674316
+        ],
+        "dimensions": [
+          4.5,
+          1.7999999523162842,
+          0.5
+        ],
+        "yaw": 0.0
+      }
+    ]
+  },
+  {
+    "id": "Bear_Cave_Interior_Kit",
+    "name_ko": "동굴 내부 모듈 키트",
+    "blend": "Bear_Cave_Interior_Kit.blend",
+    "glb": "Bear_Cave_Interior_Kit.glb",
+    "prepared_glb": null,
+    "swap_pairs": [],
+    "default_state": "before",
+    "modules": [
+      {
+        "name": "Floor_Module",
+        "origin": [
+          -5.0,
+          -2.5,
+          0.0
+        ],
+        "state": "common",
+        "mesh_count": 4
+      },
+      {
+        "name": "Wall_Straight",
+        "origin": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "state": "common",
+        "mesh_count": 15
+      },
+      {
+        "name": "Wall_Corner_A",
+        "origin": [
+          5.0,
+          0.0,
+          0.0
+        ],
+        "state": "common",
+        "mesh_count": 12
+      },
+      {
+        "name": "Wall_Corner_B",
+        "origin": [
+          6.5,
+          1.5,
+          0.0
+        ],
+        "state": "common",
+        "mesh_count": 12
+      },
+      {
+        "name": "Wall_Curved",
+        "origin": [
+          -4.0,
+          4.0,
+          0.0
+        ],
+        "state": "common",
+        "mesh_count": 7
+      },
+      {
+        "name": "Ceiling_Module",
+        "origin": [
+          2.0,
+          -4.5,
+          0.0
+        ],
+        "state": "common",
+        "mesh_count": 1
+      },
+      {
+        "name": "Rock_Pillar",
+        "origin": [
+          6.0,
+          5.0,
+          0.0
+        ],
+        "state": "common",
+        "mesh_count": 1
+      }
+    ],
+    "mesh_count": 52,
+    "markers": [
+      {
+        "name": "Snap_Floor_Center",
+        "activity": "placement",
+        "position": [
+          -5.0,
+          -2.5,
+          0.0
+        ],
+        "yaw_rad": 0.0
+      },
+      {
+        "name": "Snap_Wall_Center",
+        "activity": "placement",
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "yaw_rad": 0.0
+      }
+    ],
+    "collision_glb": "Bear_Cave_Interior_Kit_Collision.glb",
+    "colliders": [
+      {
+        "name": "COL_Floor_Module",
+        "center": [
+          -5.0,
+          -2.5,
+          -0.11999999731779099
+        ],
+        "dimensions": [
+          4.0,
+          4.0,
+          0.23999999463558197
+        ],
+        "yaw": 0.0
+      },
+      {
+        "name": "COL_Wall_Straight",
+        "center": [
+          0.0,
+          0.0,
+          1.7999999523162842
+        ],
+        "dimensions": [
+          4.0,
+          0.800000011920929,
+          3.5999999046325684
+        ],
+        "yaw": 0.0
+      },
+      {
+        "name": "COL_Wall_Corner_A",
+        "center": [
+          5.0,
+          0.0,
+          1.7999999523162842
+        ],
+        "dimensions": [
+          3.0,
+          0.800000011920929,
+          3.5999999046325684
+        ],
+        "yaw": 0.0
+      },
+      {
+        "name": "COL_Wall_Corner_B",
+        "center": [
+          6.5,
+          1.5,
+          1.7999999523162842
+        ],
+        "dimensions": [
+          3.0,
+          0.800000011920929,
+          3.5999999046325684
+        ],
+        "yaw": 1.5707963705062866
+      },
+      {
+        "name": "COL_Curve_0",
+        "center": [
+          -2.6500000953674316,
+          1.6617313623428345,
+          1.600000023841858
+        ],
+        "dimensions": [
+          0.800000011920929,
+          0.800000011920929,
+          3.200000047683716
+        ],
+        "yaw": -1.0471975803375244
+      },
+      {
+        "name": "COL_Curve_1",
+        "center": [
+          -1.9316799640655518,
+          2.2644734382629395,
+          1.600000023841858
+        ],
+        "dimensions": [
+          0.7999999523162842,
+          0.7999999523162842,
+          3.200000047683716
+        ],
+        "yaw": -0.6981316804885864
+      },
+      {
+        "name": "COL_Curve_2",
+        "center": [
+          -1.4628299474716187,
+          3.0765457153320312,
+          1.600000023841858
+        ],
+        "dimensions": [
+          0.7999999523162842,
+          0.7999999523162842,
+          3.200000047683716
+        ],
+        "yaw": -0.3490658402442932
+      },
+      {
+        "name": "COL_Curve_3",
+        "center": [
+          -1.2999999523162842,
+          4.0,
+          1.600000023841858
+        ],
+        "dimensions": [
+          0.800000011920929,
+          0.800000011920929,
+          3.200000047683716
+        ],
+        "yaw": 0.0
+      },
+      {
+        "name": "COL_Curve_4",
+        "center": [
+          -1.4628299474716187,
+          4.923454284667969,
+          1.600000023841858
+        ],
+        "dimensions": [
+          0.7999999523162842,
+          0.7999999523162842,
+          3.200000047683716
+        ],
+        "yaw": 0.3490658402442932
+      },
+      {
+        "name": "COL_Curve_5",
+        "center": [
+          -1.9316799640655518,
+          5.7355265617370605,
+          1.600000023841858
+        ],
+        "dimensions": [
+          0.7999999523162842,
+          0.7999999523162842,
+          3.200000047683716
+        ],
+        "yaw": 0.6981316804885864
+      },
+      {
+        "name": "COL_Curve_6",
+        "center": [
+          -2.6500000953674316,
+          6.338268756866455,
+          1.600000023841858
+        ],
+        "dimensions": [
+          0.800000011920929,
+          0.800000011920929,
+          3.200000047683716
+        ],
+        "yaw": 1.0471975803375244
+      },
+      {
+        "name": "COL_Ceiling_Module",
+        "center": [
+          2.0,
+          -4.5,
+          3.799999952316284
+        ],
+        "dimensions": [
+          4.0,
+          4.0,
+          0.3799999952316284
+        ],
+        "yaw": 0.0
+      },
+      {
+        "name": "COL_Rock_Pillar",
+        "center": [
+          6.0,
+          5.0,
+          1.7000000476837158
+        ],
+        "dimensions": [
+          1.0,
+          1.0,
+          3.4000000953674316
+        ],
+        "yaw": 0.0
+      }
+    ]
+  },
+  {
+    "id": "Bear_Cave_Entry_Corridor",
+    "name_ko": "입구 연결 통로",
+    "blend": "Bear_Cave_Entry_Corridor.blend",
+    "glb": "Bear_Cave_Entry_Corridor.glb",
+    "prepared_glb": null,
+    "swap_pairs": [],
+    "default_state": "before",
+    "modules": [
+      {
+        "name": "Corridor_Floor",
+        "origin": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "state": "common",
+        "mesh_count": 6
+      },
+      {
+        "name": "Corridor_Left",
+        "origin": [
+          -2.5,
+          0.0,
+          0.0
+        ],
+        "state": "common",
+        "mesh_count": 21
+      },
+      {
+        "name": "Corridor_Right",
+        "origin": [
+          2.5,
+          0.0,
+          0.0
+        ],
+        "state": "common",
+        "mesh_count": 21
+      },
+      {
+        "name": "Corridor_Ceiling",
+        "origin": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "state": "common",
+        "mesh_count": 1
+      }
+    ],
+    "mesh_count": 49,
+    "markers": [
+      {
+        "name": "Transition_Outside",
+        "activity": "entrance",
+        "position": [
+          0.0,
+          -3.200000047683716,
+          0.0
+        ],
+        "yaw_rad": 3.1415927410125732
+      },
+      {
+        "name": "Transition_Inside",
+        "activity": "route",
+        "position": [
+          0.0,
+          3.200000047683716,
+          0.0
+        ],
+        "yaw_rad": 3.1415927410125732
+      },
+      {
+        "name": "Exit_Retreat",
+        "activity": "exit",
+        "position": [
+          0.0,
+          -4.0,
+          0.0
+        ],
+        "yaw_rad": 0.0
+      },
+      {
+        "name": "Wait_Corridor",
+        "activity": "wait",
+        "position": [
+          0.0,
+          -2.0,
+          0.0
+        ],
+        "yaw_rad": 0.0
+      }
+    ],
+    "collision_glb": "Bear_Cave_Entry_Corridor_Collision.glb",
+    "colliders": [
+      {
+        "name": "COL_Corridor_Floor",
+        "center": [
+          0.0,
+          0.0,
+          -0.11999999731779099
+        ],
+        "dimensions": [
+          4.400000095367432,
+          6.0,
+          0.23999999463558197
+        ],
+        "yaw": 0.0
+      },
+      {
+        "name": "COL_Corridor_Left",
+        "center": [
+          -2.5,
+          0.0,
+          1.7999999523162842
+        ],
+        "dimensions": [
+          6.0,
+          0.800000011920929,
+          3.5999999046325684
+        ],
+        "yaw": 1.5707963705062866
+      },
+      {
+        "name": "COL_Corridor_Right",
+        "center": [
+          2.5,
+          0.0,
+          1.7999999523162842
+        ],
+        "dimensions": [
+          6.0,
+          0.800000011920929,
+          3.5999999046325684
+        ],
+        "yaw": 1.5707963705062866
+      },
+      {
+        "name": "COL_Corridor_Ceiling",
+        "center": [
+          0.0,
+          0.0,
+          3.799999952316284
+        ],
+        "dimensions": [
+          5.0,
+          6.0,
+          0.3799999952316284
+        ],
+        "yaw": 0.0
+      }
+    ]
+  },
+  {
+    "id": "Bear_Cave_Boss_Props",
+    "name_ko": "보스 방 가장자리 소품",
+    "blend": "Bear_Cave_Boss_Props.blend",
+    "glb": "Bear_Cave_Boss_Props.glb",
+    "prepared_glb": null,
+    "swap_pairs": [],
+    "default_state": "before",
+    "modules": [
+      {
+        "name": "Bear_Sleeping_Nest",
+        "origin": [
+          -1.5,
+          1.0,
+          0.0
+        ],
+        "state": "common",
+        "mesh_count": 22
+      },
+      {
+        "name": "Scratched_Rock",
+        "origin": [
+          1.399999976158142,
+          1.0,
+          0.0
+        ],
+        "state": "common",
+        "mesh_count": 4
+      },
+      {
+        "name": "Scattered_Bones",
+        "origin": [
+          0.0,
+          -1.399999976158142,
+          0.0
+        ],
+        "state": "common",
+        "mesh_count": 25
+      },
+      {
+        "name": "Den_Debris",
+        "origin": [
+          1.5,
+          -1.100000023841858,
+          0.0
+        ],
+        "state": "common",
+        "mesh_count": 4
+      }
+    ],
+    "mesh_count": 55,
+    "markers": [
+      {
+        "name": "Boss_Rest",
+        "activity": "wait",
+        "position": [
+          -1.5,
+          1.0,
+          0.0
+        ],
+        "yaw_rad": 0.0
+      },
+      {
+        "name": "Inspect_Bones",
+        "activity": "inspect",
+        "position": [
+          0.0,
+          -2.0,
+          0.0
+        ],
+        "yaw_rad": 0.0
+      }
+    ],
+    "collision_glb": "Bear_Cave_Boss_Props_Collision.glb",
+    "colliders": [
+      {
+        "name": "COL_Scratched_Rock",
+        "center": [
+          1.399999976158142,
+          1.0,
+          0.550000011920929
+        ],
+        "dimensions": [
+          1.0499999523162842,
+          0.75,
+          1.100000023841858
+        ],
+        "yaw": 0.0
+      }
+    ]
+  },
+  {
+    "id": "Bear_Cave_Reward_Cache",
+    "name_ko": "보상 보관함 열기 전후",
+    "blend": "Bear_Cave_Reward_Cache.blend",
+    "glb": "Bear_Cave_Reward_Cache.glb",
+    "prepared_glb": "Bear_Cave_Reward_Cache_Prepared.glb",
+    "swap_pairs": [
+      {
+        "before": "Cache_Lid_before",
+        "prepared": "Cache_Lid_prepared",
+        "origin": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    ],
+    "default_state": "before",
+    "modules": [
+      {
+        "name": "Old_Chest_Body",
+        "origin": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "state": "common",
+        "mesh_count": 9
+      },
+      {
+        "name": "Cache_Lid_before",
+        "origin": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "state": "before",
+        "mesh_count": 1
+      },
+      {
+        "name": "Cache_Lid_prepared",
+        "origin": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "state": "prepared",
+        "mesh_count": 9
+      }
+    ],
+    "mesh_count": 19,
+    "markers": [
+      {
+        "name": "Reward_Position",
+        "activity": "reward",
+        "position": [
+          0.0,
+          -0.800000011920929,
+          0.0
+        ],
+        "yaw_rad": 0.0
+      },
+      {
+        "name": "Work_Open_Cache",
+        "activity": "work",
+        "position": [
+          0.0,
+          -0.8999999761581421,
+          0.0
+        ],
+        "yaw_rad": 3.1415927410125732
+      },
+      {
+        "name": "Handoff_Reward",
+        "activity": "handoff",
+        "position": [
+          1.0,
+          -0.800000011920929,
+          0.0
+        ],
+        "yaw_rad": 0.0
+      }
+    ],
+    "collision_glb": "Bear_Cave_Reward_Cache_Collision.glb",
+    "colliders": [
+      {
+        "name": "COL_Chest",
+        "center": [
+          0.0,
+          0.0,
+          0.3100000023841858
+        ],
+        "dimensions": [
+          1.0499999523162842,
+          0.6800000071525574,
+          0.6200000047683716
+        ],
+        "yaw": 0.0
+      }
+    ]
+  },
+  {
+    "id": "Boar_Habitat_Traces",
+    "name_ko": "멧돼지 서식 흔적",
+    "blend": "Boar_Habitat_Traces.blend",
+    "glb": "Boar_Habitat_Traces.glb",
+    "prepared_glb": null,
+    "swap_pairs": [],
+    "default_state": "before",
+    "modules": [
+      {
+        "name": "Rooted_Earth",
+        "origin": [
+          -1.2000000476837158,
+          0.0,
+          0.0
+        ],
+        "state": "common",
+        "mesh_count": 8
+      },
+      {
+        "name": "Mud_Wallow",
+        "origin": [
+          1.100000023841858,
+          0.25,
+          0.0
+        ],
+        "state": "common",
+        "mesh_count": 11
+      },
+      {
+        "name": "Cloven_Track_Trail",
+        "origin": [
+          0.0,
+          -1.2999999523162842,
+          0.0
+        ],
+        "state": "common",
+        "mesh_count": 8
+      }
+    ],
+    "mesh_count": 27,
+    "markers": [
+      {
+        "name": "Inspect_Boar",
+        "activity": "inspect",
+        "position": [
+          0.0,
+          -2.0,
+          0.0
+        ],
+        "yaw_rad": 0.0
+      }
+    ],
+    "collision_glb": "Boar_Habitat_Traces_Collision.glb",
+    "colliders": []
+  },
+  {
+    "id": "Bear_Habitat_Traces",
+    "name_ko": "곰 서식 흔적",
+    "blend": "Bear_Habitat_Traces.blend",
+    "glb": "Bear_Habitat_Traces.glb",
+    "prepared_glb": null,
+    "swap_pairs": [],
+    "default_state": "before",
+    "modules": [
+      {
+        "name": "Claw_Marked_Trunk",
+        "origin": [
+          -1.2999999523162842,
+          0.550000011920929,
+          0.0
+        ],
+        "state": "common",
+        "mesh_count": 4
+      },
+      {
+        "name": "Large_Bear_Tracks",
+        "origin": [
+          0.8999999761581421,
+          -0.6000000238418579,
+          0.0
+        ],
+        "state": "common",
+        "mesh_count": 24
+      },
+      {
+        "name": "Pressed_Grass",
+        "origin": [
+          0.800000011920929,
+          0.8999999761581421,
+          0.0
+        ],
+        "state": "common",
+        "mesh_count": 8
+      },
+      {
+        "name": "Caught_Fur_Tuft",
+        "origin": [
+          -1.2999999523162842,
+          0.25,
+          0.6000000238418579
+        ],
+        "state": "common",
+        "mesh_count": 5
+      }
+    ],
+    "mesh_count": 41,
+    "markers": [
+      {
+        "name": "Inspect_Bear",
+        "activity": "inspect",
+        "position": [
+          0.0,
+          -2.0,
+          0.0
+        ],
+        "yaw_rad": 0.0
+      }
+    ],
+    "collision_glb": "Bear_Habitat_Traces_Collision.glb",
+    "colliders": [
+      {
+        "name": "COL_Scratched_Trunk",
+        "center": [
+          -1.2999999523162842,
+          0.550000011920929,
+          1.2999999523162842
+        ],
+        "dimensions": [
+          0.44999998807907104,
+          0.44999998807907104,
+          2.5999999046325684
+        ],
+        "yaw": 0.0
+      }
+    ]
+  },
+  {
+    "id": "Cave_Approach_Warnings",
+    "name_ko": "동굴 접근 위험 전조",
+    "blend": "Cave_Approach_Warnings.blend",
+    "glb": "Cave_Approach_Warnings.glb",
+    "prepared_glb": null,
+    "swap_pairs": [],
+    "default_state": "before",
+    "modules": [
+      {
+        "name": "Old_Animal_Bones",
+        "origin": [
+          -1.100000023841858,
+          -0.20000000298023224,
+          0.0
+        ],
+        "state": "common",
+        "mesh_count": 20
+      },
+      {
+        "name": "Hunters_Abandoned_Pack",
+        "origin": [
+          1.0,
+          0.30000001192092896,
+          0.0
+        ],
+        "state": "common",
+        "mesh_count": 3
+      },
+      {
+        "name": "Torn_Caught_Cloth",
+        "origin": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "state": "common",
+        "mesh_count": 2
+      }
+    ],
+    "mesh_count": 25,
+    "markers": [
+      {
+        "name": "Inspect_Approach",
+        "activity": "inspect",
+        "position": [
+          0.0,
+          -2.0,
+          0.0
+        ],
+        "yaw_rad": 0.0
+      }
+    ],
+    "collision_glb": "Cave_Approach_Warnings_Collision.glb",
+    "colliders": []
+  },
+  {
+    "id": "Bear_Cave_Encounter",
+    "name_ko": "곰 보스 동굴 통로와 보스 방",
+    "blend": "Bear_Cave_Encounter.blend",
+    "glb": "Bear_Cave_Encounter.glb",
+    "prepared_glb": null,
+    "swap_pairs": [],
+    "default_state": "before",
+    "modules": [
+      {
+        "name": "Boss_Room_Floor",
+        "origin": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "state": "common",
+        "mesh_count": 36
+      },
+      {
+        "name": "Entry_Corridor_Floor",
+        "origin": [
+          0.0,
+          -9.0,
+          0.0
+        ],
+        "state": "common",
+        "mesh_count": 6
+      },
+      {
+        "name": "Back_Wall",
+        "origin": [
+          0.0,
+          6.400000095367432,
+          0.0
+        ],
+        "state": "common",
+        "mesh_count": 45
+      },
+      {
+        "name": "Left_Wall",
+        "origin": [
+          -6.400000095367432,
+          0.0,
+          0.0
+        ],
+        "state": "common",
+        "mesh_count": 42
+      },
+      {
+        "name": "Right_Wall",
+        "origin": [
+          6.400000095367432,
+          0.0,
+          0.0
+        ],
+        "state": "common",
+        "mesh_count": 42
+      },
+      {
+        "name": "Front_Wall_Left",
+        "origin": [
+          -4.300000190734863,
+          -6.300000190734863,
+          0.0
+        ],
+        "state": "common",
+        "mesh_count": 15
+      },
+      {
+        "name": "Front_Wall_Right",
+        "origin": [
+          4.300000190734863,
+          -6.300000190734863,
+          0.0
+        ],
+        "state": "common",
+        "mesh_count": 15
+      },
+      {
+        "name": "Entry_Left",
+        "origin": [
+          -2.549999952316284,
+          -9.0,
+          0.0
+        ],
+        "state": "common",
+        "mesh_count": 21
+      },
+      {
+        "name": "Entry_Right",
+        "origin": [
+          2.549999952316284,
+          -9.0,
+          0.0
+        ],
+        "state": "common",
+        "mesh_count": 21
+      },
+      {
+        "name": "Boss_Room_Ceiling",
+        "origin": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "state": "common",
+        "mesh_count": 1
+      },
+      {
+        "name": "Entry_Ceiling",
+        "origin": [
+          0.0,
+          -9.0,
+          0.0
+        ],
+        "state": "common",
+        "mesh_count": 1
+      },
+      {
+        "name": "Outdoor_Cave_Cliff",
+        "origin": [
+          0.0,
+          -12.0,
+          0.0
+        ],
+        "state": "common",
+        "mesh_count": 6
+      },
+      {
+        "name": "Outdoor_Cave_Rock_Arch",
+        "origin": [
+          0.0,
+          -12.0,
+          0.0
+        ],
+        "state": "common",
+        "mesh_count": 9
+      },
+      {
+        "name": "Outdoor_Cave_Dark_Inner_Sides",
+        "origin": [
+          0.0,
+          -12.0,
+          0.0
+        ],
+        "state": "common",
+        "mesh_count": 3
+      },
+      {
+        "name": "Bear_Sleeping_Nest",
+        "origin": [
+          -4.5,
+          4.400000095367432,
+          0.0
+        ],
+        "state": "common",
+        "mesh_count": 22
+      },
+      {
+        "name": "Edge_Scratched_Rock",
+        "origin": [
+          4.900000095367432,
+          3.0,
+          0.0
+        ],
+        "state": "common",
+        "mesh_count": 4
+      },
+      {
+        "name": "Edge_Bones",
+        "origin": [
+          -4.800000190734863,
+          2.799999952316284,
+          0.0
+        ],
+        "state": "common",
+        "mesh_count": 5
+      }
+    ],
+    "mesh_count": 294,
+    "markers": [
+      {
+        "name": "Entrance",
+        "activity": "entrance",
+        "position": [
+          0.0,
+          -14.0,
+          0.0
+        ],
+        "yaw_rad": 3.1415927410125732
+      },
+      {
+        "name": "Transition_Inside",
+        "activity": "route",
+        "position": [
+          0.0,
+          -10.0,
+          0.0
+        ],
+        "yaw_rad": 3.1415927410125732
+      },
+      {
+        "name": "Exit_Retreat",
+        "activity": "exit",
+        "position": [
+          0.0,
+          -15.0,
+          0.0
+        ],
+        "yaw_rad": 0.0
+      },
+      {
+        "name": "Boss_Spawn",
+        "activity": "spawn",
+        "position": [
+          0.0,
+          3.0,
+          0.0
+        ],
+        "yaw_rad": 0.0
+      },
+      {
+        "name": "Boss_Wait",
+        "activity": "wait",
+        "position": [
+          0.0,
+          3.5,
+          0.0
+        ],
+        "yaw_rad": 0.0
+      },
+      {
+        "name": "Player_Wait",
+        "activity": "wait",
+        "position": [
+          0.0,
+          -5.0,
+          0.0
+        ],
+        "yaw_rad": 0.0
+      },
+      {
+        "name": "Reward_Position",
+        "activity": "reward",
+        "position": [
+          4.699999809265137,
+          4.699999809265137,
+          0.0
+        ],
+        "yaw_rad": 0.0
+      },
+      {
+        "name": "Clear_Combat_Center",
+        "activity": "placement",
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "yaw_rad": 0.0
+      }
+    ],
+    "collision_glb": "Bear_Cave_Encounter_Collision.glb",
+    "colliders": [
+      {
+        "name": "COL_Boss_Room_Floor",
+        "center": [
+          0.0,
+          0.0,
+          -0.11999999731779099
+        ],
+        "dimensions": [
+          12.0,
+          12.0,
+          0.23999999463558197
+        ],
+        "yaw": 0.0
+      },
+      {
+        "name": "COL_Entry_Corridor_Floor",
+        "center": [
+          0.0,
+          -9.0,
+          -0.11999999731779099
+        ],
+        "dimensions": [
+          4.400000095367432,
+          6.0,
+          0.23999999463558197
+        ],
+        "yaw": 0.0
+      },
+      {
+        "name": "COL_Back_Wall",
+        "center": [
+          0.0,
+          6.400000095367432,
+          1.7999999523162842
+        ],
+        "dimensions": [
+          13.0,
+          0.800000011920929,
+          3.5999999046325684
+        ],
+        "yaw": 0.0
+      },
+      {
+        "name": "COL_Left_Wall",
+        "center": [
+          -6.400000095367432,
+          0.0,
+          1.7999999523162842
+        ],
+        "dimensions": [
+          12.0,
+          0.800000011920929,
+          3.5999999046325684
+        ],
+        "yaw": 1.5707963705062866
+      },
+      {
+        "name": "COL_Right_Wall",
+        "center": [
+          6.400000095367432,
+          0.0,
+          1.7999999523162842
+        ],
+        "dimensions": [
+          12.0,
+          0.800000011920929,
+          3.5999999046325684
+        ],
+        "yaw": 1.5707963705062866
+      },
+      {
+        "name": "COL_Front_Wall_Left",
+        "center": [
+          -4.300000190734863,
+          -6.300000190734863,
+          1.7999999523162842
+        ],
+        "dimensions": [
+          4.0,
+          0.800000011920929,
+          3.5999999046325684
+        ],
+        "yaw": 0.0
+      },
+      {
+        "name": "COL_Front_Wall_Right",
+        "center": [
+          4.300000190734863,
+          -6.300000190734863,
+          1.7999999523162842
+        ],
+        "dimensions": [
+          4.0,
+          0.800000011920929,
+          3.5999999046325684
+        ],
+        "yaw": 0.0
+      },
+      {
+        "name": "COL_Entry_Left",
+        "center": [
+          -2.549999952316284,
+          -9.0,
+          1.7999999523162842
+        ],
+        "dimensions": [
+          6.0,
+          0.800000011920929,
+          3.5999999046325684
+        ],
+        "yaw": 1.5707963705062866
+      },
+      {
+        "name": "COL_Entry_Right",
+        "center": [
+          2.549999952316284,
+          -9.0,
+          1.7999999523162842
+        ],
+        "dimensions": [
+          6.0,
+          0.800000011920929,
+          3.5999999046325684
+        ],
+        "yaw": 1.5707963705062866
+      },
+      {
+        "name": "COL_Boss_Room_Ceiling",
+        "center": [
+          0.0,
+          0.0,
+          3.799999952316284
+        ],
+        "dimensions": [
+          13.0,
+          13.0,
+          0.3799999952316284
+        ],
+        "yaw": 0.0
+      },
+      {
+        "name": "COL_Entry_Ceiling",
+        "center": [
+          0.0,
+          -9.0,
+          3.799999952316284
+        ],
+        "dimensions": [
+          5.5,
+          6.0,
+          0.3799999952316284
+        ],
+        "yaw": 0.0
+      },
+      {
+        "name": "COL_Outdoor_Cave_Pier_-1",
+        "center": [
+          -3.450000047683716,
+          -12.0,
+          1.7999999523162842
+        ],
+        "dimensions": [
+          2.4000000953674316,
+          2.0,
+          3.5999999046325684
+        ],
+        "yaw": 0.0
+      },
+      {
+        "name": "COL_Outdoor_Cave_Pier_1",
+        "center": [
+          3.450000047683716,
+          -12.0,
+          1.7999999523162842
+        ],
+        "dimensions": [
+          2.4000000953674316,
+          2.0,
+          3.5999999046325684
+        ],
+        "yaw": 0.0
+      },
+      {
+        "name": "COL_Outdoor_Cave_Lintel",
+        "center": [
+          0.0,
+          -12.0,
+          3.6500000953674316
+        ],
+        "dimensions": [
+          4.5,
+          1.7999999523162842,
+          0.5
+        ],
+        "yaw": 0.0
+      },
+      {
+        "name": "COL_Edge_Rock",
+        "center": [
+          4.900000095367432,
+          3.0,
+          0.550000011920929
+        ],
+        "dimensions": [
+          1.0,
+          0.800000011920929,
+          1.100000023841858
+        ],
+        "yaw": 0.0
+      }
+    ]
+  }
+]
