@@ -735,6 +735,25 @@ void LevelOne::UpdateConvoyJourney(float dt)
                   : (convoy.participants & (1u << 3)) ? .4f
                   : convoy.transport                  ? .5f
                                                       : .6667f;
+    // 넓어진 야외 구간에서만 거리 확장분을 보정함. 집결·마을 내부·목표점 접근은 원래 속도를 씀.
+    bool wilderness = journeyStage == JourneyStage::ConvoyTravel;
+    for (int actor = 0; wilderness && actor < 8; ++actor)
+    {
+        if (!ConvoyMember(actor))
+        {
+            continue;
+        }
+        bool carrier = convoy.transport && (actor == 4 || actor == 5);
+        if (map.VillageAt(communityScene.positions[actor]) >= 0 ||
+            (!carrier && Distance(communityScene.positions[actor], convoy.targets[actor]) < 8))
+        {
+            wilderness = false;
+        }
+    }
+    if (wilderness)
+    {
+        speed *= WorldSettings::WildernessConvoyPace;
+    }
     float totalMoved = 0;
     bool all = true;
     for (int actor = 0; actor < 8; ++actor)

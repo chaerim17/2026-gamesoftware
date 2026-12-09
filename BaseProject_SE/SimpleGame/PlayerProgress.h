@@ -1,6 +1,7 @@
 ﻿#pragma once
 #include <array>
 #include <cstdint>
+#include "WorldSettings.h"
 
 class PlayerProgress
 {
@@ -24,7 +25,8 @@ class PlayerProgress
     std::array<int, 5> townStates{};
     std::array<int, 5> townKills{};
     int salvage = 0;
-    static constexpr int MapColumns = 64, MapRows = 60;
+    static constexpr int MapColumns = WorldSettings::Width / WorldSettings::ExplorationCellSize;
+    static constexpr int MapRows = WorldSettings::Height / WorldSettings::ExplorationCellSize;
     std::array<unsigned char, MapColumns * MapRows / 8> exploredMap{};
     unsigned discoveredLandmarks = 0, towerGuardMask = 0;
     bool lookoutShortcut = false, restCampEnabled = false, herbCacheHarvested = false;

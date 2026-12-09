@@ -1,5 +1,6 @@
 ﻿#pragma once
 #include "Renderer.h"
+#include "WorldSettings.h"
 #include <array>
 #include <vector>
 #include <cstdint>
@@ -7,16 +8,16 @@
 class LevelMap
 {
   public:
-    static constexpr int Width = 512;
-    static constexpr int Height = 480;
+    static constexpr int Width = WorldSettings::Width;
+    static constexpr int Height = WorldSettings::Height;
     static constexpr int Count = Width * Height;
-    // 마을 중심은 고정된 비대칭 배치. 지형 시드는 유지하고 마을 위치만 의도적으로 재구성함.
+    // 내부 배율은 유지하고 넓어진 월드에 비대칭 거점을 고정 배치함. 지형 시드는 유지함.
     static constexpr uint32_t LayoutSeed = 20261123u;
-    static constexpr std::array<Point, 5> SettlementCenters = {Point{-91.5f, 41.5f},
-        Point{-153.5f, 151.5f},
+    static constexpr std::array<Point, 5> SettlementCenters = {Point{-154.5f, 81.5f},
+        Point{-253.5f, 257.5f},
         Point{13.5f, -24.5f},
-        Point{137.5f, 102.5f},
-        Point{116.5f, -148.5f}};
+        Point{211.5f, 178.5f},
+        Point{178.5f, -222.5f}};
     static constexpr std::array<std::array<int, 2>, 5> SettlementLinks = {std::array<int, 2>{1, 0},
         std::array<int, 2>{0, 2},
         std::array<int, 2>{2, 3},

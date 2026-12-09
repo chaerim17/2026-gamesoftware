@@ -929,9 +929,11 @@ void LevelOne::DrawMap(Renderer& r)
 {
     r.Rect(1040, 24, 216, 214, Ink);
     r.Text(1054, 34, "여정의 탐험 지도", Cream, 1.5f);
-    auto position = [](Point p)
+    const float mapScale = 992.f / (LevelMap::Width + LevelMap::Height);
+    auto position = [mapScale](Point p)
     {
-        return Point{1147 + (p.x - p.y) * .16875f, 140 + (p.x + p.y) * .10375f};
+        return Point{1147 + (p.x - p.y) * .16875f * mapScale,
+            140 + (p.x + p.y) * .10375f * mapScale};
     };
     for (int y = 0; y < LevelMap::Height; y += 8)
     {
@@ -945,7 +947,7 @@ void LevelOne::DrawMap(Renderer& r)
                           : map.At(cell) == LevelMap::Tile::Water ? Color(.18f, .40f, .43f)
                           : map.Open(cell) ? RegionGroundColor(center, {.39f, .43f, .28f})
                                            : Color(.20f, .29f, .21f);
-            r.Rect(p.x, p.y, 1.8f, 1.5f, color);
+            r.Rect(p.x, p.y, 1.8f * mapScale, 1.5f * mapScale, color);
         }
     }
     for (const Enemy& enemy : enemies)
@@ -1758,7 +1760,8 @@ void LevelOne::DrawJourney(Renderer& r)
 
 void LevelOne::DrawWorldMap(Renderer& r)
 {
-    constexpr float left = 70, top = 106, scale = 1.25f;
+    constexpr float left = 70, top = 106;
+    const float scale = std::min(640.f / LevelMap::Width, 600.f / LevelMap::Height);
     auto position = [=](Point p)
     {
         return Point{
@@ -1768,8 +1771,9 @@ void LevelOne::DrawWorldMap(Renderer& r)
     r.Text(45, 25, "개발용 전체 월드 지도", Gold, 1.9f);
     r.Text(45, 66, "미발견 지역도 표시 · 지도에서 위쪽은 Y-, 오른쪽은 X+ · M 또는 Esc 닫기", Cream, 1.05f);
     r.Rect(left - 4, top - 4, LevelMap::Width * scale + 8, LevelMap::Height * scale + 8, Ink);
-    for (int y = 0; y < LevelMap::Height; y += 2)
-        for (int x = 0; x < LevelMap::Width; x += 2)
+    const int sampleStep = std::max(2, static_cast<int>(std::ceil(2.f / scale)));
+    for (int y = 0; y < LevelMap::Height; y += sampleStep)
+        for (int x = 0; x < LevelMap::Width; x += sampleStep)
         {
             int cell = y * LevelMap::Width + x;
             auto ground = map.GroundAt(cell);
@@ -1778,7 +1782,9 @@ void LevelOne::DrawWorldMap(Renderer& r)
                           : map.At(cell) == LevelMap::Tile::Rock ? Color(.24f, .26f, .25f)
                           : map.At(cell) == LevelMap::Tile::Tree ? Color(.15f, .27f, .17f)
                                                                  : Color(.29f, .39f, .23f);
-            r.Rect(left + x * scale, top + y * scale, scale * 2 + .1f, scale * 2 + .1f, color);
+            r.Rect(left + x * scale, top + y * scale,
+                scale * std::min(sampleStep, LevelMap::Width - x) + .1f,
+                scale * std::min(sampleStep, LevelMap::Height - y) + .1f, color);
         }
     for (const auto& building : map.Buildings())
     {

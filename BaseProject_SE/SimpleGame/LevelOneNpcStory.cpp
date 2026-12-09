@@ -115,8 +115,8 @@ void LevelOne::BeginNpcStory()
         float x = UnpackStoryFloat(data[base + 6]), y = UnpackStoryFloat(data[base + 7]);
         valid = valid && data[base] <= 100 && data[base + 1] <= 100 && data[base + 2] <= 100000 &&
                 data[base + 3] <= 200 && data[base + 4] <= 200 && data[base + 5] <= 200 &&
-                data[base + 8] <= 8 && std::isfinite(x) && std::isfinite(y) && std::fabs(x) < 256 &&
-                std::fabs(y) < 240;
+                data[base + 8] <= 8 && std::isfinite(x) && std::isfinite(y) && std::fabs(x) < LevelMap::Width * .5f &&
+                std::fabs(y) < LevelMap::Height * .5f;
     }
     if (valid)
     {

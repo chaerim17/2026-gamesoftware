@@ -105,8 +105,8 @@ void LevelOne::BeginHometown()
         int base = 12 + actor * 14;
         float x = ReadFloat(data[base + 3]), y = ReadFloat(data[base + 4]);
         valid = valid && hometown.actors[actor] >= 0 && data[base] <= 100 && data[base + 1] <= 100 &&
-                data[base + 2] <= 100000 && std::isfinite(x) && std::isfinite(y) && std::fabs(x) < 256 &&
-                std::fabs(y) < 240;
+                data[base + 2] <= 100000 && std::isfinite(x) && std::isfinite(y) && std::fabs(x) < LevelMap::Width * .5f &&
+                std::fabs(y) < LevelMap::Height * .5f;
         for (int field = 6; field <= 12; ++field)
         {
             valid = valid && data[base + field] <= 200;

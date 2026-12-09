@@ -8,6 +8,15 @@
 
 namespace
 {
+    // 확장 월드의 탐험 격자는 이전 월드 저장과 섞지 않음. 파일 저장 자체는 계속 비활성화됨.
+    constexpr unsigned WorldSaveVersion = 8;
+    constexpr size_t ExplorationOffset = 37 * sizeof(uint32_t);
+    constexpr size_t StoryOffset =
+        ExplorationOffset + PlayerProgress::MapColumns * PlayerProgress::MapRows / 8;
+    constexpr size_t CommunityOffset = StoryOffset + 48 * sizeof(uint32_t);
+    constexpr size_t HometownOffset = CommunityOffset + 128 * sizeof(uint32_t);
+    constexpr size_t WorldSaveBytes = HometownOffset + 96 * sizeof(uint32_t);
+
     int Requirement(int level)
     {
         return 100 + 50 * (level - 1);
@@ -145,23 +154,23 @@ bool PlayerProgress::Save() const
         lookoutShortcut ? 1u : 0u,
         restCampEnabled ? 1u : 0u,
         herbCacheHarvested ? 1u : 0u};
-    static_assert(sizeof(values) == 148, "Progress save layout changed.");
-    static_assert(sizeof(values) + sizeof(exploredMap) == 628, "Exploration save layout changed.");
+    static_assert(sizeof(values) == ExplorationOffset, "Progress save layout changed.");
+    static_assert(ExplorationOffset + sizeof(exploredMap) == StoryOffset, "Exploration save layout changed.");
+    static_assert(StoryOffset + sizeof(npcStoryData) == CommunityOffset, "NPC story save layout changed.");
     static_assert(
-        sizeof(values) + sizeof(exploredMap) + sizeof(npcStoryData) == 820, "NPC story save layout changed.");
+        CommunityOffset + sizeof(communityData) == HometownOffset, "Community save layout changed.");
+    static_assert(HometownOffset + sizeof(hometownData) == WorldSaveBytes, "Hometown save layout changed.");
     static_assert(sizeof(float) == sizeof(uint32_t), "Position storage requires 32-bit floats.");
     std::memcpy(&values[17], &savedX, sizeof(savedX));
     std::memcpy(&values[18], &savedY, sizeof(savedY));
-    static_assert(820 + sizeof(communityData) == 1332, "Community save layout changed.");
-    static_assert(1332 + sizeof(hometownData) == 1716, "Hometown save layout changed.");
-    std::vector<unsigned char> bytes(1332 + sizeof(hometownData));
+    std::vector<unsigned char> bytes(WorldSaveBytes);
     std::memcpy(bytes.data(), values, sizeof(values));
     std::memcpy(bytes.data() + sizeof(values), exploredMap.data(), exploredMap.size());
     std::memcpy(
         bytes.data() + sizeof(values) + exploredMap.size(), npcStoryData.data(), sizeof(npcStoryData));
-    std::memcpy(bytes.data() + 820, communityData.data(), sizeof(communityData));
-    std::memcpy(bytes.data() + 1332, hometownData.data(), sizeof(hometownData));
-    return GameStorage::Write(L"progress.save", 7, bytes);
+    std::memcpy(bytes.data() + CommunityOffset, communityData.data(), sizeof(communityData));
+    std::memcpy(bytes.data() + HometownOffset, hometownData.data(), sizeof(hometownData));
+    return GameStorage::Write(L"progress.save", WorldSaveVersion, bytes);
 }
 
 bool PlayerProgress::Load()
@@ -172,35 +181,10 @@ bool PlayerProgress::Load()
     }
 
     std::vector<unsigned char> bytes;
-    bool legacy = false;
-    if (!GameStorage::Read(L"progress.save", 7, 1716, bytes) || bytes.size() != 1716)
+    if (!GameStorage::Read(L"progress.save", WorldSaveVersion, WorldSaveBytes, bytes) ||
+        bytes.size() != WorldSaveBytes)
     {
-        bytes.clear();
-        if (!GameStorage::Read(L"progress.save", 6, 1332, bytes) || bytes.size() != 1332)
-        {
-            bytes.clear();
-            if (!GameStorage::Read(L"progress.save", 5, 820, bytes) || bytes.size() != 820)
-            {
-                bytes.clear();
-                if (!GameStorage::Read(L"progress.save", 4, 628, bytes) || bytes.size() != 628)
-                {
-                    bytes.clear();
-                    if (!GameStorage::Read(L"progress.save", 3, 128, bytes) || bytes.size() != 128)
-                    {
-                        bytes.clear();
-                        if (!GameStorage::Read(L"progress.save", 2, 84, bytes) || bytes.size() != 84)
-                        {
-                            bytes.clear();
-                            if (!GameStorage::Read(L"progress.save", 1, 32, bytes) || bytes.size() != 32)
-                            {
-                                return false;
-                            }
-                            legacy = true;
-                        }
-                    }
-                }
-            }
-        }
+        return false;
     }
     uint32_t values[37] = {};
     std::memcpy(values, bytes.data(), std::min(bytes.size(), sizeof(values)));
@@ -244,46 +228,32 @@ bool PlayerProgress::Load()
     candidate.lookoutShortcut = values[34] != 0;
     candidate.restCampEnabled = values[35] != 0;
     candidate.herbCacheHarvested = values[36] != 0;
-    if (bytes.size() >= 628)
+    std::memcpy(candidate.exploredMap.data(), bytes.data() + ExplorationOffset, candidate.exploredMap.size());
+    std::memcpy(candidate.npcStoryData.data(), bytes.data() + StoryOffset, sizeof(candidate.npcStoryData));
+    std::memcpy(
+        candidate.communityData.data(), bytes.data() + CommunityOffset, sizeof(candidate.communityData));
+    std::memcpy(candidate.hometownData.data(), bytes.data() + HometownOffset, sizeof(candidate.hometownData));
+    candidate.equippedWeapon = static_cast<Weapon>(values[8]);
+    candidate.ownsSpear = values[9] != 0;
+    candidate.warriorCampCleared = values[10] != 0;
+    candidate.caravanRewarded = values[11] != 0;
+    candidate.reunionRewarded = values[12] != 0;
+    candidate.savedJourneyStage = values[13];
+    candidate.savedRouteChoice = static_cast<int>(values[14]) - 1;
+    candidate.savedClueMask = values[15];
+    candidate.savedRouteInvestigated = values[16] != 0;
+    candidate.hasWorldSnapshot = values[19] != 0;
+    candidate.savedHealth = values[20];
+    std::memcpy(&candidate.savedX, &values[17], sizeof(candidate.savedX));
+    std::memcpy(&candidate.savedY, &values[18], sizeof(candidate.savedY));
+    if (candidate.savedHealth <= 0 || candidate.savedHealth > candidate.MaxHealth() ||
+        !std::isfinite(candidate.savedX) || !std::isfinite(candidate.savedY) ||
+        std::fabs(candidate.savedX) >= WorldSettings::Width * .5f ||
+        std::fabs(candidate.savedY) >= WorldSettings::Height * .5f ||
+        (candidate.savedJourneyStage >= 3 && candidate.savedRouteChoice < 0) ||
+        (candidate.savedJourneyStage >= 4 && !candidate.savedRouteInvestigated))
     {
-        std::memcpy(
-            candidate.exploredMap.data(), bytes.data() + sizeof(values), candidate.exploredMap.size());
-    }
-    if (bytes.size() >= 820)
-    {
-        std::memcpy(candidate.npcStoryData.data(), bytes.data() + 628, sizeof(candidate.npcStoryData));
-    }
-    if (bytes.size() >= 1332)
-    {
-        std::memcpy(candidate.communityData.data(), bytes.data() + 820, sizeof(candidate.communityData));
-    }
-    if (bytes.size() == 1716)
-    {
-        std::memcpy(candidate.hometownData.data(), bytes.data() + 1332, sizeof(candidate.hometownData));
-    }
-    if (!legacy)
-    {
-        candidate.equippedWeapon = static_cast<Weapon>(values[8]);
-        candidate.ownsSpear = values[9] != 0;
-        candidate.warriorCampCleared = values[10] != 0;
-        candidate.caravanRewarded = values[11] != 0;
-        candidate.reunionRewarded = values[12] != 0;
-        candidate.savedJourneyStage = values[13];
-        candidate.savedRouteChoice = static_cast<int>(values[14]) - 1;
-        candidate.savedClueMask = values[15];
-        candidate.savedRouteInvestigated = values[16] != 0;
-        candidate.hasWorldSnapshot = values[19] != 0;
-        candidate.savedHealth = values[20];
-        std::memcpy(&candidate.savedX, &values[17], sizeof(candidate.savedX));
-        std::memcpy(&candidate.savedY, &values[18], sizeof(candidate.savedY));
-        if (candidate.savedHealth <= 0 || candidate.savedHealth > candidate.MaxHealth() ||
-            !std::isfinite(candidate.savedX) || !std::isfinite(candidate.savedY) ||
-            std::fabs(candidate.savedX) >= 256 || std::fabs(candidate.savedY) >= 240 ||
-            (candidate.savedJourneyStage >= 3 && candidate.savedRouteChoice < 0) ||
-            (candidate.savedJourneyStage >= 4 && !candidate.savedRouteInvestigated))
-        {
-            return false;
-        }
+        return false;
     }
     if (candidate.AvailablePoints() < 0 || !candidate.OwnsWeapon(candidate.equippedWeapon) ||
         (candidate.ownsSpear && !candidate.warriorCampCleared))
@@ -341,16 +311,19 @@ bool PlayerProgress::MapCellExplored(int x, int y) const
 
 bool PlayerProgress::RevealMap(float x, float y, float radius)
 {
+    constexpr float size = static_cast<float>(WorldSettings::ExplorationCellSize);
+    constexpr float halfWidth = WorldSettings::Width * .5f, halfHeight = WorldSettings::Height * .5f;
     bool changed = false;
-    int left = std::max(0, static_cast<int>((x + 256 - radius) / 8));
-    int right = std::min(MapColumns - 1, static_cast<int>((x + 256 + radius) / 8));
-    int top = std::max(0, static_cast<int>((y + 240 - radius) / 8));
-    int bottom = std::min(MapRows - 1, static_cast<int>((y + 240 + radius) / 8));
+    int left = std::max(0, static_cast<int>(std::floor((x + halfWidth - radius) / size)));
+    int right = std::min(MapColumns - 1, static_cast<int>(std::floor((x + halfWidth + radius) / size)));
+    int top = std::max(0, static_cast<int>(std::floor((y + halfHeight - radius) / size)));
+    int bottom = std::min(MapRows - 1, static_cast<int>(std::floor((y + halfHeight + radius) / size)));
     for (int row = top; row <= bottom; ++row)
     {
         for (int col = left; col <= right; ++col)
         {
-            float dx = col * 8 - 252.f - x, dy = row * 8 - 236.f - y;
+            float dx = (col + .5f) * size - halfWidth - x;
+            float dy = (row + .5f) * size - halfHeight - y;
             if (dx * dx + dy * dy > radius * radius)
             {
                 continue;

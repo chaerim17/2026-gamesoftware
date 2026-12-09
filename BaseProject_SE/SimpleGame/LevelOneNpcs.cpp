@@ -849,7 +849,7 @@ void LevelOne::BeginCommunity()
         std::memcpy(&hunger, &data[base + 6], 4);
         valid = valid && namedNpcs[role] >= 0 && data[base] <= 100 && data[base + 1] <= 100 &&
                 data[base + 2] <= 100000 && data[base + 5] <= 2 && std::isfinite(x) && std::isfinite(y) &&
-                std::fabs(x) < 256 && std::fabs(y) < 240 && std::isfinite(hunger) && hunger >= 0 &&
+                std::fabs(x) < LevelMap::Width * .5f && std::fabs(y) < LevelMap::Height * .5f && std::isfinite(hunger) && hunger >= 0 &&
                 hunger <= 100;
         for (int j = 7; j < 18; ++j)
         {

@@ -74,6 +74,7 @@
     <ClInclude Include="Monitor.h" />
     <ClInclude Include="GameStorage.h" />
     <ClInclude Include="PlayerProgress.h" />
+    <ClInclude Include="WorldSettings.h" />
     <ClInclude Include="LevelMap.h" />
     <ClInclude Include="LevelOne.h" />
     <ClInclude Include="Renderer.h" />
