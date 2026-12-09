@@ -667,17 +667,11 @@ class LevelOne
         Point position = {}, inspect = {}, returnPoint = {};
         WildAnimal boss;
     } bearCave;
+    std::vector<BearCave> bearCaves;
+    int activeBearCave = -1;
 
     std::vector<WildAnimal> wildlife;
 
-    struct WildHabitat
-    {
-        Point position;
-        int species;
-        bool discovered = false;
-    };
-
-    std::vector<WildHabitat> wildlifeHabitats;
     std::vector<SceneProp> wildlifeProps;
     void BeginWildlife();
     bool WildlifeHomeFits(Point point, int species) const;

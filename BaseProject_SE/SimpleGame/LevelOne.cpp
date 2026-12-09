@@ -118,9 +118,10 @@ void LevelOne::RestartWorld(const std::function<void(const char*)>& loading)
     };
     report("지형과 마을 생성");
     wildlife.clear();
-    wildlifeHabitats.clear();
     wildlifeProps.clear();
     bearCave = BearCave{};
+    bearCaves.clear();
+    activeBearCave = -1;
     random.seed(LevelMap::LayoutSeed);
     checkpoint = Checkpoint{};
     communityScene = CommunityScene{};

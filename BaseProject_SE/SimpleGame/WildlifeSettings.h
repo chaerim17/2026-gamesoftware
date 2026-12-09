@@ -13,4 +13,6 @@ namespace WildlifeSettings
     constexpr int BossChargeDamage = 32, BossSlamDamage = 38;
     constexpr float ChargeSeconds = 1.2f, SwipeReach = 2.3f, SlamReach = 2.8f;
     constexpr int CacheHerbs = 3, CacheSalvage = 5;
+    constexpr int CaveCount = 4;
+    constexpr float CaveSpacing = 100.f, CaveSearchRadius = 85.f;
 }

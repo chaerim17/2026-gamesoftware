@@ -11,30 +11,15 @@ namespace
     const Color Cream(.91f, .86f, .72f);
     const Color Gold(.94f, .69f, .34f);
 
-    Color WildlifeMapColor(int species)
-    {
-        return species == 0   ? Color(.55f, .88f, .48f)
-               : species == 1 ? Color(1.f, .63f, .25f)
-                              : Color(.95f, .35f, .32f);
-    }
-
-    const char* WildlifeMapName(int species)
-    {
-        return species == 0 ? "사슴" : species == 1 ? "멧돼지" : "곰";
-    }
-
-    void CaveMapMarker(Renderer& r, Point p, bool cleared, bool claimed, bool compact)
+    void CaveMapMarker(Renderer& r, Point p, bool cleared, bool claimed, bool compact, int number)
     {
         Color color = claimed   ? Color(.58f, .65f, .65f)
                       : cleared ? Color(.5f, .9f, .65f)
                                 : Color(1.f, .65f, .3f);
         r.Triangle({p.x, p.y - 6}, {p.x - 6, p.y + 4}, {p.x + 6, p.y + 4}, color);
         r.Rect(p.x - 2, p.y, 4, 4, Ink);
-        const char* label = claimed   ? "곰의 굴 · 회수 완료"
-                            : cleared ? "곰의 굴 · 보상 남음"
-                                      : "곰의 굴 · 미처치";
-        if (compact)
-            label = claimed ? "굴·완료" : cleared ? "굴·보상" : "굴";
+        std::string label = (compact ? "굴 " : "곰의 굴 ") + std::to_string(number);
+        label += claimed ? " · 완료" : cleared ? " · 보상 남음" : " · 미처치";
         r.Text(p.x + 7, p.y - 9, label, color, compact ? .75f : .9f);
     }
 
@@ -1046,11 +1031,16 @@ void LevelOne::DrawMap(Renderer& r)
         if (clear)
         {
             Point p = position(animal.position);
-            r.Ellipse(p.x, p.y, 2.5f, 2.5f, WildlifeMapColor(animal.species), 8);
+            r.Ellipse(p.x, p.y, 2, 2, {.88f, .34f, .23f}, 6);
         }
     }
-    if (bearCave.placed && bearCave.discovered)
-        CaveMapMarker(r, position(bearCave.position), bearCave.cleared, bearCave.claimed, true);
+    for (size_t i = 0; i < bearCaves.size(); ++i)
+    {
+        const auto& cave = bearCaves[i];
+        if (cave.placed && cave.discovered)
+            CaveMapMarker(
+                r, position(cave.position), cave.cleared, cave.claimed, true, static_cast<int>(i) + 1);
+    }
     for (size_t i = 0; i < map.Villages().size(); ++i)
     {
         const auto& village = map.Villages()[i];
@@ -1888,16 +1878,20 @@ void LevelOne::DrawWorldMap(Renderer& r)
             r.Ellipse(p.x, p.y, 1.5f, 1.5f, {.35f, .72f, 1.f}, 6);
         }
     const int order[] = {0, 1, 2, 3, 4};
-    for (const auto& habitat : wildlifeHabitats)
-        if (habitat.discovered)
-        {
-            Point p = position(habitat.position);
-            Color color = WildlifeMapColor(habitat.species);
-            r.Ellipse(p.x, p.y, 4, 4, color, 10);
-            r.Text(p.x + 6, p.y - 9, WildlifeMapName(habitat.species), color, .85f);
-        }
-    if (bearCave.placed && bearCave.discovered)
-        CaveMapMarker(r, position(bearCave.position), bearCave.cleared, bearCave.claimed, false);
+    for (const auto& animal : wildlife)
+    {
+        if (animal.health <= 0)
+            continue;
+        Point p = position(animal.position);
+        r.Ellipse(p.x, p.y, 1.8f, 1.8f, {.9f, .32f, .25f}, 6);
+    }
+    for (size_t i = 0; i < bearCaves.size(); ++i)
+    {
+        const auto& cave = bearCaves[i];
+        if (cave.placed)
+            CaveMapMarker(
+                r, position(cave.position), cave.cleared, cave.claimed, false, static_cast<int>(i) + 1);
+    }
     r.Text(760, 113, "마을과 탐험 지점", Gold, 1.4f);
     for (int i = 0; i < 5; ++i)
     {
@@ -1932,9 +1926,27 @@ void LevelOne::DrawWorldMap(Renderer& r)
     r.Text(760, 447, village >= 0 ? map.Villages()[village].name : "마을 바깥 탐험 지역", Cream, 1.1f);
     r.Text(760,
         510,
-        "금색·흰색: 내 위치와 바라보는 방향\n파란 점: 살아 있는 NPC\n붉은 점: 기존 적 / 보라색: 탐험 지점\n갈색: 마을 길과 건물\n발견 서식지: 연두 사슴·주황 멧돼지·빨강 곰\n동굴: 주황 미처치·초록 보상 남음·회색 완료",
+        "금색·흰색: 내 위치와 바라보는 방향\n파란 점: 살아 있는 NPC\n붉은 점: 살아 있는 몬스터·야생 동물\n보라색: 탐험 지점 / 갈색: 마을 길과 건물\n동굴: 주황 미처치·초록 보상 남음·회색 완료",
         Cream,
         1.05f,
         470);
-    r.Text(45, 750, "기존 지형은 전체 공개 · 신규 서식지·동굴은 발견 후 표시 · 지도 열기로 발견되지 않습니다.", Cream, 1.f);
+    r.Text(760, 635, "곰의 굴 " + std::to_string(bearCaves.size()) + "곳", Gold, 1.05f);
+    for (size_t i = 0; i < bearCaves.size() && i < 4; ++i)
+    {
+        const auto& cave = bearCaves[i];
+        std::snprintf(coordinates,
+            sizeof(coordinates),
+            "%d  X %.1f / Y %.1f",
+            static_cast<int>(i) + 1,
+            static_cast<double>(cave.position.x),
+            static_cast<double>(cave.position.y));
+        r.Text(760, 662.f + static_cast<float>(i) * 20, coordinates, Cream, .95f);
+    }
+    if (bearCaves.empty())
+        r.Text(760, 665, "배치 가능한 위치 없음", Gold, 1.05f);
+    r.Text(45,
+        750,
+        "개발용 지도: 몬스터·동물은 붉은 점, 곰의 굴은 별도 표시 · 탐험 발견 기록은 바꾸지 않습니다.",
+        Cream,
+        1.f);
 }

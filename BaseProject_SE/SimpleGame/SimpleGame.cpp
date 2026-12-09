@@ -17,6 +17,9 @@ but WITHOUT ANY WARRANTY.
 #include <iostream>
 #include <chrono>
 #include <algorithm>
+#include <atomic>
+#include <future>
+#include <mutex>
 
 namespace
 {
@@ -185,11 +188,15 @@ int main(int argc, char** argv)
         return 1;
     }
     const auto loadingStarted = std::chrono::steady_clock::now();
+    std::atomic<bool> cancelLoading{false};
     auto showLoading = [&](const char* stage)
     {
         glfwPollEvents();
         if (glfwWindowShouldClose(window))
+        {
+            cancelLoading.store(true);
             throw LoadingCancelled{};
+        }
         int w = 0, h = 0;
         glfwGetFramebufferSize(window, &w, &h);
         if (w <= 0 || h <= 0)
@@ -214,13 +221,44 @@ int main(int argc, char** argv)
     try
     {
         showLoading("월드 준비 시작");
-        level = std::make_unique<LevelOne>(showLoading);
+        std::mutex stageMutex;
+        std::string stage = "월드 준비 시작";
+        // 월드 준비는 CPU 작업만 수행함. GLFW와 렌더러는 메인 스레드에 둠.
+        auto pending = std::async(std::launch::async,
+            [&]()
+            {
+                return std::make_unique<LevelOne>(
+                    [&](const char* nextStage)
+                    {
+                        if (cancelLoading.load())
+                            throw LoadingCancelled{};
+                        std::lock_guard<std::mutex> lock(stageMutex);
+                        stage = nextStage;
+                    });
+            });
+        while (pending.wait_for(std::chrono::milliseconds(0)) != std::future_status::ready)
+        {
+            std::string currentStage;
+            {
+                std::lock_guard<std::mutex> lock(stageMutex);
+                currentStage = stage;
+            }
+            showLoading(currentStage.c_str());
+            glfwWaitEventsTimeout(.016);
+        }
+        level = pending.get();
         showLoading("준비 완료");
     }
     catch (const LoadingCancelled&)
     {
         Close();
         return 0;
+    }
+    catch (const std::exception& error)
+    {
+        std::cerr << "월드 준비 실패: " << error.what() << "\n";
+        Close();
+        return 1;
     }
     Monitor::StartServer();
     glfwSetKeyCallback(window, Key);

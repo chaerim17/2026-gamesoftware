@@ -5,6 +5,7 @@
 #include <algorithm>
 #include <cmath>
 #include <random>
+#include <utility>
 
 namespace
 {
@@ -40,11 +41,13 @@ bool LevelOne::WildlifeHomeFits(Point point, int species) const
         (lakeEncounter.placed &&
             (Distance(point, lakeEncounter.camp) < 24 || Distance(point, lakeEncounter.survivor) < 24)) ||
         (warriorCamp.placed && Distance(point, warriorCamp.site) < 24) ||
-        (caravan.stage != CaravanStage::Absent && Distance(point, caravan.site) < 24) ||
-        (bearCave.placed && Distance(point, bearCave.position) < 24))
+        (caravan.stage != CaravanStage::Absent && Distance(point, caravan.site) < 24))
     {
         return false;
     }
+    for (const auto& cave : bearCaves)
+        if (cave.placed && Distance(point, cave.position) < 24)
+            return false;
     for (Point site : storySites)
     {
         if (Distance(point, site) < 18)
@@ -101,51 +104,11 @@ bool LevelOne::WildlifeHomeFits(Point point, int species) const
 void LevelOne::BeginWildlife()
 {
     wildlife.clear();
-    wildlifeHabitats.clear();
     wildlifeProps.clear();
     bearCave = BearCave{};
+    bearCaves.clear();
+    activeBearCave = -1;
     std::mt19937 ecology(LevelMap::LayoutSeed ^ 0xB3A412u);
-    Point a = map.Villages()[2].center, b = map.Villages()[4].center;
-    Point direction = Normalize({b.x - a.x, b.y - a.y});
-    Point desired = {(a.x + b.x) * .5f - direction.y * 75, (a.y + b.y) * .5f + direction.x * 75};
-    float best = 65;
-    auto bounds = WildlifeResources::PropBounds[0];
-    std::vector<int> reachable;
-    for (int cell : map.NearbyOpenCells(desired, 65.f))
-    {
-        Point point = map.Center(cell);
-        float distance = Distance(point, desired);
-        if (distance >= best || !WildlifeHomeFits(point, 0))
-        {
-            continue;
-        }
-        bool free = true;
-        for (float y = bounds.top - 2; free && y <= bounds.bottom + 2; y += .75f)
-        {
-            for (float x = bounds.left - 2; x <= bounds.right + 2; x += .75f)
-            {
-                Point sample = {point.x + x, point.y + y};
-                int index = map.Index(sample);
-                if (index < 0 || map.IsStructure(index) || map.At(index) == LevelMap::Tile::Water ||
-                    map.GroundAt(index) == LevelMap::Tile::Dirt ||
-                    (!map.CanOccupy(sample) && map.At(index) != LevelMap::Tile::Rock))
-                {
-                    free = false;
-                    break;
-                }
-            }
-        }
-        if (free)
-        {
-            Point inspect = {point.x, point.y + 2};
-            if (!map.CanOccupy(inspect) || !map.PlacementReachable(map.Camp(), inspect, reachable))
-                continue;
-            best = distance;
-            bearCave.position = point;
-            bearCave.placed = true;
-            break;
-        }
-    }
     auto placeProp = [&](Point point, int asset)
     {
         if (asset != 0)
@@ -168,36 +131,93 @@ void LevelOne::BeginWildlife()
             map.PlaceStaticObstacle({point.x + box.x, point.y + box.y}, {box.hx, box.hy}, box.angle);
         }
     };
-    if (bearCave.placed)
+    // 첫 굴은 교역마을과 계곡 사이, 나머지는 다른 마을 사이 야외로 분산함.
+    const int links[][2] = {{2, 4}, {0, 3}, {1, 0}, {2, 3}};
+    for (int slot = 0; slot < WildlifeSettings::CaveCount; ++slot)
     {
-        std::vector<Point> clearing;
-        for (float y = bounds.top - 2; y <= bounds.bottom + 2; y += 2)
+        const auto& link = links[slot % 4];
+        Point a = map.Villages()[link[0]].center, b = map.Villages()[link[1]].center;
+        Point direction = Normalize({b.x - a.x, b.y - a.y});
+        float offset = slot % 2 == 0 ? 75.f : -75.f;
+        Point desired = {(a.x + b.x) * .5f - direction.y * offset, (a.y + b.y) * .5f + direction.x * offset};
+        BearCave cave;
+        float best = WildlifeSettings::CaveSearchRadius;
+        auto bounds = WildlifeResources::PropBounds[0];
+        std::vector<int> reachable;
+        for (int cell : map.NearbyOpenCells(desired, WildlifeSettings::CaveSearchRadius))
         {
-            for (float x = bounds.left - 2; x <= bounds.right + 2; x += 2)
+            Point point = map.Center(cell);
+            float distance = Distance(point, desired);
+            if (distance >= best || !WildlifeHomeFits(point, 0))
             {
-                clearing.push_back({bearCave.position.x + x, bearCave.position.y + y});
+                continue;
+            }
+            bool separated = true;
+            for (const auto& other : bearCaves)
+                if (Distance(point, other.position) < WildlifeSettings::CaveSpacing)
+                    separated = false;
+            if (!separated)
+                continue;
+            bool free = true;
+            for (float y = bounds.top - 2; free && y <= bounds.bottom + 2; y += .75f)
+            {
+                for (float x = bounds.left - 2; x <= bounds.right + 2; x += .75f)
+                {
+                    Point sample = {point.x + x, point.y + y};
+                    int index = map.Index(sample);
+                    if (index < 0 || map.IsStructure(index) || map.At(index) == LevelMap::Tile::Water ||
+                        map.GroundAt(index) == LevelMap::Tile::Dirt ||
+                        (!map.CanOccupy(sample) && map.At(index) != LevelMap::Tile::Rock))
+                    {
+                        free = false;
+                        break;
+                    }
+                }
+            }
+            if (free)
+            {
+                Point inspect = {point.x, point.y + 2};
+                if (!map.CanOccupy(inspect) || !map.PlacementReachable(map.Camp(), inspect, reachable))
+                    continue;
+                best = distance;
+                cave.position = point;
+                cave.placed = true;
+                break;
             }
         }
-        map.ClearTrailScenery(clearing);
-        placeProp(bearCave.position, 0);
-        bearCave.inspect = {bearCave.position.x, bearCave.position.y + 2};
-        if (!map.CanOccupy(bearCave.inspect) || map.FindPath(map.Camp(), bearCave.inspect).empty())
+        if (cave.placed)
         {
-            bearCave.placed = false;
-        }
-        else
-        {
-            Point warning = {bearCave.position.x + 7, bearCave.position.y + 4};
-            if (map.CanOccupy(warning))
+            std::vector<Point> clearing;
+            for (float y = bounds.top - 2; y <= bounds.bottom + 2; y += 2)
             {
-                placeProp(warning, 3);
+                for (float x = bounds.left - 2; x <= bounds.right + 2; x += 2)
+                {
+                    clearing.push_back({cave.position.x + x, cave.position.y + y});
+                }
+            }
+            map.ClearTrailScenery(clearing);
+            placeProp(cave.position, 0);
+            cave.inspect = {cave.position.x, cave.position.y + 2};
+            if (!map.CanOccupy(cave.inspect) || map.FindPath(map.Camp(), cave.inspect).empty())
+            {
+                cave.placed = false;
+            }
+            else
+            {
+                Point warning = {cave.position.x + 7, cave.position.y + 4};
+                if (map.CanOccupy(warning))
+                {
+                    placeProp(warning, 3);
+                }
             }
         }
+        cave.boss.species = 3;
+        cave.boss.health = WildlifeSettings::Health[3];
+        cave.boss.position =
+            cave.boss.home = {WildlifeResources::Boss_Spawn.x, WildlifeResources::Boss_Spawn.y};
+        if (cave.placed)
+            bearCaves.push_back(std::move(cave));
     }
-    bearCave.boss.species = 3;
-    bearCave.boss.health = WildlifeSettings::Health[3];
-    bearCave.boss.position =
-        bearCave.boss.home = {WildlifeResources::Boss_Spawn.x, WildlifeResources::Boss_Spawn.y};
     for (int species = 0; species < 3; ++species)
     {
         int groupSize = species == 0 ? 8 : species == 1 ? 4 : 1;
@@ -242,7 +262,6 @@ void LevelOne::BeginWildlife()
                     placeProp(trace, species);
                 }
             }
-            size_t before = wildlife.size();
             for (int member = 0; member < groupSize; ++member)
             {
                 bool placed = false;
@@ -277,8 +296,6 @@ void LevelOne::BeginWildlife()
                     continue;
                 }
             }
-            if (wildlife.size() > before)
-                wildlifeHabitats.push_back({home, species, false});
         }
     }
 }
@@ -635,18 +652,18 @@ void LevelOne::UpdateWildlife(float dt)
         TickWildAnimal(bearCave.boss, dt);
         return;
     }
-    if (bearCave.placed && !bearCave.discovered && Distance(player, bearCave.inspect) < 12 &&
-        map.ClearLine(player, bearCave.inspect))
+    for (size_t i = 0; i < bearCaves.size(); ++i)
     {
-        bearCave.discovered = true;
-        journal.push_back(
-            "큰 발자국과 상처 난 나무 너머에서 동굴을 발견했다. 메인 여정과 별개로 탐험하며 입구로 철수할 수 있다.");
-        Notice("곰의 굴 발견 · 입구에서 E로 진입 · 강한 적 주의");
+        auto& cave = bearCaves[i];
+        if (cave.placed && !cave.discovered && Distance(player, cave.inspect) < 12 &&
+            map.ClearLine(player, cave.inspect))
+        {
+            cave.discovered = true;
+            journal.push_back("곰의 굴 " + std::to_string(i + 1) +
+                              " 발견 · 메인 여정과 별개로 탐험하며 입구로 철수할 수 있다.");
+            Notice("곰의 굴 발견 · 입구에서 E로 진입 · 강한 적 주의");
+        }
     }
-    for (auto& habitat : wildlifeHabitats)
-        if (!habitat.discovered && Distance(player, habitat.position) < 12 &&
-            map.ClearLine(player, habitat.position))
-            habitat.discovered = true;
     for (auto& animal : wildlife)
     {
         if (animal.health <= 0)
@@ -688,7 +705,8 @@ void LevelOne::DefeatWildlife(WildAnimal& animal)
     if (animal.species == 3)
     {
         bearCave.cleared = true;
-        journal.push_back("선택 탐험 완료 · 회색 곰을 쓰러뜨렸다. 동굴 가장자리의 보관함을 확인할 수 있다.");
+        journal.push_back("선택 탐험 완료 · 곰의 굴 " + std::to_string(activeBearCave + 1) +
+                          "의 보스를 쓰러뜨렸다. 보관함을 확인할 수 있다.");
         Notice("곰 보스 처치 · 입구로 철수하거나 보관함을 확인하세요.");
         progress.hides = std::min(999999, progress.hides + WildlifeSettings::Hides[3]);
     }
@@ -808,11 +826,19 @@ void LevelOne::DrawWildlifeProp(Renderer& r, int index)
     }
     const auto& prop = wildlifeProps[index];
     r.WildProp(Project(prop.position), prop.asset);
-    if (prop.asset == 0 && bearCave.placed && Distance(player, bearCave.inspect) < 12)
-    {
-        Point p = Project(bearCave.inspect);
-        r.Text(p.x - 70, p.y - 30, "[E] 곰의 굴 · 선택 탐험", {.94f, .69f, .34f}, 1.f);
-    }
+    if (prop.asset == 0)
+        for (size_t i = 0; i < bearCaves.size(); ++i)
+        {
+            const auto& cave = bearCaves[i];
+            if (Distance(prop.position, cave.position) > .1f || Distance(player, cave.inspect) >= 12)
+                continue;
+            Point p = Project(cave.inspect);
+            r.Text(p.x - 70,
+                p.y - 30,
+                "[E] 곰의 굴 " + std::to_string(i + 1) + " · 선택 탐험",
+                {.94f, .69f, .34f},
+                1.f);
+        }
 }
 
 bool LevelOne::CaveCanOccupy(Point point, bool avoidBoss) const
@@ -878,7 +904,8 @@ bool LevelOne::InteractBearCave()
                 bearCave.claimed = true;
                 progress.herbs = std::min(999, progress.herbs + WildlifeSettings::CacheHerbs);
                 progress.salvage = std::min(999, progress.salvage + WildlifeSettings::CacheSalvage);
-                journal.push_back("곰의 굴 보관함에서 약초와 고철을 회수했다.");
+                journal.push_back(
+                    "곰의 굴 " + std::to_string(activeBearCave + 1) + " 보관함에서 약초와 고철을 회수했다.");
                 Notice("보관함 회수 · 약초 +3 · 고철 +5");
                 Save();
             }
@@ -887,16 +914,22 @@ bool LevelOne::InteractBearCave()
             Notice("[E] 입구에서 철수 · 보스 처치 후 보관함 확인");
         return true;
     }
-    if (!bearCave.placed || Distance(player, bearCave.inspect) > 2.2f ||
-        !map.ClearLine(player, bearCave.inspect))
-        return false;
-    if (lakeEncounter.following)
+    for (size_t i = 0; i < bearCaves.size(); ++i)
     {
-        Notice("동행 중인 생존자를 먼저 안전한 곳까지 안내하세요.");
+        const auto& cave = bearCaves[i];
+        if (!cave.placed || Distance(player, cave.inspect) > 2.2f || !map.ClearLine(player, cave.inspect))
+            continue;
+        if (lakeEncounter.following)
+        {
+            Notice("동행 중인 생존자를 먼저 안전한 곳까지 안내하세요.");
+            return true;
+        }
+        activeBearCave = static_cast<int>(i);
+        bearCave = cave;
+        EnterBearCave();
         return true;
     }
-    EnterBearCave();
-    return true;
+    return false;
 }
 
 void LevelOne::EnterBearCave()
@@ -947,6 +980,9 @@ void LevelOne::ExitBearCave()
         bearCave.boss.home = {WildlifeResources::Boss_Spawn.x, WildlifeResources::Boss_Spawn.y};
         bearCave.boss.position = bearCave.boss.home;
     }
+    if (activeBearCave >= 0 && activeBearCave < static_cast<int>(bearCaves.size()))
+        bearCaves[activeBearCave] = bearCave;
+    activeBearCave = -1;
     Notice("곰의 굴에서 나왔습니다.");
     Save();
 }
@@ -995,7 +1031,7 @@ void LevelOne::DrawBearCave(Renderer& r)
 
 void LevelOne::DrawBearCaveHud(Renderer& r)
 {
-    r.Text(25, 22, "선택 탐험 · 곰의 굴", {1, .85f, .6f}, 1.5f);
+    r.Text(25, 22, "선택 탐험 · 곰의 굴 " + std::to_string(activeBearCave + 1), {1, .85f, .6f}, 1.5f);
     r.Text(25,
         58,
         "체력 " + std::to_string(health) + " / " + std::to_string(progress.MaxHealth()) + "   F 약초 회복",
