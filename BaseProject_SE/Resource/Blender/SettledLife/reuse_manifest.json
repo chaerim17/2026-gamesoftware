@@ -1,0 +1,37 @@
+[
+  {
+    "target": "Reused_Hearth_Stones",
+    "source": "SettlementFire/New_Common_Hearth.blend",
+    "source_module": "Stone_Hearth_Ring"
+  },
+  {
+    "target": "Reused_Hearth_Ash",
+    "source": "SettlementFire/New_Common_Hearth.blend",
+    "source_module": "Hearth_Ash_Base"
+  },
+  {
+    "target": "Reused_Hearth_Logs",
+    "source": "SettlementFire/New_Common_Hearth.blend",
+    "source_module": "Firewood_Lit"
+  },
+  {
+    "target": "Personal_Bedding_Base",
+    "source": "RefugeeCommunity/Community_Temporary_Rest.blend",
+    "source_module": "Resting_Mat_Right"
+  },
+  {
+    "target": "Personal_Pillow",
+    "source": "RefugeeCommunity/Community_Temporary_Rest.blend",
+    "source_module": "Pillow"
+  },
+  {
+    "target": "Personal_Bedding_Base",
+    "source": "RefugeeCommunity/Community_Temporary_Rest.blend",
+    "source_module": "Resting_Mat_Right"
+  },
+  {
+    "target": "Personal_Pillow",
+    "source": "RefugeeCommunity/Community_Temporary_Rest.blend",
+    "source_module": "Pillow"
+  }
+]

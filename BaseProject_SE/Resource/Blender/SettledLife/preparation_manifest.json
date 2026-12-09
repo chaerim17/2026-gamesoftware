@@ -1,0 +1,731 @@
+[
+  {
+    "id": "Settled_Communal_Cooking",
+    "name_ko": "정착 후 공동 취사 세트",
+    "blend": "Settled_Communal_Cooking.blend",
+    "glb": "Settled_Communal_Cooking.glb",
+    "prepared_glb": "Settled_Communal_Cooking_Prepared.glb",
+    "swap_pairs": [
+      {
+        "before": "Meal_before",
+        "prepared": "Meal_prepared",
+        "origin": [
+          0.8500000238418579,
+          0.44999998807907104,
+          0.0
+        ]
+      }
+    ],
+    "default_state": "before",
+    "modules": [
+      {
+        "name": "Reused_Hearth_Stones",
+        "origin": [
+          -1.25,
+          0.20000000298023224,
+          0.0
+        ],
+        "state": "common",
+        "mesh_count": 16
+      },
+      {
+        "name": "Reused_Hearth_Ash",
+        "origin": [
+          -1.25,
+          0.20000000298023224,
+          0.0
+        ],
+        "state": "common",
+        "mesh_count": 1
+      },
+      {
+        "name": "Reused_Hearth_Logs",
+        "origin": [
+          -1.25,
+          0.20000000298023224,
+          0.0
+        ],
+        "state": "common",
+        "mesh_count": 4
+      },
+      {
+        "name": "Cooking_Pot",
+        "origin": [
+          -1.25,
+          0.20000000298023224,
+          0.20000000298023224
+        ],
+        "state": "common",
+        "mesh_count": 59
+      },
+      {
+        "name": "Serving_Table",
+        "origin": [
+          0.8500000238418579,
+          0.44999998807907104,
+          0.0
+        ],
+        "state": "common",
+        "mesh_count": 9
+      },
+      {
+        "name": "Meal_before",
+        "origin": [
+          0.8500000238418579,
+          0.44999998807907104,
+          0.0
+        ],
+        "state": "before",
+        "mesh_count": 9
+      },
+      {
+        "name": "Meal_prepared",
+        "origin": [
+          0.8500000238418579,
+          0.44999998807907104,
+          0.0
+        ],
+        "state": "prepared",
+        "mesh_count": 12
+      },
+      {
+        "name": "Ingredient_Basket",
+        "origin": [
+          1.7000000476837158,
+          1.2000000476837158,
+          0.0
+        ],
+        "state": "common",
+        "mesh_count": 102
+      },
+      {
+        "name": "Dining_Bench",
+        "origin": [
+          -0.800000011920929,
+          -1.25,
+          0.0
+        ],
+        "state": "common",
+        "mesh_count": 7
+      }
+    ],
+    "mesh_count": 219,
+    "markers": [
+      {
+        "name": "Pot_Serving_Grip",
+        "activity": "attachment",
+        "position": [
+          -1.25,
+          0.20000000298023224,
+          0.6600000262260437
+        ],
+        "yaw_rad": 0.0
+      },
+      {
+        "name": "Entrance_Settled_Communal_Cooking",
+        "activity": "entrance",
+        "position": [
+          0.0,
+          -2.0999999046325684,
+          0.0
+        ],
+        "yaw_rad": 3.1415927410125732
+      },
+      {
+        "name": "Inspect_Settled_Communal_Cooking",
+        "activity": "inspect",
+        "position": [
+          1.100000023841858,
+          -1.5,
+          0.0
+        ],
+        "yaw_rad": 0.0
+      },
+      {
+        "name": "Work_Settled_Communal_Cooking",
+        "activity": "work",
+        "position": [
+          -1.25,
+          1.1200000047683716,
+          0.0
+        ],
+        "yaw_rad": 0.0
+      },
+      {
+        "name": "Handoff_Settled_Communal_Cooking",
+        "activity": "handoff",
+        "position": [
+          0.0,
+          -1.100000023841858,
+          0.0
+        ],
+        "yaw_rad": 3.1415927410125732
+      },
+      {
+        "name": "Sit_Settled_Communal_Cooking",
+        "activity": "sit",
+        "position": [
+          -0.800000011920929,
+          -1.25,
+          0.44999998807907104
+        ],
+        "yaw_rad": 0.0
+      }
+    ]
+  },
+  {
+    "id": "Settled_Shared_Worklife",
+    "name_ko": "공동 작업 생활 세트",
+    "blend": "Settled_Shared_Worklife.blend",
+    "glb": "Settled_Shared_Worklife.glb",
+    "prepared_glb": "Settled_Shared_Worklife_Prepared.glb",
+    "swap_pairs": [
+      {
+        "before": "Repair_Item_before",
+        "prepared": "Repair_Item_prepared",
+        "origin": [
+          0.0,
+          0.25,
+          0.0
+        ]
+      },
+      {
+        "before": "Cloth_Repair_before",
+        "prepared": "Cloth_Repair_prepared",
+        "origin": [
+          -1.5,
+          0.30000001192092896,
+          0.0
+        ]
+      }
+    ],
+    "default_state": "before",
+    "modules": [
+      {
+        "name": "Repair_Workbench",
+        "origin": [
+          0.0,
+          0.25,
+          0.0
+        ],
+        "state": "common",
+        "mesh_count": 9
+      },
+      {
+        "name": "Shared_Tool_Storage",
+        "origin": [
+          1.5499999523162842,
+          1.149999976158142,
+          0.0
+        ],
+        "state": "common",
+        "mesh_count": 16
+      },
+      {
+        "name": "Repair_Item_before",
+        "origin": [
+          0.0,
+          0.25,
+          0.0
+        ],
+        "state": "before",
+        "mesh_count": 4
+      },
+      {
+        "name": "Cloth_Repair_before",
+        "origin": [
+          -1.5,
+          0.30000001192092896,
+          0.0
+        ],
+        "state": "before",
+        "mesh_count": 2
+      },
+      {
+        "name": "Repair_Item_prepared",
+        "origin": [
+          0.0,
+          0.25,
+          0.0
+        ],
+        "state": "prepared",
+        "mesh_count": 74
+      },
+      {
+        "name": "Cloth_Repair_prepared",
+        "origin": [
+          -1.5,
+          0.30000001192092896,
+          0.0
+        ],
+        "state": "prepared",
+        "mesh_count": 10
+      },
+      {
+        "name": "Repair_Hand_Tools",
+        "origin": [
+          0.550000011920929,
+          -0.5,
+          0.0
+        ],
+        "state": "common",
+        "mesh_count": 3
+      },
+      {
+        "name": "Worker_Stool",
+        "origin": [
+          -0.4000000059604645,
+          1.2000000476837158,
+          0.0
+        ],
+        "state": "common",
+        "mesh_count": 7
+      }
+    ],
+    "mesh_count": 125,
+    "markers": [
+      {
+        "name": "Entrance_Settled_Shared_Worklife",
+        "activity": "entrance",
+        "position": [
+          0.0,
+          -2.0999999046325684,
+          0.0
+        ],
+        "yaw_rad": 3.1415927410125732
+      },
+      {
+        "name": "Inspect_Settled_Shared_Worklife",
+        "activity": "inspect",
+        "position": [
+          1.100000023841858,
+          -1.5,
+          0.0
+        ],
+        "yaw_rad": 0.0
+      },
+      {
+        "name": "Work_Settled_Shared_Worklife",
+        "activity": "work",
+        "position": [
+          0.0,
+          1.0800000429153442,
+          0.0
+        ],
+        "yaw_rad": 0.0
+      },
+      {
+        "name": "Handoff_Settled_Shared_Worklife",
+        "activity": "handoff",
+        "position": [
+          0.0,
+          -1.100000023841858,
+          0.0
+        ],
+        "yaw_rad": 3.1415927410125732
+      },
+      {
+        "name": "Sit_Settled_Shared_Worklife",
+        "activity": "sit",
+        "position": [
+          -0.4000000059604645,
+          1.2000000476837158,
+          0.44999998807907104
+        ],
+        "yaw_rad": 0.0
+      }
+    ]
+  },
+  {
+    "id": "Settled_Epilogue_Messages",
+    "name_ko": "전언 후일담 기록 세트",
+    "blend": "Settled_Epilogue_Messages.blend",
+    "glb": "Settled_Epilogue_Messages.glb",
+    "prepared_glb": null,
+    "swap_pairs": [],
+    "default_state": "before",
+    "modules": [
+      {
+        "name": "Message_Writing_Table",
+        "origin": [
+          0.0,
+          0.30000001192092896,
+          0.0
+        ],
+        "state": "common",
+        "mesh_count": 9
+      },
+      {
+        "name": "Blank_Open_Letter",
+        "origin": [
+          -0.3199999928474426,
+          0.30000001192092896,
+          0.7599999904632568
+        ],
+        "state": "common",
+        "mesh_count": 1
+      },
+      {
+        "name": "Bound_Messages",
+        "origin": [
+          0.3700000047683716,
+          0.30000001192092896,
+          0.7599999904632568
+        ],
+        "state": "common",
+        "mesh_count": 6
+      },
+      {
+        "name": "Small_Record_Board",
+        "origin": [
+          1.2999999523162842,
+          0.5,
+          0.0
+        ],
+        "state": "common",
+        "mesh_count": 2
+      },
+      {
+        "name": "Writer_Seat",
+        "origin": [
+          -0.30000001192092896,
+          1.100000023841858,
+          0.0
+        ],
+        "state": "common",
+        "mesh_count": 7
+      }
+    ],
+    "mesh_count": 25,
+    "markers": [
+      {
+        "name": "Text_Letter",
+        "activity": "text_surface",
+        "position": [
+          -0.3199999928474426,
+          0.30000001192092896,
+          0.7689999938011169
+        ],
+        "yaw_rad": 0.0
+      },
+      {
+        "name": "Text_Record_Board",
+        "activity": "text_surface",
+        "position": [
+          1.2999999523162842,
+          0.5,
+          0.08299999684095383
+        ],
+        "yaw_rad": 0.0
+      },
+      {
+        "name": "Entrance_Settled_Epilogue_Messages",
+        "activity": "entrance",
+        "position": [
+          0.0,
+          -2.0999999046325684,
+          0.0
+        ],
+        "yaw_rad": 3.1415927410125732
+      },
+      {
+        "name": "Inspect_Settled_Epilogue_Messages",
+        "activity": "inspect",
+        "position": [
+          1.100000023841858,
+          -1.5,
+          0.0
+        ],
+        "yaw_rad": 0.0
+      },
+      {
+        "name": "Work_Settled_Epilogue_Messages",
+        "activity": "work",
+        "position": [
+          0.0,
+          1.0499999523162842,
+          0.0
+        ],
+        "yaw_rad": 0.0
+      },
+      {
+        "name": "Handoff_Settled_Epilogue_Messages",
+        "activity": "handoff",
+        "position": [
+          0.0,
+          -1.100000023841858,
+          0.0
+        ],
+        "yaw_rad": 3.1415927410125732
+      },
+      {
+        "name": "Sit_Settled_Epilogue_Messages",
+        "activity": "sit",
+        "position": [
+          -0.30000001192092896,
+          1.100000023841858,
+          0.44999998807907104
+        ],
+        "yaw_rad": 0.0
+      }
+    ]
+  },
+  {
+    "id": "Settled_Optional_Memorial",
+    "name_ko": "선택 추모 소품",
+    "blend": "Settled_Optional_Memorial.blend",
+    "glb": "Settled_Optional_Memorial.glb",
+    "prepared_glb": null,
+    "swap_pairs": [],
+    "default_state": "before",
+    "modules": [
+      {
+        "name": "Unlettered_Memory_Stone",
+        "origin": [
+          0.0,
+          0.4000000059604645,
+          0.0
+        ],
+        "state": "common",
+        "mesh_count": 2
+      },
+      {
+        "name": "Cloth_Offering",
+        "origin": [
+          -0.6000000238418579,
+          0.25,
+          0.0
+        ],
+        "state": "common",
+        "mesh_count": 1
+      },
+      {
+        "name": "Personal_Relic_Stand",
+        "origin": [
+          0.6499999761581421,
+          0.25,
+          0.0
+        ],
+        "state": "common",
+        "mesh_count": 1
+      }
+    ],
+    "mesh_count": 4,
+    "markers": [
+      {
+        "name": "Place_Personal_Relic",
+        "activity": "placement",
+        "position": [
+          0.6499999761581421,
+          0.25,
+          0.15000000596046448
+        ],
+        "yaw_rad": 0.0
+      },
+      {
+        "name": "Text_Memorial_Name",
+        "activity": "text_surface",
+        "position": [
+          0.0,
+          0.24699999392032623,
+          0.25999999046325684
+        ],
+        "yaw_rad": 0.0
+      },
+      {
+        "name": "Entrance_Settled_Optional_Memorial",
+        "activity": "entrance",
+        "position": [
+          0.0,
+          -2.0999999046325684,
+          0.0
+        ],
+        "yaw_rad": 3.1415927410125732
+      },
+      {
+        "name": "Inspect_Settled_Optional_Memorial",
+        "activity": "inspect",
+        "position": [
+          1.100000023841858,
+          -1.5,
+          0.0
+        ],
+        "yaw_rad": 0.0
+      },
+      {
+        "name": "Work_Settled_Optional_Memorial",
+        "activity": "work",
+        "position": [
+          0.0,
+          1.100000023841858,
+          0.0
+        ],
+        "yaw_rad": 0.0
+      },
+      {
+        "name": "Handoff_Settled_Optional_Memorial",
+        "activity": "handoff",
+        "position": [
+          0.0,
+          -1.100000023841858,
+          0.0
+        ],
+        "yaw_rad": 3.1415927410125732
+      },
+      {
+        "name": "Sit_Settled_Optional_Memorial",
+        "activity": "sit",
+        "position": [
+          -0.800000011920929,
+          -0.6000000238418579,
+          0.05000000074505806
+        ],
+        "yaw_rad": 0.0
+      }
+    ]
+  },
+  {
+    "id": "Settled_Personal_Life",
+    "name_ko": "개인 생활 흔적 세트",
+    "blend": "Settled_Personal_Life.blend",
+    "glb": "Settled_Personal_Life.glb",
+    "prepared_glb": "Settled_Personal_Life_Prepared.glb",
+    "swap_pairs": [
+      {
+        "before": "Personal_Pack_before",
+        "prepared": "Personal_Pack_prepared",
+        "origin": [
+          1.2000000476837158,
+          -0.550000011920929,
+          0.0
+        ]
+      }
+    ],
+    "default_state": "before",
+    "modules": [
+      {
+        "name": "Personal_Bedding_Base",
+        "origin": [
+          -1.2000000476837158,
+          0.20000000298023224,
+          0.0
+        ],
+        "state": "common",
+        "mesh_count": 1
+      },
+      {
+        "name": "Personal_Pillow",
+        "origin": [
+          -1.2000000476837158,
+          0.8999999761581421,
+          0.07000000029802322
+        ],
+        "state": "common",
+        "mesh_count": 1
+      },
+      {
+        "name": "Unfolded_Blanket",
+        "origin": [
+          -1.2000000476837158,
+          -0.10000000149011612,
+          0.07500000298023224
+        ],
+        "state": "common",
+        "mesh_count": 1
+      },
+      {
+        "name": "Hanging_Garments",
+        "origin": [
+          0.6000000238418579,
+          1.149999976158142,
+          0.0
+        ],
+        "state": "common",
+        "mesh_count": 11
+      },
+      {
+        "name": "Personal_Pack_before",
+        "origin": [
+          1.2000000476837158,
+          -0.550000011920929,
+          0.0
+        ],
+        "state": "before",
+        "mesh_count": 1
+      },
+      {
+        "name": "Personal_Pack_prepared",
+        "origin": [
+          1.2000000476837158,
+          -0.550000011920929,
+          0.0
+        ],
+        "state": "prepared",
+        "mesh_count": 102
+      },
+      {
+        "name": "Personal_Keepsakes",
+        "origin": [
+          0.20000000298023224,
+          -1.149999976158142,
+          0.0
+        ],
+        "state": "common",
+        "mesh_count": 11
+      }
+    ],
+    "mesh_count": 128,
+    "markers": [
+      {
+        "name": "Entrance_Settled_Personal_Life",
+        "activity": "entrance",
+        "position": [
+          0.0,
+          -2.0999999046325684,
+          0.0
+        ],
+        "yaw_rad": 3.1415927410125732
+      },
+      {
+        "name": "Inspect_Settled_Personal_Life",
+        "activity": "inspect",
+        "position": [
+          1.100000023841858,
+          -1.5,
+          0.0
+        ],
+        "yaw_rad": 0.0
+      },
+      {
+        "name": "Work_Settled_Personal_Life",
+        "activity": "work",
+        "position": [
+          0.5,
+          0.30000001192092896,
+          0.0
+        ],
+        "yaw_rad": 0.0
+      },
+      {
+        "name": "Handoff_Settled_Personal_Life",
+        "activity": "handoff",
+        "position": [
+          0.0,
+          -1.100000023841858,
+          0.0
+        ],
+        "yaw_rad": 3.1415927410125732
+      },
+      {
+        "name": "Sit_Settled_Personal_Life",
+        "activity": "sit",
+        "position": [
+          -1.2000000476837158,
+          0.20000000298023224,
+          0.11999999731779099
+        ],
+        "yaw_rad": 0.0
+      }
+    ]
+  }
+]

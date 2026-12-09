@@ -8,6 +8,7 @@
 #include "../Resource/Baked/CouncilLayout.h"
 #include "../Resource/Baked/ConvoyLayout.h"
 #include "../Resource/Baked/FinaleLayout.h"
+#include "../Resource/Baked/SettledLayout.h"
 #include "GameStorage.h"
 #include "Platform.h"
 #include <fstream>
@@ -383,6 +384,35 @@ void Renderer::CommunityProp(Point feet, int asset, int direction)
         feet,
         1.f / CommunityResources::PropScales[asset],
         {1, 1, 1});
+}
+
+void Renderer::SettledProp(Point feet, int asset)
+{
+    if (asset >= 0 && asset < 8)
+    {
+        ResourceQuad(SettledResources::PropFirst[asset], feet,
+            1.f / SettledResources::PropScales[asset], {1, 1, 1});
+    }
+}
+
+void Renderer::SettledAction(Point feet, int action, float age)
+{
+    if (action < 0 || action > 3)
+    {
+        return;
+    }
+    float time = std::max(0.f, age);
+    if (action == 1 || action == 2)
+    {
+        time -= std::floor(time / 3.f) * 3.f;
+    }
+    unsigned sample = 0;
+    while (sample + 1 < 4 && time >= SettledResources::Times[action][sample + 1])
+    {
+        ++sample;
+    }
+    ResourceQuad(SettledResources::ActionFirst[action] + sample, feet,
+        1.f / SettledResources::ActionScales[action], {1, 1, 1});
 }
 
 void Renderer::FinaleProp(Point feet, int asset, int fire, float age)

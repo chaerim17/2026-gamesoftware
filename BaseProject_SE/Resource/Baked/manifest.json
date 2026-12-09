@@ -12619,6 +12619,402 @@
         0.0,
         0.0
       ]
+    },
+    "SettledProp0": {
+      "first": 1935,
+      "count": 4,
+      "source": "SettledLife\\Settled_Communal_Cooking.glb",
+      "render_scale": 0.5105666023381927,
+      "bounds": [
+        [
+          -1.9821691811084747,
+          -0.019999995827674866,
+          -1.4885314255952835
+        ],
+        [
+          1.9885313846170902,
+          0.8500000238418579,
+          1.4550000205636024
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "SettledProp1": {
+      "first": 1939,
+      "count": 4,
+      "source": "SettledLife\\Settled_Shared_Worklife.glb",
+      "render_scale": 0.49025021931644686,
+      "bounds": [
+        [
+          -1.8499999940395355,
+          0.0,
+          -1.4050000682473183
+        ],
+        [
+          2.0949999541044235,
+          1.649999976158142,
+          0.6749999970197678
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "SettledProp2": {
+      "first": 1943,
+      "count": 4,
+      "source": "SettledLife\\Settled_Personal_Life.glb",
+      "render_scale": 0.56617125684907,
+      "bounds": [
+        [
+          -1.6750000417232513,
+          -0.019999995827674866,
+          -1.1849999763071537
+        ],
+        [
+          1.5804232060909271,
+          1.899999976158142,
+          1.2399999797344208
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "SettledProp3": {
+      "first": 1947,
+      "count": 4,
+      "source": "SettledLife\\Settled_Epilogue_Messages.glb",
+      "render_scale": 0.695349857186518,
+      "bounds": [
+        [
+          -0.675000011920929,
+          0.0,
+          -1.3050000444054604
+        ],
+        [
+          1.5999999642372131,
+          0.8209999976679683,
+          0.09600000083446503
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "SettledProp4": {
+      "first": 1951,
+      "count": 4,
+      "source": "SettledLife\\Settled_Optional_Memorial.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.8000300079584122,
+          -0.03999999165534973,
+          -0.5399999916553497
+        ],
+        [
+          0.8649999797344208,
+          0.5399999916553497,
+          -0.07999999821186066
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "SettledProp5": {
+      "first": 1955,
+      "count": 4,
+      "source": "SettledLife\\Settled_Communal_Cooking_Prepared.glb",
+      "render_scale": 0.5105666023381927,
+      "bounds": [
+        [
+          -1.9821691811084747,
+          -0.019999995827674866,
+          -1.4885314255952835
+        ],
+        [
+          1.9885313846170902,
+          0.8500000238418579,
+          1.4550000205636024
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "SettledProp6": {
+      "first": 1959,
+      "count": 4,
+      "source": "SettledLife\\Settled_Shared_Worklife_Prepared.glb",
+      "render_scale": 0.49025021931644686,
+      "bounds": [
+        [
+          -1.8499999940395355,
+          0.0,
+          -1.4050000682473183
+        ],
+        [
+          2.0949999541044235,
+          1.649999976158142,
+          0.6749999970197678
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "SettledProp7": {
+      "first": 1963,
+      "count": 4,
+      "source": "SettledLife\\Settled_Personal_Life_Prepared.glb",
+      "render_scale": 0.56617125684907,
+      "bounds": [
+        [
+          -1.6750000417232513,
+          0.0,
+          -1.1849999763071537
+        ],
+        [
+          1.6900000870227814,
+          1.899999976158142,
+          1.2399999797344208
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "SettledAction0": {
+      "first": 1967,
+      "count": 16,
+      "source": "SettledLife\\Settled_Activity_Serve.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.4616440614479813,
+          0.004001758429787979,
+          -0.13358375961682206
+        ],
+        [
+          0.376987794784691,
+          1.750473993543074,
+          0.6797111008026093
+        ]
+      ],
+      "frames": [
+        {
+          "clip": "LIFE_Serve",
+          "phase": 0.0
+        },
+        {
+          "clip": "LIFE_Serve",
+          "phase": 0.3333333333333333
+        },
+        {
+          "clip": "LIFE_Serve",
+          "phase": 0.5
+        },
+        {
+          "clip": "LIFE_Serve",
+          "phase": 1.0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "SettledAction1": {
+      "first": 1983,
+      "count": 16,
+      "source": "SettledLife\\Settled_Activity_Eat.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.3238808897131068,
+          0.003995265566522511,
+          -0.13358377422861292
+        ],
+        [
+          0.40544935854402175,
+          1.490474065606812,
+          0.6269912113360847
+        ]
+      ],
+      "frames": [
+        {
+          "clip": "LIFE_Eat",
+          "phase": 0.0
+        },
+        {
+          "clip": "LIFE_Eat",
+          "phase": 0.25
+        },
+        {
+          "clip": "LIFE_Eat",
+          "phase": 0.5
+        },
+        {
+          "clip": "LIFE_Eat",
+          "phase": 0.75
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "SettledAction2": {
+      "first": 1999,
+      "count": 16,
+      "source": "SettledLife\\Settled_Activity_Repair.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.39057049678330846,
+          0.004002808972165272,
+          -0.1978510869394945
+        ],
+        [
+          0.38999999314546585,
+          1.7620290591184027,
+          0.675000011920929
+        ]
+      ],
+      "frames": [
+        {
+          "clip": "LIFE_Repair",
+          "phase": 0.0
+        },
+        {
+          "clip": "LIFE_Repair",
+          "phase": 0.16666666666666666
+        },
+        {
+          "clip": "LIFE_Repair",
+          "phase": 0.5
+        },
+        {
+          "clip": "LIFE_Repair",
+          "phase": 0.8333333333333334
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "SettledAction3": {
+      "first": 2015,
+      "count": 16,
+      "source": "SettledLife\\Settled_Activity_Handoff.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.39892547106652126,
+          0.004000890241830233,
+          -0.13358377715096462
+        ],
+        [
+          0.39892547106652126,
+          1.8004738798026094,
+          0.3699999898672104
+        ]
+      ],
+      "frames": [
+        {
+          "clip": "LIFE_Handoff",
+          "phase": 0.0
+        },
+        {
+          "clip": "LIFE_Handoff",
+          "phase": 0.5
+        },
+        {
+          "clip": "LIFE_Handoff",
+          "phase": 0.6
+        },
+        {
+          "clip": "LIFE_Handoff",
+          "phase": 1.0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
     }
   },
   "animation": {
@@ -12641,7 +13037,7 @@
       2.0
     ]
   },
-  "fingerprint": "06fde55c8591887dbd13f8ba7a709d527447d5b9c87c0f4562e08eff28b68113",
+  "fingerprint": "35e8dfa8eab7261085cd46db1d33ea4810029e60266c9576dddc58937bc5b0d6",
   "sha256": {
     "Characters\\Humanoid_TribalWarrior.glb": "16fab967c988114644985723bbd7f3925337fd3b003ecea2bc5986027050a14b",
     "Combat\\Player_Spear.glb": "14130c90a147705df027a7804b25b1f151ccda60c5e17e89d026576ee1246366",
@@ -12858,7 +13254,24 @@
     "SettlementFire\\preparation_manifest.json": "379e6c3df8cf6c7b605ab9fabde48d00e73fdc525608cb092331c37480567841",
     "SettlementFire\\Settlement_Pledge_Records.glb": "24a50a8553b6a82c85b30d846034ed66f27a4fedefaf033707598ba7e2e0fc31",
     "SettlementFire\\Settlement_Pledge_Records_Prepared.glb": "f8b13f3150c194561aebf0a021fef4449c90d92c3b7ca690642fb16103d15404",
-    "SettlementFire\\validation_report.json": "e6606aa647e54d00c500a3040c7077c8f4d7c4fb54d937f118503928f8d51122"
+    "SettlementFire\\validation_report.json": "e6606aa647e54d00c500a3040c7077c8f4d7c4fb54d937f118503928f8d51122",
+    "SettledLife\\activity_manifest.json": "db2f2aa9d03162206487782cc97396b5b680889291554ec8a113eea32610e5c5",
+    "SettledLife\\preparation_manifest.json": "fa3d6748ee69b25251ba198e355058b0db392ab733cd89792247f8da0dad66b0",
+    "SettledLife\\reuse_manifest.json": "03ee7ef64c858db0e76ec52a3c24be25defcaa5a9d7de5911b04ed374bf79ef5",
+    "SettledLife\\Settled_Activity_Eat.glb": "df884630bef6446af9d97d6f9f74524c996b7361463b4f7005ee23ada7a016c6",
+    "SettledLife\\Settled_Activity_Handoff.glb": "2114749bb5348be6ee5ab4c7944b44c6b6a0f038a7549d1c26eb42ad9d3c202b",
+    "SettledLife\\Settled_Activity_Repair.glb": "be7dc3960e005feedf52759816c0abda478570d77e72464c3d67316d818400f6",
+    "SettledLife\\Settled_Activity_Serve.glb": "1463afb8cb5ac766e7a479635994e3e04e5e901eae33bb8e543cadb510212509",
+    "SettledLife\\Settled_Communal_Cooking.glb": "e014727a9282fe2d83693e56ab6b5fe49f654785e342a1d63e5e2ce3c439ef5e",
+    "SettledLife\\Settled_Communal_Cooking_Prepared.glb": "206984fd61499120d35e4b051c68d35427e6fbef8a2d1d618badbc16d1f74c15",
+    "SettledLife\\Settled_Epilogue_Messages.glb": "bc7445ad8f97c3d85a8f7c1d9ae2430882e33f858bc94ba1a5d274cb837cbb3c",
+    "SettledLife\\Settled_Life_Reusable_Actions.glb": "52430a769153a7f8e3142c5803c4983f398c308b3bd654327e4b6384a39538e1",
+    "SettledLife\\Settled_Optional_Memorial.glb": "700cfef89179a6f3b2dd2b81e5806cc79771a942938171689ca364db1a06c4ad",
+    "SettledLife\\Settled_Personal_Life.glb": "e8897524a1e888df07a043cc176c6db980c2b94521aa508201bef0829398ff19",
+    "SettledLife\\Settled_Personal_Life_Prepared.glb": "5d941a547d5a537b5a7604eebcf6c9b99ca08344c664d6c44cfdcea3aa9967c2",
+    "SettledLife\\Settled_Shared_Worklife.glb": "488086892938b355c3f14343a77d9311754f058d891aaccc8e2b368262a93390",
+    "SettledLife\\Settled_Shared_Worklife_Prepared.glb": "f245a1e18a46a0eb056c5eabd37bb9b4cbbdbfd8530555b7372e30f7e33ad56c",
+    "SettledLife\\validation_report.json": "715cdb4b108037f7d98c7c618254144b83037b9b67c5bffcb997372982e221c0"
   },
   "checkpoint": {
     "first": 903,
@@ -13007,5 +13420,27 @@
       3840
     ]
   },
-  "finale_base_fingerprint": "e7cc9ccd2e4fcb2b07d14e9f62c03e8603f9d0a2aca1fa427749f81c7709e94f"
+  "finale_base_fingerprint": "e7cc9ccd2e4fcb2b07d14e9f62c03e8603f9d0a2aca1fa427749f81c7709e94f",
+  "settled": {
+    "first": 1935,
+    "assets": [
+      "SettledProp0",
+      "SettledProp1",
+      "SettledProp2",
+      "SettledProp3",
+      "SettledProp4",
+      "SettledProp5",
+      "SettledProp6",
+      "SettledProp7",
+      "SettledAction0",
+      "SettledAction1",
+      "SettledAction2",
+      "SettledAction3"
+    ],
+    "origin": [
+      6656,
+      0
+    ]
+  },
+  "settled_base_fingerprint": "06fde55c8591887dbd13f8ba7a709d527447d5b9c87c0f4562e08eff28b68113"
 }

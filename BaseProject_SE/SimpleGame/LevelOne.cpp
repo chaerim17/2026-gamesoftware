@@ -117,6 +117,7 @@ void LevelOne::RestartWorld()
     settlementCouncil = SettlementCouncil{};
     convoyJourney = ConvoyJourney{};
     settlementFinale = SettlementFinale{};
+    settledLife = SettledLife{};
     lakeScenery.clear();
     map.LoadFixedWorld();
     warriorCamp = WarriorCamp{};
@@ -218,6 +219,7 @@ void LevelOne::RestartWorld()
     BeginSettlementCouncil();
     BeginConvoyJourney();
     BeginSettlementFinale();
+    BeginSettledLife();
     dodgeTime = dodgeCooldown = 0;
 }
 
@@ -384,7 +386,11 @@ void LevelOne::KeyDown(unsigned char raw)
 
     if (panel == Panel::Story)
     {
-        if (settlementFinale.menu > 0 && key >= '1' && key <= '4')
+        if (settledLife.menu > 0 && (key == '1' || key == '2'))
+        {
+            ChooseSettledEpilogue(key - '0');
+        }
+        else if (settlementFinale.menu > 0 && key >= '1' && key <= '4')
         {
             ChooseSettlementFinale(key - '0');
         }
@@ -410,6 +416,7 @@ void LevelOne::KeyDown(unsigned char raw)
         }
         else if (key == 27 || key == 'e')
         {
+            settledLife.menu = 0;
             settlementFinale.menu = 0;
             convoyJourney.menu = 0;
             settlementCouncil.menu = 0;
@@ -755,6 +762,10 @@ void LevelOne::UpdateEnemies(float dt)
 
 void LevelOne::Interact()
 {
+    if (InteractSettledLife())
+    {
+        return;
+    }
     if (InteractSettlementFinale())
     {
         return;
@@ -1074,6 +1085,7 @@ void LevelOne::Update(float dt)
     UpdateCommunityScene(dt);
     UpdateConvoyJourney(dt);
     UpdateSettlementFinale(dt);
+    UpdateSettledLife(dt);
     UpdateSettlementSurvey(dt);
     UpdateDeparturePreparation(dt);
     UpdateVillageActivities();
@@ -1149,6 +1161,11 @@ bool LevelOne::RespawnEnemy(Enemy& enemy)
         {
             surveyArea = surveyArea || (site.placed && Distance(point, site.position) < 7);
         }
+        for (const auto& site : settledLife.sites)
+        {
+            surveyArea = surveyArea || (site.placed && (site.asset != 4 || settledLife.memorialActive) &&
+                Distance(point, site.position) < 7);
+        }
         if (surveyArea)
         {
             continue;
@@ -1186,6 +1203,7 @@ bool LevelOne::RespawnEnemy(Enemy& enemy)
 void LevelOne::OpenStory(const std::string& title, const std::string& text)
 {
     surveyReportPanel = false;
+    settledLife.menu = 0;
     settlementFinale.menu = 0;
     convoyJourney.menu = 0;
     settlementCouncil.menu = 0;
@@ -1338,6 +1356,10 @@ int LevelOne::NearbyStorySite() const
 
 Point LevelOne::JourneyTarget() const
 {
+    if (journeyStage == JourneyStage::JourneyComplete)
+    {
+        return SettledLifeTarget();
+    }
     if (journeyStage >= JourneyStage::TemporaryStayReady)
     {
         return SettlementFinaleTarget();
@@ -1471,8 +1493,9 @@ std::string LevelOne::JourneyObjective() const
         case JourneyStage::SettlementPledge:
         case JourneyStage::EmberTransfer:
         case JourneyStage::HearthSteady:
-        case JourneyStage::JourneyComplete:
             return SettlementFinaleObjective();
+        case JourneyStage::JourneyComplete:
+            return SettledLifeObjective();
     }
 
     return "J에서 현재 여정 확인";

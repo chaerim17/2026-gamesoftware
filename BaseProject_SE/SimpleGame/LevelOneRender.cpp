@@ -388,6 +388,14 @@ void LevelOne::DrawWorld(Renderer& r)
             items.push_back({site.position.x + site.position.y, 32, i});
         }
     }
+    for (int i = 0; i < 10; ++i)
+    {
+        const auto& site = settledLife.sites[i];
+        if (site.placed && Visible(site.position, 200))
+        {
+            items.push_back({site.position.x + site.position.y, 33, i});
+        }
+    }
     std::stable_sort(items.begin(),
         items.end(),
         [](const DrawItem& a, const DrawItem& b)
@@ -397,6 +405,11 @@ void LevelOne::DrawWorld(Renderer& r)
 
     for (const DrawItem& item : items)
     {
+        if (item.type == 33)
+        {
+            DrawSettledLife(r, item.index);
+            continue;
+        }
         if (item.type == 32)
         {
             DrawSettlementFinale(r, item.index);
@@ -1431,7 +1444,9 @@ void LevelOne::DrawPanels(Renderer& r)
         {
             r.Text(150, 258, JourneyObjective(), Gold, 1.35f, 970);
             std::string fact =
-                journeyStage >= JourneyStage::TemporaryStayReady
+                journeyStage == JourneyStage::JourneyComplete
+                    ? "메인 여정의 결말을 유지하며 정착 후 생활과 직접 확인한 후일담을 선택해 살핀다."
+                : journeyStage >= JourneyStage::TemporaryStayReady
                     ? "실제로 도착한 사람들의 답과 현지 생활 약속을 남기고, 새 화덕의 불로 여정을 마무리한다."
                 : journeyStage >= JourneyStage::SettlementPlanReady
                     ? "참가 답변과 현지 임시 수용을 확인한 사람만 이동한다. 도착과 영구 정착은 구분한다."
@@ -1454,7 +1469,16 @@ void LevelOne::DrawPanels(Renderer& r)
                 : journeyStage == JourneyStage::Reunited
                     ? "확인한 사실: 캠프에서 부족 일부의 생존을 확인했다. 모두와 재회한 것은 아니다."
                     : "확인한 사실: 고향의 흔적과 증언을 통해 떠난 사람들의 행방을 찾고 있다.";
-            if (journeyStage >= JourneyStage::TemporaryStayReady)
+            if (journeyStage == JourneyStage::JourneyComplete)
+            {
+                fact += "\n선택형 생활: 식사 " + std::string((settledLife.seen & 1u) ? "확인" : "미확인") +
+                    " / 수선 " + ((settledLife.seen & 2u) ? "확인" : "미확인") +
+                    " / 개인 짐 " + ((settledLife.seen & 4u) ? "확인" : "미확인") +
+                    " / 전언 " + ((settledLife.seen & 8u) ? "확인" : "미확인");
+                fact += settledLife.completed ? "\n후일담 정리 완료 · 기존 결말과 개인의 답변은 유지" :
+                    "\n후일담은 선택 사항 · 추모는 실제 사망 확인이 있을 때만 표시";
+            }
+            else if (journeyStage >= JourneyStage::TemporaryStayReady)
             {
                 int settled = 0, waiting = 0;
                 for (int actor = 0; actor < 8; ++actor)

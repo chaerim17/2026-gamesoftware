@@ -45,6 +45,7 @@
     <ClCompile Include="LevelOneCheckpoint.cpp" />
     <ClCompile Include="LevelOneCommunityScene.cpp" />
     <ClCompile Include="LevelOneMainReunion.cpp" />
+    <ClCompile Include="LevelOneSettledLife.cpp" />
     <ClCompile Include="LevelOneSettlementFinale.cpp" />
     <ClCompile Include="LevelOneConvoyJourney.cpp" />
     <ClCompile Include="LevelOneSettlementCouncil.cpp" />

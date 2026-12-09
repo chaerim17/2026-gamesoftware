@@ -1,0 +1,144 @@
+{
+  "props": [
+    {
+      "id": "Settled_Communal_Cooking",
+      "same_origin_pairs": 1,
+      "markers": 6
+    },
+    {
+      "id": "Settled_Shared_Worklife",
+      "same_origin_pairs": 2,
+      "markers": 5
+    },
+    {
+      "id": "Settled_Epilogue_Messages",
+      "same_origin_pairs": 0,
+      "markers": 7
+    },
+    {
+      "id": "Settled_Optional_Memorial",
+      "same_origin_pairs": 0,
+      "markers": 7
+    },
+    {
+      "id": "Settled_Personal_Life",
+      "same_origin_pairs": 1,
+      "markers": 5
+    }
+  ],
+  "activities": [
+    {
+      "clip": "LIFE_Serve",
+      "root_translation_max": 0,
+      "arm_joint_gap_max": 2.5981062314156735e-07,
+      "hand_grip_error_max": 0,
+      "first_last_pose_difference": 1.2246466871490453e-17,
+      "skeleton_matches_existing": true
+    },
+    {
+      "clip": "LIFE_Eat",
+      "root_translation_max": 0,
+      "arm_joint_gap_max": 2.8556239451075793e-07,
+      "hand_grip_error_max": 0,
+      "first_last_pose_difference": 0.0,
+      "skeleton_matches_existing": true
+    },
+    {
+      "clip": "LIFE_Repair",
+      "root_translation_max": 0,
+      "arm_joint_gap_max": 1.9082797281243946e-07,
+      "hand_grip_error_max": 0,
+      "first_last_pose_difference": 0.0,
+      "skeleton_matches_existing": true
+    },
+    {
+      "clip": "LIFE_Handoff",
+      "root_translation_max": 0,
+      "arm_joint_gap_max": 2.2500259981366246e-07,
+      "hand_grip_error_max": 0,
+      "first_last_pose_difference": 0.0,
+      "skeleton_matches_existing": true
+    }
+  ],
+  "glb_roundtrips": [
+    {
+      "file": "Settled_Activity_Eat.glb",
+      "meshes": 75,
+      "animations": 1,
+      "ok": true
+    },
+    {
+      "file": "Settled_Activity_Handoff.glb",
+      "meshes": 67,
+      "animations": 1,
+      "ok": true
+    },
+    {
+      "file": "Settled_Activity_Repair.glb",
+      "meshes": 75,
+      "animations": 1,
+      "ok": true
+    },
+    {
+      "file": "Settled_Activity_Serve.glb",
+      "meshes": 73,
+      "animations": 1,
+      "ok": true
+    },
+    {
+      "file": "Settled_Communal_Cooking.glb",
+      "meshes": 207,
+      "animations": 0,
+      "ok": true
+    },
+    {
+      "file": "Settled_Communal_Cooking_Prepared.glb",
+      "meshes": 210,
+      "animations": 0,
+      "ok": true
+    },
+    {
+      "file": "Settled_Epilogue_Messages.glb",
+      "meshes": 25,
+      "animations": 0,
+      "ok": true
+    },
+    {
+      "file": "Settled_Life_Reusable_Actions.glb",
+      "meshes": 66,
+      "animations": 4,
+      "ok": true
+    },
+    {
+      "file": "Settled_Optional_Memorial.glb",
+      "meshes": 4,
+      "animations": 0,
+      "ok": true
+    },
+    {
+      "file": "Settled_Personal_Life.glb",
+      "meshes": 26,
+      "animations": 0,
+      "ok": true
+    },
+    {
+      "file": "Settled_Personal_Life_Prepared.glb",
+      "meshes": 127,
+      "animations": 0,
+      "ok": true
+    },
+    {
+      "file": "Settled_Shared_Worklife.glb",
+      "meshes": 41,
+      "animations": 0,
+      "ok": true
+    },
+    {
+      "file": "Settled_Shared_Worklife_Prepared.glb",
+      "meshes": 119,
+      "animations": 0,
+      "ok": true
+    }
+  ],
+  "passed": true
+}

@@ -411,6 +411,8 @@ class Renderer
         bool flash = false);
     void CommunityCharacter(Point feet, int asset, int direction, int clip, float age, float gait);
     void CommunityProp(Point feet, int asset, int direction = 0);
+    void SettledProp(Point feet, int asset);
+    void SettledAction(Point feet, int action, float age);
     void FinaleProp(Point feet, int asset, int fire, float age);
     void FinaleAction(Point feet, bool tend, float age);
     void ConvoyProp(Point feet, int asset, int facing = 0);

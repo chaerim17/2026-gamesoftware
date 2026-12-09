@@ -598,6 +598,38 @@ class LevelOne
     std::string SettlementFinaleText() const;
     std::string SettlementFinaleObjective() const;
     Point SettlementFinaleTarget() const;
+    struct SettledRoutine
+    {
+        std::vector<Point> route;
+        size_t step = 0;
+        Point target = {};
+        int stop = -1, activity = -1, facing = 0;
+        float age = 0, wait = 5, elevation = 0, stalled = 0;
+        bool walking = false;
+    };
+    struct SettledLife
+    {
+        std::array<SurveySite, 10> sites{};
+        std::array<SettledRoutine, 8> routines{};
+        unsigned seen = 0, ready = 0, campSeen = 0, knownDeaths = 0, seenLiving = 0;
+        bool memorialActive = false, completed = false;
+        int working = -1, menu = 0;
+        float workAge = 0;
+    } settledLife;
+    void BeginSettledLife();
+    bool SettledResident(int actor) const;
+    bool AtSettledSite(int slot) const;
+    void RecordSettledActivity(int slot);
+    void OpenSettledEpilogue();
+    void OpenSettledPerson(int actor);
+    void ChooseSettledEpilogue(int action);
+    bool InteractSettledLife();
+    void UpdateSettledLife(float dt);
+    bool DrawSettledMember(Renderer& renderer, int actor);
+    void DrawSettledLife(Renderer& renderer, int index);
+    std::string SettledEpilogueText() const;
+    std::string SettledLifeObjective() const;
+    Point SettledLifeTarget() const;
     std::array<bool, 3> clues{};
     std::array<Point, 2> crossingSites{};
     std::vector<Point> journeyRoute;
