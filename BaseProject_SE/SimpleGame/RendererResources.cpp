@@ -9,6 +9,7 @@
 #include "../Resource/Baked/ConvoyLayout.h"
 #include "../Resource/Baked/FinaleLayout.h"
 #include "../Resource/Baked/SettledLayout.h"
+#include "../Resource/Baked/WildlifeLayout.h"
 #include "GameStorage.h"
 #include "Platform.h"
 #include <fstream>
@@ -16,6 +17,39 @@
 #include <cmath>
 #include <cstdint>
 #include <algorithm>
+
+void Renderer::WildAnimal(Point feet, int species, int clip, int facing, float age, float gait, float flash)
+{
+    if (species < 0 || species > 3 || clip < 0 || clip > 15)
+        return;
+    const auto& animation = WildlifeResources::Clips[species][clip];
+    float phase =
+        animation.speed > 0 ? gait / (animation.speed * animation.seconds) : age / animation.seconds;
+    if (animation.loop)
+        phase -= std::floor(phase);
+    else
+        phase = std::min(1.f, std::max(0.f, phase));
+    unsigned sample = std::min(animation.frames - 1, static_cast<unsigned>(phase * animation.frames));
+    ResourceQuad(WildlifeResources::First[species] + (facing % 4) * WildlifeResources::Stride[species] +
+                     animation.offset + sample,
+        feet,
+        1.f / WildlifeResources::Scales[species],
+        {1, 1, 1},
+        flash > 0);
+}
+
+void Renderer::WildProp(Point feet, int asset)
+{
+    if (asset < 0 || asset > 6)
+        return;
+    ResourceQuad(
+        WildlifeResources::PropFirst[asset], feet, 1.f / WildlifeResources::PropScales[asset], {1, 1, 1});
+}
+
+void Renderer::WildCave(Point feet)
+{
+    ResourceQuad(WildlifeResources::Cave, feet, 1.f / WildlifeResources::CaveScale, {1, 1, 1});
+}
 
 bool Renderer::LoadResourceAssets()
 {

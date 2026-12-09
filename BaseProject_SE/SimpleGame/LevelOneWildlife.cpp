@@ -1,0 +1,1027 @@
+﻿#include "stdafx.h"
+#include "LevelOne.h"
+#include "WildlifeSettings.h"
+#include "../Resource/Baked/WildlifeLayout.h"
+#include <algorithm>
+#include <cmath>
+#include <random>
+
+namespace
+{
+    const char* Species[] = {"숲 사슴", "야생 멧돼지", "영역을 지키는 곰", "굴의 회색 곰"};
+
+    bool InBox(Point point, const WildlifeResources::Box& box, float padding)
+    {
+        float dx = point.x - box.x, dy = point.y - box.y;
+        float x = std::cos(box.angle) * dx - std::sin(box.angle) * dy;
+        float y = std::sin(box.angle) * dx + std::cos(box.angle) * dy;
+        return std::fabs(x) < box.hx + padding && std::fabs(y) < box.hy + padding;
+    }
+}
+
+bool LevelOne::WildlifeHomeFits(Point point, int species) const
+{
+    int cell = map.Index(point);
+    if (cell < 0 || map.VillageAt(point) >= 0 || !map.CanOccupy(point) ||
+        map.GroundAt(cell) != LevelMap::Tile::Grass || std::fabs(point.x) > LevelMap::Width * .5f - 12 ||
+        std::fabs(point.y) > LevelMap::Height * .5f - 12)
+    {
+        return false;
+    }
+    for (const auto& village : map.Villages())
+    {
+        if (Distance(point, village.center) < village.radius + 25)
+        {
+            return false;
+        }
+    }
+    if ((checkpoint.placed && Distance(point, checkpoint.center) < 26) ||
+        (communityScene.placed && Distance(point, communityScene.center) < 30) ||
+        (lakeEncounter.placed &&
+            (Distance(point, lakeEncounter.camp) < 24 || Distance(point, lakeEncounter.survivor) < 24)) ||
+        (warriorCamp.placed && Distance(point, warriorCamp.site) < 24) ||
+        (caravan.stage != CaravanStage::Absent && Distance(point, caravan.site) < 24) ||
+        (bearCave.placed && Distance(point, bearCave.position) < 24))
+    {
+        return false;
+    }
+    for (Point site : storySites)
+    {
+        if (Distance(point, site) < 18)
+        {
+            return false;
+        }
+    }
+    for (const auto& landmark : landmarks)
+    {
+        if (landmark.placed && Distance(point, landmark.position) < 18)
+        {
+            return false;
+        }
+    }
+    for (const auto& plots : settlementSurvey.sites)
+    {
+        for (const auto& site : plots)
+        {
+            if (site.placed && Distance(point, site.position) < 14)
+            {
+                return false;
+            }
+        }
+    }
+    auto clear = [&](const auto& sites)
+    {
+        for (const auto& site : sites)
+        {
+            if (site.placed && Distance(point, site.position) < 14)
+            {
+                return false;
+            }
+        }
+        return true;
+    };
+    if (!clear(departurePreparation.sites) || !clear(settlementCouncil.sites) ||
+        !clear(convoyJourney.sites) || !clear(settlementFinale.sites) || !clear(settledLife.sites))
+    {
+        return false;
+    }
+    if (species == 2)
+    {
+        for (const auto& other : wildlife)
+        {
+            if (other.species == 2 && Distance(point, other.home) < 30)
+            {
+                return false;
+            }
+        }
+    }
+    return true;
+}
+
+void LevelOne::BeginWildlife()
+{
+    wildlife.clear();
+    wildlifeProps.clear();
+    bearCave = BearCave{};
+    std::mt19937 ecology(LevelMap::LayoutSeed ^ 0xB3A412u);
+    Point a = map.Villages()[2].center, b = map.Villages()[4].center;
+    Point direction = Normalize({b.x - a.x, b.y - a.y});
+    Point desired = {(a.x + b.x) * .5f - direction.y * 75, (a.y + b.y) * .5f + direction.x * 75};
+    float best = 65;
+    auto bounds = WildlifeResources::PropBounds[0];
+    for (int cell : map.OpenCells())
+    {
+        Point point = map.Center(cell);
+        float distance = Distance(point, desired);
+        if (distance >= best || !WildlifeHomeFits(point, 0))
+        {
+            continue;
+        }
+        bool free = true;
+        for (float y = bounds.top - 2; free && y <= bounds.bottom + 2; y += .75f)
+        {
+            for (float x = bounds.left - 2; x <= bounds.right + 2; x += .75f)
+            {
+                Point sample = {point.x + x, point.y + y};
+                int index = map.Index(sample);
+                if (index < 0 || map.IsStructure(index) || map.At(index) == LevelMap::Tile::Water ||
+                    map.GroundAt(index) == LevelMap::Tile::Dirt ||
+                    (!map.CanOccupy(sample) && map.At(index) != LevelMap::Tile::Rock))
+                {
+                    free = false;
+                    break;
+                }
+            }
+        }
+        if (free)
+        {
+            Point inspect = {point.x, point.y + 2};
+            if (!map.CanOccupy(inspect) || map.FindPath(map.Camp(), inspect).empty())
+                continue;
+            best = distance;
+            bearCave.position = point;
+            bearCave.placed = true;
+        }
+    }
+    auto placeProp = [&](Point point, int asset)
+    {
+        if (asset != 0)
+        {
+            const auto& footprint = WildlifeResources::PropBounds[asset];
+            for (float y = footprint.top - .3f; y <= footprint.bottom + .3f; y += .5f)
+                for (float x = footprint.left - .3f; x <= footprint.right + .3f; x += .5f)
+                {
+                    Point sample = {point.x + x, point.y + y};
+                    if (!map.CanOccupy(sample) || map.VillageAt(sample) >= 0 ||
+                        map.GroundAt(map.Index(sample)) != LevelMap::Tile::Grass)
+                        return;
+                }
+        }
+        wildlifeProps.push_back({point, asset, 0});
+        auto span = WildlifeResources::Spans[asset];
+        for (unsigned i = 0; i < span.count; ++i)
+        {
+            auto box = WildlifeResources::Collisions[span.first + i];
+            map.PlaceStaticObstacle({point.x + box.x, point.y + box.y}, {box.hx, box.hy}, box.angle);
+        }
+    };
+    if (bearCave.placed)
+    {
+        std::vector<Point> clearing;
+        for (float y = bounds.top - 2; y <= bounds.bottom + 2; y += 2)
+        {
+            for (float x = bounds.left - 2; x <= bounds.right + 2; x += 2)
+            {
+                clearing.push_back({bearCave.position.x + x, bearCave.position.y + y});
+            }
+        }
+        map.ClearTrailScenery(clearing);
+        placeProp(bearCave.position, 0);
+        bearCave.inspect = {bearCave.position.x, bearCave.position.y + 2};
+        if (!map.CanOccupy(bearCave.inspect) || map.FindPath(map.Camp(), bearCave.inspect).empty())
+        {
+            bearCave.placed = false;
+        }
+        else
+        {
+            Point warning = {bearCave.position.x + 7, bearCave.position.y + 4};
+            if (map.CanOccupy(warning))
+            {
+                placeProp(warning, 3);
+            }
+        }
+    }
+    bearCave.boss.species = 3;
+    bearCave.boss.health = WildlifeSettings::Health[3];
+    bearCave.boss.position =
+        bearCave.boss.home = {WildlifeResources::Boss_Spawn.x, WildlifeResources::Boss_Spawn.y};
+    for (int species = 0; species < 3; ++species)
+    {
+        int groupSize = species == 0 ? 8 : species == 1 ? 4 : 1;
+        for (int group = 0; group < WildlifeSettings::Population[species] / groupSize; ++group)
+        {
+            Point home = {};
+            bool found = false;
+            size_t first = ecology() % map.OpenCells().size();
+            // 마을과 사건 장소를 피한 야외에 무리별 서식지를 나눠 둠.
+            for (size_t step = 0; step < map.OpenCells().size(); step += 37)
+            {
+                Point point = map.Center(map.OpenCells()[(first + step) % map.OpenCells().size()]);
+                if (!WildlifeHomeFits(point, species))
+                {
+                    continue;
+                }
+                bool separated = true;
+                for (const auto& other : wildlife)
+                {
+                    if (other.species == species && Distance(point, other.home) < (species == 2 ? 30 : 24))
+                    {
+                        separated = false;
+                        break;
+                    }
+                }
+                if (separated)
+                {
+                    home = point;
+                    found = true;
+                    break;
+                }
+            }
+            if (!found)
+            {
+                continue;
+            }
+            if (species > 0)
+            {
+                Point trace = {home.x + 4, home.y};
+                if (map.CanOccupy(trace) && map.VillageAt(trace) < 0)
+                {
+                    placeProp(trace, species);
+                }
+            }
+            for (int member = 0; member < groupSize; ++member)
+            {
+                bool placed = false;
+                for (int attempt = 0; attempt < 80; ++attempt)
+                {
+                    Point point = {home.x + (static_cast<int>(ecology() % 19) - 9) * .7f,
+                        home.y + (static_cast<int>(ecology() % 19) - 9) * .7f};
+                    if (!WildlifeHomeFits(point, 0))
+                    {
+                        continue;
+                    }
+                    bool free = true;
+                    for (const auto& other : wildlife)
+                    {
+                        free = free && Distance(point, other.position) > 2;
+                    }
+                    if (free)
+                    {
+                        WildAnimal animal;
+                        animal.species = species;
+                        animal.health = WildlifeSettings::Health[species];
+                        animal.home = home;
+                        animal.position = animal.target = point;
+                        animal.cooldown = 2.f + ecology() % 5;
+                        wildlife.push_back(animal);
+                        placed = true;
+                        break;
+                    }
+                }
+                if (!placed)
+                {
+                    continue;
+                }
+            }
+        }
+    }
+}
+
+bool LevelOne::WildlifeCanOccupy(Point point, bool ignoreAnimals) const
+{
+    if (ignoreAnimals)
+    {
+        return true;
+    }
+    for (const auto& animal : wildlife)
+    {
+        if (animal.health <= 0 || Distance(point, animal.position) > 2)
+        {
+            continue;
+        }
+        auto box = WildlifeResources::Bodies[animal.species];
+        float angle = animal.facing * 1.57079632679f;
+        float dx = point.x - animal.position.x, dy = point.y - animal.position.y;
+        Point local = {
+            std::cos(angle) * dx - std::sin(angle) * dy, std::sin(angle) * dx + std::cos(angle) * dy};
+        if (InBox(local, box, .22f))
+        {
+            return false;
+        }
+    }
+    return true;
+}
+
+bool LevelOne::WildlifeThreatNear(Point point) const
+{
+    for (const auto& animal : wildlife)
+    {
+        if (animal.species > 0 && animal.health > 0 && Distance(point, animal.position) < 10)
+        {
+            return true;
+        }
+    }
+    return false;
+}
+
+void LevelOne::SetWildState(WildAnimal& animal, WildState state, int clip)
+{
+    animal.state = state;
+    animal.clip = clip;
+    animal.age = 0;
+    animal.route.clear();
+    animal.step = 0;
+    animal.repath = 0;
+}
+
+float LevelOne::MoveWildAnimal(WildAnimal& animal, Point target, float speed, float dt)
+{
+    if (animal.species != 3)
+    {
+        animal.repath -= dt;
+        if (animal.repath <= 0)
+        {
+            animal.route = map.FindPath(animal.position, target);
+            animal.step = 0;
+            animal.repath = .9f;
+        }
+        while (
+            animal.step < animal.route.size() && Distance(animal.position, animal.route[animal.step]) < .15f)
+        {
+            ++animal.step;
+        }
+        if (animal.step < animal.route.size())
+        {
+            target = animal.route[animal.step];
+        }
+    }
+    Point old = animal.position;
+    Point direction = Normalize({target.x - old.x, target.y - old.y});
+    float remaining = std::min(Distance(old, target), speed * dt);
+    while (remaining > .0001f)
+    {
+        float amount = std::min(remaining, .1f);
+        Point next = {animal.position.x + direction.x * amount, animal.position.y + direction.y * amount};
+        bool free = animal.species == 3
+                        ? CaveCanOccupy(next, false) && std::fabs(next.x) < 5 && std::fabs(next.y) < 5.2f
+                        : map.CanOccupy(next) && map.VillageAt(next) < 0;
+        if (!free)
+        {
+            break;
+        }
+        animal.position = next;
+        remaining -= amount;
+    }
+    float distance = Distance(old, animal.position);
+    animal.gait += distance;
+    if (distance > .0001f)
+    {
+        animal.facing =
+            (static_cast<int>(std::round(std::atan2(direction.x, direction.y) / 1.57079632679f)) + 4) % 4;
+    }
+    return distance;
+}
+
+void LevelOne::TickWildAnimal(WildAnimal& animal, float dt)
+{
+    animal.age += dt;
+    animal.flash = std::max(0.f, animal.flash - dt);
+    animal.cooldown = std::max(0.f, animal.cooldown - dt);
+    if (animal.health <= 0)
+    {
+        return;
+    }
+    int kind = animal.species;
+    float distance = Distance(animal.position, player);
+    if (kind != 3 && distance > 55)
+    {
+        return;
+    }
+    auto clear = [&](Point a, Point b)
+    {
+        return kind == 3 ? CaveClearLine(a, b) : CombatClearLine(a, b);
+    };
+    if (kind == 0)
+    {
+        Point danger = player;
+        float nearest = distance;
+        for (const auto& other : wildlife)
+        {
+            float d = Distance(animal.position, other.position);
+            if (other.species > 0 && other.health > 0 && d < nearest)
+            {
+                danger = other.position;
+                nearest = d;
+            }
+        }
+        if (animal.state == WildState::Hit && animal.age < .6f)
+        {
+            return;
+        }
+        if (nearest < 8 || animal.provoked)
+        {
+            if (animal.state != WildState::Escape || animal.age > 2)
+            {
+                Point away = Normalize({animal.position.x - danger.x, animal.position.y - danger.y});
+                Point target = {animal.position.x + away.x * 12, animal.position.y + away.y * 12};
+                if (!map.CanOccupy(target) || map.VillageAt(target) >= 0)
+                {
+                    target = animal.home;
+                }
+                SetWildState(animal, WildState::Escape, 2);
+                animal.target = target;
+                animal.provoked = false;
+            }
+            MoveWildAnimal(animal, animal.target, WildlifeResources::Clips[0][2].speed, dt);
+            return;
+        }
+        if (animal.state == WildState::Escape && animal.age < 3 &&
+            Distance(animal.position, animal.target) > 1)
+        {
+            MoveWildAnimal(animal, animal.target, WildlifeResources::Clips[0][2].speed, dt);
+            return;
+        }
+        if (animal.state != WildState::Walk && animal.state != WildState::Idle)
+        {
+            SetWildState(animal, WildState::Idle, 6);
+        }
+    }
+    else
+    {
+        bool room = kind != 3 || (std::fabs(player.x) < 5.8f && std::fabs(player.y) < 5.8f);
+        bool territory = kind == 3 || (map.VillageAt(player) < 0 && !PlayerOnLookout() &&
+                                          Distance(player, animal.home) < WildlifeSettings::Territory[kind]);
+        if (!room || !territory)
+        {
+            if (Distance(animal.position, animal.home) > .6f)
+            {
+                if (animal.state != WildState::Return)
+                    SetWildState(animal, WildState::Return, 1);
+                MoveWildAnimal(animal, animal.home, .7692f, dt);
+            }
+            else if (animal.state != WildState::Idle)
+            {
+                SetWildState(animal, WildState::Idle, 0);
+            }
+            animal.provoked = false;
+            return;
+        }
+        if (animal.state == WildState::Hit)
+        {
+            if (animal.age < .6f)
+            {
+                return;
+            }
+            SetWildState(animal, WildState::Warning, 3);
+        }
+        if (animal.state == WildState::Windup)
+        {
+            float seconds = animal.attackKind == 0 ? .8f : animal.attackKind == 1 ? 1.f : 1.2f;
+            if (animal.age >= seconds)
+            {
+                int clip = kind == 1 ? 7 : animal.attackKind == 0 ? 7 : animal.attackKind == 1 ? 11 : 14;
+                SetWildState(animal, WildState::Strike, clip);
+                animal.hit = false;
+            }
+            return;
+        }
+        if (animal.state == WildState::Strike)
+        {
+            bool charge = animal.attackKind == 1;
+            float seconds = charge ? WildlifeSettings::ChargeSeconds : animal.attackKind == 2 ? .8f : .6f;
+            if (charge)
+            {
+                Point target = {
+                    animal.position.x + animal.attackAim.x * 2, animal.position.y + animal.attackAim.y * 2};
+                // 돌진은 준비 때 정한 방향을 유지하며 새 길찾기로 플레이어를 추적하지 않음.
+                Point before = animal.position;
+                if (kind == 3)
+                {
+                    MoveWildAnimal(animal, target, 4.881f, dt);
+                }
+                else
+                {
+                    float remaining = 4.881f * dt;
+                    while (remaining > .0001f)
+                    {
+                        float amount = std::min(.1f, remaining);
+                        Point next = {animal.position.x + animal.attackAim.x * amount,
+                            animal.position.y + animal.attackAim.y * amount};
+                        if (!map.CanOccupy(next) || map.VillageAt(next) >= 0)
+                        {
+                            break;
+                        }
+                        animal.position = next;
+                        remaining -= amount;
+                    }
+                    animal.gait += Distance(before, animal.position);
+                }
+                if (Distance(before, animal.position) < .0001f)
+                {
+                    animal.age = seconds;
+                }
+            }
+            float range = charge                   ? 1.3f
+                          : animal.attackKind == 2 ? WildlifeSettings::SlamReach
+                                                   : WildlifeSettings::SwipeReach;
+            Point delta = {player.x - animal.position.x, player.y - animal.position.y};
+            float d = Distance(player, animal.position);
+            bool window = charge || (animal.age >= 4.f / 30 &&
+                                        animal.age <= (animal.attackKind == 2 ? 20.f / 30 : 14.f / 30));
+            bool front = d < .4f || delta.x * animal.attackAim.x + delta.y * animal.attackAim.y > d * .1f;
+            if (!animal.hit && window && d < range && front && clear(animal.position, player))
+            {
+                animal.hit = true;
+                if (immunity == 0 && dodgeTime <= 0)
+                {
+                    int base = kind == 3 ? (animal.attackKind == 2 ? WildlifeSettings::BossSlamDamage
+                                               : charge            ? WildlifeSettings::BossChargeDamage
+                                                                   : WildlifeSettings::Damage[3])
+                                         : WildlifeSettings::Damage[kind];
+                    int damage = std::max(1, base - progress.Defense());
+                    health = std::max(0, health - damage);
+                    immunity = .6f;
+                    ShowPopup(player, "-" + std::to_string(damage), {1, .3f, .2f});
+                }
+            }
+            if (animal.age >= seconds)
+            {
+                int clip = kind == 1 ? 8 : animal.attackKind == 0 ? 8 : animal.attackKind == 1 ? 12 : 15;
+                SetWildState(animal, WildState::Recovery, clip);
+            }
+            return;
+        }
+        if (animal.state == WildState::Recovery)
+        {
+            float duration = animal.attackKind == 2 ? 1.2f : 1.f;
+            if (animal.age >= duration)
+            {
+                SetWildState(animal, WildState::Chase, 2);
+                animal.cooldown = kind == 3 ? .7f : 1.4f;
+            }
+            return;
+        }
+        if (animal.state == WildState::Warning)
+        {
+            animal.attackAim = Normalize({player.x - animal.position.x, player.y - animal.position.y});
+            animal.facing = (static_cast<int>(std::round(
+                                 std::atan2(animal.attackAim.x, animal.attackAim.y) / 1.57079632679f)) +
+                                4) %
+                            4;
+            if (animal.age >= (kind == 3 ? 2.f : 1.2f))
+            {
+                SetWildState(animal, WildState::Chase, 2);
+            }
+            return;
+        }
+        if (animal.state == WildState::Chase)
+        {
+            float reach = kind == 1                  ? 6.f
+                          : kind == 2                ? 2.1f
+                          : animal.sequence % 3 == 1 ? 6.f
+                          : animal.sequence % 3 == 0 ? 2.2f
+                                                     : 2.6f;
+            if (distance < reach && animal.cooldown == 0 && clear(animal.position, player))
+            {
+                animal.attackKind = kind == 1 ? 1 : kind == 2 ? 0 : (animal.sequence++ % 3);
+                animal.attackAim = Normalize({player.x - animal.position.x, player.y - animal.position.y});
+                animal.facing = (static_cast<int>(std::round(
+                                     std::atan2(animal.attackAim.x, animal.attackAim.y) / 1.57079632679f)) +
+                                    4) %
+                                4;
+                int clip = kind == 1 ? 6 : animal.attackKind == 0 ? 6 : animal.attackKind == 1 ? 10 : 13;
+                SetWildState(animal, WildState::Windup, clip);
+            }
+            else
+            {
+                MoveWildAnimal(animal, player, kind == 3 ? 1.8f : 2.1f, dt);
+            }
+            return;
+        }
+        if ((distance < WildlifeSettings::WarningRange[kind] || animal.provoked) &&
+            clear(animal.position, player))
+        {
+            SetWildState(animal, WildState::Warning, kind == 3 ? 9 : 3);
+            return;
+        }
+    }
+    if (kind == 3)
+        return;
+    if (animal.state == WildState::Walk)
+    {
+        MoveWildAnimal(animal, animal.target, WildlifeResources::Clips[kind][1].speed, dt);
+        if (Distance(animal.position, animal.target) < .6f || animal.age > 12)
+        {
+            SetWildState(animal, WildState::Idle, kind == 0 ? 6 : kind == 1 ? 9 : 10);
+            animal.cooldown = 3 + static_cast<float>(random() % 5);
+        }
+    }
+    else if (animal.cooldown == 0)
+    {
+        Point target = {animal.home.x + static_cast<int>(random() % 17) - 8.f,
+            animal.home.y + static_cast<int>(random() % 17) - 8.f};
+        if (map.CanOccupy(target) && map.VillageAt(target) < 0)
+        {
+            SetWildState(animal, WildState::Walk, 1);
+            animal.target = target;
+        }
+        else
+        {
+            animal.cooldown = 3;
+        }
+    }
+}
+
+void LevelOne::UpdateWildlife(float dt)
+{
+    if (bearCave.inside)
+    {
+        TickWildAnimal(bearCave.boss, dt);
+        return;
+    }
+    if (bearCave.placed && !bearCave.discovered && Distance(player, bearCave.inspect) < 12 &&
+        map.ClearLine(player, bearCave.inspect))
+    {
+        bearCave.discovered = true;
+        journal.push_back(
+            "큰 발자국과 상처 난 나무 너머에서 동굴을 발견했다. 메인 여정과 별개로 탐험하며 입구로 철수할 수 있다.");
+        Notice("곰의 굴 발견 · 입구에서 E로 진입 · 강한 적 주의");
+    }
+    for (auto& animal : wildlife)
+    {
+        if (animal.health <= 0)
+        {
+            animal.age += dt;
+            animal.respawn -= dt;
+            if (animal.respawn <= 0 && Distance(player, animal.home) > 28 &&
+                WildlifeHomeFits(animal.home, 0) && WildlifeCanOccupy(animal.home, false))
+            {
+                animal.position = animal.home;
+                animal.health = WildlifeSettings::Health[animal.species];
+                animal.provoked = false;
+                animal.cooldown = 3;
+                SetWildState(animal, WildState::Idle, 0);
+            }
+            continue;
+        }
+        TickWildAnimal(animal, dt);
+        if (health <= 0)
+        {
+            break;
+        }
+    }
+}
+
+void LevelOne::DefeatWildlife(WildAnimal& animal)
+{
+    if (animal.state == WildState::Death)
+    {
+        return;
+    }
+    SetWildState(animal, WildState::Death, 5);
+    animal.health = 0;
+    int amount = WildlifeSettings::Experience[animal.species];
+    int maximum = progress.MaxHealth();
+    progress.AddExperience(amount);
+    health += progress.MaxHealth() - maximum;
+    progress.kills = std::min(999999, progress.kills + 1);
+    if (animal.species == 3)
+    {
+        bearCave.cleared = true;
+        journal.push_back("선택 탐험 완료 · 회색 곰을 쓰러뜨렸다. 동굴 가장자리의 보관함을 확인할 수 있다.");
+        Notice("곰 보스 처치 · 입구로 철수하거나 보관함을 확인하세요.");
+        progress.hides = std::min(999999, progress.hides + WildlifeSettings::Hides[3]);
+    }
+    else
+    {
+        animal.respawn = WildlifeSettings::RespawnSeconds[animal.species];
+        auto item = std::find_if(loot.begin(),
+            loot.end(),
+            [&](const Loot& x)
+            {
+                return x.kind == 1 && Distance(x.position, animal.position) < 3;
+            });
+        if (item != loot.end())
+        {
+            item->quantity = std::min(999999, item->quantity + WildlifeSettings::Hides[animal.species]);
+        }
+        else if (loot.size() < 100)
+        {
+            loot.push_back({animal.position, 1, WildlifeSettings::Hides[animal.species]});
+        }
+    }
+    ShowPopup(animal.position, "+" + std::to_string(amount) + " 경험치", {.95f, .75f, .32f});
+    Save();
+}
+
+void LevelOne::HurtWildlife()
+{
+    auto hurt = [&](WildAnimal& animal)
+    {
+        if (animal.health <= 0)
+        {
+            return;
+        }
+        auto box = WildlifeResources::Bodies[animal.species];
+        float angle = animal.facing * 1.57079632679f;
+        float dx = player.x - animal.position.x, dy = player.y - animal.position.y;
+        float x = std::cos(angle) * dx - std::sin(angle) * dy;
+        float y = std::sin(angle) * dx + std::cos(angle) * dy;
+        x = std::max(box.x - box.hx, std::min(box.x + box.hx, x));
+        y = std::max(box.y - box.hy, std::min(box.y + box.hy, y));
+        Point nearest = {animal.position.x + std::cos(angle) * x + std::sin(angle) * y,
+            animal.position.y - std::sin(angle) * x + std::cos(angle) * y};
+        bool line = bearCave.inside ? CaveClearLine(player, nearest) : CombatClearLine(player, nearest);
+        if ((!WeaponHits(animal.position) && !WeaponHits(nearest)) || !line)
+        {
+            return;
+        }
+        int damage =
+            std::max(1, progress.Attack() + progress.WildlifeBonus() - (animal.species >= 2 ? 4 : 1));
+        if (animal.state == WildState::Recovery)
+        {
+            damage += damage / 2;
+        }
+        animal.health -= damage;
+        animal.flash = .18f;
+        animal.provoked = true;
+        ShowPopup(animal.position, std::to_string(damage), {1, .88f, .66f});
+        if (animal.health <= 0)
+        {
+            DefeatWildlife(animal);
+        }
+        else if (animal.species != 3)
+        {
+            SetWildState(animal, WildState::Hit, 4);
+        }
+    };
+    if (bearCave.inside)
+    {
+        hurt(bearCave.boss);
+    }
+    else
+    {
+        for (auto& animal : wildlife)
+        {
+            hurt(animal);
+        }
+    }
+}
+
+void LevelOne::DrawWildlife(Renderer& r, int index)
+{
+    if (index < 0 || index >= static_cast<int>(wildlife.size()))
+    {
+        return;
+    }
+    const auto& animal = wildlife[index];
+    Point feet = Project(animal.position);
+    r.WildAnimal(feet, animal.species, animal.clip, animal.facing, animal.age, animal.gait, animal.flash);
+    if (animal.health > 0 && Distance(player, animal.position) < 10)
+    {
+        r.Text(feet.x - 40, feet.y - 70, Species[animal.species], {.91f, .86f, .72f}, .85f);
+        if (animal.state == WildState::Warning || animal.state == WildState::Windup)
+        {
+            r.Text(feet.x - 35,
+                feet.y - 92,
+                animal.state == WildState::Warning ? "경계 · 물러날 수 있음" : "공격 준비!",
+                {1, .5f, .25f},
+                .9f);
+        }
+        if (animal.provoked || animal.flash > 0)
+        {
+            r.Rect(feet.x - 20, feet.y - 49, 40, 4, {.1f, .13f, .12f});
+            r.Rect(feet.x - 20,
+                feet.y - 49,
+                40.f * animal.health / WildlifeSettings::Health[animal.species],
+                4,
+                {.8f, .25f, .2f});
+        }
+    }
+}
+
+void LevelOne::DrawWildlifeProp(Renderer& r, int index)
+{
+    if (index < 0 || index >= static_cast<int>(wildlifeProps.size()))
+    {
+        return;
+    }
+    const auto& prop = wildlifeProps[index];
+    r.WildProp(Project(prop.position), prop.asset);
+    if (prop.asset == 0 && bearCave.placed && Distance(player, bearCave.inspect) < 12)
+    {
+        Point p = Project(bearCave.inspect);
+        r.Text(p.x - 70, p.y - 30, "[E] 곰의 굴 · 선택 탐험", {.94f, .69f, .34f}, 1.f);
+    }
+}
+
+bool LevelOne::CaveCanOccupy(Point point, bool avoidBoss) const
+{
+    bool floor = false;
+    for (const auto& box : WildlifeResources::Floors)
+        if (InBox(point, box, -.24f))
+            floor = true;
+    // 방과 통로가 맞닿는 부분은 바닥 안쪽 여백 때문에 끊기지 않도록 이어 줌.
+    if (std::fabs(point.x) < 1.85f && point.y > 5.5f && point.y < 6.5f)
+        floor = true;
+    if (!floor)
+        return false;
+    for (const auto& box : WildlifeResources::Walls)
+        if (InBox(point, box, .24f))
+            return false;
+    Point cache = {WildlifeResources::Reward_Position.x, WildlifeResources::Reward_Position.y};
+    if (std::fabs(point.x - cache.x) < .75f && std::fabs(point.y - cache.y) < .56f)
+        return false;
+    if (avoidBoss && bearCave.boss.health > 0)
+    {
+        const auto& boss = bearCave.boss;
+        float angle = boss.facing * 1.57079632679f;
+        float dx = point.x - boss.position.x, dy = point.y - boss.position.y;
+        if (InBox({std::cos(angle) * dx - std::sin(angle) * dy, std::sin(angle) * dx + std::cos(angle) * dy},
+                WildlifeResources::Bodies[3],
+                .22f))
+            return false;
+    }
+    return true;
+}
+
+bool LevelOne::CaveClearLine(Point from, Point to) const
+{
+    int samples = std::max(1, static_cast<int>(Distance(from, to) / .12f) + 1);
+    for (int i = 0; i <= samples; ++i)
+    {
+        float t = static_cast<float>(i) / samples;
+        Point p = {from.x + (to.x - from.x) * t, from.y + (to.y - from.y) * t};
+        for (const auto& box : WildlifeResources::Walls)
+            if (InBox(p, box, 0))
+                return false;
+    }
+    return true;
+}
+
+bool LevelOne::InteractBearCave()
+{
+    if (bearCave.inside)
+    {
+        Point exit = {WildlifeResources::Transition_Inside.x, WildlifeResources::Transition_Inside.y};
+        Point cache = {WildlifeResources::Reward_Position.x, WildlifeResources::Reward_Position.y};
+        if (Distance(player, exit) < 2.2f)
+            ExitBearCave();
+        else if (Distance(player, cache) < 2.2f && CaveClearLine(player, cache))
+        {
+            if (!bearCave.cleared)
+                Notice("곰이 지키고 있습니다. 처치 후 보관함을 열 수 있습니다.");
+            else if (bearCave.claimed)
+                Notice("이미 확인한 보관함입니다.");
+            else
+            {
+                bearCave.claimed = true;
+                progress.herbs = std::min(999, progress.herbs + WildlifeSettings::CacheHerbs);
+                progress.salvage = std::min(999, progress.salvage + WildlifeSettings::CacheSalvage);
+                journal.push_back("곰의 굴 보관함에서 약초와 고철을 회수했다.");
+                Notice("보관함 회수 · 약초 +3 · 고철 +5");
+                Save();
+            }
+        }
+        else
+            Notice("[E] 입구에서 철수 · 보스 처치 후 보관함 확인");
+        return true;
+    }
+    if (!bearCave.placed || Distance(player, bearCave.inspect) > 2.2f ||
+        !map.ClearLine(player, bearCave.inspect))
+        return false;
+    if (lakeEncounter.following)
+    {
+        Notice("동행 중인 생존자를 먼저 안전한 곳까지 안내하세요.");
+        return true;
+    }
+    EnterBearCave();
+    return true;
+}
+
+void LevelOne::EnterBearCave()
+{
+    if (!bearCave.discovered)
+    {
+        bearCave.discovered = true;
+        journal.push_back("곰의 굴 발견 · 메인 여정과 별개로 탐험하고 입구에서 철수할 수 있다.");
+    }
+    bearCave.returnPoint = player;
+    bearCave.inside = true;
+    bearCave.elapsed = 0;
+    player = {WildlifeResources::Transition_Inside.x, WildlifeResources::Transition_Inside.y};
+    camera = player;
+    keys.fill(false);
+    moving = false;
+    hitPending = false;
+    attackAge = progress.AttackDuration();
+    dodgeTime = 0;
+    lookoutElevation = 0;
+    lookoutDirection = 0;
+    flowTarget = -1;
+    popups.clear();
+    immunity = 1;
+    Notice("곰의 굴 · 공격 준비를 보고 회피하세요. 입구에서 E로 언제든 철수할 수 있습니다.");
+}
+
+void LevelOne::ExitBearCave()
+{
+    clock -= bearCave.elapsed;
+    bearCave.elapsed = 0;
+    bearCave.inside = false;
+    player = bearCave.returnPoint;
+    camera = player;
+    keys.fill(false);
+    moving = false;
+    hitPending = false;
+    attackAge = progress.AttackDuration();
+    dodgeTime = 0;
+    flowTarget = -1;
+    popups.clear();
+    immunity = 1;
+    if (!bearCave.cleared)
+    {
+        bearCave.boss = {};
+        bearCave.boss.species = 3;
+        bearCave.boss.health = WildlifeSettings::Health[3];
+        bearCave.boss.home = {WildlifeResources::Boss_Spawn.x, WildlifeResources::Boss_Spawn.y};
+        bearCave.boss.position = bearCave.boss.home;
+    }
+    Notice("곰의 굴에서 나왔습니다.");
+    Save();
+}
+
+void LevelOne::DrawBearCave(Renderer& r)
+{
+    r.Rect(0, 0, Renderer::Width, Renderer::Height, {.055f, .065f, .065f});
+    r.WildCave(Project({0, 0}));
+    Point cache = {WildlifeResources::Reward_Position.x, WildlifeResources::Reward_Position.y};
+    r.WildProp(Project(cache), bearCave.claimed ? 6 : 5);
+    auto drawPlayer = [&]()
+    {
+        if (immunity == 0 || static_cast<int>(clock * 18) % 2 == 0 || health == 0)
+            r.ArmedCharacter(Project(player),
+                static_cast<int>(progress.equippedWeapon),
+                attackAge < progress.AttackDuration() ? attackFacing : facing,
+                steps,
+                attackAge,
+                attackAge < progress.AttackDuration() ? 2
+                : moving                              ? 3
+                                                      : 0);
+    };
+    auto drawBoss = [&]()
+    {
+        const auto& boss = bearCave.boss;
+        r.WildAnimal(Project(boss.position), 3, boss.clip, boss.facing, boss.age, boss.gait, boss.flash);
+    };
+    if (player.x + player.y < bearCave.boss.position.x + bearCave.boss.position.y)
+    {
+        drawPlayer();
+        drawBoss();
+    }
+    else
+    {
+        drawBoss();
+        drawPlayer();
+    }
+    Point exit = Project({WildlifeResources::Transition_Inside.x, WildlifeResources::Transition_Inside.y});
+    r.Text(exit.x - 55, exit.y - 30, "[E] 바깥으로 철수", {.85f, .85f, .65f}, 1.f);
+    if (bearCave.cleared && !bearCave.claimed)
+    {
+        Point p = Project(cache);
+        r.Text(p.x - 45, p.y - 45, "[E] 보관함", {.95f, .8f, .4f}, 1.f);
+    }
+}
+
+void LevelOne::DrawBearCaveHud(Renderer& r)
+{
+    r.Text(25, 22, "선택 탐험 · 곰의 굴", {1, .85f, .6f}, 1.5f);
+    r.Text(25,
+        58,
+        "체력 " + std::to_string(health) + " / " + std::to_string(progress.MaxHealth()) + "   F 약초 회복",
+        {.9f, .9f, .85f},
+        1.2f);
+    r.Text(25, 88, "WASD 이동 · Space 공격 · V 회피 · 입구 E 철수", {.8f, .85f, .85f}, 1.f);
+    if (health <= 0)
+        r.Text(440, 360, "쓰러졌습니다 · R로 부활", {1, .6f, .4f}, 2.f);
+    const auto& boss = bearCave.boss;
+    if (boss.health > 0)
+    {
+        r.Rect(390, 24, 500, 10, {.2f, .15f, .15f});
+        r.Rect(390, 24, 500.f * boss.health / WildlifeSettings::Health[3], 10, {.8f, .28f, .18f});
+        r.Text(390, 43, "동굴의 곰 · " + std::to_string(boss.health), {1, .8f, .6f}, 1.2f);
+        if (boss.state == WildState::Windup)
+            r.Text(460,
+                80,
+                boss.attackKind == 1   ? "돌진 준비!"
+                : boss.attackKind == 2 ? "내려찍기 준비!"
+                                       : "앞발 공격 준비!",
+                {1, .5f, .25f},
+                1.2f);
+        else if (boss.state == WildState::Recovery)
+            r.Text(460, 80, "공격 후 빈틈", {.6f, 1, .6f}, 1.2f);
+    }
+    else
+        r.Text(390,
+            24,
+            bearCave.claimed ? "탐험 완료 · 입구로 돌아가세요" : "보스 처치 · 보관함을 확인하세요",
+            {.9f, .85f, .5f},
+            1.2f);
+    if (noticeTimer > 0)
+        r.Text(25, Renderer::Height - 60, notice, {1, .9f, .65f}, 1.f);
+    for (const auto& popup : popups)
+    {
+        Point p = Project(popup.position);
+        r.Text(p.x, p.y - 50, popup.text, popup.color, 1.f);
+    }
+}

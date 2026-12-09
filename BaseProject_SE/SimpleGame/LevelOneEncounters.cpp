@@ -5,9 +5,10 @@
 
 bool LevelOne::CanMoveActor(Point position, bool ignoreGuard) const
 {
-    return map.CanOccupy(position) &&
-           CheckpointCanOccupy(position, ignoreGuard) &&
-           CommunityCanOccupy(position, ignoreGuard) &&
+    if (bearCave.inside)
+        return CaveCanOccupy(position, !ignoreGuard);
+    return WildlifeCanOccupy(position, ignoreGuard) && map.CanOccupy(position) &&
+           CheckpointCanOccupy(position, ignoreGuard) && CommunityCanOccupy(position, ignoreGuard) &&
            SurveyCanOccupy(position, ignoreGuard) &&
            (!landmarks[0].placed || Distance(position, landmarks[0].position) > .9f) &&
            (caravan.stage == CaravanStage::Absent || Distance(position, caravan.cart) > 1.f) &&
@@ -17,6 +18,8 @@ bool LevelOne::CanMoveActor(Point position, bool ignoreGuard) const
 
 bool LevelOne::CombatClearLine(Point from, Point to) const
 {
+    if (bearCave.inside)
+        return CaveClearLine(from, to);
     if (!map.ClearLine(from, to))
     {
         return false;

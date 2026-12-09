@@ -20,6 +20,12 @@ namespace
 
 void LevelOne::DrawWorld(Renderer& r)
 {
+    if (bearCave.inside)
+    {
+        DrawBearCave(r);
+        return;
+    }
+
     struct DrawItem
     {
         float depth;
@@ -396,6 +402,12 @@ void LevelOne::DrawWorld(Renderer& r)
             items.push_back({site.position.x + site.position.y, 33, i});
         }
     }
+    for (int i = 0; i < static_cast<int>(wildlife.size()); ++i)
+        if (Visible(wildlife[i].position))
+            items.push_back({wildlife[i].position.x + wildlife[i].position.y, 34, i});
+    for (int i = 0; i < static_cast<int>(wildlifeProps.size()); ++i)
+        if (Visible(wildlifeProps[i].position, 300))
+            items.push_back({wildlifeProps[i].position.x + wildlifeProps[i].position.y, 35, i});
     std::stable_sort(items.begin(),
         items.end(),
         [](const DrawItem& a, const DrawItem& b)
@@ -405,6 +417,16 @@ void LevelOne::DrawWorld(Renderer& r)
 
     for (const DrawItem& item : items)
     {
+        if (item.type == 34)
+        {
+            DrawWildlife(r, item.index);
+            continue;
+        }
+        if (item.type == 35)
+        {
+            DrawWildlifeProp(r, item.index);
+            continue;
+        }
         if (item.type == 33)
         {
             DrawSettledLife(r, item.index);
@@ -1031,6 +1053,11 @@ void LevelOne::DrawMap(Renderer& r)
 
 void LevelOne::DrawHud(Renderer& r)
 {
+    if (bearCave.inside)
+    {
+        DrawBearCaveHud(r);
+        return;
+    }
     int region = map.VillageAt(player);
     const char* wildRegions[] = {"불씨 숲길", "그을린 고향 숲", "교역 초원", "갈림길 황야", "계곡 돌길"};
     r.Text(

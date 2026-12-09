@@ -407,10 +407,13 @@ class Renderer
     void Character(Point feet, int appearance, int direction, float frame, int motion = 1);
     void ArmedCharacter(Point feet, int weapon, int direction, float steps, float attackAge, int motion);
     void GuardCharacter(Point feet, int direction, float steps, float attackAge, bool walking);
-    void CheckpointAsset(Point feet, int asset, int direction, int clip = 0, float age = 0,
-        bool flash = false);
+    void CheckpointAsset(
+        Point feet, int asset, int direction, int clip = 0, float age = 0, bool flash = false);
     void CommunityCharacter(Point feet, int asset, int direction, int clip, float age, float gait);
     void CommunityProp(Point feet, int asset, int direction = 0);
+    void WildAnimal(Point feet, int species, int clip, int facing, float age, float gait, float flash);
+    void WildProp(Point feet, int asset);
+    void WildCave(Point feet);
     void SettledProp(Point feet, int asset);
     void SettledAction(Point feet, int action, float age);
     void FinaleProp(Point feet, int asset, int fire, float age);

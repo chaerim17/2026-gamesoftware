@@ -13015,6 +13015,802 @@
         0.0,
         0.0
       ]
+    },
+    "Wildlife0": {
+      "first": 2031,
+      "count": 72,
+      "source": "WildlifeCave\\Forest_Deer_Expanded.glb",
+      "render_scale": 0.6687444997361432,
+      "bounds": [
+        [
+          -0.4447232484817505,
+          -7.190264019289518e-08,
+          -0.8615139120423858
+        ],
+        [
+          0.4447232484817505,
+          2.523134979416876,
+          1.339338136232354
+        ]
+      ],
+      "frames": [
+        {
+          "clip": "CER_Idle",
+          "phase": 0.0
+        },
+        {
+          "clip": "CER_Idle",
+          "phase": 0.5
+        },
+        {
+          "clip": "CER_Walk",
+          "phase": 0.0
+        },
+        {
+          "clip": "CER_Walk",
+          "phase": 0.3333333333333333
+        },
+        {
+          "clip": "CER_Walk",
+          "phase": 0.6666666666666666
+        },
+        {
+          "clip": "CER_Run",
+          "phase": 0.0
+        },
+        {
+          "clip": "CER_Run",
+          "phase": 0.3333333333333333
+        },
+        {
+          "clip": "CER_Run",
+          "phase": 0.6666666666666666
+        },
+        {
+          "clip": "CER_Alert",
+          "phase": 0.0
+        },
+        {
+          "clip": "CER_Alert",
+          "phase": 1.0
+        },
+        {
+          "clip": "CER_Hit",
+          "phase": 0.0
+        },
+        {
+          "clip": "CER_Hit",
+          "phase": 1.0
+        },
+        {
+          "clip": "CER_Death",
+          "phase": 0.0
+        },
+        {
+          "clip": "CER_Death",
+          "phase": 0.3333333333333333
+        },
+        {
+          "clip": "CER_Death",
+          "phase": 0.6666666666666666
+        },
+        {
+          "clip": "CER_Death",
+          "phase": 1.0
+        },
+        {
+          "clip": "CER_Graze",
+          "phase": 0.0
+        },
+        {
+          "clip": "CER_Graze",
+          "phase": 0.5
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Wildlife1": {
+      "first": 2103,
+      "count": 108,
+      "source": "WildlifeCave\\Wild_Boar.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.3799999803304672,
+          0.0030001462680631858,
+          -0.9299999758011499
+        ],
+        [
+          0.3799999803304672,
+          1.3049557876262965,
+          1.5199998473492522
+        ]
+      ],
+      "frames": [
+        {
+          "clip": "Wild_Boar_Idle",
+          "phase": 0.0
+        },
+        {
+          "clip": "Wild_Boar_Idle",
+          "phase": 0.5
+        },
+        {
+          "clip": "Wild_Boar_Walk",
+          "phase": 0.0
+        },
+        {
+          "clip": "Wild_Boar_Walk",
+          "phase": 0.3333333333333333
+        },
+        {
+          "clip": "Wild_Boar_Walk",
+          "phase": 0.6666666666666666
+        },
+        {
+          "clip": "Wild_Boar_Run",
+          "phase": 0.0
+        },
+        {
+          "clip": "Wild_Boar_Run",
+          "phase": 0.3333333333333333
+        },
+        {
+          "clip": "Wild_Boar_Run",
+          "phase": 0.6666666666666666
+        },
+        {
+          "clip": "Wild_Boar_Warning",
+          "phase": 0.0
+        },
+        {
+          "clip": "Wild_Boar_Warning",
+          "phase": 1.0
+        },
+        {
+          "clip": "Wild_Boar_Hit",
+          "phase": 0.0
+        },
+        {
+          "clip": "Wild_Boar_Hit",
+          "phase": 1.0
+        },
+        {
+          "clip": "Wild_Boar_Death",
+          "phase": 0.0
+        },
+        {
+          "clip": "Wild_Boar_Death",
+          "phase": 0.3333333333333333
+        },
+        {
+          "clip": "Wild_Boar_Death",
+          "phase": 0.6666666666666666
+        },
+        {
+          "clip": "Wild_Boar_Death",
+          "phase": 1.0
+        },
+        {
+          "clip": "Wild_Boar_Charge_Prepare",
+          "phase": 0.0
+        },
+        {
+          "clip": "Wild_Boar_Charge_Prepare",
+          "phase": 1.0
+        },
+        {
+          "clip": "Wild_Boar_Charge",
+          "phase": 0.0
+        },
+        {
+          "clip": "Wild_Boar_Charge",
+          "phase": 0.3333333333333333
+        },
+        {
+          "clip": "Wild_Boar_Charge",
+          "phase": 0.6666666666666666
+        },
+        {
+          "clip": "Wild_Boar_Charge_Recover",
+          "phase": 0.0
+        },
+        {
+          "clip": "Wild_Boar_Charge_Recover",
+          "phase": 1.0
+        },
+        {
+          "clip": "Wild_Boar_Forage",
+          "phase": 0.0
+        },
+        {
+          "clip": "Wild_Boar_Forage",
+          "phase": 0.5
+        },
+        {
+          "clip": "Wild_Boar_Sniff",
+          "phase": 0.0
+        },
+        {
+          "clip": "Wild_Boar_Sniff",
+          "phase": 0.5
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Wildlife2": {
+      "first": 2211,
+      "count": 112,
+      "source": "WildlifeCave\\Wild_Bear.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.5300000607967377,
+          1.0513948387586362e-07,
+          -0.929999967190504
+        ],
+        [
+          0.5300000607967377,
+          1.609999800785965,
+          1.4299998753470207
+        ]
+      ],
+      "frames": [
+        {
+          "clip": "Wild_Bear_Idle",
+          "phase": 0.0
+        },
+        {
+          "clip": "Wild_Bear_Idle",
+          "phase": 0.5
+        },
+        {
+          "clip": "Wild_Bear_Walk",
+          "phase": 0.0
+        },
+        {
+          "clip": "Wild_Bear_Walk",
+          "phase": 0.3333333333333333
+        },
+        {
+          "clip": "Wild_Bear_Walk",
+          "phase": 0.6666666666666666
+        },
+        {
+          "clip": "Wild_Bear_Run",
+          "phase": 0.0
+        },
+        {
+          "clip": "Wild_Bear_Run",
+          "phase": 0.3333333333333333
+        },
+        {
+          "clip": "Wild_Bear_Run",
+          "phase": 0.6666666666666666
+        },
+        {
+          "clip": "Wild_Bear_Warning",
+          "phase": 0.0
+        },
+        {
+          "clip": "Wild_Bear_Warning",
+          "phase": 1.0
+        },
+        {
+          "clip": "Wild_Bear_Hit",
+          "phase": 0.0
+        },
+        {
+          "clip": "Wild_Bear_Hit",
+          "phase": 1.0
+        },
+        {
+          "clip": "Wild_Bear_Death",
+          "phase": 0.0
+        },
+        {
+          "clip": "Wild_Bear_Death",
+          "phase": 0.3333333333333333
+        },
+        {
+          "clip": "Wild_Bear_Death",
+          "phase": 0.6666666666666666
+        },
+        {
+          "clip": "Wild_Bear_Death",
+          "phase": 1.0
+        },
+        {
+          "clip": "Wild_Bear_Swipe_Prepare",
+          "phase": 0.0
+        },
+        {
+          "clip": "Wild_Bear_Swipe_Prepare",
+          "phase": 1.0
+        },
+        {
+          "clip": "Wild_Bear_Swipe_Strike",
+          "phase": 0.0
+        },
+        {
+          "clip": "Wild_Bear_Swipe_Strike",
+          "phase": 0.3333333333333333
+        },
+        {
+          "clip": "Wild_Bear_Swipe_Strike",
+          "phase": 0.6666666666666666
+        },
+        {
+          "clip": "Wild_Bear_Swipe_Strike",
+          "phase": 1.0
+        },
+        {
+          "clip": "Wild_Bear_Swipe_Recover",
+          "phase": 0.0
+        },
+        {
+          "clip": "Wild_Bear_Swipe_Recover",
+          "phase": 1.0
+        },
+        {
+          "clip": "Wild_Bear_Rear",
+          "phase": 0.0
+        },
+        {
+          "clip": "Wild_Bear_Rear",
+          "phase": 1.0
+        },
+        {
+          "clip": "Wild_Bear_Rest",
+          "phase": 0.0
+        },
+        {
+          "clip": "Wild_Bear_Rest",
+          "phase": 0.5
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Wildlife3": {
+      "first": 2323,
+      "count": 172,
+      "source": "WildlifeCave\\Bear_Boss.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.5300000607967377,
+          1.0513948387586362e-07,
+          -0.929999967190504
+        ],
+        [
+          0.5300000607967377,
+          1.609999800785965,
+          1.4299998753470207
+        ]
+      ],
+      "frames": [
+        {
+          "clip": "Bear_Boss_Idle",
+          "phase": 0.0
+        },
+        {
+          "clip": "Bear_Boss_Idle",
+          "phase": 0.5
+        },
+        {
+          "clip": "Bear_Boss_Walk",
+          "phase": 0.0
+        },
+        {
+          "clip": "Bear_Boss_Walk",
+          "phase": 0.3333333333333333
+        },
+        {
+          "clip": "Bear_Boss_Walk",
+          "phase": 0.6666666666666666
+        },
+        {
+          "clip": "Bear_Boss_Run",
+          "phase": 0.0
+        },
+        {
+          "clip": "Bear_Boss_Run",
+          "phase": 0.3333333333333333
+        },
+        {
+          "clip": "Bear_Boss_Run",
+          "phase": 0.6666666666666666
+        },
+        {
+          "clip": "Bear_Boss_Warning",
+          "phase": 0.0
+        },
+        {
+          "clip": "Bear_Boss_Warning",
+          "phase": 1.0
+        },
+        {
+          "clip": "Bear_Boss_Hit",
+          "phase": 0.0
+        },
+        {
+          "clip": "Bear_Boss_Hit",
+          "phase": 1.0
+        },
+        {
+          "clip": "Bear_Boss_Death",
+          "phase": 0.0
+        },
+        {
+          "clip": "Bear_Boss_Death",
+          "phase": 0.3333333333333333
+        },
+        {
+          "clip": "Bear_Boss_Death",
+          "phase": 0.6666666666666666
+        },
+        {
+          "clip": "Bear_Boss_Death",
+          "phase": 1.0
+        },
+        {
+          "clip": "Bear_Boss_Swipe_Prepare",
+          "phase": 0.0
+        },
+        {
+          "clip": "Bear_Boss_Swipe_Prepare",
+          "phase": 1.0
+        },
+        {
+          "clip": "Bear_Boss_Swipe_Strike",
+          "phase": 0.0
+        },
+        {
+          "clip": "Bear_Boss_Swipe_Strike",
+          "phase": 0.3333333333333333
+        },
+        {
+          "clip": "Bear_Boss_Swipe_Strike",
+          "phase": 0.6666666666666666
+        },
+        {
+          "clip": "Bear_Boss_Swipe_Strike",
+          "phase": 1.0
+        },
+        {
+          "clip": "Bear_Boss_Swipe_Recover",
+          "phase": 0.0
+        },
+        {
+          "clip": "Bear_Boss_Swipe_Recover",
+          "phase": 1.0
+        },
+        {
+          "clip": "Bear_Boss_Roar",
+          "phase": 0.0
+        },
+        {
+          "clip": "Bear_Boss_Roar",
+          "phase": 1.0
+        },
+        {
+          "clip": "Bear_Boss_Charge_Prepare",
+          "phase": 0.0
+        },
+        {
+          "clip": "Bear_Boss_Charge_Prepare",
+          "phase": 1.0
+        },
+        {
+          "clip": "Bear_Boss_Charge",
+          "phase": 0.0
+        },
+        {
+          "clip": "Bear_Boss_Charge",
+          "phase": 0.3333333333333333
+        },
+        {
+          "clip": "Bear_Boss_Charge",
+          "phase": 0.6666666666666666
+        },
+        {
+          "clip": "Bear_Boss_Charge_Recover",
+          "phase": 0.0
+        },
+        {
+          "clip": "Bear_Boss_Charge_Recover",
+          "phase": 1.0
+        },
+        {
+          "clip": "Bear_Boss_Slam_Prepare",
+          "phase": 0.0
+        },
+        {
+          "clip": "Bear_Boss_Slam_Prepare",
+          "phase": 0.5
+        },
+        {
+          "clip": "Bear_Boss_Slam_Prepare",
+          "phase": 1.0
+        },
+        {
+          "clip": "Bear_Boss_Slam_Strike",
+          "phase": 0.0
+        },
+        {
+          "clip": "Bear_Boss_Slam_Strike",
+          "phase": 0.3333333333333333
+        },
+        {
+          "clip": "Bear_Boss_Slam_Strike",
+          "phase": 0.6666666666666666
+        },
+        {
+          "clip": "Bear_Boss_Slam_Strike",
+          "phase": 1.0
+        },
+        {
+          "clip": "Bear_Boss_Slam_Recover",
+          "phase": 0.0
+        },
+        {
+          "clip": "Bear_Boss_Slam_Recover",
+          "phase": 0.5
+        },
+        {
+          "clip": "Bear_Boss_Slam_Recover",
+          "phase": 1.0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "WildProp0": {
+      "first": 2495,
+      "count": 4,
+      "source": "WildlifeCave\\Bear_Cave_Entrance.glb",
+      "render_scale": 0.31372548628507263,
+      "bounds": [
+        [
+          -5.108399391174316,
+          -0.2999999523162842,
+          -1.5499999523162842
+        ],
+        [
+          5.108399391174316,
+          4.2200000286102295,
+          1.2499998807907104
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "WildProp1": {
+      "first": 2499,
+      "count": 4,
+      "source": "WildlifeCave\\Boar_Habitat_Traces.glb",
+      "render_scale": 0.6446336931275248,
+      "bounds": [
+        [
+          -1.7158312052488327,
+          -0.02499999850988388,
+          -0.9501444548368454
+        ],
+        [
+          2.0026586949825287,
+          0.11500000208616257,
+          1.998051144182682
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "WildProp2": {
+      "first": 2503,
+      "count": 4,
+      "source": "WildlifeCave\\Bear_Habitat_Traces.glb",
+      "render_scale": 0.6214890223007753,
+      "bounds": [
+        [
+          -1.5498153269290924,
+          -0.009608268737792969,
+          -1.3055708706378937
+        ],
+        [
+          1.313927173614502,
+          2.6069178581237793,
+          1.4114736765623093
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "WildProp3": {
+      "first": 2507,
+      "count": 4,
+      "source": "WildlifeCave\\Cave_Approach_Warnings.glb",
+      "render_scale": 0.7903071539629487,
+      "bounds": [
+        [
+          -1.8427975587546825,
+          -0.030000001192092896,
+          -1.035000029951334
+        ],
+        [
+          1.30433851480484,
+          1.1515202522277832,
+          0.26000000536441803
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "WildProp4": {
+      "first": 2511,
+      "count": 4,
+      "source": "WildlifeCave\\Bear_Cave_Boss_Props.glb",
+      "render_scale": 0.47479218233998116,
+      "bounds": [
+        [
+          -2.3993482887744904,
+          -0.04000002145767212,
+          -1.482589066028595
+        ],
+        [
+          2.0181875824928284,
+          1.2800000309944153,
+          1.5461343303322792
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "WildProp5": {
+      "first": 2515,
+      "count": 4,
+      "source": "WildlifeCave\\Bear_Cave_Reward_Cache.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.5249999761581421,
+          0.019999999552965164,
+          -0.3400000035762787
+        ],
+        [
+          0.5249999761581421,
+          0.6550000160932541,
+          0.3400000035762787
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "WildProp6": {
+      "first": 2519,
+      "count": 4,
+      "source": "WildlifeCave\\Bear_Cave_Reward_Cache_Prepared.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.5249999761581421,
+          0.019999999552965164,
+          -0.4183593469225737
+        ],
+        [
+          0.5249999761581421,
+          1.21695582844573,
+          0.3299999926239252
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "WildCave": {
+      "first": 2523,
+      "count": 1,
+      "source": "WildlifeCave\\Bear_Cave_Encounter_Cutaway.glb",
+      "render_scale": 0.21832358593290604,
+      "bounds": [
+        [
+          -6.900000881315332,
+          -0.2999999523162842,
+          -6.900000065565109
+        ],
+        [
+          6.900000881315332,
+          4.2200000286102295,
+          13.24999988079071
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
     }
   },
   "animation": {
@@ -13037,7 +13833,7 @@
       2.0
     ]
   },
-  "fingerprint": "35e8dfa8eab7261085cd46db1d33ea4810029e60266c9576dddc58937bc5b0d6",
+  "fingerprint": "1454926b7c2b8d18e93a6682a2a585fa378170d83686063bdb906bd6355b47c1",
   "sha256": {
     "Characters\\Humanoid_TribalWarrior.glb": "16fab967c988114644985723bbd7f3925337fd3b003ecea2bc5986027050a14b",
     "Combat\\Player_Spear.glb": "14130c90a147705df027a7804b25b1f151ccda60c5e17e89d026576ee1246366",
@@ -13271,7 +14067,40 @@
     "SettledLife\\Settled_Personal_Life_Prepared.glb": "5d941a547d5a537b5a7604eebcf6c9b99ca08344c664d6c44cfdcea3aa9967c2",
     "SettledLife\\Settled_Shared_Worklife.glb": "488086892938b355c3f14343a77d9311754f058d891aaccc8e2b368262a93390",
     "SettledLife\\Settled_Shared_Worklife_Prepared.glb": "f245a1e18a46a0eb056c5eabd37bb9b4cbbdbfd8530555b7372e30f7e33ad56c",
-    "SettledLife\\validation_report.json": "715cdb4b108037f7d98c7c618254144b83037b9b67c5bffcb997372982e221c0"
+    "SettledLife\\validation_report.json": "715cdb4b108037f7d98c7c618254144b83037b9b67c5bffcb997372982e221c0",
+    "WildlifeCave\\Bear_Boss.glb": "30b1c7dd477061b57ba9d475039eb5ce84c8fa6cc89d6e6d25c86547c1e1ed9e",
+    "WildlifeCave\\Bear_Boss_Collision.glb": "e72251ef35cbfe0f2886f20c7b01a8f0a77257e5300afcdfc6778fa171e8f136",
+    "WildlifeCave\\Bear_Cave_Boss_Props.glb": "ecee220871742900a651479b42735d47e566126f52259ca2f2cb851768bd2a89",
+    "WildlifeCave\\Bear_Cave_Boss_Props_Collision.glb": "f8fa47175015f6db34071ff4b37d7feb03ac87bc8447ded433a81c55ba539f94",
+    "WildlifeCave\\Bear_Cave_Encounter.glb": "36bbc836d7572585891dbf2353720ccc268fc9e06416b0dddd35ca81dde0eca7",
+    "WildlifeCave\\Bear_Cave_Encounter_Collision.glb": "8ff9dd826b77b05c7e398cfb38eec1a3440bde691464df61bda1527a9dee4b3a",
+    "WildlifeCave\\Bear_Cave_Encounter_Cutaway.glb": "b5f4988e261d7ebfabc97f486e8791014ea19de2bef20f16e83d31becc644024",
+    "WildlifeCave\\Bear_Cave_Entrance.glb": "e4307a9543164f7e302101d81e405c0205f68d8f3ce942704b18c1439c06a32b",
+    "WildlifeCave\\Bear_Cave_Entrance_Collision.glb": "07e781ba9186d4aecb093f0dfdc0184059b5c0f972993e4dd9cc4a20365de0c9",
+    "WildlifeCave\\Bear_Cave_Entry_Corridor.glb": "51b81e87f3d04cfaada6f63a526ba746d90a4210c32129588dcaff4a562be6fa",
+    "WildlifeCave\\Bear_Cave_Entry_Corridor_Collision.glb": "5d31d9788541fef732ed20fcb94ff63b011c281998d7c6cb84f434cc405f9e56",
+    "WildlifeCave\\Bear_Cave_Interior_Kit.glb": "604af8f809a2e9b8a090225063c36be44e4c368b66a2f5c3147cccc01a0ec1d9",
+    "WildlifeCave\\Bear_Cave_Interior_Kit_Collision.glb": "d0eb91b3bd617f47b4a9bd5aa0eeb647acb671a533cc22771b95352afeecf530",
+    "WildlifeCave\\Bear_Cave_Reward_Cache.glb": "769a93c28deaeea8dbd66f7c74ef8c5fd814b9e4c945dcbd882c59e03c067d08",
+    "WildlifeCave\\Bear_Cave_Reward_Cache_Collision.glb": "a9553fa00759f27e7668dd32d892edf1bd75e66bab4b8aa28fb134903eb32d92",
+    "WildlifeCave\\Bear_Cave_Reward_Cache_Prepared.glb": "9d528738868ae56b6d21a7922e05022d272756961c60708e8561d86f44418998",
+    "WildlifeCave\\Bear_Habitat_Traces.glb": "80d904aacfaad8668331e9a3f98e9711a0a2547220d618e552dc438809b86a66",
+    "WildlifeCave\\Bear_Habitat_Traces_Collision.glb": "3d6bb10d18b8dcd7ae223095c8e694d147a6ce9a2b63724428a0d81c4f222ab9",
+    "WildlifeCave\\Boar_Habitat_Traces.glb": "d1aa582a93f75fdc5ef8f53078d3a57669bb4ee0b5c95461570f2a82c5889875",
+    "WildlifeCave\\Boar_Habitat_Traces_Collision.glb": "029b5726b9a63d3f8b62e8ce66fa19255987a2c19540f1d601a6c5fb7e90e2be",
+    "WildlifeCave\\Cave_Approach_Warnings.glb": "98644f5459d1ecb68b8d67580327b9f4177370434d2c292b4e14c36ce045150d",
+    "WildlifeCave\\Cave_Approach_Warnings_Collision.glb": "e9f3f4255428c8691eebcbfa7c003438357aa9316a3265047ba6d6ad598a674c",
+    "WildlifeCave\\cave_manifest.json": "a76ca5d0c071d305c5959877af5dad8d2b5c4d5fa66376b7df201aba124feee5",
+    "WildlifeCave\\deer_manifest.json": "91ab120e885106977030d9f10d4e452137019fb23e03c8f32aa74c4037787682",
+    "WildlifeCave\\Forest_Deer_Expanded.glb": "f7f2d72549607fc542e2bce14b0be50069bb793901930448568a0221379e00e9",
+    "WildlifeCave\\Forest_Deer_Expanded_Collision.glb": "cbdc378f0f5efbe3a0b9482d6a021468556f0f16547f6d10a4ffbef0337c5e2c",
+    "WildlifeCave\\preparation_manifest.json": "7927db03bf53f95d908e4a74177251d930bf7c98dbe7137c43613d375fea216d",
+    "WildlifeCave\\validation_report.json": "fbbfb4c6f15cdee384481b40b45d41d1e1e027585b94c3a6704249ffd1b5f351",
+    "WildlifeCave\\wildlife_manifest.json": "da44eefa19d371bc89227fea504f216a5c26229a35742943bcee77afca2fcb42",
+    "WildlifeCave\\Wild_Bear.glb": "052e3f2b33ad1aaaa6ffddbc6b65155bcb17b5cc9f98762920e3a3111f0bd0ca",
+    "WildlifeCave\\Wild_Bear_Collision.glb": "e72251ef35cbfe0f2886f20c7b01a8f0a77257e5300afcdfc6778fa171e8f136",
+    "WildlifeCave\\Wild_Boar.glb": "32f77108d36febb05a5a3a9e96f19020097881eb7ddb36da2607b8ef1f6ceb60",
+    "WildlifeCave\\Wild_Boar_Collision.glb": "1c61493c2551c856bb179b6dacbdba91c690130cd273bfad708bd0cc4af416b6"
   },
   "checkpoint": {
     "first": 903,
@@ -13442,5 +14271,23 @@
       0
     ]
   },
-  "settled_base_fingerprint": "06fde55c8591887dbd13f8ba7a709d527447d5b9c87c0f4562e08eff28b68113"
+  "settled_base_fingerprint": "06fde55c8591887dbd13f8ba7a709d527447d5b9c87c0f4562e08eff28b68113",
+  "wildlife": {
+    "first": 2031,
+    "assets": [
+      "Wildlife0",
+      "Wildlife1",
+      "Wildlife2",
+      "Wildlife3",
+      "WildProp0",
+      "WildProp1",
+      "WildProp2",
+      "WildProp3",
+      "WildProp4",
+      "WildProp5",
+      "WildProp6",
+      "WildCave"
+    ]
+  },
+  "wildlife_base_fingerprint": "35e8dfa8eab7261085cd46db1d33ea4810029e60266c9576dddc58937bc5b0d6"
 }

@@ -167,6 +167,8 @@ void LevelOne::BeginDeparturePreparation()
 
 bool LevelOne::DepartureAreaSafe(Point point) const
 {
+    if (WildlifeThreatNear(point))
+        return false;
     for (const auto& enemy : enemies)
     {
         if (!enemy.dead && Distance(point, enemy.position) < 10)

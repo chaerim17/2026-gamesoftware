@@ -497,7 +497,7 @@ void LevelOne::UpdateLakeEncounter(float dt)
     }
     if (!event.following || health <= 0)
         return;
-    bool danger = false;
+    bool danger = WildlifeThreatNear(event.survivor);
     for (const auto& enemy : enemies)
         if (!enemy.dead && Distance(enemy.position, event.survivor) < 6 &&
             map.ClearLine(enemy.position, event.survivor))

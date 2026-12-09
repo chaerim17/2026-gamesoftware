@@ -598,6 +598,7 @@ class LevelOne
     std::string SettlementFinaleText() const;
     std::string SettlementFinaleObjective() const;
     Point SettlementFinaleTarget() const;
+
     struct SettledRoutine
     {
         std::vector<Point> route;
@@ -607,6 +608,7 @@ class LevelOne
         float age = 0, wait = 5, elevation = 0, stalled = 0;
         bool walking = false;
     };
+
     struct SettledLife
     {
         std::array<SurveySite, 10> sites{};
@@ -616,6 +618,7 @@ class LevelOne
         int working = -1, menu = 0;
         float workAge = 0;
     } settledLife;
+
     void BeginSettledLife();
     bool SettledResident(int actor) const;
     bool AtSettledSite(int slot) const;
@@ -630,6 +633,61 @@ class LevelOne
     std::string SettledEpilogueText() const;
     std::string SettledLifeObjective() const;
     Point SettledLifeTarget() const;
+    enum class WildState
+    {
+        Idle,
+        Walk,
+        Escape,
+        Warning,
+        Chase,
+        Windup,
+        Strike,
+        Recovery,
+        Hit,
+        Death,
+        Return
+    };
+
+    struct WildAnimal
+    {
+        Point home = {}, position = {}, target = {}, attackAim = {0, 1};
+        int species = 0, health = 0, clip = 0, facing = 0, attackKind = 0, sequence = 0;
+        WildState state = WildState::Idle;
+        float age = 0, gait = 0, cooldown = 0, flash = 0, repath = 0, respawn = 0;
+        bool provoked = false, hit = false;
+        std::vector<Point> route;
+        size_t step = 0;
+    };
+
+    struct BearCave
+    {
+        bool placed = false, inside = false, cleared = false, claimed = false, discovered = false;
+        float elapsed = 0;
+        Point position = {}, inspect = {}, returnPoint = {};
+        WildAnimal boss;
+    } bearCave;
+
+    std::vector<WildAnimal> wildlife;
+    std::vector<SceneProp> wildlifeProps;
+    void BeginWildlife();
+    bool WildlifeHomeFits(Point point, int species) const;
+    bool WildlifeCanOccupy(Point point, bool ignoreAnimals) const;
+    bool WildlifeThreatNear(Point point) const;
+    void SetWildState(WildAnimal& animal, WildState state, int clip);
+    float MoveWildAnimal(WildAnimal& animal, Point target, float speed, float dt);
+    void TickWildAnimal(WildAnimal& animal, float dt);
+    void UpdateWildlife(float dt);
+    void HurtWildlife();
+    void DefeatWildlife(WildAnimal& animal);
+    void DrawWildlife(Renderer& renderer, int index);
+    void DrawWildlifeProp(Renderer& renderer, int index);
+    bool InteractBearCave();
+    void EnterBearCave();
+    void ExitBearCave();
+    bool CaveCanOccupy(Point point, bool actors) const;
+    bool CaveClearLine(Point from, Point to) const;
+    void DrawBearCave(Renderer& renderer);
+    void DrawBearCaveHud(Renderer& renderer);
     std::array<bool, 3> clues{};
     std::array<Point, 2> crossingSites{};
     std::vector<Point> journeyRoute;

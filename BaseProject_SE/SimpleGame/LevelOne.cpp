@@ -41,7 +41,7 @@ void LevelOne::Save()
         progress.savedClueMask |= clues[i] ? 1 << i : 0;
     }
     progress.savedRouteInvestigated = routeInvestigated;
-    Point checkpoint = health > 0 ? player : RespawnPoint();
+    Point checkpoint = health > 0 ? (bearCave.inside ? bearCave.returnPoint : player) : RespawnPoint();
     progress.savedX = checkpoint.x;
     progress.savedY = checkpoint.y;
     progress.savedHealth = health > 0 ? health : progress.MaxHealth();
@@ -109,6 +109,9 @@ bool LevelOne::Visible(Point p, float margin) const
 
 void LevelOne::RestartWorld()
 {
+    wildlife.clear();
+    wildlifeProps.clear();
+    bearCave = BearCave{};
     random.seed(LevelMap::LayoutSeed);
     checkpoint = Checkpoint{};
     communityScene = CommunityScene{};
@@ -220,6 +223,7 @@ void LevelOne::RestartWorld()
     BeginConvoyJourney();
     BeginSettlementFinale();
     BeginSettledLife();
+    BeginWildlife();
     dodgeTime = dodgeCooldown = 0;
 }
 
@@ -244,6 +248,12 @@ void LevelOne::KeyDown(unsigned char raw)
     }
 
     keys[key] = true;
+
+    if (bearCave.inside && key == 'm')
+    {
+        Notice("동굴 안에서는 입구로 돌아가 E로 나갈 수 있습니다.");
+        return;
+    }
 
     if (panel == Panel::WorldMap)
     {
@@ -621,6 +631,9 @@ void LevelOne::Defeat(Enemy& enemy)
 void LevelOne::ResolveAttack()
 {
     hitPending = false;
+    HurtWildlife();
+    if (bearCave.inside)
+        return;
     HurtCampGuard();
     HurtCheckpoint();
     HurtCommunityScene();
@@ -762,6 +775,8 @@ void LevelOne::UpdateEnemies(float dt)
 
 void LevelOne::Interact()
 {
+    if (InteractBearCave())
+        return;
     if (InteractSettledLife())
     {
         return;
@@ -961,6 +976,8 @@ void LevelOne::Heal()
 
 void LevelOne::Respawn()
 {
+    if (bearCave.inside)
+        ExitBearCave();
     lakeEncounter.following = false;
     lakeEncounter.route.clear();
     player = RespawnPoint();
@@ -1054,6 +1071,27 @@ void LevelOne::Update(float dt)
         ResolveAttack();
     }
 
+    if (bearCave.inside)
+    {
+        bearCave.elapsed += dt;
+        UpdateWildlife(dt);
+        float blend = 1 - std::exp(-dt * 6);
+        camera.x += (player.x - camera.x) * blend;
+        camera.y += (player.y - camera.y) * blend;
+        for (auto& popup : popups)
+            popup.life -= dt;
+        popups.erase(std::remove_if(popups.begin(),
+                         popups.end(),
+                         [](const Popup& p)
+                         {
+                             return p.life <= 0;
+                         }),
+            popups.end());
+        return;
+    }
+    UpdateWildlife(dt);
+    if (health <= 0)
+        return;
     pathTimer -= dt;
 
     if (pathTimer <= 0)

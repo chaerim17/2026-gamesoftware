@@ -24,6 +24,8 @@ parser.add_argument('--output', type=Path, required=True)
 args = parser.parse_args()
 tool = Path(__file__).with_name('bake_resources.py')
 manifest = json.loads((args.output / 'manifest.json').read_text(encoding='utf-8'))
+if 'wildlife' in manifest:
+    raise ValueError('Wildlife extension present; use full bake to rebuild post-ending and wildlife together')
 raw = (args.output / 'world-atlas.bin').read_bytes()
 magic, width, height, count, identity = struct.unpack_from('<IIIIQ', raw)
 if magic != MAGIC or height not in (8064, 8192) or width not in (6656, 7168):
