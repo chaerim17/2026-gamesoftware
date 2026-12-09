@@ -32,9 +32,10 @@ void LevelOne::BeginSettlementSurvey()
             auto bounds = SurveyResources::PropBounds[asset];
             float best = 1000000;
             Point selected = wanted;
+            const auto candidates = map.NearbyOpenCells(wanted, 70.f);
             for (int pass = 0; pass < 2 && best == 1000000; ++pass)
             {
-                for (int cell : map.OpenCells())
+                for (int cell : candidates)
                 {
                     Point point = map.Center(cell);
                     float score = Distance(point, wanted);
@@ -98,6 +99,7 @@ void LevelOne::BeginSettlementSurvey()
                     {
                         selected = point;
                         best = score;
+                        break;
                     }
                 }
             }

@@ -53,7 +53,8 @@ void LevelOne::BeginDeparturePreparation()
         float best = 1000000;
         Point chosen = wanted, inspection = wanted;
         auto anchor = PreparationResources::Inspect[asset];
-        for (int cell : map.OpenCells())
+        std::vector<int> reachable;
+        for (int cell : map.NearbyOpenCells(wanted, slot < 4 ? 45.f : 18.f))
         {
             Point point = map.Center(cell);
             float distance = Distance(point, wanted);
@@ -124,11 +125,12 @@ void LevelOne::BeginDeparturePreparation()
                     }
                 }
             }
-            if (free && !map.FindPath(communityScene.entrance, inspect).empty())
+            if (free && map.PlacementReachable(communityScene.entrance, inspect, reachable))
             {
                 best = distance;
                 chosen = point;
                 inspection = inspect;
+                break;
             }
         }
         if (best == 1000000)

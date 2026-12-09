@@ -110,7 +110,8 @@ void LevelOne::BeginWildlife()
     Point desired = {(a.x + b.x) * .5f - direction.y * 75, (a.y + b.y) * .5f + direction.x * 75};
     float best = 65;
     auto bounds = WildlifeResources::PropBounds[0];
-    for (int cell : map.OpenCells())
+    std::vector<int> reachable;
+    for (int cell : map.NearbyOpenCells(desired, 65.f))
     {
         Point point = map.Center(cell);
         float distance = Distance(point, desired);
@@ -137,11 +138,12 @@ void LevelOne::BeginWildlife()
         if (free)
         {
             Point inspect = {point.x, point.y + 2};
-            if (!map.CanOccupy(inspect) || map.FindPath(map.Camp(), inspect).empty())
+            if (!map.CanOccupy(inspect) || !map.PlacementReachable(map.Camp(), inspect, reachable))
                 continue;
             best = distance;
             bearCave.position = point;
             bearCave.placed = true;
+            break;
         }
     }
     auto placeProp = [&](Point point, int asset)

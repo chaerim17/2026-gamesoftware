@@ -7,6 +7,7 @@
 #include <algorithm>
 #include <functional>
 #include <limits>
+#include <utility>
 
 void LevelMap::PlaceStaticObstacle(Point center, Point half, float angle)
 {
@@ -74,6 +75,40 @@ LevelMap::Tile LevelMap::GroundAt(int index) const
 const std::vector<int>& LevelMap::OpenCells() const
 {
     return openCells;
+}
+
+std::vector<int> LevelMap::NearbyOpenCells(Point desired, float radius) const
+{
+    std::vector<std::pair<float, int>> candidates;
+    if (radius < 0 || !std::isfinite(radius) || !std::isfinite(desired.x) || !std::isfinite(desired.y))
+        return {};
+    int left = std::max(0, static_cast<int>(std::floor(desired.x - radius + Width * .5f)));
+    int right = std::min(Width - 1, static_cast<int>(std::floor(desired.x + radius + Width * .5f)));
+    int top = std::max(0, static_cast<int>(std::floor(desired.y - radius + Height * .5f)));
+    int bottom = std::min(Height - 1, static_cast<int>(std::floor(desired.y + radius + Height * .5f)));
+    if (left > right || top > bottom)
+        return {};
+    // openCells는 셀 번호순임. 새 충돌로 막힌 셀을 임의 제외하지 않아 기존 후보·배치 검사를 유지함.
+    for (int y = top; y <= bottom; ++y)
+    {
+        auto cell = std::lower_bound(openCells.begin(), openCells.end(), y * Width + left);
+        int last = y * Width + right;
+        for (; cell != openCells.end() && *cell <= last; ++cell)
+        {
+            Point point = Center(*cell);
+            float dx = point.x - desired.x, dy = point.y - desired.y;
+            float distance = std::sqrt(dx * dx + dy * dy);
+            if (distance <= radius)
+                candidates.push_back({distance, *cell});
+        }
+    }
+    // 실제 거리 값으로 정렬해 기존의 거리 비교와 동률 선택을 그대로 따름.
+    std::sort(candidates.begin(), candidates.end());
+    std::vector<int> result;
+    result.reserve(candidates.size());
+    for (const auto& candidate : candidates)
+        result.push_back(candidate.second);
+    return result;
 }
 
 bool LevelMap::CanOccupy(Point p) const
@@ -622,9 +657,25 @@ const std::vector<LevelMap::Prop>& LevelMap::Props() const
     return props;
 }
 
+bool LevelMap::PlacementReachable(Point from, Point target, std::vector<int>& reachable) const
+{
+    int first = Index(from), last = Index(target);
+    if (!Open(first) || !Open(last))
+        return false;
+    if (reachable.empty())
+    {
+        // 가까운 첫 후보가 연결되어 있으면 기존 경로 탐색만으로 끝냄.
+        if (!FindPath(from, target).empty())
+            return true;
+        // 고립된 후보가 나오면 같은 지형의 도달 영역을 한 번만 계산함.
+        reachable = Distances(first);
+    }
+    return reachable[last] >= 0;
+}
+
 void LevelMap::ClearTrailScenery(const std::vector<Point>& trail)
 {
-    std::vector<bool> protectedCells = structures;
+    const auto& protectedCells = structures;
     std::vector<int> opened;
     for (Point point : trail)
     {
@@ -656,12 +707,12 @@ void LevelMap::ClearTrailScenery(const std::vector<Point>& trail)
             }
         }
     }
-    auto reachable = Distances(Index(Camp()));
-    for (int cell : opened)
+    if (!opened.empty())
     {
-        if (reachable[cell] < 0)
+        auto reachable = Distances(Index(Camp()));
+        for (int cell : opened)
         {
-            cells[cell] = Tile::Rock;
+            if (reachable[cell] < 0) cells[cell] = Tile::Rock;
         }
     }
     openCells.clear();

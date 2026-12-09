@@ -572,7 +572,8 @@ void LevelOne::BeginSettlementCouncil()
         float best = 1000000;
         Point chosen = wanted, inspection = wanted;
         auto anchor = CouncilResources::Inspect[asset];
-        for (int cell : map.OpenCells())
+        std::vector<int> reachable;
+        for (int cell : map.NearbyOpenCells(wanted, slot < 2 ? 35.f : 25.f))
         {
             Point point = map.Center(cell);
             float distance = Distance(point, wanted);
@@ -650,11 +651,12 @@ void LevelOne::BeginSettlementCouncil()
                     }
                 }
             }
-            if (free && !map.FindPath(communityScene.entrance, inspect).empty())
+            if (free && map.PlacementReachable(communityScene.entrance, inspect, reachable))
             {
                 best = distance;
                 chosen = point;
                 inspection = inspect;
+                break;
             }
         }
         if (best == 1000000)

@@ -121,12 +121,16 @@ class LevelMap
     Point Center(int index) const;
     std::vector<int> Distances(int start) const;
     std::vector<Point> FindPath(Point from, Point target) const;
+    // 한 배치 후보 탐색에서만 재사용함. 출발점이나 맵 충돌이 바뀌면 reachable을 비워야 함.
+    bool PlacementReachable(Point from, Point target, std::vector<int>& reachable) const;
     LocalDistanceField LocalDistances(int start, int radius) const;
     Point NextStep(Point from, Point target, const LocalDistanceField& field) const;
     Tile At(int index) const;
     Tile GroundAt(int index) const;
     Point Camp() const;
     const std::vector<int>& OpenCells() const;
+    // 기존 후보 집합에서 반경 안의 셀만 거리순으로 반환함. 같은 거리면 기존 셀 순서를 유지함.
+    std::vector<int> NearbyOpenCells(Point desired, float radius) const;
     bool IsConnected() const;
 
   private:

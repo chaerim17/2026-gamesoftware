@@ -12,10 +12,12 @@ namespace
 
 }
 
-LevelOne::LevelOne()
+LevelOne::LevelOne(const std::function<void(const char*)>& loading)
 {
     progress.Load();
-    RestartWorld();
+    RestartWorld(loading);
+    if (loading)
+        loading("여정 기록 정리");
     RestoreJourney();
     Notice(progress.hasWorldSnapshot ? "저장한 장비와 여정 진행을 불러왔습니다. J에서 목표를 확인하세요."
                                      : "J로 여정 기록을 열 수 있습니다. 금빛 표식에 다가가 E로 조사하세요.");
@@ -107,8 +109,14 @@ bool LevelOne::Visible(Point p, float margin) const
     return screen.x > -margin && screen.x < 1280 + margin && screen.y > -margin && screen.y < 800 + margin;
 }
 
-void LevelOne::RestartWorld()
+void LevelOne::RestartWorld(const std::function<void(const char*)>& loading)
 {
+    auto report = [&](const char* stage)
+    {
+        if (loading)
+            loading(stage);
+    };
+    report("지형과 마을 생성");
     wildlife.clear();
     wildlifeHabitats.clear();
     wildlifeProps.clear();
@@ -146,6 +154,7 @@ void LevelOne::RestartWorld()
     flowTarget = map.Index(player);
     flow = map.LocalDistances(flowTarget, EnemyPathRadius);
 
+    report("야외 적과 주민 배치");
     monsterSpawns.clear();
     for (const auto& link : LevelMap::SettlementLinks)
     {
@@ -198,32 +207,49 @@ void LevelOne::RestartWorld()
 
     loot.push_back({{map.Camp().x + 2, map.Camp().y}, 0, 2});
     loot.push_back({{map.Camp().x - 2, map.Camp().y}, 1, 1});
+    report("초반 여정과 경로 준비");
     BeginJourney();
+    report("상인 조난 사건 배치");
     BeginCaravan();
+    report("전사 야영지 배치");
     BeginWarriorCamp();
+    report("마을 활동과 사냥터 배치");
     BeginVillageActivities();
+    report("탐험 랜드마크 배치");
     BeginExploration();
+    report("잔병 길목과 마을 관계 준비");
     BeginCheckpoint();
     BeginNpcStory();
     BeginCommunity();
     npcAftermath = NpcAftermath{};
     npcRelationshipPanel = false;
     BeginHometown();
+    report("주민 생활 동선 준비");
     InitializeNpcDaily();
     BeginCampStory();
     BeginMarketStory();
     BeginSettlementStory();
     BeginValleyStory();
     BeginVillageLinks();
+    report("호숫가 사건 배치");
     BeginLakeEncounter();
+    report("호숫가 소품 배치");
     BeginLakeScenery();
+    report("피난민 본대 배치");
     BeginCommunityScene();
+    report("정착 후보 조사 장소 배치");
     BeginSettlementSurvey();
+    report("출발 준비 장소 배치");
     BeginDeparturePreparation();
+    report("행선지 협의 장소 배치");
     BeginSettlementCouncil();
+    report("행렬 도착 장소 배치");
     BeginConvoyJourney();
+    report("새 불과 정착 장소 배치");
     BeginSettlementFinale();
+    report("정착 후 생활 장소 배치");
     BeginSettledLife();
+    report("야생 동물과 곰의 굴 배치");
     BeginWildlife();
     dodgeTime = dodgeCooldown = 0;
 }

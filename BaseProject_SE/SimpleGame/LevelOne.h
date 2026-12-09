@@ -7,11 +7,12 @@
 #include <vector>
 #include <map>
 #include <deque>
+#include <functional>
 
 class LevelOne
 {
   public:
-    LevelOne();
+    explicit LevelOne(const std::function<void(const char*)>& loading = {});
     ~LevelOne();
     void Update(float dt);
     void Render(Renderer& renderer);
@@ -883,7 +884,7 @@ class LevelOne
     std::string JourneyObjective() const;
     void OpenStory(const std::string& title, const std::string& text);
     void DrawJourney(Renderer& renderer);
-    void RestartWorld();
+    void RestartWorld(const std::function<void(const char*)>& loading = {});
     void RestoreJourney();
     void StartAttack();
     void EquipWeapon(int slot);

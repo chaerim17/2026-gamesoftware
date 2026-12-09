@@ -25,6 +25,10 @@ namespace
     std::unique_ptr<LevelOne> level;
     GLFWwindow* window = nullptr;
 
+    struct LoadingCancelled
+    {
+    };
+
     void ClearInput()
     {
         if (level)
@@ -180,10 +184,44 @@ int main(int argc, char** argv)
         Close();
         return 1;
     }
+    const auto loadingStarted = std::chrono::steady_clock::now();
+    auto showLoading = [&](const char* stage)
+    {
+        glfwPollEvents();
+        if (glfwWindowShouldClose(window))
+            throw LoadingCancelled{};
+        int w = 0, h = 0;
+        glfwGetFramebufferSize(window, &w, &h);
+        if (w <= 0 || h <= 0)
+            return;
+        renderer->Resize(w, h);
+        renderer->Begin(0, false);
+        renderer->Rect(0, 0, Renderer::Width, Renderer::Height, {.035f, .055f, .055f});
+        renderer->FinishWorld();
+        renderer->Text(160, 280, "여행을 준비하고 있습니다", {.94f, .79f, .52f}, 2.5f);
+        renderer->Text(160, 354, stage, {.9f, .88f, .8f}, 1.6f);
+        auto elapsed = std::chrono::duration_cast<std::chrono::seconds>(
+            std::chrono::steady_clock::now() - loadingStarted)
+                           .count();
+        renderer->Text(160, 416, "준비 경과 " + std::to_string(elapsed) + "초", {.65f, .73f, .7f}, 1.1f);
+        renderer->Text(160, 484, "월드 준비가 끝나면 자동으로 시작합니다.", {.65f, .73f, .7f}, 1.1f);
+        renderer->End();
+        glfwSwapBuffers(window);
+    };
     // TODO: 게임 완성 단계에서 튜토리얼 시작 분기와 옵션 복구.
     // bool tutorialMode=false, villageTest=false;
     // if(tutorialMode) tutorial=std::make_unique<Tutorial>(villageTest); else
-    level = std::make_unique<LevelOne>();
+    try
+    {
+        showLoading("월드 준비 시작");
+        level = std::make_unique<LevelOne>(showLoading);
+        showLoading("준비 완료");
+    }
+    catch (const LoadingCancelled&)
+    {
+        Close();
+        return 0;
+    }
     Monitor::StartServer();
     glfwSetKeyCallback(window, Key);
     glfwSetMouseButtonCallback(window, Mouse);
