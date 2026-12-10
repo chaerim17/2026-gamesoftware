@@ -1,0 +1,543 @@
+{
+  "cell_size_m": 1,
+  "south_axis": "+Y",
+  "entry_direction": [
+    0,
+    -1,
+    0
+  ],
+  "site_bounds": {
+    "x": [
+      -26,
+      26
+    ],
+    "y": [
+      -22,
+      22
+    ]
+  },
+  "battle_arena": {
+    "center": [
+      0,
+      -5,
+      0
+    ],
+    "size": [
+      22,
+      20
+    ],
+    "x": [
+      -11,
+      11
+    ],
+    "y": [
+      -15,
+      5
+    ]
+  },
+  "central_passage": {
+    "x": [
+      -2.1,
+      2.1
+    ],
+    "y": [
+      -15,
+      22
+    ],
+    "width": 4.2,
+    "clearance_height": 2.2
+  },
+  "front_merge_y": 20.4,
+  "placements": [
+    {
+      "asset": "Ruined_Fortress_Gate",
+      "position": [
+        0,
+        17.5,
+        0
+      ],
+      "yaw": 0
+    },
+    {
+      "wall_module": "Wall_Straight",
+      "position": [
+        -8.3,
+        17.5,
+        0
+      ],
+      "yaw": 0,
+      "front_occluder": true
+    },
+    {
+      "wall_module": "Wall_Straight",
+      "position": [
+        -14.3,
+        17.5,
+        0
+      ],
+      "yaw": 0,
+      "front_occluder": true
+    },
+    {
+      "wall_module": "Wall_Straight",
+      "position": [
+        -20.3,
+        17.5,
+        0
+      ],
+      "yaw": 0,
+      "front_occluder": true
+    },
+    {
+      "wall_module": "Wall_Straight",
+      "position": [
+        -23.3,
+        -13.5,
+        0
+      ],
+      "yaw": 1.5707963267948966,
+      "front_occluder": false
+    },
+    {
+      "wall_module": "Wall_Straight",
+      "position": [
+        -23.3,
+        -7.5,
+        0
+      ],
+      "yaw": 1.5707963267948966,
+      "front_occluder": false
+    },
+    {
+      "wall_module": "Wall_Straight",
+      "position": [
+        -23.3,
+        -1.5,
+        0
+      ],
+      "yaw": 1.5707963267948966,
+      "front_occluder": false
+    },
+    {
+      "wall_module": "Wall_Straight",
+      "position": [
+        -23.3,
+        4.5,
+        0
+      ],
+      "yaw": 1.5707963267948966,
+      "front_occluder": false
+    },
+    {
+      "wall_module": "Wall_Straight",
+      "position": [
+        -23.3,
+        10.5,
+        0
+      ],
+      "yaw": 1.5707963267948966,
+      "front_occluder": false
+    },
+    {
+      "wall_module": "Wall_End",
+      "position": [
+        -23.3,
+        14,
+        0
+      ],
+      "yaw": 1.5707963267948966,
+      "front_occluder": false
+    },
+    {
+      "wall_module": "Wall_Straight",
+      "position": [
+        8.3,
+        17.5,
+        0
+      ],
+      "yaw": 0,
+      "front_occluder": true
+    },
+    {
+      "wall_module": "Wall_Straight",
+      "position": [
+        14.3,
+        17.5,
+        0
+      ],
+      "yaw": 0,
+      "front_occluder": true
+    },
+    {
+      "wall_module": "Wall_Straight",
+      "position": [
+        20.3,
+        17.5,
+        0
+      ],
+      "yaw": 0,
+      "front_occluder": true
+    },
+    {
+      "wall_module": "Wall_Straight",
+      "position": [
+        23.3,
+        -13.5,
+        0
+      ],
+      "yaw": 1.5707963267948966,
+      "front_occluder": false
+    },
+    {
+      "wall_module": "Wall_Straight",
+      "position": [
+        23.3,
+        -7.5,
+        0
+      ],
+      "yaw": 1.5707963267948966,
+      "front_occluder": false
+    },
+    {
+      "wall_module": "Wall_Straight",
+      "position": [
+        23.3,
+        -1.5,
+        0
+      ],
+      "yaw": 1.5707963267948966,
+      "front_occluder": false
+    },
+    {
+      "wall_module": "Wall_Collapsed",
+      "position": [
+        23.3,
+        4.5,
+        0
+      ],
+      "yaw": 1.5707963267948966,
+      "front_occluder": false
+    },
+    {
+      "wall_module": "Wall_Straight",
+      "position": [
+        23.3,
+        10.5,
+        0
+      ],
+      "yaw": 1.5707963267948966,
+      "front_occluder": false
+    },
+    {
+      "wall_module": "Wall_End",
+      "position": [
+        23.3,
+        14,
+        0
+      ],
+      "yaw": 1.5707963267948966,
+      "front_occluder": false
+    },
+    {
+      "wall_module": "Wall_Straight",
+      "position": [
+        -18,
+        -19.5,
+        0
+      ],
+      "yaw": 0,
+      "front_occluder": false
+    },
+    {
+      "wall_module": "Wall_Straight",
+      "position": [
+        -12,
+        -19.5,
+        0
+      ],
+      "yaw": 0,
+      "front_occluder": false
+    },
+    {
+      "wall_module": "Wall_Straight",
+      "position": [
+        -6,
+        -19.5,
+        0
+      ],
+      "yaw": 0,
+      "front_occluder": false
+    },
+    {
+      "wall_module": "Wall_Straight",
+      "position": [
+        0,
+        -19.5,
+        0
+      ],
+      "yaw": 0,
+      "front_occluder": false
+    },
+    {
+      "wall_module": "Wall_Straight",
+      "position": [
+        6,
+        -19.5,
+        0
+      ],
+      "yaw": 0,
+      "front_occluder": false
+    },
+    {
+      "wall_module": "Wall_Straight",
+      "position": [
+        12,
+        -19.5,
+        0
+      ],
+      "yaw": 0,
+      "front_occluder": false
+    },
+    {
+      "wall_module": "Wall_Straight",
+      "position": [
+        18,
+        -19.5,
+        0
+      ],
+      "yaw": 0,
+      "front_occluder": false
+    },
+    {
+      "wall_module": "Wall_Corner",
+      "position": [
+        -23.3,
+        -19.5,
+        0
+      ],
+      "yaw": 0,
+      "front_occluder": false
+    },
+    {
+      "wall_module": "Wall_Corner",
+      "position": [
+        23.3,
+        -19.5,
+        0
+      ],
+      "yaw": 1.5707963267948966,
+      "front_occluder": false
+    },
+    {
+      "wall_module": "Wall_Corner",
+      "position": [
+        -23.3,
+        17.5,
+        0
+      ],
+      "yaw": -1.5707963267948966,
+      "front_occluder": true
+    },
+    {
+      "wall_module": "Wall_Corner",
+      "position": [
+        23.3,
+        17.5,
+        0
+      ],
+      "yaw": 3.141592653589793,
+      "front_occluder": true
+    },
+    {
+      "asset": "Fortress_Interior_Rubble",
+      "position": [
+        -17,
+        -2,
+        0
+      ],
+      "yaw": 0
+    },
+    {
+      "asset": "Fortress_Interior_Rubble",
+      "position": [
+        17,
+        1,
+        0
+      ],
+      "yaw": 0
+    },
+    {
+      "asset": "Fortress_Interior_Rubble",
+      "position": [
+        -17,
+        -12,
+        0
+      ],
+      "yaw": 0
+    },
+    {
+      "asset": "Fortress_Interior_Rubble",
+      "position": [
+        17,
+        -12,
+        0
+      ],
+      "yaw": 0
+    },
+    {
+      "asset": "Fortress_Battle_Edge_Props",
+      "position": [
+        -16,
+        8,
+        0
+      ],
+      "yaw": 0
+    },
+    {
+      "asset": "Fortress_Battle_Edge_Props",
+      "position": [
+        16,
+        8,
+        0
+      ],
+      "yaw": 0
+    },
+    {
+      "asset": "Fortress_Outer_Terrain",
+      "position": [
+        -22,
+        7,
+        0
+      ],
+      "yaw": 0
+    },
+    {
+      "asset": "Fortress_Outer_Terrain",
+      "position": [
+        22,
+        -8,
+        0
+      ],
+      "yaw": 0
+    },
+    {
+      "asset": "Fortress_Outer_Terrain",
+      "position": [
+        0,
+        -20.35,
+        0
+      ],
+      "yaw": 0
+    }
+  ],
+  "anchors": [
+    {
+      "name": "Retreat",
+      "position": [
+        0.0,
+        21.5,
+        0.0
+      ],
+      "activity": "retreat"
+    },
+    {
+      "name": "Gate_Pass",
+      "position": [
+        0.0,
+        17.5,
+        0.0
+      ],
+      "activity": "passage"
+    },
+    {
+      "name": "Gate_Inside",
+      "position": [
+        0.0,
+        15.300000190734863,
+        0.0
+      ],
+      "activity": "route"
+    },
+    {
+      "name": "Front_Route_Merge",
+      "position": [
+        0.0,
+        20.399999618530273,
+        0.0
+      ],
+      "activity": "merge"
+    },
+    {
+      "name": "Forest_Route_Approach",
+      "position": [
+        -8.0,
+        20.399999618530273,
+        0.0
+      ],
+      "activity": "approach"
+    },
+    {
+      "name": "External_Approach",
+      "position": [
+        0.0,
+        21.299999237060547,
+        0.0
+      ],
+      "activity": "approach"
+    },
+    {
+      "name": "Courtyard_Center",
+      "position": [
+        0.0,
+        9.0,
+        0.0
+      ],
+      "activity": "courtyard"
+    },
+    {
+      "name": "Battle_Arena_Center",
+      "position": [
+        0.0,
+        -5.0,
+        0.0
+      ],
+      "activity": "combat"
+    },
+    {
+      "name": "External_Front_Approach",
+      "position": [
+        0.0,
+        21.299999237060547,
+        0.0
+      ],
+      "activity": "approach"
+    },
+    {
+      "name": "External_Forest_Approach",
+      "position": [
+        -8.0,
+        20.399999618530273,
+        0.0
+      ],
+      "activity": "approach"
+    },
+    {
+      "name": "Approach_Merge",
+      "position": [
+        0.0,
+        20.399999618530273,
+        0.0
+      ],
+      "activity": "merge"
+    },
+    {
+      "name": "Fortress_Retreat",
+      "position": [
+        0.0,
+        21.5,
+        0.0
+      ],
+      "activity": "retreat"
+    }
+  ]
+}

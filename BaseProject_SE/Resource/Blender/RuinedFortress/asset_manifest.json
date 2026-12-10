@@ -1,0 +1,641 @@
+[
+  {
+    "id": "Ruined_Fortress_Gate",
+    "name_ko": "무너진 산성 성문",
+    "blend": "Ruined_Fortress_Gate.blend",
+    "glb": "Ruined_Fortress_Gate.glb",
+    "collision_glb": "Ruined_Fortress_Gate_Collision.glb",
+    "placement": [
+      0,
+      0,
+      0
+    ],
+    "local_bounds": [
+      [
+        -5.675000190734863,
+        -1.7200000286102295,
+        -0.030000008642673492
+      ],
+      [
+        5.675000190734863,
+        1.966942310333252,
+        6.28000020980835
+      ]
+    ],
+    "mesh_count": 9,
+    "modules": [
+      "Gate_Pier_-1",
+      "Pier_Footing_-1",
+      "Gate_Pier_1",
+      "Pier_Footing_1",
+      "Gate_Stone_Arch",
+      "Fallen_Left_Gate_Leaf",
+      "Leaning_Right_Gate_Leaf",
+      "Gate_Rubble_-1",
+      "Gate_Rubble_1"
+    ],
+    "colliders": [
+      {
+        "name": "COL_Gate_Pier_-1",
+        "center": [
+          -4.349999904632568,
+          0.0,
+          2.4000000953674316
+        ],
+        "dimensions": [
+          2.200000047683716,
+          1.899999976158142,
+          4.800000190734863
+        ],
+        "yaw": 0.0
+      },
+      {
+        "name": "COL_Pier_Footing_-1",
+        "center": [
+          -4.349999904632568,
+          0.0,
+          0.15000000596046448
+        ],
+        "dimensions": [
+          2.6500000953674316,
+          2.25,
+          0.30000001192092896
+        ],
+        "yaw": 0.0
+      },
+      {
+        "name": "COL_Gate_Pier_1",
+        "center": [
+          4.349999904632568,
+          0.0,
+          2.4000000953674316
+        ],
+        "dimensions": [
+          2.200000047683716,
+          1.899999976158142,
+          4.800000190734863
+        ],
+        "yaw": 0.0
+      },
+      {
+        "name": "COL_Pier_Footing_1",
+        "center": [
+          4.349999904632568,
+          0.0,
+          0.15000000596046448
+        ],
+        "dimensions": [
+          2.6500000953674316,
+          2.25,
+          0.30000001192092896
+        ],
+        "yaw": 0.0
+      },
+      {
+        "name": "COL_Arch_Overhead",
+        "center": [
+          0.0,
+          0.0,
+          5.949999809265137
+        ],
+        "dimensions": [
+          6.5,
+          1.899999976158142,
+          1.0499999523162842
+        ],
+        "yaw": 0.0
+      },
+      {
+        "name": "COL_Fallen_Gate",
+        "center": [
+          -4.099999904632568,
+          0.44999998807907104,
+          0.15000000596046448
+        ],
+        "dimensions": [
+          2.0,
+          3.1500000953674316,
+          0.30000001192092896
+        ],
+        "yaw": 0.15000000596046448
+      },
+      {
+        "name": "COL_Leaning_Gate",
+        "center": [
+          4.349999904632568,
+          -0.15000000596046448,
+          1.5
+        ],
+        "dimensions": [
+          1.899999976158142,
+          0.550000011920929,
+          3.0
+        ],
+        "yaw": 0.0
+      },
+      {
+        "name": "COL_Gate_Rubble_-1",
+        "center": [
+          -3.799999952316284,
+          -1.149999976158142,
+          0.15000000596046448
+        ],
+        "dimensions": [
+          0.949999988079071,
+          1.2000000476837158,
+          0.30000001192092896
+        ],
+        "yaw": 0.0
+      },
+      {
+        "name": "COL_Gate_Rubble_1",
+        "center": [
+          3.799999952316284,
+          -1.149999976158142,
+          0.15000000596046448
+        ],
+        "dimensions": [
+          0.949999988079071,
+          1.2000000476837158,
+          0.30000001192092896
+        ],
+        "yaw": 0.0
+      }
+    ],
+    "markers": [
+      {
+        "name": "External_Approach",
+        "activity": "approach",
+        "position": [
+          0.0,
+          3.799999952316284,
+          0.0
+        ],
+        "yaw_rad": 0.0
+      },
+      {
+        "name": "Gate_Pass",
+        "activity": "passage",
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "yaw_rad": 0.0
+      },
+      {
+        "name": "Gate_Inside",
+        "activity": "route",
+        "position": [
+          0.0,
+          -2.200000047683716,
+          0.0
+        ],
+        "yaw_rad": 3.1415927410125732
+      },
+      {
+        "name": "Front_Route_Merge",
+        "activity": "merge",
+        "position": [
+          0.0,
+          2.9000000953674316,
+          0.0
+        ],
+        "yaw_rad": 0.0
+      },
+      {
+        "name": "Forest_Route_Approach",
+        "activity": "approach",
+        "position": [
+          -8.0,
+          2.9000000953674316,
+          0.0
+        ],
+        "yaw_rad": 0.0
+      },
+      {
+        "name": "Retreat",
+        "activity": "retreat",
+        "position": [
+          0.0,
+          4.0,
+          0.0
+        ],
+        "yaw_rad": 0.0
+      }
+    ]
+  },
+  {
+    "id": "Fortress_Interior_Rubble",
+    "name_ko": "산성 내부 석재 기둥 목재 잔해",
+    "blend": "Fortress_Interior_Rubble.blend",
+    "glb": "Fortress_Interior_Rubble.glb",
+    "collision_glb": "Fortress_Interior_Rubble_Collision.glb",
+    "placement": [
+      0,
+      0,
+      0
+    ],
+    "local_bounds": [
+      [
+        -2.325000047683716,
+        -2.3533453941345215,
+        -0.06999999284744263
+      ],
+      [
+        2.2712717056274414,
+        1.2649999856948853,
+        2.4200000762939453
+      ]
+    ],
+    "mesh_count": 4,
+    "modules": [
+      "Collapsed_Stone_Pile",
+      "Broken_Stone_Column",
+      "Fallen_Column_Piece",
+      "Timber_Remains"
+    ],
+    "colliders": [
+      {
+        "name": "COL_Large_Stone_Pile",
+        "center": [
+          0.0,
+          0.0,
+          0.3799999952316284
+        ],
+        "dimensions": [
+          2.9000000953674316,
+          2.299999952316284,
+          0.7599999904632568
+        ],
+        "yaw": 0.0
+      },
+      {
+        "name": "COL_Broken_Column",
+        "center": [
+          -2.0,
+          0.8999999761581421,
+          1.25
+        ],
+        "dimensions": [
+          0.8500000238418579,
+          0.800000011920929,
+          2.5
+        ],
+        "yaw": 0.0
+      },
+      {
+        "name": "COL_Fallen_Column",
+        "center": [
+          1.7000000476837158,
+          0.8500000238418579,
+          0.2800000011920929
+        ],
+        "dimensions": [
+          1.2000000476837158,
+          0.75,
+          0.5600000023841858
+        ],
+        "yaw": 0.0
+      },
+      {
+        "name": "COL_Timber_Debris",
+        "center": [
+          0.4000000059604645,
+          -1.600000023841858,
+          0.2199999988079071
+        ],
+        "dimensions": [
+          2.299999952316284,
+          1.899999976158142,
+          0.4399999976158142
+        ],
+        "yaw": 0.0
+      }
+    ],
+    "markers": []
+  },
+  {
+    "id": "Fortress_Battle_Edge_Props",
+    "name_ko": "전투장 주변 낮은 석벽 빈 거치대 깃발",
+    "blend": "Fortress_Battle_Edge_Props.blend",
+    "glb": "Fortress_Battle_Edge_Props.glb",
+    "collision_glb": "Fortress_Battle_Edge_Props_Collision.glb",
+    "placement": [
+      0,
+      0,
+      0
+    ],
+    "local_bounds": [
+      [
+        -1.9874999523162842,
+        -0.3700000047683716,
+        0.0
+      ],
+      [
+        2.2302722930908203,
+        1.3499999046325684,
+        3.0999999046325684
+      ]
+    ],
+    "mesh_count": 12,
+    "modules": [
+      "Low_Battle_Wall",
+      "Empty_Weapon_Rack",
+      "Old_Fortress_Flag"
+    ],
+    "colliders": [
+      {
+        "name": "COL_Low_Battle_Wall",
+        "center": [
+          0.0,
+          0.0,
+          0.375
+        ],
+        "dimensions": [
+          4.0,
+          0.75,
+          0.75
+        ],
+        "yaw": 0.0
+      },
+      {
+        "name": "COL_Empty_Rack",
+        "center": [
+          -1.0499999523162842,
+          1.2999999523162842,
+          0.699999988079071
+        ],
+        "dimensions": [
+          1.7000000476837158,
+          0.5,
+          1.399999976158142
+        ],
+        "yaw": 0.0
+      },
+      {
+        "name": "COL_Flagpole",
+        "center": [
+          1.2999999523162842,
+          1.2000000476837158,
+          1.5499999523162842
+        ],
+        "dimensions": [
+          0.18000000715255737,
+          0.18000000715255737,
+          3.0999999046325684
+        ],
+        "yaw": 0.0
+      }
+    ],
+    "markers": []
+  },
+  {
+    "id": "Fortress_Outer_Terrain",
+    "name_ko": "산성 외곽 바위 붕괴 흔적 기초석",
+    "blend": "Fortress_Outer_Terrain.blend",
+    "glb": "Fortress_Outer_Terrain.glb",
+    "collision_glb": "Fortress_Outer_Terrain_Collision.glb",
+    "placement": [
+      0,
+      0,
+      0
+    ],
+    "local_bounds": [
+      [
+        -2.130000114440918,
+        -1.4600000381469727,
+        -0.11999999731779099
+      ],
+      [
+        2.130000114440918,
+        0.5249999761581421,
+        0.46000000834465027
+      ]
+    ],
+    "mesh_count": 6,
+    "modules": [
+      "Exposed_Wall_Footings",
+      "Rockfall_Clues"
+    ],
+    "colliders": [
+      {
+        "name": "COL_Wall_Footings",
+        "center": [
+          0.0,
+          0.0,
+          0.18000000715255737
+        ],
+        "dimensions": [
+          4.400000095367432,
+          1.100000023841858,
+          0.36000001430511475
+        ],
+        "yaw": 0.0
+      },
+      {
+        "name": "COL_Outer_Rocks",
+        "center": [
+          0.0,
+          -0.800000011920929,
+          0.25999999046325684
+        ],
+        "dimensions": [
+          4.199999809265137,
+          1.5,
+          0.5199999809265137
+        ],
+        "yaw": 0.0
+      }
+    ],
+    "markers": []
+  },
+  {
+    "id": "Fortress_Wall_Kit",
+    "name_ko": "산성 성벽 직선 모서리 끝단 붕괴 모듈",
+    "blend": "Fortress_Wall_Kit.blend",
+    "glb": "Fortress_Wall_Kit.glb",
+    "collision_glb": "Fortress_Wall_Kit_Collision.glb",
+    "placement": [
+      0,
+      0,
+      0
+    ],
+    "local_bounds": [
+      [
+        -12.987500190734863,
+        -0.9599999189376831,
+        -0.04999999701976776
+      ],
+      [
+        13.985000610351562,
+        2.9850001335144043,
+        4.349999904632568
+      ]
+    ],
+    "mesh_count": 5,
+    "modules": [
+      "Wall_Straight",
+      "Wall_Corner",
+      "Wall_End",
+      "End_Cap_Block",
+      "Wall_Collapsed"
+    ],
+    "colliders": [
+      {
+        "name": "COL_Wall_Straight",
+        "center": [
+          -10.0,
+          0.0,
+          1.899999976158142
+        ],
+        "dimensions": [
+          6.0,
+          1.2000000476837158,
+          3.799999952316284
+        ],
+        "yaw": 0.0
+      },
+      {
+        "name": "COL_Corner_Main",
+        "center": [
+          -0.5,
+          0.0,
+          1.7999999523162842
+        ],
+        "dimensions": [
+          3.0,
+          1.2000000476837158,
+          3.5999999046325684
+        ],
+        "yaw": 0.0
+      },
+      {
+        "name": "COL_Corner_Return",
+        "center": [
+          -2.0,
+          1.5,
+          1.7999999523162842
+        ],
+        "dimensions": [
+          1.2000000476837158,
+          3.0,
+          3.5999999046325684
+        ],
+        "yaw": 0.0
+      },
+      {
+        "name": "COL_Wall_End",
+        "center": [
+          5.0,
+          0.0,
+          1.899999976158142
+        ],
+        "dimensions": [
+          2.0,
+          1.350000023841858,
+          3.799999952316284
+        ],
+        "yaw": 0.0
+      },
+      {
+        "name": "COL_End_Cap",
+        "center": [
+          5.900000095367432,
+          0.0,
+          1.899999976158142
+        ],
+        "dimensions": [
+          0.44999998807907104,
+          1.4500000476837158,
+          3.799999952316284
+        ],
+        "yaw": 0.0
+      },
+      {
+        "name": "COL_Collapsed_Base",
+        "center": [
+          11.0,
+          0.0,
+          0.25
+        ],
+        "dimensions": [
+          6.0,
+          1.899999976158142,
+          0.5
+        ],
+        "yaw": 0.0
+      },
+      {
+        "name": "COL_Collapsed_End_-1",
+        "center": [
+          8.550000190734863,
+          0.0,
+          1.149999976158142
+        ],
+        "dimensions": [
+          1.0,
+          1.149999976158142,
+          2.299999952316284
+        ],
+        "yaw": 0.0
+      },
+      {
+        "name": "COL_Collapsed_End_1",
+        "center": [
+          13.449999809265137,
+          0.0,
+          1.149999976158142
+        ],
+        "dimensions": [
+          1.0,
+          1.149999976158142,
+          2.299999952316284
+        ],
+        "yaw": 0.0
+      }
+    ],
+    "markers": [
+      {
+        "name": "Snap_Straight",
+        "activity": "placement",
+        "position": [
+          -10.0,
+          0.0,
+          0.0
+        ],
+        "yaw_rad": 0.0
+      },
+      {
+        "name": "Snap_Corner",
+        "activity": "placement",
+        "position": [
+          -2.0,
+          0.0,
+          0.0
+        ],
+        "yaw_rad": 0.0
+      },
+      {
+        "name": "Snap_End",
+        "activity": "placement",
+        "position": [
+          5.0,
+          0.0,
+          0.0
+        ],
+        "yaw_rad": 0.0
+      },
+      {
+        "name": "Snap_Collapsed",
+        "activity": "placement",
+        "position": [
+          11.0,
+          0.0,
+          0.0
+        ],
+        "yaw_rad": 0.0
+      }
+    ]
+  }
+]

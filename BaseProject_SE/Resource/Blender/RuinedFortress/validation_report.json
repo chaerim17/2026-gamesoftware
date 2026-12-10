@@ -1,0 +1,134 @@
+{
+  "site": {
+    "all_geometry_and_colliders_within_52x44": true,
+    "arena_center": [
+      0,
+      -5,
+      0
+    ],
+    "arena_size": [
+      22,
+      20
+    ],
+    "arena_clear_of_visuals_and_colliders": true,
+    "central_passage_width": 4.2,
+    "passage_clearance_height": 2.2,
+    "front_and_forest_merge_clearance_min_m": 0.7433670448119322,
+    "collision_boxes": 74,
+    "checked_meshes": 172
+  },
+  "wall_modules": [
+    "Fortress_Wall_Collapsed.glb",
+    "Fortress_Wall_Corner.glb",
+    "Fortress_Wall_End.glb",
+    "Fortress_Wall_Straight.glb"
+  ],
+  "roundtrips": [
+    {
+      "file": "Fortress_Battle_Edge_Props.glb",
+      "meshes": 12,
+      "ok": true
+    },
+    {
+      "file": "Fortress_Battle_Edge_Props_Collision.glb",
+      "meshes": 3,
+      "ok": true
+    },
+    {
+      "file": "Fortress_Interior_Rubble.glb",
+      "meshes": 4,
+      "ok": true
+    },
+    {
+      "file": "Fortress_Interior_Rubble_Collision.glb",
+      "meshes": 4,
+      "ok": true
+    },
+    {
+      "file": "Fortress_Outer_Terrain.glb",
+      "meshes": 6,
+      "ok": true
+    },
+    {
+      "file": "Fortress_Outer_Terrain_Collision.glb",
+      "meshes": 2,
+      "ok": true
+    },
+    {
+      "file": "Fortress_Wall_Collapsed.glb",
+      "meshes": 1,
+      "ok": true
+    },
+    {
+      "file": "Fortress_Wall_Collapsed_Collision.glb",
+      "meshes": 3,
+      "ok": true
+    },
+    {
+      "file": "Fortress_Wall_Corner.glb",
+      "meshes": 1,
+      "ok": true
+    },
+    {
+      "file": "Fortress_Wall_Corner_Collision.glb",
+      "meshes": 2,
+      "ok": true
+    },
+    {
+      "file": "Fortress_Wall_End.glb",
+      "meshes": 2,
+      "ok": true
+    },
+    {
+      "file": "Fortress_Wall_End_Collision.glb",
+      "meshes": 2,
+      "ok": true
+    },
+    {
+      "file": "Fortress_Wall_Kit.glb",
+      "meshes": 5,
+      "ok": true
+    },
+    {
+      "file": "Fortress_Wall_Kit_Collision.glb",
+      "meshes": 8,
+      "ok": true
+    },
+    {
+      "file": "Fortress_Wall_Straight.glb",
+      "meshes": 1,
+      "ok": true
+    },
+    {
+      "file": "Fortress_Wall_Straight_Collision.glb",
+      "meshes": 1,
+      "ok": true
+    },
+    {
+      "file": "Ruined_Fortress_Gate.glb",
+      "meshes": 9,
+      "ok": true
+    },
+    {
+      "file": "Ruined_Fortress_Gate_Collision.glb",
+      "meshes": 9,
+      "ok": true
+    },
+    {
+      "file": "Ruined_Fortress_Site.glb",
+      "meshes": 98,
+      "ok": true
+    },
+    {
+      "file": "Ruined_Fortress_Site_Collision.glb",
+      "meshes": 74,
+      "ok": true
+    },
+    {
+      "file": "Ruined_Fortress_Site_Cutaway.glb",
+      "meshes": 89,
+      "ok": true
+    }
+  ],
+  "passed": true
+}
