@@ -1,0 +1,61 @@
+{
+  "assets": [
+    {
+      "id": "Patrol_Trace_Cluster",
+      "meshes": 21,
+      "collision_boxes": 0,
+      "max_dimension_under_4m": true,
+      "no_animations": true
+    },
+    {
+      "id": "Bypass_Entry_Clues",
+      "meshes": 30,
+      "collision_boxes": 0,
+      "max_dimension_under_4m": true,
+      "no_animations": true
+    },
+    {
+      "id": "Patrol_Pause_Props",
+      "meshes": 92,
+      "collision_boxes": 0,
+      "max_dimension_under_4m": true,
+      "no_animations": true
+    },
+    {
+      "id": "Small_Forest_Obstacles",
+      "meshes": 11,
+      "collision_boxes": 2,
+      "max_dimension_under_4m": true,
+      "no_animations": true
+    }
+  ],
+  "side_clearance_strip_width_m": 0.9,
+  "roundtrips": [
+    {
+      "file": "Bypass_Entry_Clues.glb",
+      "meshes": 30,
+      "ok": true
+    },
+    {
+      "file": "Patrol_Pause_Props.glb",
+      "meshes": 92,
+      "ok": true
+    },
+    {
+      "file": "Patrol_Trace_Cluster.glb",
+      "meshes": 21,
+      "ok": true
+    },
+    {
+      "file": "Small_Forest_Obstacles.glb",
+      "meshes": 11,
+      "ok": true
+    },
+    {
+      "file": "Small_Forest_Obstacles_Collision.glb",
+      "meshes": 2,
+      "ok": true
+    }
+  ],
+  "passed": true
+}

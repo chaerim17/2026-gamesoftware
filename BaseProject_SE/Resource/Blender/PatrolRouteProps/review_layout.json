@@ -1,0 +1,32 @@
+{
+  "review_only": true,
+  "cell_size_m": 1,
+  "south_axis": "+Y",
+  "placements": {
+    "Patrol_Trace_Cluster": [
+      -2.9,
+      2.2,
+      0
+    ],
+    "Bypass_Entry_Clues": [
+      -2.8,
+      -2.3,
+      0
+    ],
+    "Small_Forest_Obstacles": [
+      0,
+      0,
+      0
+    ],
+    "Patrol_Pause_Props": [
+      2.5,
+      -2.3,
+      0
+    ]
+  },
+  "local_obstacle_bypass_reference_x": [
+    -2.5,
+    2.5
+  ],
+  "route_or_wait_logic_included": false
+}

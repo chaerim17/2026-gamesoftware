@@ -95,6 +95,7 @@ void LevelOne::BeginBanditCamp()
                 continue;
             BanditActor actor;
             actor.position = actor.home = position;
+            actor.leashCenter = camp.origin;
             Point back = {returning.x + offset.x, returning.y + offset.y};
             actor.returnPoint = map.CanOccupy(back) ? back : position;
             actor.health = BanditSettings::Health;
@@ -157,7 +158,9 @@ void LevelOne::MoveBandit(BanditActor& actor, Point goal, float speed, float dt)
     {
         float step = std::min(.12f, remaining);
         Point next = {actor.position.x + direction.x * step, actor.position.y + direction.y * step};
-        if (!CanMoveActor(next, true) || Distance(next, banditCamp.origin) > BanditSettings::Territory + 2 ||
+        if (!CanMoveActor(next, true) ||
+            (actor.state != BanditState::Patrol &&
+                Distance(next, actor.leashCenter) > BanditSettings::Territory + 2) ||
             (health > 0 && Distance(next, player) < .65f))
             break;
         bool free = true;
@@ -166,11 +169,36 @@ void LevelOne::MoveBandit(BanditActor& actor, Point goal, float speed, float dt)
                 Distance(next, other.position) < BanditSettings::Separation)
                 free = false;
         if (!free)
-            break;
+        {
+            // 마주 오는 순찰이나 동료를 만나면 옆으로 한 걸음 비켜서 교착을 줄임.
+            for (float sign : {-1.f, 1.f})
+            {
+                Point side = {actor.position.x - direction.y * step * sign,
+                    actor.position.y + direction.x * step * sign};
+                if (!CanMoveActor(side, true) || (health > 0 && Distance(side, player) < .65f) ||
+                    (actor.state != BanditState::Patrol &&
+                        Distance(side, actor.leashCenter) > BanditSettings::Territory + 2))
+                    continue;
+                bool open = true;
+                for (const auto& other : banditCamp.actors)
+                    if (&other != &actor && other.health > 0 &&
+                        Distance(side, other.position) < BanditSettings::Separation)
+                        open = false;
+                if (open)
+                {
+                    next = side;
+                    free = true;
+                    break;
+                }
+            }
+            if (!free)
+                break;
+        }
+        Point movement = {next.x - actor.position.x, next.y - actor.position.y};
         actor.position = next;
         actor.gait += step;
         remaining -= step;
-        actor.facing = BanditFacing(direction);
+        actor.facing = BanditFacing(movement);
     }
 }
 
@@ -179,6 +207,7 @@ void LevelOne::UpdateBanditCamp(float dt)
     auto& camp = banditCamp;
     if (!camp.placed || bearCave.inside)
         return;
+    UpdateBanditRoutes();
     if (!camp.discovered && Distance(player, camp.entrance) < 17 && map.ClearLine(player, camp.entrance))
     {
         camp.discovered = true;
@@ -193,19 +222,32 @@ void LevelOne::UpdateBanditCamp(float dt)
         if (actor.health <= 0)
         {
             actor.respawn -= dt;
-            if (actor.respawn <= 0 && Distance(player, camp.origin) > 32 && map.CanOccupy(actor.home) &&
+            if (actor.respawn <= 0 && Distance(player, camp.origin) > 32 &&
+                Distance(player, actor.home) > 28 && map.CanOccupy(actor.home) &&
                 BanditCanOccupy(actor.home, false))
             {
                 actor.position = actor.home;
                 actor.health = BanditSettings::Health;
                 actor.cooldown = 1;
+                if (actor.patrol)
+                {
+                    actor.patrolStop = actor.patrolHomeStop;
+                    actor.patrolDirection = actor.patrolHomeStop == 0 ? 1 : -1;
+                    actor.patrolWait = BanditSettings::PatrolPause;
+                    actor.leashCenter = actor.returnPoint = actor.home;
+                }
                 SetBanditState(actor, BanditState::Idle, 0);
             }
             continue;
         }
-        bool territory = health > 0 && !PlayerOnLookout() && map.VillageAt(player) < 0 &&
-                         Distance(player, camp.origin) < BanditSettings::Territory &&
-                         Distance(actor.position, camp.origin) < BanditSettings::Territory + 1;
+        bool passivePatrol =
+            actor.patrol && (actor.state == BanditState::Idle || actor.state == BanditState::Patrol);
+        if (passivePatrol)
+            actor.leashCenter = actor.returnPoint = actor.position;
+        bool territory =
+            passivePatrol || (health > 0 && !PlayerOnLookout() && map.VillageAt(player) < 0 &&
+                                 Distance(player, actor.leashCenter) < BanditSettings::Territory &&
+                                 Distance(actor.position, actor.leashCenter) < BanditSettings::Territory + 1);
         if (!territory || actor.state == BanditState::Return)
         {
             if (Distance(actor.position, actor.returnPoint) > .4f)
@@ -215,16 +257,56 @@ void LevelOne::UpdateBanditCamp(float dt)
                 MoveBandit(actor, actor.returnPoint, BanditCampResources::Clips[1].speed, dt);
             }
             else if (actor.state != BanditState::Idle)
+            {
                 SetBanditState(actor, BanditState::Idle, 0);
+                if (actor.patrol)
+                    actor.patrolWait = BanditSettings::PatrolPause;
+            }
             continue;
         }
         float distance = Distance(actor.position, player);
-        if (actor.state == BanditState::Idle)
+        if (actor.state == BanditState::Patrol)
         {
-            if (distance < BanditSettings::NoticeRange && CombatClearLine(actor.position, player))
+            if (distance < BanditSettings::NoticeRange && !PlayerOnLookout() && map.VillageAt(player) < 0 &&
+                health > 0 && CombatClearLine(actor.position, player))
             {
                 actor.facing = BanditFacing({player.x - actor.position.x, player.y - actor.position.y});
                 SetBanditState(actor, BanditState::Alert, 3);
+            }
+            else if (!camp.patrolStops.empty())
+            {
+                Point goal = camp.patrolStops[actor.patrolStop];
+                if (Distance(actor.position, goal) < .45f)
+                {
+                    bool endpoint = actor.patrolStop == 0 ||
+                                    actor.patrolStop == static_cast<int>(camp.patrolStops.size()) - 1;
+                    if (actor.patrolStop == 0)
+                        actor.patrolDirection = 1;
+                    else if (actor.patrolStop == static_cast<int>(camp.patrolStops.size()) - 1)
+                        actor.patrolDirection = -1;
+                    actor.patrolStop += actor.patrolDirection;
+                    actor.patrolWait =
+                        endpoint ? BanditSettings::PatrolPause : BanditSettings::PatrolShortPause;
+                    SetBanditState(actor, BanditState::Idle, 0);
+                }
+                else
+                    MoveBandit(actor, goal, BanditCampResources::Clips[1].speed, dt);
+            }
+            continue;
+        }
+        if (actor.state == BanditState::Idle)
+        {
+            if (distance < BanditSettings::NoticeRange && !PlayerOnLookout() && map.VillageAt(player) < 0 &&
+                health > 0 && CombatClearLine(actor.position, player))
+            {
+                actor.facing = BanditFacing({player.x - actor.position.x, player.y - actor.position.y});
+                SetBanditState(actor, BanditState::Alert, 3);
+            }
+            else if (actor.patrol && !camp.patrolStops.empty())
+            {
+                actor.patrolWait = std::max(0.f, actor.patrolWait - dt);
+                if (actor.patrolWait <= 0)
+                    SetBanditState(actor, BanditState::Patrol, 1);
             }
             continue;
         }
@@ -328,6 +410,8 @@ void LevelOne::HurtBandits()
         actor.health -= damage;
         actor.flash = .18f;
         ShowPopup(actor.position, std::to_string(damage), {1, .85f, .6f});
+        if (actor.patrol && (actor.state == BanditState::Idle || actor.state == BanditState::Patrol))
+            actor.leashCenter = actor.returnPoint = actor.position;
         if (actor.health > 0)
             SetBanditState(actor, BanditState::Hit, 7);
         else

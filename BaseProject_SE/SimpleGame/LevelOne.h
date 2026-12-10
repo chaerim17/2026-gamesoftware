@@ -696,14 +696,30 @@ class LevelOne
     bool InteractNorthwestOutpost();
     void DrawNorthwestOutpost(Renderer& renderer, int index);
     bool NorthwestReserved(Point point, float margin = 0) const;
-    enum class BanditState { Idle, Alert, Chase, Prepare, Strike, Recover, Hit, Return, Dead };
+    enum class BanditState
+    {
+        Idle,
+        Alert,
+        Chase,
+        Prepare,
+        Strike,
+        Recover,
+        Hit,
+        Return,
+        Dead,
+        Patrol
+    };
+
     struct BanditActor
     {
-        Point position = {}, home = {}, returnPoint = {};
+        Point position = {}, home = {}, returnPoint = {}, leashCenter = {};
         BanditState state = BanditState::Idle;
         int health = 0, clip = 0, facing = 0;
         float age = 0, gait = 0, cooldown = 0, repath = 0, flash = 0, respawn = 0;
         bool attackHit = false;
+        bool patrol = false;
+        int patrolStop = 0, patrolHomeStop = 0, patrolDirection = 1;
+        float patrolWait = 0;
         std::vector<Point> route;
         size_t step = 0;
     };
@@ -714,9 +730,15 @@ class LevelOne
         Point origin = {}, entrance = {}, exit = {};
         std::vector<SceneProp> props;
         std::vector<BanditActor> actors;
+        std::vector<SceneProp> routeProps;
+        std::vector<Point> patrolPath, patrolStops, bypass;
+        bool patrolSeen = false, bypassSeen = false;
     } banditCamp;
 
     void BeginBanditCamp();
+    void BeginBanditRoutes();
+    void UpdateBanditRoutes();
+    void DrawBanditRouteProp(Renderer& renderer, int index);
     void UpdateBanditCamp(float dt);
     void SetBanditState(BanditActor& actor, BanditState state, int clip);
     void MoveBandit(BanditActor& actor, Point goal, float speed, float dt);

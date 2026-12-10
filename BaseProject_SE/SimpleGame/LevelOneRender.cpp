@@ -430,6 +430,10 @@ void LevelOne::DrawWorld(Renderer& r)
     for (int i = 0; i < static_cast<int>(banditCamp.actors.size()); ++i)
         if (Visible(banditCamp.actors[i].position))
             items.push_back({banditCamp.actors[i].position.x + banditCamp.actors[i].position.y, 37, 6 + i});
+    for (int i = 0; i < static_cast<int>(banditCamp.routeProps.size()); ++i)
+        if (Visible(banditCamp.routeProps[i].position, 200))
+            items.push_back(
+                {banditCamp.routeProps[i].position.x + banditCamp.routeProps[i].position.y, 38, i});
     std::stable_sort(items.begin(),
         items.end(),
         [](const DrawItem& a, const DrawItem& b)
@@ -439,6 +443,11 @@ void LevelOne::DrawWorld(Renderer& r)
 
     for (const DrawItem& item : items)
     {
+        if (item.type == 38)
+        {
+            DrawBanditRouteProp(r, item.index);
+            continue;
+        }
         if (item.type == 37)
         {
             DrawBanditCamp(r, item.index);
@@ -1953,6 +1962,15 @@ void LevelOne::DrawWorldMap(Renderer& r)
             else
                 r.Text(b.x + 3, a.y, names[i], plotColor, .8f);
         }
+    }
+    for (size_t i=1;i<banditCamp.patrolPath.size();++i)
+        r.Line(position(banditCamp.patrolPath[i-1]),position(banditCamp.patrolPath[i]),1,{.9f,.55f,.25f});
+    for (size_t i=1;i<banditCamp.bypass.size();++i)
+        r.Line(position(banditCamp.bypass[i-1]),position(banditCamp.bypass[i]),1,{.5f,.85f,.6f});
+    if (!banditCamp.bypass.empty())
+    {
+        Point p = position(banditCamp.bypass.front());
+        r.Text(p.x - 10, p.y + 5, "숲 우회", {.5f, .85f, .6f}, .8f);
     }
     for (const auto& animal : wildlife)
     {

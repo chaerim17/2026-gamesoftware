@@ -14372,6 +14372,122 @@
         0.0,
         0.0
       ]
+    },
+    "PatrolProp0": {
+      "first": 2631,
+      "count": 2,
+      "source": "PatrolRouteProps\\Patrol_Trace_Cluster.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.7410060912370682,
+          -0.0010000001639127731,
+          -0.8190736019522025
+        ],
+        [
+          0.6813636869192123,
+          0.05300000682473183,
+          0.8500000089406967
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "PatrolProp1": {
+      "first": 2633,
+      "count": 2,
+      "source": "PatrolRouteProps\\Bypass_Entry_Clues.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.47372087091207504,
+          -0.0010000001639127731,
+          -0.5390735709577872
+        ],
+        [
+          0.6369404569268227,
+          0.36499999463558197,
+          0.5700000077486038
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "PatrolProp2": {
+      "first": 2635,
+      "count": 2,
+      "source": "PatrolRouteProps\\Small_Forest_Obstacles.glb",
+      "render_scale": 0.8329819819395357,
+      "bounds": [
+        [
+          -1.115000069141388,
+          -0.02000001072883606,
+          -1.2499999105930328
+        ],
+        [
+          1.3367855548858643,
+          0.6817489564418793,
+          0.5998150110244751
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "PatrolProp3": {
+      "first": 2637,
+      "count": 2,
+      "source": "PatrolRouteProps\\Patrol_Pause_Props.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.8065740615129471,
+          -0.009999997913837433,
+          -0.6953666061162949
+        ],
+        [
+          0.9253666251897812,
+          0.4529999946244061,
+          0.33580639213323593
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
     }
   },
   "animation": {
@@ -14394,7 +14510,7 @@
       2.0
     ]
   },
-  "fingerprint": "86cc8b3b842dc8a4c27e6f96fbe7f1f1d90288786ae79d71eee39854128c42fa",
+  "fingerprint": "19acf94fef3efb46fa5dcec1cc3614f96b51766bff0b20e02aa4e59f1b327609",
   "sha256": {
     "Characters\\Humanoid_TribalWarrior.glb": "16fab967c988114644985723bbd7f3925337fd3b003ecea2bc5986027050a14b",
     "Combat\\Player_Spear.glb": "14130c90a147705df027a7804b25b1f151ccda60c5e17e89d026576ee1246366",
@@ -14696,7 +14812,15 @@
     "BanditCamp\\Common_Bandit.glb": "2ea45534ad2ee34d52d9c76465423e8a471c9c02d25dfc7a4e959f9ea4e8df81",
     "BanditCamp\\Common_Bandit_Collision.glb": "70e6a803cd83b22ef32480177c07a3f00dbe092f997d95a7d74be643cc5fa16a",
     "BanditCamp\\site_layout.json": "95468ba282c31ec491c332e0afbf10fbd6f8e007d034c666a6de2f2bf8be17a8",
-    "BanditCamp\\validation_report.json": "0483e2fd08d3e07ae5480b37a800569cbe245bb0fd9651802913341dd55c3720"
+    "BanditCamp\\validation_report.json": "0483e2fd08d3e07ae5480b37a800569cbe245bb0fd9651802913341dd55c3720",
+    "PatrolRouteProps\\asset_manifest.json": "30349906911849876aa56695a3e9a4badbdc0d0b5127ab2ed882155e662a0bdd",
+    "PatrolRouteProps\\Bypass_Entry_Clues.glb": "f9f5ae892563f0de553c4112ebfa9c296c663bdc689322a3b92d3a34d33895ca",
+    "PatrolRouteProps\\Patrol_Pause_Props.glb": "11e2462077cbcb43464e9df96949cb5f51340728aca8dc5cb1d767decded4d74",
+    "PatrolRouteProps\\Patrol_Trace_Cluster.glb": "f4ea8e6a24624c191a71d4d2cf9b2b624b078535e6f0d87732ae0d1131af0f66",
+    "PatrolRouteProps\\review_layout.json": "1d8c21ba25df3defcbd82d79241d59aee9d611b5ae8ec1d27bcb833434e659ad",
+    "PatrolRouteProps\\Small_Forest_Obstacles.glb": "874955adf58b13441e5e9be77750a00354e462d6d2b95ea92af34207db6ca031",
+    "PatrolRouteProps\\Small_Forest_Obstacles_Collision.glb": "747b1f90e13477db6b7c3fd0260bc5144424af287cf4d057e6e5e2c2b7f4c01c",
+    "PatrolRouteProps\\validation_report.json": "06ad8e26d017355fe5aac6ffdf9c99611246a33d053fa6bda787b8165f02146d"
   },
   "checkpoint": {
     "first": 903,
@@ -14911,5 +15035,15 @@
       "BanditActorBack"
     ]
   },
-  "bandit_camp_base_fingerprint": "fa0d023d327c21ed6bc644a7839a18d9f6d05c994bbefd60f8928b61d9cf47f7"
+  "bandit_camp_base_fingerprint": "fa0d023d327c21ed6bc644a7839a18d9f6d05c994bbefd60f8928b61d9cf47f7",
+  "patrol_route": {
+    "first": 2631,
+    "assets": [
+      "PatrolProp0",
+      "PatrolProp1",
+      "PatrolProp2",
+      "PatrolProp3"
+    ]
+  },
+  "patrol_route_base_fingerprint": "86cc8b3b842dc8a4c27e6f96fbe7f1f1d90288786ae79d71eee39854128c42fa"
 }

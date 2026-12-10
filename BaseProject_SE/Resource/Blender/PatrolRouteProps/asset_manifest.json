@@ -1,0 +1,231 @@
+[
+  {
+    "id": "Patrol_Trace_Cluster",
+    "name_ko": "순찰 흔적 발자국 눌린 풀 꺾인 가지",
+    "blend": "Patrol_Trace_Cluster.blend",
+    "glb": "Patrol_Trace_Cluster.glb",
+    "collision_glb": null,
+    "placement": [
+      0,
+      0,
+      0
+    ],
+    "local_bounds": [
+      [
+        -0.741006076335907,
+        -0.8500000238418579,
+        -0.0010000001639127731
+      ],
+      [
+        0.6813637018203735,
+        0.8190736174583435,
+        0.05300000682473183
+      ]
+    ],
+    "mesh_count": 21,
+    "modules": [
+      "Human_Patrol_Footprints",
+      "Patrol_Pressed_Grass",
+      "Patrol_Broken_Branch"
+    ],
+    "colliders": [],
+    "markers": [
+      {
+        "name": "Clue_Center",
+        "activity": "placement",
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "yaw_rad": 0.0
+      }
+    ]
+  },
+  {
+    "id": "Bypass_Entry_Clues",
+    "name_ko": "우회길 진입 낮은 관목 희미한 발자국",
+    "blend": "Bypass_Entry_Clues.blend",
+    "glb": "Bypass_Entry_Clues.glb",
+    "collision_glb": null,
+    "placement": [
+      0,
+      0,
+      0
+    ],
+    "local_bounds": [
+      [
+        -0.47372087836265564,
+        -0.5699999928474426,
+        -0.0010000001639127731
+      ],
+      [
+        0.6369404792785645,
+        0.5390735864639282,
+        0.36500000953674316
+      ]
+    ],
+    "mesh_count": 30,
+    "modules": [
+      "Faint_Edge_Footprints",
+      "Low_Bent_Shrub",
+      "Bent_Entry_Grass"
+    ],
+    "colliders": [],
+    "markers": [
+      {
+        "name": "Clue_Entry_Reference",
+        "activity": "placement",
+        "position": [
+          -0.3499999940395355,
+          0.800000011920929,
+          0.0
+        ],
+        "yaw_rad": 0.0
+      },
+      {
+        "name": "Clue_Inner_Reference",
+        "activity": "placement",
+        "position": [
+          -0.3499999940395355,
+          -0.800000011920929,
+          0.0
+        ],
+        "yaw_rad": 0.0
+      }
+    ]
+  },
+  {
+    "id": "Patrol_Pause_Props",
+    "name_ko": "순찰 대기 작은 모닥불 자리 그루터기",
+    "blend": "Patrol_Pause_Props.blend",
+    "glb": "Patrol_Pause_Props.glb",
+    "collision_glb": null,
+    "placement": [
+      0,
+      0,
+      0
+    ],
+    "local_bounds": [
+      [
+        -0.8065740466117859,
+        -0.33580639958381653,
+        -0.009999997913837433
+      ],
+      [
+        0.9253666400909424,
+        0.695366621017456,
+        0.453000009059906
+      ]
+    ],
+    "mesh_count": 92,
+    "modules": [
+      "Small_Cold_Fire_Site",
+      "Patrol_Rest_Stump"
+    ],
+    "colliders": [],
+    "markers": [
+      {
+        "name": "Pause_Reference",
+        "activity": "wait",
+        "position": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "yaw_rad": 0.0
+      },
+      {
+        "name": "Sit_Stump",
+        "activity": "sit",
+        "position": [
+          0.550000011920929,
+          0.3199999928474426,
+          0.44999998807907104
+        ],
+        "yaw_rad": 0.0
+      }
+    ]
+  },
+  {
+    "id": "Small_Forest_Obstacles",
+    "name_ko": "쓰러진 통나무 낮은 바위 묶음",
+    "blend": "Small_Forest_Obstacles.blend",
+    "glb": "Small_Forest_Obstacles.glb",
+    "collision_glb": "Small_Forest_Obstacles_Collision.glb",
+    "placement": [
+      0,
+      0,
+      0
+    ],
+    "local_bounds": [
+      [
+        -1.1150000095367432,
+        -0.5998150110244751,
+        -0.02000001072883606
+      ],
+      [
+        1.3367855548858643,
+        1.2499998807907104,
+        0.6817489862442017
+      ]
+    ],
+    "mesh_count": 11,
+    "modules": [
+      "Fallen_Log",
+      "Low_Rock_Cluster"
+    ],
+    "colliders": [
+      {
+        "name": "COL_Fallen_Log",
+        "center": [
+          0.0,
+          -0.2800000011920929,
+          0.28999999165534973
+        ],
+        "dimensions": [
+          2.299999952316284,
+          0.6200000047683716,
+          0.5799999833106995
+        ],
+        "yaw": 0.0
+      },
+      {
+        "name": "COL_Low_Rocks",
+        "center": [
+          0.3799999952316284,
+          0.800000011920929,
+          0.33000001311302185
+        ],
+        "dimensions": [
+          1.9500000476837158,
+          0.9599999785423279,
+          0.6600000262260437
+        ],
+        "yaw": 0.0
+      }
+    ],
+    "markers": [
+      {
+        "name": "Clearance_Left",
+        "activity": "clearance",
+        "position": [
+          -2.5,
+          0.0,
+          0.0
+        ],
+        "yaw_rad": 0.0
+      },
+      {
+        "name": "Clearance_Right",
+        "activity": "clearance",
+        "position": [
+          2.5,
+          0.0,
+          0.0
+        ],
+        "yaw_rad": 0.0
+      }
+    ]
+  }
+]

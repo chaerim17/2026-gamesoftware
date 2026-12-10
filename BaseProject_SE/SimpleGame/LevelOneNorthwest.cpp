@@ -147,7 +147,7 @@ void LevelOne::DrawNorthwestOutpost(Renderer& r, int index)
 
 bool LevelOne::NorthwestReserved(Point point, float margin) const
 {
-    if (!northwestRegion.placed || !WithinPlot(point, northwestRegion.center, {45, 65}, margin + 4))
+    if (!northwestRegion.placed || !WithinPlot(point, northwestRegion.center, {60, 80}, margin + 4))
         return false;
     for (size_t i = 0; i < northwestRegion.sites.size(); ++i)
         if (WithinPlot(point, northwestRegion.sites[i], northwestRegion.halfSizes[i], margin + 4))
@@ -156,6 +156,10 @@ bool LevelOne::NorthwestReserved(Point point, float margin) const
         for (size_t i = 0; i < path.size(); i += 2)
             if (Distance(point, path[i]) < margin + 3)
                 return true;
+    for (size_t i=0;i<banditCamp.patrolPath.size();i+=2)
+        if (Distance(point,banditCamp.patrolPath[i])<margin+3) return true;
+    for (size_t i=0;i<banditCamp.bypass.size();i+=2)
+        if (Distance(point,banditCamp.bypass[i])<margin+3) return true;
     return false;
 }
 

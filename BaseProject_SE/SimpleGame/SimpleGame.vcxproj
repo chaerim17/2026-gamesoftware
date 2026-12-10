@@ -45,6 +45,7 @@
     <ClCompile Include="LevelOneCheckpoint.cpp" />
     <ClCompile Include="LevelOneCommunityScene.cpp" />
     <ClCompile Include="LevelOneMainReunion.cpp" />
+    <ClCompile Include="LevelOneBanditPatrol.cpp" />
     <ClCompile Include="LevelOneBanditCamp.cpp" />
     <ClCompile Include="LevelOneNorthwest.cpp" />
     <ClCompile Include="LevelOneWildlife.cpp" />

@@ -12,6 +12,7 @@
 #include "../Resource/Baked/WildlifeLayout.h"
 #include "../Resource/Baked/BorderPostLayout.h"
 #include "../Resource/Baked/BanditCampLayout.h"
+#include "../Resource/Baked/PatrolRouteLayout.h"
 #include "GameStorage.h"
 #include "Platform.h"
 #include <fstream>
@@ -86,6 +87,13 @@ void Renderer::BanditCharacter(Point feet, int direction, int clip, float age, f
         1.f / BanditCampResources::ActorScales[direction],
         {1, 1, 1},
         flash > 0);
+}
+
+void Renderer::PatrolProp(Point feet,int asset,int direction)
+{
+    if (asset<0 || asset>3) return;
+    ResourceQuad(PatrolRouteResources::First[asset]+static_cast<unsigned>(direction%2),feet,
+        1.f/PatrolRouteResources::Scales[asset],{1,1,1});
 }
 
 bool Renderer::LoadResourceAssets()
