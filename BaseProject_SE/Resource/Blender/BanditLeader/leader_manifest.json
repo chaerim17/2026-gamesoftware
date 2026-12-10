@@ -1,0 +1,1143 @@
+{
+  "id": "Bandit_Leader",
+  "fps": 30,
+  "units": "meters",
+  "source_forward": "-Y",
+  "source_up": "+Z",
+  "skeleton_source": "BanditCamp/Common_Bandit.blend",
+  "skeleton": [
+    {
+      "name": "root",
+      "parent": null,
+      "matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          -1.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "name": "pelvis",
+      "parent": "root",
+      "matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          -1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.9999999403953552,
+          0.0,
+          0.9599999189376831
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "name": "spine",
+      "parent": "pelvis",
+      "matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          -1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.9999999403953552,
+          0.0,
+          1.0800000429153442
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "name": "chest",
+      "parent": "spine",
+      "matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          -1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.9999999403953552,
+          0.0,
+          1.2999999523162842
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "name": "neck",
+      "parent": "chest",
+      "matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          -1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.9999999403953552,
+          0.0,
+          1.4800000190734863
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "name": "head",
+      "parent": "neck",
+      "matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          -1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.9999999403953552,
+          0.0,
+          1.5800000429153442
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "name": "clavicle.L",
+      "parent": "chest",
+      "matrix": [
+        [
+          0.0023739412426948547,
+          0.9988122582435608,
+          -0.048664640635252,
+          0.0
+        ],
+        [
+          -0.9988123178482056,
+          0.0,
+          -0.04872247576713562,
+          0.0
+        ],
+        [
+          -0.04866460710763931,
+          0.04872249811887741,
+          0.9976260662078857,
+          1.440000057220459
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "name": "upper_arm.L",
+      "parent": "clavicle.L",
+      "matrix": [
+        [
+          0.6461618542671204,
+          0.594842791557312,
+          0.4781596064567566,
+          0.20499996840953827
+        ],
+        [
+          -0.5948429703712463,
+          2.60770320892334e-08,
+          0.8038418292999268,
+          0.0
+        ],
+        [
+          0.478159636259079,
+          -0.8038418292999268,
+          0.353838175535202,
+          1.4500000476837158
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "name": "forearm.L",
+      "parent": "upper_arm.L",
+      "matrix": [
+        [
+          0.7819094657897949,
+          0.46247994899749756,
+          0.4180065989494324,
+          0.3899999260902405
+        ],
+        [
+          -0.4624801576137543,
+          -0.01926998794078827,
+          0.8864201307296753,
+          8.110125016003167e-09
+        ],
+        [
+          0.41800668835639954,
+          -0.8864201307296753,
+          0.19882048666477203,
+          1.2000000476837158
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "name": "hand.L",
+      "parent": "forearm.L",
+      "matrix": [
+        [
+          0.862032413482666,
+          0.3545938730239868,
+          0.3621642291545868,
+          0.5099999308586121
+        ],
+        [
+          -0.354593962430954,
+          -0.08864843845367432,
+          0.9308085441589355,
+          -0.004999988712370396
+        ],
+        [
+          0.3621644079685211,
+          -0.9308084845542908,
+          0.049319058656692505,
+          0.9700000286102295
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "name": "clavicle.R",
+      "parent": "chest",
+      "matrix": [
+        [
+          0.0023739412426948547,
+          -0.9988122582435608,
+          0.048664640635252,
+          0.0
+        ],
+        [
+          0.9988123178482056,
+          0.0,
+          -0.04872247576713562,
+          0.0
+        ],
+        [
+          0.04866460710763931,
+          0.04872249811887741,
+          0.9976260662078857,
+          1.440000057220459
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "name": "upper_arm.R",
+      "parent": "clavicle.R",
+      "matrix": [
+        [
+          0.6461618542671204,
+          -0.594842791557312,
+          -0.4781596064567566,
+          -0.20499996840953827
+        ],
+        [
+          0.5948429703712463,
+          2.60770320892334e-08,
+          0.8038418292999268,
+          0.0
+        ],
+        [
+          -0.478159636259079,
+          -0.8038418292999268,
+          0.353838175535202,
+          1.4500000476837158
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "name": "forearm.R",
+      "parent": "upper_arm.R",
+      "matrix": [
+        [
+          0.7819094657897949,
+          -0.46247994899749756,
+          -0.4180065989494324,
+          -0.3899999260902405
+        ],
+        [
+          0.4624801576137543,
+          -0.01926998794078827,
+          0.8864201307296753,
+          8.110125016003167e-09
+        ],
+        [
+          -0.41800668835639954,
+          -0.8864201307296753,
+          0.19882048666477203,
+          1.2000000476837158
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "name": "hand.R",
+      "parent": "forearm.R",
+      "matrix": [
+        [
+          0.862032413482666,
+          -0.3545938730239868,
+          -0.3621642291545868,
+          -0.5099999308586121
+        ],
+        [
+          0.354593962430954,
+          -0.08864843845367432,
+          0.9308085441589355,
+          -0.004999988712370396
+        ],
+        [
+          -0.3621644079685211,
+          -0.9308084845542908,
+          0.049319058656692505,
+          0.9700000286102295
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "name": "thigh.L",
+      "parent": "pelvis",
+      "matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.10499999672174454
+        ],
+        [
+          0.0,
+          -0.0820750966668129,
+          0.9966374635696411,
+          0.0
+        ],
+        [
+          0.0,
+          -0.996626079082489,
+          -0.0820750892162323,
+          0.9599999785423279
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "name": "shin.L",
+      "parent": "thigh.L",
+      "matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.10499999672174454
+        ],
+        [
+          0.0,
+          0.08403900265693665,
+          0.9964737892150879,
+          -0.03500000014901161
+        ],
+        [
+          0.0,
+          -0.9964625835418701,
+          0.08403713256120682,
+          0.5349999666213989
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "name": "foot.L",
+      "parent": "shin.L",
+      "matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.10499999672174454
+        ],
+        [
+          0.0,
+          -0.9461733102798462,
+          0.32369542121887207,
+          -3.725290298461914e-09
+        ],
+        [
+          0.0,
+          -0.32369089126586914,
+          -0.9461628198623657,
+          0.1199999451637268
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "name": "thigh.R",
+      "parent": "pelvis",
+      "matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          -0.10499999672174454
+        ],
+        [
+          0.0,
+          -0.0820750966668129,
+          0.9966374635696411,
+          0.0
+        ],
+        [
+          0.0,
+          -0.996626079082489,
+          -0.0820750892162323,
+          0.9599999785423279
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "name": "shin.R",
+      "parent": "thigh.R",
+      "matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          -0.10499999672174454
+        ],
+        [
+          0.0,
+          0.08403900265693665,
+          0.9964737892150879,
+          -0.03500000014901161
+        ],
+        [
+          0.0,
+          -0.9964625835418701,
+          0.08403713256120682,
+          0.5349999666213989
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "name": "foot.R",
+      "parent": "shin.R",
+      "matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          -0.10499999672174454
+        ],
+        [
+          0.0,
+          -0.9461733102798462,
+          0.32369542121887207,
+          -3.725290298461914e-09
+        ],
+        [
+          0.0,
+          -0.32369089126586914,
+          -0.9461628198623657,
+          0.1199999451637268
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    }
+  ],
+  "clips": [
+    {
+      "name": "LEADER_Idle",
+      "frames": [
+        1,
+        61
+      ],
+      "duration_seconds": 2.0,
+      "loop": true,
+      "motion": "in_place",
+      "speed_mps": 0,
+      "events": [],
+      "fps": 30
+    },
+    {
+      "name": "LEADER_Walk",
+      "frames": [
+        1,
+        31
+      ],
+      "duration_seconds": 1.0,
+      "loop": true,
+      "motion": "in_place",
+      "speed_mps": 0.6667,
+      "events": [
+        {
+          "name": "Foot_L_Contact",
+          "frame": 1,
+          "local_seconds": 0.0
+        },
+        {
+          "name": "Foot_R_Contact",
+          "frame": 16,
+          "local_seconds": 0.5
+        }
+      ],
+      "fps": 30
+    },
+    {
+      "name": "LEADER_Run",
+      "frames": [
+        1,
+        21
+      ],
+      "duration_seconds": 0.6667,
+      "loop": true,
+      "motion": "in_place",
+      "speed_mps": 2.925,
+      "events": [
+        {
+          "name": "Foot_L_Contact",
+          "frame": 1,
+          "local_seconds": 0.0
+        },
+        {
+          "name": "Foot_R_Contact",
+          "frame": 11,
+          "local_seconds": 0.3333
+        }
+      ],
+      "fps": 30
+    },
+    {
+      "name": "LEADER_Alert",
+      "frames": [
+        1,
+        61
+      ],
+      "duration_seconds": 2.0,
+      "loop": false,
+      "motion": "in_place",
+      "speed_mps": 0,
+      "events": [],
+      "fps": 30
+    },
+    {
+      "name": "LEADER_Hit",
+      "frames": [
+        1,
+        19
+      ],
+      "duration_seconds": 0.6,
+      "loop": false,
+      "motion": "in_place",
+      "speed_mps": 0,
+      "events": [],
+      "fps": 30
+    },
+    {
+      "name": "LEADER_Death",
+      "frames": [
+        1,
+        73
+      ],
+      "duration_seconds": 2.4,
+      "loop": false,
+      "motion": "in_place",
+      "speed_mps": 0,
+      "events": [
+        {
+          "name": "Fall_Start",
+          "frame": 5,
+          "local_seconds": 0.1333
+        },
+        {
+          "name": "Corpse_Settled",
+          "frame": 65,
+          "local_seconds": 2.1333
+        }
+      ],
+      "fps": 30
+    },
+    {
+      "name": "LEADER_Slash_Prepare",
+      "frames": [
+        1,
+        28
+      ],
+      "duration_seconds": 0.9,
+      "loop": false,
+      "motion": "in_place",
+      "speed_mps": 0,
+      "events": [
+        {
+          "name": "Windup_Start",
+          "frame": 1,
+          "local_seconds": 0.0
+        },
+        {
+          "name": "Attack_Ready",
+          "frame": 28,
+          "local_seconds": 0.9
+        }
+      ],
+      "fps": 30
+    },
+    {
+      "name": "LEADER_Slash_Strike",
+      "frames": [
+        1,
+        16
+      ],
+      "duration_seconds": 0.5,
+      "loop": false,
+      "motion": "in_place",
+      "speed_mps": 0,
+      "events": [
+        {
+          "name": "Hit_Window_Open",
+          "frame": 4,
+          "local_seconds": 0.1
+        },
+        {
+          "name": "Hit_Peak",
+          "frame": 9,
+          "local_seconds": 0.2667
+        },
+        {
+          "name": "Hit_Window_Close",
+          "frame": 12,
+          "local_seconds": 0.3667
+        }
+      ],
+      "fps": 30
+    },
+    {
+      "name": "LEADER_Slash_Recover",
+      "frames": [
+        1,
+        31
+      ],
+      "duration_seconds": 1.0,
+      "loop": false,
+      "motion": "in_place",
+      "speed_mps": 0,
+      "events": [
+        {
+          "name": "Recovery_Start",
+          "frame": 1,
+          "local_seconds": 0.0
+        },
+        {
+          "name": "Counter_Opportunity_Start",
+          "frame": 1,
+          "local_seconds": 0.0
+        },
+        {
+          "name": "Recovery_End",
+          "frame": 31,
+          "local_seconds": 1.0
+        }
+      ],
+      "fps": 30
+    },
+    {
+      "name": "LEADER_Slam_Prepare",
+      "frames": [
+        1,
+        46
+      ],
+      "duration_seconds": 1.5,
+      "loop": false,
+      "motion": "in_place",
+      "speed_mps": 0,
+      "events": [
+        {
+          "name": "Windup_Start",
+          "frame": 1,
+          "local_seconds": 0.0
+        },
+        {
+          "name": "Attack_Ready",
+          "frame": 46,
+          "local_seconds": 1.5
+        }
+      ],
+      "fps": 30
+    },
+    {
+      "name": "LEADER_Slam_Strike",
+      "frames": [
+        1,
+        19
+      ],
+      "duration_seconds": 0.6,
+      "loop": false,
+      "motion": "in_place",
+      "speed_mps": 0,
+      "events": [
+        {
+          "name": "Hit_Window_Open",
+          "frame": 14,
+          "local_seconds": 0.4333
+        },
+        {
+          "name": "Hit_Peak",
+          "frame": 18,
+          "local_seconds": 0.5667
+        },
+        {
+          "name": "Ground_Impact",
+          "frame": 19,
+          "local_seconds": 0.6
+        },
+        {
+          "name": "Hit_Window_Close",
+          "frame": 19,
+          "local_seconds": 0.6
+        }
+      ],
+      "fps": 30
+    },
+    {
+      "name": "LEADER_Slam_Recover",
+      "frames": [
+        1,
+        46
+      ],
+      "duration_seconds": 1.5,
+      "loop": false,
+      "motion": "in_place",
+      "speed_mps": 0,
+      "events": [
+        {
+          "name": "Recovery_Start",
+          "frame": 1,
+          "local_seconds": 0.0
+        },
+        {
+          "name": "Counter_Opportunity_Start",
+          "frame": 1,
+          "local_seconds": 0.0
+        },
+        {
+          "name": "Recovery_End",
+          "frame": 46,
+          "local_seconds": 1.5
+        }
+      ],
+      "fps": 30
+    }
+  ],
+  "attacks": {
+    "Slash": [
+      "LEADER_Slash_Prepare",
+      "LEADER_Slash_Strike",
+      "LEADER_Slash_Recover"
+    ],
+    "Slam": [
+      "LEADER_Slam_Prepare",
+      "LEADER_Slam_Strike",
+      "LEADER_Slam_Recover"
+    ]
+  },
+  "weapon": "Bandit_Leader_Sword.glb",
+  "weapon_in_character": true,
+  "weapon_grip_local": [
+    0,
+    0,
+    0
+  ],
+  "weapon_hand": "hand.R",
+  "hand_to_weapon_matrix": [
+    [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      1.0,
+      0.0,
+      0.054999999701976776
+    ],
+    [
+      0.0,
+      0.0,
+      1.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "hit_segment_weapon_local": [
+    [
+      0,
+      0.15,
+      0
+    ],
+    [
+      0,
+      1.12,
+      0
+    ]
+  ],
+  "root_motion": false,
+  "death_policy": "hold final pose; sword stays in right hand",
+  "fortress_placement": {
+    "wait_anchor": "Battle_Arena_Center",
+    "return_anchor": "Battle_Arena_Center",
+    "combat_center_anchor": "Battle_Arena_Center",
+    "position": [
+      0,
+      -5,
+      0
+    ],
+    "yaw_rad": 3.141592653589793,
+    "arena_size": [
+      22,
+      20
+    ]
+  },
+  "max_arm_joint_gap_m": 0.010477046828971335,
+  "body_collision": {
+    "center": [
+      0,
+      0,
+      0.96
+    ],
+    "dimensions": [
+      0.62,
+      0.48,
+      1.2
+    ]
+  },
+  "effects_audio_included": false,
+  "attack_timelines": {
+    "Slash": {
+      "total_seconds": 2.4,
+      "phases": [
+        {
+          "clip": "LEADER_Slash_Prepare",
+          "phase": "Prepare",
+          "start_seconds": 0,
+          "end_seconds": 0.9
+        },
+        {
+          "clip": "LEADER_Slash_Strike",
+          "phase": "Strike",
+          "start_seconds": 0.9,
+          "end_seconds": 1.4
+        },
+        {
+          "clip": "LEADER_Slash_Recover",
+          "phase": "Recover",
+          "start_seconds": 1.4,
+          "end_seconds": 2.4
+        }
+      ],
+      "events": [
+        {
+          "name": "Windup_Start",
+          "clip": "LEADER_Slash_Prepare",
+          "frame": 1,
+          "seconds": 0.0
+        },
+        {
+          "name": "Attack_Ready",
+          "clip": "LEADER_Slash_Prepare",
+          "frame": 28,
+          "seconds": 0.9
+        },
+        {
+          "name": "Hit_Window_Open",
+          "clip": "LEADER_Slash_Strike",
+          "frame": 4,
+          "seconds": 1.0
+        },
+        {
+          "name": "Hit_Peak",
+          "clip": "LEADER_Slash_Strike",
+          "frame": 9,
+          "seconds": 1.1667
+        },
+        {
+          "name": "Hit_Window_Close",
+          "clip": "LEADER_Slash_Strike",
+          "frame": 12,
+          "seconds": 1.2667
+        },
+        {
+          "name": "Recovery_Start",
+          "clip": "LEADER_Slash_Recover",
+          "frame": 1,
+          "seconds": 1.4
+        },
+        {
+          "name": "Counter_Opportunity_Start",
+          "clip": "LEADER_Slash_Recover",
+          "frame": 1,
+          "seconds": 1.4
+        },
+        {
+          "name": "Recovery_End",
+          "clip": "LEADER_Slash_Recover",
+          "frame": 31,
+          "seconds": 2.4
+        }
+      ],
+      "hit_window_seconds": [
+        1.0,
+        1.2667
+      ]
+    },
+    "Slam": {
+      "total_seconds": 3.6,
+      "phases": [
+        {
+          "clip": "LEADER_Slam_Prepare",
+          "phase": "Prepare",
+          "start_seconds": 0,
+          "end_seconds": 1.5
+        },
+        {
+          "clip": "LEADER_Slam_Strike",
+          "phase": "Strike",
+          "start_seconds": 1.5,
+          "end_seconds": 2.1
+        },
+        {
+          "clip": "LEADER_Slam_Recover",
+          "phase": "Recover",
+          "start_seconds": 2.1,
+          "end_seconds": 3.6
+        }
+      ],
+      "events": [
+        {
+          "name": "Windup_Start",
+          "clip": "LEADER_Slam_Prepare",
+          "frame": 1,
+          "seconds": 0.0
+        },
+        {
+          "name": "Attack_Ready",
+          "clip": "LEADER_Slam_Prepare",
+          "frame": 46,
+          "seconds": 1.5
+        },
+        {
+          "name": "Hit_Window_Open",
+          "clip": "LEADER_Slam_Strike",
+          "frame": 14,
+          "seconds": 1.9333
+        },
+        {
+          "name": "Hit_Peak",
+          "clip": "LEADER_Slam_Strike",
+          "frame": 18,
+          "seconds": 2.0667
+        },
+        {
+          "name": "Ground_Impact",
+          "clip": "LEADER_Slam_Strike",
+          "frame": 19,
+          "seconds": 2.1
+        },
+        {
+          "name": "Hit_Window_Close",
+          "clip": "LEADER_Slam_Strike",
+          "frame": 19,
+          "seconds": 2.1
+        },
+        {
+          "name": "Recovery_Start",
+          "clip": "LEADER_Slam_Recover",
+          "frame": 1,
+          "seconds": 2.1
+        },
+        {
+          "name": "Counter_Opportunity_Start",
+          "clip": "LEADER_Slam_Recover",
+          "frame": 1,
+          "seconds": 2.1
+        },
+        {
+          "name": "Recovery_End",
+          "clip": "LEADER_Slam_Recover",
+          "frame": 46,
+          "seconds": 3.6
+        }
+      ],
+      "hit_window_seconds": [
+        1.9333,
+        2.1
+      ]
+    }
+  }
+}

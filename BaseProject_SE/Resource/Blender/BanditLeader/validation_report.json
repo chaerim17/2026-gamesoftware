@@ -1,0 +1,176 @@
+{
+  "clips": [
+    {
+      "name": "LEADER_Idle",
+      "frames": 61,
+      "loop": true,
+      "loop_error": 0.0,
+      "ok": true
+    },
+    {
+      "name": "LEADER_Walk",
+      "frames": 31,
+      "loop": true,
+      "loop_error": 0.0,
+      "ok": true
+    },
+    {
+      "name": "LEADER_Run",
+      "frames": 21,
+      "loop": true,
+      "loop_error": 0.0,
+      "ok": true
+    },
+    {
+      "name": "LEADER_Alert",
+      "frames": 61,
+      "loop": false,
+      "loop_error": 0,
+      "ok": true
+    },
+    {
+      "name": "LEADER_Hit",
+      "frames": 19,
+      "loop": false,
+      "loop_error": 0,
+      "ok": true
+    },
+    {
+      "name": "LEADER_Death",
+      "frames": 73,
+      "loop": false,
+      "loop_error": 0,
+      "ok": true
+    },
+    {
+      "name": "LEADER_Slash_Prepare",
+      "frames": 28,
+      "loop": false,
+      "loop_error": 0,
+      "ok": true
+    },
+    {
+      "name": "LEADER_Slash_Strike",
+      "frames": 16,
+      "loop": false,
+      "loop_error": 0,
+      "ok": true
+    },
+    {
+      "name": "LEADER_Slash_Recover",
+      "frames": 31,
+      "loop": false,
+      "loop_error": 0,
+      "ok": true
+    },
+    {
+      "name": "LEADER_Slam_Prepare",
+      "frames": 46,
+      "loop": false,
+      "loop_error": 0,
+      "ok": true
+    },
+    {
+      "name": "LEADER_Slam_Strike",
+      "frames": 19,
+      "loop": false,
+      "loop_error": 0,
+      "ok": true
+    },
+    {
+      "name": "LEADER_Slam_Recover",
+      "frames": 46,
+      "loop": false,
+      "loop_error": 0,
+      "ok": true
+    }
+  ],
+  "roundtrips": [
+    {
+      "file": "Bandit_Leader.glb",
+      "meshes": 116,
+      "animations": 12,
+      "ok": true
+    },
+    {
+      "file": "Bandit_Leader_Collision.glb",
+      "meshes": 1,
+      "animations": 0,
+      "ok": true
+    },
+    {
+      "file": "Bandit_Leader_Sword.glb",
+      "meshes": 1,
+      "animations": 0,
+      "ok": true
+    }
+  ],
+  "skeleton_matches_common_bandit": true,
+  "rig_scale": [
+    1,
+    1,
+    1
+  ],
+  "root_translation_max": 0,
+  "arm_joint_gap_max": 0.010477046828971335,
+  "weapon_marker_error_max": 2.4755668231600746e-07,
+  "attack_transitions": [
+    {
+      "from": "LEADER_Idle",
+      "to": "LEADER_Slash_Prepare",
+      "pose_error": 7.748603820800781e-07
+    },
+    {
+      "from": "LEADER_Slash_Prepare",
+      "to": "LEADER_Slash_Strike",
+      "pose_error": 8.940696716308594e-07
+    },
+    {
+      "from": "LEADER_Slash_Strike",
+      "to": "LEADER_Slash_Recover",
+      "pose_error": 4.172325134277344e-07
+    },
+    {
+      "from": "LEADER_Slash_Recover",
+      "to": "LEADER_Idle",
+      "pose_error": 7.748603820800781e-07
+    },
+    {
+      "from": "LEADER_Idle",
+      "to": "LEADER_Slam_Prepare",
+      "pose_error": 7.748603820800781e-07
+    },
+    {
+      "from": "LEADER_Slam_Prepare",
+      "to": "LEADER_Slam_Strike",
+      "pose_error": 7.748603820800781e-07
+    },
+    {
+      "from": "LEADER_Slam_Strike",
+      "to": "LEADER_Slam_Recover",
+      "pose_error": 7.152557373046875e-07
+    },
+    {
+      "from": "LEADER_Slam_Recover",
+      "to": "LEADER_Idle",
+      "pose_error": 7.748603820800781e-07
+    }
+  ],
+  "sampled_visual_bounds": [
+    [
+      -1.3472955226898193,
+      -1.3606846332550049,
+      0.003999888896942139
+    ],
+    [
+      1.2019129991531372,
+      0.4460015892982483,
+      2.805387496948242
+    ]
+  ],
+  "sampled_frames": 115,
+  "fits_22x20_arena": true,
+  "death_last_frames_hold_error": 0.0,
+  "death_ground_min_z": 0.004000306129455566,
+  "passed": true
+}
