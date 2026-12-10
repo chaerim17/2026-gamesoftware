@@ -442,6 +442,8 @@ void LevelOne::DrawWorld(Renderer& r)
             items.push_back({fortress.foundations[i].position.x + fortress.foundations[i].position.y,
                 39,
                 static_cast<int>(fortress.props.size()) + i});
+    if (banditLeader.placed && Visible(banditLeader.actor.position, 200))
+        items.push_back({banditLeader.actor.position.x + banditLeader.actor.position.y, 40, 0});
     std::stable_sort(items.begin(),
         items.end(),
         [](const DrawItem& a, const DrawItem& b)
@@ -451,7 +453,16 @@ void LevelOne::DrawWorld(Renderer& r)
 
     for (const DrawItem& item : items)
     {
-        if (item.type == 39) { DrawFortress(r,item.index); continue; }
+        if (item.type == 40)
+        {
+            DrawBanditLeader(r);
+            continue;
+        }
+        if (item.type == 39)
+        {
+            DrawFortress(r, item.index);
+            continue;
+        }
         if (item.type == 38)
         {
             DrawBanditRouteProp(r, item.index);
@@ -1074,6 +1085,33 @@ void LevelOne::DrawMap(Renderer& r)
     }
     for (const auto& actor : banditCamp.actors)
     {
+        float distance = Distance(player, actor.position);
+        if (actor.health <= 0 || distance > 12 || !MapExplored(actor.position) ||
+            !map.ClearLine(player, actor.position))
+            continue;
+        bool clear = true;
+        for (float t = .5f; t < distance; t += .5f)
+        {
+            Point sample = {player.x + (actor.position.x - player.x) * t / distance,
+                player.y + (actor.position.y - player.y) * t / distance};
+            int cell = map.Index(sample);
+            if (cell >= 0 && map.At(cell) == LevelMap::Tile::Tree)
+            {
+                clear = false;
+                break;
+            }
+        }
+        if (clear)
+        {
+            Point p = position(actor.position);
+            r.Ellipse(p.x, p.y, 2, 2, {.88f, .34f, .23f}, 6);
+        }
+    }
+    for (const auto* entry : {banditLeader.placed ? &banditLeader.actor : nullptr})
+    {
+        if (!entry)
+            continue;
+        const auto& actor = *entry;
         float distance = Distance(player, actor.position);
         if (actor.health <= 0 || distance > 12 || !MapExplored(actor.position) ||
             !map.ClearLine(player, actor.position))
@@ -1944,6 +1982,11 @@ void LevelOne::DrawWorldMap(Renderer& r)
         {
             Point p=position(actor.position);r.Ellipse(p.x,p.y,1.8f,1.8f,{.9f,.32f,.25f},6);
         }
+    if (banditLeader.placed && banditLeader.actor.health>0)
+    {
+        Point p=position(banditLeader.actor.position);
+        r.Ellipse(p.x,p.y,1.8f,1.8f,{.9f,.32f,.25f},6);
+    }
     const int order[] = {0, 1, 2, 3, 4};
     // 1단계에서는 실제 건물 아이콘 대신 개발용 지도에 확보한 부지와 내부 접근 동선만 표시함.
     if (northwestRegion.placed)

@@ -14894,6 +14894,1862 @@
         0.0,
         0.0
       ]
+    },
+    "Leader0Clip0": {
+      "first": 2653,
+      "count": 2,
+      "source": "BanditLeader\\Bandit_Leader.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.44883548205273416,
+          0.014001005600465981,
+          -0.22742462158203125
+        ],
+        [
+          0.4197842775196635,
+          2.1319126948670757,
+          0.40815465707342113
+        ]
+      ],
+      "frames": [
+        {
+          "clip": "LEADER_Idle",
+          "phase": 0.0
+        },
+        {
+          "clip": "LEADER_Idle",
+          "phase": 0.5
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Leader0Clip1": {
+      "first": 2655,
+      "count": 3,
+      "source": "BanditLeader\\Bandit_Leader.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.4438320901563188,
+          0.004001035626227341,
+          -0.22104149546977483
+        ],
+        [
+          0.42271693175591574,
+          2.1319129177197924,
+          0.40907755495979947
+        ]
+      ],
+      "frames": [
+        {
+          "clip": "LEADER_Walk",
+          "phase": 0.0
+        },
+        {
+          "clip": "LEADER_Walk",
+          "phase": 0.3333333333333333
+        },
+        {
+          "clip": "LEADER_Walk",
+          "phase": 0.6666666666666666
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Leader0Clip2": {
+      "first": 2658,
+      "count": 3,
+      "source": "BanditLeader\\Bandit_Leader.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.465583824775357,
+          0.014002343623832141,
+          -0.388222623610951
+        ],
+        [
+          0.45231719538359305,
+          2.1319127147393018,
+          0.5869940747388823
+        ]
+      ],
+      "frames": [
+        {
+          "clip": "LEADER_Run",
+          "phase": 0.0
+        },
+        {
+          "clip": "LEADER_Run",
+          "phase": 0.3333333333333333
+        },
+        {
+          "clip": "LEADER_Run",
+          "phase": 0.6666666666666666
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Leader0Clip3": {
+      "first": 2661,
+      "count": 3,
+      "source": "BanditLeader\\Bandit_Leader.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.44883548205273416,
+          0.014001005600465981,
+          -0.22742462158203125
+        ],
+        [
+          0.4197842775196635,
+          2.1319126948670757,
+          0.40815465707342113
+        ]
+      ],
+      "frames": [
+        {
+          "clip": "LEADER_Alert",
+          "phase": 0.0
+        },
+        {
+          "clip": "LEADER_Alert",
+          "phase": 0.5
+        },
+        {
+          "clip": "LEADER_Alert",
+          "phase": 1.0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Leader0Clip4": {
+      "first": 2664,
+      "count": 2,
+      "source": "BanditLeader\\Bandit_Leader.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.44883548205273416,
+          0.014001005600465981,
+          -0.22742462158203125
+        ],
+        [
+          0.4197842775196635,
+          2.1319126948670757,
+          0.40815465707342113
+        ]
+      ],
+      "frames": [
+        {
+          "clip": "LEADER_Hit",
+          "phase": 0.0
+        },
+        {
+          "clip": "LEADER_Hit",
+          "phase": 1.0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Leader0Clip5": {
+      "first": 2666,
+      "count": 4,
+      "source": "BanditLeader\\Bandit_Leader.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.44883552634409685,
+          0.014001033832806245,
+          -0.22742462158203125
+        ],
+        [
+          0.41978431443631126,
+          2.1319133247497835,
+          0.40815448265294196
+        ]
+      ],
+      "frames": [
+        {
+          "clip": "LEADER_Death",
+          "phase": 0.0
+        },
+        {
+          "clip": "LEADER_Death",
+          "phase": 0.3333333333333333
+        },
+        {
+          "clip": "LEADER_Death",
+          "phase": 0.6666666666666666
+        },
+        {
+          "clip": "LEADER_Death",
+          "phase": 1.0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Leader0Clip6": {
+      "first": 2670,
+      "count": 3,
+      "source": "BanditLeader\\Bandit_Leader.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.44883545765961697,
+          0.014000708187537892,
+          -0.22742462158203125
+        ],
+        [
+          0.41978427860182055,
+          2.131912883630886,
+          0.4081546408693971
+        ]
+      ],
+      "frames": [
+        {
+          "clip": "LEADER_Slash_Prepare",
+          "phase": 0.0
+        },
+        {
+          "clip": "LEADER_Slash_Prepare",
+          "phase": 0.5
+        },
+        {
+          "clip": "LEADER_Slash_Prepare",
+          "phase": 1.0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Leader0Clip7": {
+      "first": 2673,
+      "count": 5,
+      "source": "BanditLeader\\Bandit_Leader.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -1.3062741348046774,
+          0.014003415994281697,
+          -0.3098161174217745
+        ],
+        [
+          0.4786694902297708,
+          1.7616683681708571,
+          0.2987227008415837
+        ]
+      ],
+      "frames": [
+        {
+          "clip": "LEADER_Slash_Strike",
+          "phase": 0.0
+        },
+        {
+          "clip": "LEADER_Slash_Strike",
+          "phase": 0.25
+        },
+        {
+          "clip": "LEADER_Slash_Strike",
+          "phase": 0.5
+        },
+        {
+          "clip": "LEADER_Slash_Strike",
+          "phase": 0.75
+        },
+        {
+          "clip": "LEADER_Slash_Strike",
+          "phase": 1.0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Leader0Clip8": {
+      "first": 2678,
+      "count": 3,
+      "source": "BanditLeader\\Bandit_Leader.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.4135149257221955,
+          0.014003371446189915,
+          -0.26255780555577596
+        ],
+        [
+          0.9836195985872436,
+          1.7483922498757583,
+          0.7093736087336193
+        ]
+      ],
+      "frames": [
+        {
+          "clip": "LEADER_Slash_Recover",
+          "phase": 0.0
+        },
+        {
+          "clip": "LEADER_Slash_Recover",
+          "phase": 0.5
+        },
+        {
+          "clip": "LEADER_Slash_Recover",
+          "phase": 1.0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Leader0Clip9": {
+      "first": 2681,
+      "count": 3,
+      "source": "BanditLeader\\Bandit_Leader.glb",
+      "render_scale": 0.7475690262428052,
+      "bounds": [
+        [
+          -0.44883545765961697,
+          0.014000708187537892,
+          -0.22742462158203125
+        ],
+        [
+          0.41978427860182055,
+          2.131912883630886,
+          0.4081546408693971
+        ]
+      ],
+      "frames": [
+        {
+          "clip": "LEADER_Slam_Prepare",
+          "phase": 0.0
+        },
+        {
+          "clip": "LEADER_Slam_Prepare",
+          "phase": 0.5
+        },
+        {
+          "clip": "LEADER_Slam_Prepare",
+          "phase": 1.0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Leader0Clip10": {
+      "first": 2684,
+      "count": 6,
+      "source": "BanditLeader\\Bandit_Leader.glb",
+      "render_scale": 0.747569238580833,
+      "bounds": [
+        [
+          -0.38170450932899924,
+          0.014003434026389275,
+          -0.26512114894075234
+        ],
+        [
+          0.48263691925370855,
+          2.805385861407856,
+          0.2728035397212407
+        ]
+      ],
+      "frames": [
+        {
+          "clip": "LEADER_Slam_Strike",
+          "phase": 0.0
+        },
+        {
+          "clip": "LEADER_Slam_Strike",
+          "phase": 0.2
+        },
+        {
+          "clip": "LEADER_Slam_Strike",
+          "phase": 0.4
+        },
+        {
+          "clip": "LEADER_Slam_Strike",
+          "phase": 0.6
+        },
+        {
+          "clip": "LEADER_Slam_Strike",
+          "phase": 0.8
+        },
+        {
+          "clip": "LEADER_Slam_Strike",
+          "phase": 1.0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Leader0Clip11": {
+      "first": 2690,
+      "count": 4,
+      "source": "BanditLeader\\Bandit_Leader.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.4374392781309794,
+          0.014002857396163812,
+          -0.28588596402933986
+        ],
+        [
+          0.48881703453492054,
+          1.679360211928727,
+          1.1263813816607275
+        ]
+      ],
+      "frames": [
+        {
+          "clip": "LEADER_Slam_Recover",
+          "phase": 0.0
+        },
+        {
+          "clip": "LEADER_Slam_Recover",
+          "phase": 0.3333333333333333
+        },
+        {
+          "clip": "LEADER_Slam_Recover",
+          "phase": 0.6666666666666666
+        },
+        {
+          "clip": "LEADER_Slam_Recover",
+          "phase": 1.0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Leader1Clip0": {
+      "first": 2694,
+      "count": 2,
+      "source": "BanditLeader\\Bandit_Leader.glb",
+      "render_scale": 0.9490919394739945,
+      "bounds": [
+        [
+          -0.44883548205273416,
+          0.014001005600465981,
+          -0.22742462158203125
+        ],
+        [
+          0.4197842775196635,
+          2.1319126948670757,
+          0.40815465707342113
+        ]
+      ],
+      "frames": [
+        {
+          "clip": "LEADER_Idle",
+          "phase": 0.0
+        },
+        {
+          "clip": "LEADER_Idle",
+          "phase": 0.5
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Leader1Clip1": {
+      "first": 2696,
+      "count": 3,
+      "source": "BanditLeader\\Bandit_Leader.glb",
+      "render_scale": 0.9448293191061129,
+      "bounds": [
+        [
+          -0.4438320901563188,
+          0.004001035626227341,
+          -0.22104149546977483
+        ],
+        [
+          0.42271693175591574,
+          2.1319129177197924,
+          0.40907755495979947
+        ]
+      ],
+      "frames": [
+        {
+          "clip": "LEADER_Walk",
+          "phase": 0.0
+        },
+        {
+          "clip": "LEADER_Walk",
+          "phase": 0.3333333333333333
+        },
+        {
+          "clip": "LEADER_Walk",
+          "phase": 0.6666666666666666
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Leader1Clip2": {
+      "first": 2699,
+      "count": 3,
+      "source": "BanditLeader\\Bandit_Leader.glb",
+      "render_scale": 0.9449049999414169,
+      "bounds": [
+        [
+          -0.465583824775357,
+          0.014002343623832141,
+          -0.388222623610951
+        ],
+        [
+          0.45231719538359305,
+          2.1319127147393018,
+          0.5869940747388823
+        ]
+      ],
+      "frames": [
+        {
+          "clip": "LEADER_Run",
+          "phase": 0.0
+        },
+        {
+          "clip": "LEADER_Run",
+          "phase": 0.3333333333333333
+        },
+        {
+          "clip": "LEADER_Run",
+          "phase": 0.6666666666666666
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Leader1Clip3": {
+      "first": 2702,
+      "count": 3,
+      "source": "BanditLeader\\Bandit_Leader.glb",
+      "render_scale": 0.9490919394739945,
+      "bounds": [
+        [
+          -0.44883548205273416,
+          0.014001005600465981,
+          -0.22742462158203125
+        ],
+        [
+          0.4197842775196635,
+          2.1319126948670757,
+          0.40815465707342113
+        ]
+      ],
+      "frames": [
+        {
+          "clip": "LEADER_Alert",
+          "phase": 0.0
+        },
+        {
+          "clip": "LEADER_Alert",
+          "phase": 0.5
+        },
+        {
+          "clip": "LEADER_Alert",
+          "phase": 1.0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Leader1Clip4": {
+      "first": 2705,
+      "count": 2,
+      "source": "BanditLeader\\Bandit_Leader.glb",
+      "render_scale": 0.9490919394739945,
+      "bounds": [
+        [
+          -0.44883548205273416,
+          0.014001005600465981,
+          -0.22742462158203125
+        ],
+        [
+          0.4197842775196635,
+          2.1319126948670757,
+          0.40815465707342113
+        ]
+      ],
+      "frames": [
+        {
+          "clip": "LEADER_Hit",
+          "phase": 0.0
+        },
+        {
+          "clip": "LEADER_Hit",
+          "phase": 1.0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Leader1Clip5": {
+      "first": 2707,
+      "count": 4,
+      "source": "BanditLeader\\Bandit_Leader.glb",
+      "render_scale": 0.9490916886021274,
+      "bounds": [
+        [
+          -0.44883552634409685,
+          0.014001033832806245,
+          -0.22742462158203125
+        ],
+        [
+          0.41978431443631126,
+          2.1319133247497835,
+          0.40815448265294196
+        ]
+      ],
+      "frames": [
+        {
+          "clip": "LEADER_Death",
+          "phase": 0.0
+        },
+        {
+          "clip": "LEADER_Death",
+          "phase": 0.3333333333333333
+        },
+        {
+          "clip": "LEADER_Death",
+          "phase": 0.6666666666666666
+        },
+        {
+          "clip": "LEADER_Death",
+          "phase": 1.0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Leader1Clip6": {
+      "first": 2711,
+      "count": 3,
+      "source": "BanditLeader\\Bandit_Leader.glb",
+      "render_scale": 0.8651159999557319,
+      "bounds": [
+        [
+          -0.44883545765961697,
+          0.014000708187537892,
+          -0.22742462158203125
+        ],
+        [
+          0.41978427860182055,
+          2.131912883630886,
+          0.4081546408693971
+        ]
+      ],
+      "frames": [
+        {
+          "clip": "LEADER_Slash_Prepare",
+          "phase": 0.0
+        },
+        {
+          "clip": "LEADER_Slash_Prepare",
+          "phase": 0.5
+        },
+        {
+          "clip": "LEADER_Slash_Prepare",
+          "phase": 1.0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Leader1Clip7": {
+      "first": 2714,
+      "count": 5,
+      "source": "BanditLeader\\Bandit_Leader.glb",
+      "render_scale": 0.9185694621904862,
+      "bounds": [
+        [
+          -1.3062741348046774,
+          0.014003415994281697,
+          -0.3098161174217745
+        ],
+        [
+          0.4786694902297708,
+          1.7616683681708571,
+          0.2987227008415837
+        ]
+      ],
+      "frames": [
+        {
+          "clip": "LEADER_Slash_Strike",
+          "phase": 0.0
+        },
+        {
+          "clip": "LEADER_Slash_Strike",
+          "phase": 0.25
+        },
+        {
+          "clip": "LEADER_Slash_Strike",
+          "phase": 0.5
+        },
+        {
+          "clip": "LEADER_Slash_Strike",
+          "phase": 0.75
+        },
+        {
+          "clip": "LEADER_Slash_Strike",
+          "phase": 1.0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Leader1Clip8": {
+      "first": 2719,
+      "count": 3,
+      "source": "BanditLeader\\Bandit_Leader.glb",
+      "render_scale": 0.9490918767042124,
+      "bounds": [
+        [
+          -0.4135149257221955,
+          0.014003371446189915,
+          -0.26255780555577596
+        ],
+        [
+          0.9836195985872436,
+          1.7483922498757583,
+          0.7093736087336193
+        ]
+      ],
+      "frames": [
+        {
+          "clip": "LEADER_Slash_Recover",
+          "phase": 0.0
+        },
+        {
+          "clip": "LEADER_Slash_Recover",
+          "phase": 0.5
+        },
+        {
+          "clip": "LEADER_Slash_Recover",
+          "phase": 1.0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Leader1Clip9": {
+      "first": 2722,
+      "count": 3,
+      "source": "BanditLeader\\Bandit_Leader.glb",
+      "render_scale": 0.7757633472369112,
+      "bounds": [
+        [
+          -0.44883545765961697,
+          0.014000708187537892,
+          -0.22742462158203125
+        ],
+        [
+          0.41978427860182055,
+          2.131912883630886,
+          0.4081546408693971
+        ]
+      ],
+      "frames": [
+        {
+          "clip": "LEADER_Slam_Prepare",
+          "phase": 0.0
+        },
+        {
+          "clip": "LEADER_Slam_Prepare",
+          "phase": 0.5
+        },
+        {
+          "clip": "LEADER_Slam_Prepare",
+          "phase": 1.0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Leader1Clip10": {
+      "first": 2725,
+      "count": 6,
+      "source": "BanditLeader\\Bandit_Leader.glb",
+      "render_scale": 0.7757635631007098,
+      "bounds": [
+        [
+          -0.38170450932899924,
+          0.014003434026389275,
+          -0.26512114894075234
+        ],
+        [
+          0.48263691925370855,
+          2.805385861407856,
+          0.2728035397212407
+        ]
+      ],
+      "frames": [
+        {
+          "clip": "LEADER_Slam_Strike",
+          "phase": 0.0
+        },
+        {
+          "clip": "LEADER_Slam_Strike",
+          "phase": 0.2
+        },
+        {
+          "clip": "LEADER_Slam_Strike",
+          "phase": 0.4
+        },
+        {
+          "clip": "LEADER_Slam_Strike",
+          "phase": 0.6
+        },
+        {
+          "clip": "LEADER_Slam_Strike",
+          "phase": 0.8
+        },
+        {
+          "clip": "LEADER_Slam_Strike",
+          "phase": 1.0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Leader1Clip11": {
+      "first": 2731,
+      "count": 4,
+      "source": "BanditLeader\\Bandit_Leader.glb",
+      "render_scale": 0.9490918767042124,
+      "bounds": [
+        [
+          -0.4374392781309794,
+          0.014002857396163812,
+          -0.28588596402933986
+        ],
+        [
+          0.48881703453492054,
+          1.679360211928727,
+          1.1263813816607275
+        ]
+      ],
+      "frames": [
+        {
+          "clip": "LEADER_Slam_Recover",
+          "phase": 0.0
+        },
+        {
+          "clip": "LEADER_Slam_Recover",
+          "phase": 0.3333333333333333
+        },
+        {
+          "clip": "LEADER_Slam_Recover",
+          "phase": 0.6666666666666666
+        },
+        {
+          "clip": "LEADER_Slam_Recover",
+          "phase": 1.0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Leader2Clip0": {
+      "first": 2735,
+      "count": 2,
+      "source": "BanditLeader\\Bandit_Leader.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.44883548205273416,
+          0.014001005600465981,
+          -0.22742462158203125
+        ],
+        [
+          0.4197842775196635,
+          2.1319126948670757,
+          0.40815465707342113
+        ]
+      ],
+      "frames": [
+        {
+          "clip": "LEADER_Idle",
+          "phase": 0.0
+        },
+        {
+          "clip": "LEADER_Idle",
+          "phase": 0.5
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Leader2Clip1": {
+      "first": 2737,
+      "count": 3,
+      "source": "BanditLeader\\Bandit_Leader.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.4438320901563188,
+          0.004001035626227341,
+          -0.22104149546977483
+        ],
+        [
+          0.42271693175591574,
+          2.1319129177197924,
+          0.40907755495979947
+        ]
+      ],
+      "frames": [
+        {
+          "clip": "LEADER_Walk",
+          "phase": 0.0
+        },
+        {
+          "clip": "LEADER_Walk",
+          "phase": 0.3333333333333333
+        },
+        {
+          "clip": "LEADER_Walk",
+          "phase": 0.6666666666666666
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Leader2Clip2": {
+      "first": 2740,
+      "count": 3,
+      "source": "BanditLeader\\Bandit_Leader.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.465583824775357,
+          0.014002343623832141,
+          -0.388222623610951
+        ],
+        [
+          0.45231719538359305,
+          2.1319127147393018,
+          0.5869940747388823
+        ]
+      ],
+      "frames": [
+        {
+          "clip": "LEADER_Run",
+          "phase": 0.0
+        },
+        {
+          "clip": "LEADER_Run",
+          "phase": 0.3333333333333333
+        },
+        {
+          "clip": "LEADER_Run",
+          "phase": 0.6666666666666666
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Leader2Clip3": {
+      "first": 2743,
+      "count": 3,
+      "source": "BanditLeader\\Bandit_Leader.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.44883548205273416,
+          0.014001005600465981,
+          -0.22742462158203125
+        ],
+        [
+          0.4197842775196635,
+          2.1319126948670757,
+          0.40815465707342113
+        ]
+      ],
+      "frames": [
+        {
+          "clip": "LEADER_Alert",
+          "phase": 0.0
+        },
+        {
+          "clip": "LEADER_Alert",
+          "phase": 0.5
+        },
+        {
+          "clip": "LEADER_Alert",
+          "phase": 1.0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Leader2Clip4": {
+      "first": 2746,
+      "count": 2,
+      "source": "BanditLeader\\Bandit_Leader.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.44883548205273416,
+          0.014001005600465981,
+          -0.22742462158203125
+        ],
+        [
+          0.4197842775196635,
+          2.1319126948670757,
+          0.40815465707342113
+        ]
+      ],
+      "frames": [
+        {
+          "clip": "LEADER_Hit",
+          "phase": 0.0
+        },
+        {
+          "clip": "LEADER_Hit",
+          "phase": 1.0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Leader2Clip5": {
+      "first": 2748,
+      "count": 4,
+      "source": "BanditLeader\\Bandit_Leader.glb",
+      "render_scale": 0.9852885075218464,
+      "bounds": [
+        [
+          -0.44883552634409685,
+          0.014001033832806245,
+          -0.22742462158203125
+        ],
+        [
+          0.41978431443631126,
+          2.1319133247497835,
+          0.40815448265294196
+        ]
+      ],
+      "frames": [
+        {
+          "clip": "LEADER_Death",
+          "phase": 0.0
+        },
+        {
+          "clip": "LEADER_Death",
+          "phase": 0.3333333333333333
+        },
+        {
+          "clip": "LEADER_Death",
+          "phase": 0.6666666666666666
+        },
+        {
+          "clip": "LEADER_Death",
+          "phase": 1.0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Leader2Clip6": {
+      "first": 2752,
+      "count": 3,
+      "source": "BanditLeader\\Bandit_Leader.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.44883545765961697,
+          0.014000708187537892,
+          -0.22742462158203125
+        ],
+        [
+          0.41978427860182055,
+          2.131912883630886,
+          0.4081546408693971
+        ]
+      ],
+      "frames": [
+        {
+          "clip": "LEADER_Slash_Prepare",
+          "phase": 0.0
+        },
+        {
+          "clip": "LEADER_Slash_Prepare",
+          "phase": 0.5
+        },
+        {
+          "clip": "LEADER_Slash_Prepare",
+          "phase": 1.0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Leader2Clip7": {
+      "first": 2755,
+      "count": 5,
+      "source": "BanditLeader\\Bandit_Leader.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -1.3062741348046774,
+          0.014003415994281697,
+          -0.3098161174217745
+        ],
+        [
+          0.4786694902297708,
+          1.7616683681708571,
+          0.2987227008415837
+        ]
+      ],
+      "frames": [
+        {
+          "clip": "LEADER_Slash_Strike",
+          "phase": 0.0
+        },
+        {
+          "clip": "LEADER_Slash_Strike",
+          "phase": 0.25
+        },
+        {
+          "clip": "LEADER_Slash_Strike",
+          "phase": 0.5
+        },
+        {
+          "clip": "LEADER_Slash_Strike",
+          "phase": 0.75
+        },
+        {
+          "clip": "LEADER_Slash_Strike",
+          "phase": 1.0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Leader2Clip8": {
+      "first": 2760,
+      "count": 3,
+      "source": "BanditLeader\\Bandit_Leader.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.4135149257221955,
+          0.014003371446189915,
+          -0.26255780555577596
+        ],
+        [
+          0.9836195985872436,
+          1.7483922498757583,
+          0.7093736087336193
+        ]
+      ],
+      "frames": [
+        {
+          "clip": "LEADER_Slash_Recover",
+          "phase": 0.0
+        },
+        {
+          "clip": "LEADER_Slash_Recover",
+          "phase": 0.5
+        },
+        {
+          "clip": "LEADER_Slash_Recover",
+          "phase": 1.0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Leader2Clip9": {
+      "first": 2763,
+      "count": 3,
+      "source": "BanditLeader\\Bandit_Leader.glb",
+      "render_scale": 0.7896464529735552,
+      "bounds": [
+        [
+          -0.44883545765961697,
+          0.014000708187537892,
+          -0.22742462158203125
+        ],
+        [
+          0.41978427860182055,
+          2.131912883630886,
+          0.4081546408693971
+        ]
+      ],
+      "frames": [
+        {
+          "clip": "LEADER_Slam_Prepare",
+          "phase": 0.0
+        },
+        {
+          "clip": "LEADER_Slam_Prepare",
+          "phase": 0.5
+        },
+        {
+          "clip": "LEADER_Slam_Prepare",
+          "phase": 1.0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Leader2Clip10": {
+      "first": 2766,
+      "count": 6,
+      "source": "BanditLeader\\Bandit_Leader.glb",
+      "render_scale": 0.7896466994947727,
+      "bounds": [
+        [
+          -0.38170450932899924,
+          0.014003434026389275,
+          -0.26512114894075234
+        ],
+        [
+          0.48263691925370855,
+          2.805385861407856,
+          0.2728035397212407
+        ]
+      ],
+      "frames": [
+        {
+          "clip": "LEADER_Slam_Strike",
+          "phase": 0.0
+        },
+        {
+          "clip": "LEADER_Slam_Strike",
+          "phase": 0.2
+        },
+        {
+          "clip": "LEADER_Slam_Strike",
+          "phase": 0.4
+        },
+        {
+          "clip": "LEADER_Slam_Strike",
+          "phase": 0.6
+        },
+        {
+          "clip": "LEADER_Slam_Strike",
+          "phase": 0.8
+        },
+        {
+          "clip": "LEADER_Slam_Strike",
+          "phase": 1.0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Leader2Clip11": {
+      "first": 2772,
+      "count": 4,
+      "source": "BanditLeader\\Bandit_Leader.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.4374392781309794,
+          0.014002857396163812,
+          -0.28588596402933986
+        ],
+        [
+          0.48881703453492054,
+          1.679360211928727,
+          1.1263813816607275
+        ]
+      ],
+      "frames": [
+        {
+          "clip": "LEADER_Slam_Recover",
+          "phase": 0.0
+        },
+        {
+          "clip": "LEADER_Slam_Recover",
+          "phase": 0.3333333333333333
+        },
+        {
+          "clip": "LEADER_Slam_Recover",
+          "phase": 0.6666666666666666
+        },
+        {
+          "clip": "LEADER_Slam_Recover",
+          "phase": 1.0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Leader3Clip0": {
+      "first": 2776,
+      "count": 2,
+      "source": "BanditLeader\\Bandit_Leader.glb",
+      "render_scale": 0.9377627564832761,
+      "bounds": [
+        [
+          -0.44883548205273416,
+          0.014001005600465981,
+          -0.22742462158203125
+        ],
+        [
+          0.4197842775196635,
+          2.1319126948670757,
+          0.40815465707342113
+        ]
+      ],
+      "frames": [
+        {
+          "clip": "LEADER_Idle",
+          "phase": 0.0
+        },
+        {
+          "clip": "LEADER_Idle",
+          "phase": 0.5
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Leader3Clip1": {
+      "first": 2778,
+      "count": 3,
+      "source": "BanditLeader\\Bandit_Leader.glb",
+      "render_scale": 0.9336005425925794,
+      "bounds": [
+        [
+          -0.4438320901563188,
+          0.004001035626227341,
+          -0.22104149546977483
+        ],
+        [
+          0.42271693175591574,
+          2.1319129177197924,
+          0.40907755495979947
+        ]
+      ],
+      "frames": [
+        {
+          "clip": "LEADER_Walk",
+          "phase": 0.0
+        },
+        {
+          "clip": "LEADER_Walk",
+          "phase": 0.3333333333333333
+        },
+        {
+          "clip": "LEADER_Walk",
+          "phase": 0.6666666666666666
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Leader3Clip2": {
+      "first": 2781,
+      "count": 3,
+      "source": "BanditLeader\\Bandit_Leader.glb",
+      "render_scale": 0.933674682027862,
+      "bounds": [
+        [
+          -0.465583824775357,
+          0.014002343623832141,
+          -0.388222623610951
+        ],
+        [
+          0.45231719538359305,
+          2.1319127147393018,
+          0.5869940747388823
+        ]
+      ],
+      "frames": [
+        {
+          "clip": "LEADER_Run",
+          "phase": 0.0
+        },
+        {
+          "clip": "LEADER_Run",
+          "phase": 0.3333333333333333
+        },
+        {
+          "clip": "LEADER_Run",
+          "phase": 0.6666666666666666
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Leader3Clip3": {
+      "first": 2784,
+      "count": 3,
+      "source": "BanditLeader\\Bandit_Leader.glb",
+      "render_scale": 0.9377627564832761,
+      "bounds": [
+        [
+          -0.44883548205273416,
+          0.014001005600465981,
+          -0.22742462158203125
+        ],
+        [
+          0.4197842775196635,
+          2.1319126948670757,
+          0.40815465707342113
+        ]
+      ],
+      "frames": [
+        {
+          "clip": "LEADER_Alert",
+          "phase": 0.0
+        },
+        {
+          "clip": "LEADER_Alert",
+          "phase": 0.5
+        },
+        {
+          "clip": "LEADER_Alert",
+          "phase": 1.0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Leader3Clip4": {
+      "first": 2787,
+      "count": 2,
+      "source": "BanditLeader\\Bandit_Leader.glb",
+      "render_scale": 0.9377627564832761,
+      "bounds": [
+        [
+          -0.44883548205273416,
+          0.014001005600465981,
+          -0.22742462158203125
+        ],
+        [
+          0.4197842775196635,
+          2.1319126948670757,
+          0.40815465707342113
+        ]
+      ],
+      "frames": [
+        {
+          "clip": "LEADER_Hit",
+          "phase": 0.0
+        },
+        {
+          "clip": "LEADER_Hit",
+          "phase": 1.0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Leader3Clip5": {
+      "first": 2789,
+      "count": 4,
+      "source": "BanditLeader\\Bandit_Leader.glb",
+      "render_scale": 0.9279662936069961,
+      "bounds": [
+        [
+          -0.44883552634409685,
+          0.014001033832806245,
+          -0.22742462158203125
+        ],
+        [
+          0.41978431443631126,
+          2.1319133247497835,
+          0.40815448265294196
+        ]
+      ],
+      "frames": [
+        {
+          "clip": "LEADER_Death",
+          "phase": 0.0
+        },
+        {
+          "clip": "LEADER_Death",
+          "phase": 0.3333333333333333
+        },
+        {
+          "clip": "LEADER_Death",
+          "phase": 0.6666666666666666
+        },
+        {
+          "clip": "LEADER_Death",
+          "phase": 1.0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Leader3Clip6": {
+      "first": 2793,
+      "count": 3,
+      "source": "BanditLeader\\Bandit_Leader.glb",
+      "render_scale": 0.9377626820896902,
+      "bounds": [
+        [
+          -0.44883545765961697,
+          0.014000708187537892,
+          -0.22742462158203125
+        ],
+        [
+          0.41978427860182055,
+          2.131912883630886,
+          0.4081546408693971
+        ]
+      ],
+      "frames": [
+        {
+          "clip": "LEADER_Slash_Prepare",
+          "phase": 0.0
+        },
+        {
+          "clip": "LEADER_Slash_Prepare",
+          "phase": 0.5
+        },
+        {
+          "clip": "LEADER_Slash_Prepare",
+          "phase": 1.0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Leader3Clip7": {
+      "first": 2796,
+      "count": 5,
+      "source": "BanditLeader\\Bandit_Leader.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -1.3062741348046774,
+          0.014003415994281697,
+          -0.3098161174217745
+        ],
+        [
+          0.4786694902297708,
+          1.7616683681708571,
+          0.2987227008415837
+        ]
+      ],
+      "frames": [
+        {
+          "clip": "LEADER_Slash_Strike",
+          "phase": 0.0
+        },
+        {
+          "clip": "LEADER_Slash_Strike",
+          "phase": 0.25
+        },
+        {
+          "clip": "LEADER_Slash_Strike",
+          "phase": 0.5
+        },
+        {
+          "clip": "LEADER_Slash_Strike",
+          "phase": 0.75
+        },
+        {
+          "clip": "LEADER_Slash_Strike",
+          "phase": 1.0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Leader3Clip8": {
+      "first": 2801,
+      "count": 3,
+      "source": "BanditLeader\\Bandit_Leader.glb",
+      "render_scale": 0.9377626820896902,
+      "bounds": [
+        [
+          -0.4135149257221955,
+          0.014003371446189915,
+          -0.26255780555577596
+        ],
+        [
+          0.9836195985872436,
+          1.7483922498757583,
+          0.7093736087336193
+        ]
+      ],
+      "frames": [
+        {
+          "clip": "LEADER_Slash_Recover",
+          "phase": 0.0
+        },
+        {
+          "clip": "LEADER_Slash_Recover",
+          "phase": 0.5
+        },
+        {
+          "clip": "LEADER_Slash_Recover",
+          "phase": 1.0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Leader3Clip9": {
+      "first": 2804,
+      "count": 3,
+      "source": "BanditLeader\\Bandit_Leader.glb",
+      "render_scale": 0.8244751833607054,
+      "bounds": [
+        [
+          -0.44883545765961697,
+          0.014000708187537892,
+          -0.22742462158203125
+        ],
+        [
+          0.41978427860182055,
+          2.131912883630886,
+          0.4081546408693971
+        ]
+      ],
+      "frames": [
+        {
+          "clip": "LEADER_Slam_Prepare",
+          "phase": 0.0
+        },
+        {
+          "clip": "LEADER_Slam_Prepare",
+          "phase": 0.5
+        },
+        {
+          "clip": "LEADER_Slam_Prepare",
+          "phase": 1.0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Leader3Clip10": {
+      "first": 2807,
+      "count": 6,
+      "source": "BanditLeader\\Bandit_Leader.glb",
+      "render_scale": 0.7871703775137756,
+      "bounds": [
+        [
+          -0.38170450932899924,
+          0.014003434026389275,
+          -0.26512114894075234
+        ],
+        [
+          0.48263691925370855,
+          2.805385861407856,
+          0.2728035397212407
+        ]
+      ],
+      "frames": [
+        {
+          "clip": "LEADER_Slam_Strike",
+          "phase": 0.0
+        },
+        {
+          "clip": "LEADER_Slam_Strike",
+          "phase": 0.2
+        },
+        {
+          "clip": "LEADER_Slam_Strike",
+          "phase": 0.4
+        },
+        {
+          "clip": "LEADER_Slam_Strike",
+          "phase": 0.6
+        },
+        {
+          "clip": "LEADER_Slam_Strike",
+          "phase": 0.8
+        },
+        {
+          "clip": "LEADER_Slam_Strike",
+          "phase": 1.0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Leader3Clip11": {
+      "first": 2813,
+      "count": 4,
+      "source": "BanditLeader\\Bandit_Leader.glb",
+      "render_scale": 0.9377626820896902,
+      "bounds": [
+        [
+          -0.4374392781309794,
+          0.014002857396163812,
+          -0.28588596402933986
+        ],
+        [
+          0.48881703453492054,
+          1.679360211928727,
+          1.1263813816607275
+        ]
+      ],
+      "frames": [
+        {
+          "clip": "LEADER_Slam_Recover",
+          "phase": 0.0
+        },
+        {
+          "clip": "LEADER_Slam_Recover",
+          "phase": 0.3333333333333333
+        },
+        {
+          "clip": "LEADER_Slam_Recover",
+          "phase": 0.6666666666666666
+        },
+        {
+          "clip": "LEADER_Slam_Recover",
+          "phase": 1.0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
     }
   },
   "animation": {
@@ -14916,7 +16772,7 @@
       2.0
     ]
   },
-  "fingerprint": "e745011332c9156bac46f03f3f1fb65b9af384fd19503310c75b1499797daf58",
+  "fingerprint": "a84ff85e3826591bedfa8bcc39002f19ba864119a020e3a217415ee1f0496728",
   "sha256": {
     "Characters\\Humanoid_TribalWarrior.glb": "16fab967c988114644985723bbd7f3925337fd3b003ecea2bc5986027050a14b",
     "Combat\\Player_Spear.glb": "14130c90a147705df027a7804b25b1f151ccda60c5e17e89d026576ee1246366",
@@ -15250,7 +17106,14 @@
     "RuinedFortress\\Ruined_Fortress_Site_Collision.glb": "9938cdb81046268a7448c8d68637d3d821d9cb60860fea1e476ab87209b35c73",
     "RuinedFortress\\Ruined_Fortress_Site_Cutaway.glb": "d262c2fccce12f125c9da6df69cf6699d1534c7c5fc13dd77b5d5640882ef1e5",
     "RuinedFortress\\site_layout.json": "4d1853644dfb51a628cbc223e7b2482b2fd2cc15f9e2f6d2bb5dfde813d338b6",
-    "RuinedFortress\\validation_report.json": "24a57cb8ab93fe12550bda74a456f8c3edfd1e429005d8c115b830d783152734"
+    "RuinedFortress\\validation_report.json": "24a57cb8ab93fe12550bda74a456f8c3edfd1e429005d8c115b830d783152734",
+    "BanditLeader\\animation_timing.csv": "3b466f05b12fad767d0cc1b84cf5752bdb50c9ba6fe2aa55e25a11b66ee40b1b",
+    "BanditLeader\\attack_timing.csv": "189d06c0c978e3e3ea2c452b6b56efe562f02347a6d995f58558d535f6a6a956",
+    "BanditLeader\\Bandit_Leader.glb": "3d5510cef391811bd024f89c0262bebde266c95e931fc4419a9c62616d3fc6d6",
+    "BanditLeader\\Bandit_Leader_Collision.glb": "194d2ec48d1d12437d69ad1f5142008be8d865f43cd8e0a5198d930b575417d5",
+    "BanditLeader\\Bandit_Leader_Sword.glb": "8d3753bdb6e1423a540f24619050d399fab08693ba9ea4995d896d1420fa6e7c",
+    "BanditLeader\\leader_manifest.json": "1d6838ecf478776c5179d3d8e1935c2217321fd012594e69eba429b44ad74bec",
+    "BanditLeader\\validation_report.json": "d3340aaee290864a76fb50918ff7bf375a4a25b5f6927193543dfd38a916bfa1"
   },
   "checkpoint": {
     "first": 903,
@@ -15554,5 +17417,717 @@
     ],
     "collision_count": 73
   },
-  "fortress_base_fingerprint": "19acf94fef3efb46fa5dcec1cc3614f96b51766bff0b20e02aa4e59f1b327609"
+  "fortress_base_fingerprint": "19acf94fef3efb46fa5dcec1cc3614f96b51766bff0b20e02aa4e59f1b327609",
+  "leader": {
+    "first": 2653,
+    "assets": [
+      "Leader0Clip0",
+      "Leader0Clip1",
+      "Leader0Clip2",
+      "Leader0Clip3",
+      "Leader0Clip4",
+      "Leader0Clip5",
+      "Leader0Clip6",
+      "Leader0Clip7",
+      "Leader0Clip8",
+      "Leader0Clip9",
+      "Leader0Clip10",
+      "Leader0Clip11",
+      "Leader1Clip0",
+      "Leader1Clip1",
+      "Leader1Clip2",
+      "Leader1Clip3",
+      "Leader1Clip4",
+      "Leader1Clip5",
+      "Leader1Clip6",
+      "Leader1Clip7",
+      "Leader1Clip8",
+      "Leader1Clip9",
+      "Leader1Clip10",
+      "Leader1Clip11",
+      "Leader2Clip0",
+      "Leader2Clip1",
+      "Leader2Clip2",
+      "Leader2Clip3",
+      "Leader2Clip4",
+      "Leader2Clip5",
+      "Leader2Clip6",
+      "Leader2Clip7",
+      "Leader2Clip8",
+      "Leader2Clip9",
+      "Leader2Clip10",
+      "Leader2Clip11",
+      "Leader3Clip0",
+      "Leader3Clip1",
+      "Leader3Clip2",
+      "Leader3Clip3",
+      "Leader3Clip4",
+      "Leader3Clip5",
+      "Leader3Clip6",
+      "Leader3Clip7",
+      "Leader3Clip8",
+      "Leader3Clip9",
+      "Leader3Clip10",
+      "Leader3Clip11"
+    ],
+    "tiles": [
+      [
+        1536,
+        1536
+      ],
+      [
+        1664,
+        1536
+      ],
+      [
+        7680,
+        2816
+      ],
+      [
+        7808,
+        2816
+      ],
+      [
+        7936,
+        2816
+      ],
+      [
+        6656,
+        3968
+      ],
+      [
+        6784,
+        3968
+      ],
+      [
+        6912,
+        3968
+      ],
+      [
+        6656,
+        4352
+      ],
+      [
+        6784,
+        4352
+      ],
+      [
+        6912,
+        4352
+      ],
+      [
+        2688,
+        1536
+      ],
+      [
+        2816,
+        1536
+      ],
+      [
+        5632,
+        4480
+      ],
+      [
+        5760,
+        4480
+      ],
+      [
+        5888,
+        4480
+      ],
+      [
+        6016,
+        4480
+      ],
+      [
+        5120,
+        4736
+      ],
+      [
+        5248,
+        4736
+      ],
+      [
+        5376,
+        4736
+      ],
+      [
+        5120,
+        5120
+      ],
+      [
+        5248,
+        5120
+      ],
+      [
+        5376,
+        5120
+      ],
+      [
+        5504,
+        5120
+      ],
+      [
+        5632,
+        5120
+      ],
+      [
+        6656,
+        4992
+      ],
+      [
+        6784,
+        4992
+      ],
+      [
+        6912,
+        4992
+      ],
+      [
+        5760,
+        5120
+      ],
+      [
+        5888,
+        5120
+      ],
+      [
+        6016,
+        5120
+      ],
+      [
+        5376,
+        5248
+      ],
+      [
+        5504,
+        5248
+      ],
+      [
+        5632,
+        5248
+      ],
+      [
+        5760,
+        5248
+      ],
+      [
+        5888,
+        5248
+      ],
+      [
+        6016,
+        5248
+      ],
+      [
+        4096,
+        5376
+      ],
+      [
+        4224,
+        5376
+      ],
+      [
+        4352,
+        5376
+      ],
+      [
+        4480,
+        5376
+      ],
+      [
+        6912,
+        4736
+      ],
+      [
+        7040,
+        4736
+      ],
+      [
+        5632,
+        5376
+      ],
+      [
+        5760,
+        5376
+      ],
+      [
+        5888,
+        5376
+      ],
+      [
+        4096,
+        5504
+      ],
+      [
+        4224,
+        5504
+      ],
+      [
+        4352,
+        5504
+      ],
+      [
+        5632,
+        5504
+      ],
+      [
+        5760,
+        5504
+      ],
+      [
+        5888,
+        5504
+      ],
+      [
+        6912,
+        5248
+      ],
+      [
+        7040,
+        5248
+      ],
+      [
+        4096,
+        5632
+      ],
+      [
+        4224,
+        5632
+      ],
+      [
+        4352,
+        5632
+      ],
+      [
+        4480,
+        5632
+      ],
+      [
+        5632,
+        5632
+      ],
+      [
+        5760,
+        5632
+      ],
+      [
+        5888,
+        5632
+      ],
+      [
+        5120,
+        5760
+      ],
+      [
+        5248,
+        5760
+      ],
+      [
+        5376,
+        5760
+      ],
+      [
+        5504,
+        5760
+      ],
+      [
+        5632,
+        5760
+      ],
+      [
+        4096,
+        5760
+      ],
+      [
+        4224,
+        5760
+      ],
+      [
+        4352,
+        5760
+      ],
+      [
+        5760,
+        5760
+      ],
+      [
+        5888,
+        5760
+      ],
+      [
+        6016,
+        5760
+      ],
+      [
+        5120,
+        5888
+      ],
+      [
+        5248,
+        5888
+      ],
+      [
+        5376,
+        5888
+      ],
+      [
+        5504,
+        5888
+      ],
+      [
+        5632,
+        5888
+      ],
+      [
+        5760,
+        5888
+      ],
+      [
+        4096,
+        5888
+      ],
+      [
+        4224,
+        5888
+      ],
+      [
+        4352,
+        5888
+      ],
+      [
+        4480,
+        5888
+      ],
+      [
+        6656,
+        5504
+      ],
+      [
+        6784,
+        5504
+      ],
+      [
+        4096,
+        6016
+      ],
+      [
+        4224,
+        6016
+      ],
+      [
+        4352,
+        6016
+      ],
+      [
+        5120,
+        6016
+      ],
+      [
+        5248,
+        6016
+      ],
+      [
+        5376,
+        6016
+      ],
+      [
+        5504,
+        6016
+      ],
+      [
+        5632,
+        6016
+      ],
+      [
+        5760,
+        6016
+      ],
+      [
+        5888,
+        5888
+      ],
+      [
+        6016,
+        5888
+      ],
+      [
+        3968,
+        6144
+      ],
+      [
+        4096,
+        6144
+      ],
+      [
+        4224,
+        6144
+      ],
+      [
+        4352,
+        6144
+      ],
+      [
+        1920,
+        6144
+      ],
+      [
+        2048,
+        6144
+      ],
+      [
+        2176,
+        6144
+      ],
+      [
+        5120,
+        6144
+      ],
+      [
+        5248,
+        6144
+      ],
+      [
+        5376,
+        6144
+      ],
+      [
+        5504,
+        6144
+      ],
+      [
+        5632,
+        6144
+      ],
+      [
+        5760,
+        6144
+      ],
+      [
+        5888,
+        6144
+      ],
+      [
+        6016,
+        6144
+      ],
+      [
+        3968,
+        6272
+      ],
+      [
+        4096,
+        6272
+      ],
+      [
+        4224,
+        6272
+      ],
+      [
+        5120,
+        6272
+      ],
+      [
+        5248,
+        6272
+      ],
+      [
+        5376,
+        6272
+      ],
+      [
+        5504,
+        6272
+      ],
+      [
+        5632,
+        6272
+      ],
+      [
+        5760,
+        6272
+      ],
+      [
+        3968,
+        6400
+      ],
+      [
+        4096,
+        6400
+      ],
+      [
+        4224,
+        6400
+      ],
+      [
+        4352,
+        6400
+      ],
+      [
+        5888,
+        6016
+      ],
+      [
+        6016,
+        6016
+      ],
+      [
+        5120,
+        6400
+      ],
+      [
+        5248,
+        6400
+      ],
+      [
+        5376,
+        6400
+      ],
+      [
+        5504,
+        6400
+      ],
+      [
+        5632,
+        6400
+      ],
+      [
+        5760,
+        6400
+      ],
+      [
+        3968,
+        6528
+      ],
+      [
+        4096,
+        6528
+      ],
+      [
+        4224,
+        6528
+      ],
+      [
+        0,
+        6272
+      ],
+      [
+        128,
+        6272
+      ],
+      [
+        5120,
+        6528
+      ],
+      [
+        5248,
+        6528
+      ],
+      [
+        5376,
+        6528
+      ],
+      [
+        5504,
+        6528
+      ],
+      [
+        5632,
+        6528
+      ],
+      [
+        5760,
+        6528
+      ],
+      [
+        5888,
+        6528
+      ],
+      [
+        3968,
+        6656
+      ],
+      [
+        4096,
+        6656
+      ],
+      [
+        4224,
+        6656
+      ],
+      [
+        4352,
+        6656
+      ],
+      [
+        4480,
+        6656
+      ],
+      [
+        3968,
+        6784
+      ],
+      [
+        4096,
+        6784
+      ],
+      [
+        4224,
+        6784
+      ],
+      [
+        3968,
+        6912
+      ],
+      [
+        4096,
+        6912
+      ],
+      [
+        4224,
+        6912
+      ],
+      [
+        3840,
+        7552
+      ],
+      [
+        3968,
+        7552
+      ],
+      [
+        4096,
+        7552
+      ],
+      [
+        4224,
+        7552
+      ],
+      [
+        4352,
+        7552
+      ],
+      [
+        4480,
+        7552
+      ],
+      [
+        4096,
+        7040
+      ],
+      [
+        4224,
+        7040
+      ],
+      [
+        4352,
+        7040
+      ],
+      [
+        4480,
+        7040
+      ]
+    ]
+  },
+  "leader_base_fingerprint": "e745011332c9156bac46f03f3f1fb65b9af384fd19503310c75b1499797daf58"
 }

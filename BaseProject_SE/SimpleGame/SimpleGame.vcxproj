@@ -47,6 +47,7 @@
     <ClCompile Include="LevelOneMainReunion.cpp" />
     <ClCompile Include="LevelOneBanditPatrol.cpp" />
     <ClCompile Include="LevelOneBanditCamp.cpp" />
+    <ClCompile Include="LevelOneBanditLeader.cpp" />
     <ClCompile Include="LevelOneFortress.cpp" />
     <ClCompile Include="LevelOneNorthwest.cpp" />
     <ClCompile Include="LevelOneWildlife.cpp" />
@@ -82,6 +83,7 @@
     <ClInclude Include="WorldSettings.h" />
     <ClInclude Include="LevelMap.h" />
     <ClInclude Include="WildlifeSettings.h" />
+    <ClInclude Include="LeaderSettings.h" />
     <ClInclude Include="BanditSettings.h" />
     <ClInclude Include="LevelOne.h" />
     <ClInclude Include="Renderer.h" />

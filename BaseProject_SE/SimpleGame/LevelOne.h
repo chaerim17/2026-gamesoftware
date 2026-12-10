@@ -745,6 +745,21 @@ class LevelOne
         size_t step = 0;
     };
 
+    struct BanditLeader
+    {
+        bool placed = false, encountered = false, defeated = false;
+        int attack = 0, sequence = 0;
+        BanditActor actor;
+    } banditLeader;
+
+    void BeginBanditLeader();
+    void UpdateBanditLeader(float dt);
+    void HurtBanditLeader();
+    void MoveBanditLeader(Point goal, float speed, float dt);
+    bool LeaderCanOccupy(Point point, bool ignoreActors) const;
+    bool LeaderThreatNear(Point point) const;
+    void DrawBanditLeader(Renderer& renderer);
+
     struct BanditCamp
     {
         bool placed = false, discovered = false;

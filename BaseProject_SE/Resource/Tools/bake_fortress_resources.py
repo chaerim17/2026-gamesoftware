@@ -26,6 +26,8 @@ tool = Path(__file__).with_name('bake_resources.py')
 manifest = json.loads((args.output / 'manifest.json').read_text(encoding='utf-8'))
 if 'patrol_route' not in manifest:
     raise ValueError('Patrol base extension required; use full bake first')
+if 'leader' in manifest:
+    raise ValueError('Leader extension present; use full bake to preserve extensions')
 raw = (args.output / 'world-atlas.bin').read_bytes()
 magic, width, height, count, identity = struct.unpack_from('<IIIIQ', raw)
 if magic != MAGIC or height != 8192 or width != 8192:

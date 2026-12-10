@@ -119,6 +119,8 @@ bool LevelOne::BanditCanOccupy(Point point, bool ignoreActors) const
 
 bool LevelOne::BanditThreatNear(Point point) const
 {
+    if (LeaderThreatNear(point))
+        return true;
     for (const auto& actor : banditCamp.actors)
         if (actor.health > 0 && Distance(point, actor.position) < 10 && map.ClearLine(point, actor.position))
             return true;

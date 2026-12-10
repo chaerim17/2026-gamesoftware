@@ -14,6 +14,7 @@
 #include "../Resource/Baked/BanditCampLayout.h"
 #include "../Resource/Baked/PatrolRouteLayout.h"
 #include "../Resource/Baked/FortressLayout.h"
+#include "../Resource/Baked/LeaderLayout.h"
 #include "GameStorage.h"
 #include "Platform.h"
 #include <fstream>
@@ -90,11 +91,34 @@ void Renderer::BanditCharacter(Point feet, int direction, int clip, float age, f
         flash > 0);
 }
 
-void Renderer::PatrolProp(Point feet,int asset,int direction)
+void Renderer::LeaderCharacter(Point feet, int direction, int clip, float age, float gait, float flash)
 {
-    if (asset<0 || asset>3) return;
-    ResourceQuad(PatrolRouteResources::First[asset]+static_cast<unsigned>(direction%2),feet,
-        1.f/PatrolRouteResources::Scales[asset],{1,1,1});
+    if (direction < 0 || direction > 3 || clip < 0 || clip > 11)
+        return;
+    const auto& animation = LeaderResources::Clips[clip];
+    float phase =
+        animation.speed > 0 ? gait / (animation.speed * animation.seconds) : age / animation.seconds;
+    if (animation.loop)
+        phase -= std::floor(phase);
+    else
+        phase = std::min(1.f, std::max(0.f, phase));
+    unsigned frame = std::min(animation.frames - 1,
+        static_cast<unsigned>(phase * (animation.loop ? animation.frames : animation.frames - 1)));
+    ResourceQuad(LeaderResources::First[direction][clip] + frame,
+        feet,
+        1.f / LeaderResources::Scales[direction][clip],
+        {1, 1, 1},
+        flash > 0);
+}
+
+void Renderer::PatrolProp(Point feet, int asset, int direction)
+{
+    if (asset < 0 || asset > 3)
+        return;
+    ResourceQuad(PatrolRouteResources::First[asset] + static_cast<unsigned>(direction % 2),
+        feet,
+        1.f / PatrolRouteResources::Scales[asset],
+        {1, 1, 1});
 }
 
 void Renderer::FortressProp(Point feet,int asset,int direction)

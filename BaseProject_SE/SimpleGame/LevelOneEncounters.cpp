@@ -7,7 +7,7 @@ bool LevelOne::CanMoveActor(Point position, bool ignoreGuard) const
 {
     if (bearCave.inside)
         return CaveCanOccupy(position, !ignoreGuard);
-    return BanditCanOccupy(position, ignoreGuard) && WildlifeCanOccupy(position, ignoreGuard) &&
+    return LeaderCanOccupy(position, ignoreGuard) && BanditCanOccupy(position, ignoreGuard) && WildlifeCanOccupy(position, ignoreGuard) &&
            map.CanOccupy(position) && CheckpointCanOccupy(position, ignoreGuard) &&
            CommunityCanOccupy(position, ignoreGuard) && SurveyCanOccupy(position, ignoreGuard) &&
            (!landmarks[0].placed || Distance(position, landmarks[0].position) > .9f) &&
