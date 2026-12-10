@@ -418,6 +418,7 @@ class Renderer
     void BanditProp(Point feet, int asset);
     void BanditCharacter(Point feet, int direction, int clip, float age, float gait, float flash);
     void PatrolProp(Point feet, int asset, int direction = 0);
+    void FortressProp(Point feet,int asset,int direction);
     void SettledProp(Point feet, int asset);
     void SettledAction(Point feet, int action, float age);
     void FinaleProp(Point feet, int asset, int fire, float age);

@@ -14488,6 +14488,412 @@
         0.0,
         0.0
       ]
+    },
+    "Fortress0Direction0": {
+      "first": 2639,
+      "count": 1,
+      "source": "RuinedFortress\\Ruined_Fortress_Gate.glb",
+      "render_scale": 0.5541960750953836,
+      "bounds": [
+        [
+          -5.674999952316284,
+          -0.030000008642673492,
+          -1.9669422571100852
+        ],
+        [
+          5.674999952316284,
+          5.349999934434891,
+          1.7199999690055847
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Fortress1Direction0": {
+      "first": 2640,
+      "count": 1,
+      "source": "RuinedFortress\\Fortress_Wall_Straight.glb",
+      "render_scale": 0.8381733304621195,
+      "bounds": [
+        [
+          -2.98749977350235,
+          0.012000083923339844,
+          -0.5950000286102295
+        ],
+        [
+          2.9875004291534424,
+          4.349999934434891,
+          0.5950000286102295
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Fortress1Direction1": {
+      "first": 2641,
+      "count": 1,
+      "source": "RuinedFortress\\Fortress_Wall_Straight.glb",
+      "render_scale": 0.8324850251080946,
+      "bounds": [
+        [
+          -2.98749977350235,
+          0.012000083923339844,
+          -0.5950000286102295
+        ],
+        [
+          2.9875004291534424,
+          4.349999934434891,
+          0.5950000286102295
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Fortress2Direction0": {
+      "first": 2642,
+      "count": 1,
+      "source": "RuinedFortress\\Fortress_Wall_Corner.glb",
+      "render_scale": 0.944195007766925,
+      "bounds": [
+        [
+          -0.5499999523162842,
+          0.012500017881393433,
+          -2.9850001335144043
+        ],
+        [
+          2.9850001335144043,
+          3.5874999165534973,
+          0.550000011920929
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Fortress2Direction1": {
+      "first": 2643,
+      "count": 1,
+      "source": "RuinedFortress\\Fortress_Wall_Corner.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.5499999523162842,
+          0.012500017881393433,
+          -2.9850001335144043
+        ],
+        [
+          2.9850001335144043,
+          3.5874999165534973,
+          0.550000011920929
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Fortress2Direction2": {
+      "first": 2644,
+      "count": 1,
+      "source": "RuinedFortress\\Fortress_Wall_Corner.glb",
+      "render_scale": 0.944195007766925,
+      "bounds": [
+        [
+          -0.5499999523162842,
+          0.012500017881393433,
+          -2.9850001335144043
+        ],
+        [
+          2.9850001335144043,
+          3.5874999165534973,
+          0.550000011920929
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Fortress2Direction3": {
+      "first": 2645,
+      "count": 1,
+      "source": "RuinedFortress\\Fortress_Wall_Corner.glb",
+      "render_scale": 0.944195007766925,
+      "bounds": [
+        [
+          -0.5499999523162842,
+          0.012500017881393433,
+          -2.9850001335144043
+        ],
+        [
+          2.9850001335144043,
+          3.5874999165534973,
+          0.550000011920929
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Fortress3Direction0": {
+      "first": 2646,
+      "count": 1,
+      "source": "RuinedFortress\\Fortress_Wall_End.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.9874998331069946,
+          0.0,
+          -0.7250000238418579
+        ],
+        [
+          1.1000000983476639,
+          4.349999934434891,
+          0.7250000238418579
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Fortress3Direction1": {
+      "first": 2647,
+      "count": 1,
+      "source": "RuinedFortress\\Fortress_Wall_End.glb",
+      "render_scale": 0.9575852323263414,
+      "bounds": [
+        [
+          -0.9874998331069946,
+          0.0,
+          -0.7250000238418579
+        ],
+        [
+          1.1000000983476639,
+          4.349999934434891,
+          0.7250000238418579
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Fortress4Direction0": {
+      "first": 2648,
+      "count": 1,
+      "source": "RuinedFortress\\Fortress_Wall_Collapsed.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -2.9849997758865356,
+          -0.04999999701976776,
+          -0.6599999666213989
+        ],
+        [
+          2.9850003719329834,
+          1.8850000351667404,
+          0.9599999487400055
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Fortress4Direction1": {
+      "first": 2649,
+      "count": 1,
+      "source": "RuinedFortress\\Fortress_Wall_Collapsed.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -2.9849997758865356,
+          -0.04999999701976776,
+          -0.6599999666213989
+        ],
+        [
+          2.9850003719329834,
+          1.8850000351667404,
+          0.9599999487400055
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Fortress5Direction0": {
+      "first": 2650,
+      "count": 1,
+      "source": "RuinedFortress\\Fortress_Interior_Rubble.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -2.324999988079071,
+          -0.06999999284744263,
+          -1.2649999856948853
+        ],
+        [
+          2.2712717056274414,
+          2.419999971985817,
+          2.353345481890407
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Fortress6Direction0": {
+      "first": 2651,
+      "count": 1,
+      "source": "RuinedFortress\\Fortress_Battle_Edge_Props.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -1.987500011920929,
+          0.0,
+          -1.3499999530613422
+        ],
+        [
+          2.2302722930908203,
+          3.0999999046325684,
+          0.3700000047683716
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Fortress7Direction0": {
+      "first": 2652,
+      "count": 1,
+      "source": "RuinedFortress\\Fortress_Outer_Terrain.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -2.130000025033951,
+          -0.11999999731779099,
+          -0.5249999761581421
+        ],
+        [
+          2.130000025033951,
+          0.46000000089406967,
+          1.4599999785423279
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
     }
   },
   "animation": {
@@ -14510,7 +14916,7 @@
       2.0
     ]
   },
-  "fingerprint": "19acf94fef3efb46fa5dcec1cc3614f96b51766bff0b20e02aa4e59f1b327609",
+  "fingerprint": "e745011332c9156bac46f03f3f1fb65b9af384fd19503310c75b1499797daf58",
   "sha256": {
     "Characters\\Humanoid_TribalWarrior.glb": "16fab967c988114644985723bbd7f3925337fd3b003ecea2bc5986027050a14b",
     "Combat\\Player_Spear.glb": "14130c90a147705df027a7804b25b1f151ccda60c5e17e89d026576ee1246366",
@@ -14820,7 +15226,31 @@
     "PatrolRouteProps\\review_layout.json": "1d8c21ba25df3defcbd82d79241d59aee9d611b5ae8ec1d27bcb833434e659ad",
     "PatrolRouteProps\\Small_Forest_Obstacles.glb": "874955adf58b13441e5e9be77750a00354e462d6d2b95ea92af34207db6ca031",
     "PatrolRouteProps\\Small_Forest_Obstacles_Collision.glb": "747b1f90e13477db6b7c3fd0260bc5144424af287cf4d057e6e5e2c2b7f4c01c",
-    "PatrolRouteProps\\validation_report.json": "06ad8e26d017355fe5aac6ffdf9c99611246a33d053fa6bda787b8165f02146d"
+    "PatrolRouteProps\\validation_report.json": "06ad8e26d017355fe5aac6ffdf9c99611246a33d053fa6bda787b8165f02146d",
+    "RuinedFortress\\asset_manifest.json": "40e07d20cd1d9cf7bbcd075c781674020dda2591859db5219811d991f58a469f",
+    "RuinedFortress\\Fortress_Battle_Edge_Props.glb": "16845875c85d4f3f6cf528d2d57bb823d850b0fe3004cff7cc407f228b17f7a0",
+    "RuinedFortress\\Fortress_Battle_Edge_Props_Collision.glb": "ccd7aa0332c3446e1e7b661c47116ad4a43ba9cea2facdc6dda5df9f2b0c4311",
+    "RuinedFortress\\Fortress_Interior_Rubble.glb": "8c2d55cedeea0a6c70efe97477fe2930993040e8f443ce606b7212f6271b5201",
+    "RuinedFortress\\Fortress_Interior_Rubble_Collision.glb": "0c30b419ed86004d1ee36c583cb7ea7405f271ebc3c08b1be1037c3ae0a88ba9",
+    "RuinedFortress\\Fortress_Outer_Terrain.glb": "e52538c031b265088df002e2825a4753ea742cff4cc808e7261b9a9474dde706",
+    "RuinedFortress\\Fortress_Outer_Terrain_Collision.glb": "9d30b6568ef8b72b59f32c8b0457b118d018bd088d69d292d82d69dd61968652",
+    "RuinedFortress\\Fortress_Wall_Collapsed.glb": "5838c3a66ba29340fecbd15571e16e18ef57e548c19959852e3818e69ec3e6ee",
+    "RuinedFortress\\Fortress_Wall_Collapsed_Collision.glb": "6743d367d9249e881206a90df3e25e5028a6e222ad30dc5c463a3e94ab09ef96",
+    "RuinedFortress\\Fortress_Wall_Corner.glb": "53605982cc9cc9a93d710aa41d6ebeed0096383ef52b1f8d4f3ac7b1eabe704a",
+    "RuinedFortress\\Fortress_Wall_Corner_Collision.glb": "b08cf4fd74d7c22b7c05dfb6905a59c1016fae1cb0cb39a3c8451072d90224ee",
+    "RuinedFortress\\Fortress_Wall_End.glb": "fafc3f001c8e9d0b4cdb94990495c2044ee853839de3d51b0bf54b0ed49b63d7",
+    "RuinedFortress\\Fortress_Wall_End_Collision.glb": "9b790a7c8259718a5af6b388043fe7471f136b7f6728c0f8ab5a661f76311c4f",
+    "RuinedFortress\\Fortress_Wall_Kit.glb": "e6b2e98f615223038ec28605636121af1f97367e43a2ed99f8f2bc8b7db05b2f",
+    "RuinedFortress\\Fortress_Wall_Kit_Collision.glb": "2f2bad2dd365ccf04ba5f86dec2265a6726a6fd163bd426a0c20093ca58e5c7b",
+    "RuinedFortress\\Fortress_Wall_Straight.glb": "f1c7fe90d31b0ffc408e657adba3101e282c89d492fd2ee63f755775d2f68fb5",
+    "RuinedFortress\\Fortress_Wall_Straight_Collision.glb": "8b5aa01fc7881644c8f061b2b2c5d1e5c651270fd8bb4ab7b33d4ae41cc2f071",
+    "RuinedFortress\\Ruined_Fortress_Gate.glb": "d9628377ab5ddbb7d30602a9b0b665266e419d982d2f72d14b317fa547de1ef6",
+    "RuinedFortress\\Ruined_Fortress_Gate_Collision.glb": "2cbf0d73ddee0d51610a671cf9b4755a9f52e37446820d1c011da092fc765065",
+    "RuinedFortress\\Ruined_Fortress_Site.glb": "e05c817a134d9ddd1f6935b0506bb7374daa9f1b6707fb9086ac6a5ef9046886",
+    "RuinedFortress\\Ruined_Fortress_Site_Collision.glb": "9938cdb81046268a7448c8d68637d3d821d9cb60860fea1e476ab87209b35c73",
+    "RuinedFortress\\Ruined_Fortress_Site_Cutaway.glb": "d262c2fccce12f125c9da6df69cf6699d1534c7c5fc13dd77b5d5640882ef1e5",
+    "RuinedFortress\\site_layout.json": "4d1853644dfb51a628cbc223e7b2482b2fd2cc15f9e2f6d2bb5dfde813d338b6",
+    "RuinedFortress\\validation_report.json": "24a57cb8ab93fe12550bda74a456f8c3edfd1e429005d8c115b830d783152734"
   },
   "checkpoint": {
     "first": 903,
@@ -15045,5 +15475,84 @@
       "PatrolProp3"
     ]
   },
-  "patrol_route_base_fingerprint": "86cc8b3b842dc8a4c27e6f96fbe7f1f1d90288786ae79d71eee39854128c42fa"
+  "patrol_route_base_fingerprint": "86cc8b3b842dc8a4c27e6f96fbe7f1f1d90288786ae79d71eee39854128c42fa",
+  "fortress": {
+    "first": 2639,
+    "assets": [
+      "Fortress0Direction0",
+      "Fortress1Direction0",
+      "Fortress1Direction1",
+      "Fortress2Direction0",
+      "Fortress2Direction1",
+      "Fortress2Direction2",
+      "Fortress2Direction3",
+      "Fortress3Direction0",
+      "Fortress3Direction1",
+      "Fortress4Direction0",
+      "Fortress4Direction1",
+      "Fortress5Direction0",
+      "Fortress6Direction0",
+      "Fortress7Direction0"
+    ],
+    "tiles": [
+      [
+        6912,
+        4096
+      ],
+      [
+        4096,
+        4608
+      ],
+      [
+        4352,
+        4608
+      ],
+      [
+        5632,
+        4608
+      ],
+      [
+        5888,
+        4608
+      ],
+      [
+        4096,
+        4864
+      ],
+      [
+        4352,
+        4864
+      ],
+      [
+        5120,
+        4864
+      ],
+      [
+        5376,
+        4864
+      ],
+      [
+        5632,
+        4864
+      ],
+      [
+        5888,
+        4864
+      ],
+      [
+        4096,
+        5120
+      ],
+      [
+        4352,
+        5120
+      ],
+      [
+        5120,
+        5120
+      ]
+    ],
+    "collision_count": 73
+  },
+  "fortress_base_fingerprint": "19acf94fef3efb46fa5dcec1cc3614f96b51766bff0b20e02aa4e59f1b327609"
 }

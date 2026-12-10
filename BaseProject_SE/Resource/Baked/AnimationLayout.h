@@ -3,8 +3,8 @@
 namespace ResourceAnimation
 {
 constexpr unsigned AtlasWidth=8192, AtlasHeight=8192;
-constexpr std::uint32_t Magic=0x33544152, Count=2639, FingerprintLow=0xef3efb46u, FingerprintHigh=0x19acf94fu;
-constexpr const char* BuildId="19acf94fef3efb46";
+constexpr std::uint32_t Magic=0x33544152, Count=2653, FingerprintLow=0x32c9156bu, FingerprintHigh=0xe7450113u;
+constexpr const char* BuildId="e745011332c9156b";
 constexpr float WalkStride[]={0.66670000f,0.95388000f,0.82032000f,1.03020000f};
 constexpr float RunStride[]={1.95009750f,2.25000000f,1.93496000f,2.43000000f};
 constexpr float IdleSeconds[]={2.00000000f,2.00000000f,2.00000000f,2.00000000f};

@@ -434,6 +434,14 @@ void LevelOne::DrawWorld(Renderer& r)
         if (Visible(banditCamp.routeProps[i].position, 200))
             items.push_back(
                 {banditCamp.routeProps[i].position.x + banditCamp.routeProps[i].position.y, 38, i});
+    for (int i = 0; i < static_cast<int>(fortress.props.size()); ++i)
+        if (Visible(fortress.props[i].position, 500))
+            items.push_back({fortress.props[i].position.x + fortress.props[i].position.y, 39, i});
+    for (int i = 0; i < static_cast<int>(fortress.foundations.size()); ++i)
+        if (Visible(fortress.foundations[i].position, 300))
+            items.push_back({fortress.foundations[i].position.x + fortress.foundations[i].position.y,
+                39,
+                static_cast<int>(fortress.props.size()) + i});
     std::stable_sort(items.begin(),
         items.end(),
         [](const DrawItem& a, const DrawItem& b)
@@ -443,6 +451,7 @@ void LevelOne::DrawWorld(Renderer& r)
 
     for (const DrawItem& item : items)
     {
+        if (item.type == 39) { DrawFortress(r,item.index); continue; }
         if (item.type == 38)
         {
             DrawBanditRouteProp(r, item.index);
@@ -1940,8 +1949,10 @@ void LevelOne::DrawWorldMap(Renderer& r)
     if (northwestRegion.placed)
     {
         const Color plotColor(.45f, .78f, .9f);
-        const char* names[] = {
-            northwestRegion.outpostReady ? "버려진 초소" : "초소 터", banditCamp.placed ? "산적 야영지" : "야영지 터", "산성 터", "전투장"};
+        const char* names[] = {northwestRegion.outpostReady ? "버려진 초소" : "초소 터",
+            banditCamp.placed ? "산적 야영지" : "야영지 터",
+            fortress.placed ? "폐허 산성" : "산성 터",
+            "전투장"};
         for (const auto& path : northwestRegion.paths)
             for (size_t i = 1; i < path.size(); ++i)
                 r.Line(position(path[i - 1]), position(path[i]), 1, plotColor);
@@ -2011,7 +2022,9 @@ void LevelOne::DrawWorldMap(Renderer& r)
     r.Text(760, 365, "현재 위치", Gold, 1.5f);
     r.Text(760,
         330,
-        northwestRegion.placed ? "북서 산성 권역 · 공간 확보" : "북서 산성 권역 · 배치 공간 없음",
+        fortress.placed
+            ? (fortress.connected ? "폐허 산성 · 성문 통행 연결" : "폐허 산성 · 통행 미확인")
+            : (northwestRegion.placed ? "북서 산성 권역 · 공간 확보" : "북서 산성 권역 · 배치 공간 없음"),
         Cream,
         1.f);
     char coordinates[96];

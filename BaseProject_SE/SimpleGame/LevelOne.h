@@ -695,6 +695,27 @@ class LevelOne
     int NearbyNorthwestInspect() const;
     bool InteractNorthwestOutpost();
     void DrawNorthwestOutpost(Renderer& renderer, int index);
+
+    struct FortressFoundation
+    {
+        Point position, half;
+        float angle;
+    };
+
+    struct FortressState
+    {
+        bool placed = false, connected = false, discovered = false;
+        Point origin = {}, front = {}, forest = {}, merge = {}, gate = {}, inside = {}, courtyard = {},
+              arena = {}, retreat = {};
+        std::vector<SceneProp> props;
+        std::vector<FortressFoundation> foundations;
+        std::vector<Point> frontPath, interiorPath, retreatPath, forestPath;
+    } fortress;
+
+    void BeginFortress();
+    void LinkFortressRoutes();
+    void UpdateFortress();
+    void DrawFortress(Renderer& renderer, int index);
     bool NorthwestReserved(Point point, float margin = 0) const;
     enum class BanditState
     {

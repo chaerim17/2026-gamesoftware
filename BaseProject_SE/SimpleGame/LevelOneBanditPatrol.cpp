@@ -42,6 +42,7 @@ void LevelOne::BeginBanditRoutes()
     Point start = {
         outpost.x - northwestRegion.halfSizes[0].x - 8, outpost.y + northwestRegion.halfSizes[0].y + 7};
     Point finish = {fort.x, fort.y + northwestRegion.halfSizes[2].y + 3};
+    if (fortress.placed) finish.x=fortress.forest.x;
     float flank = std::min(
         camp.origin.x - northwestRegion.halfSizes[1].x - 14, fort.x - northwestRegion.halfSizes[2].x - 8);
     const std::array<Point, 4> wanted = {

@@ -13,6 +13,7 @@
 #include "../Resource/Baked/BorderPostLayout.h"
 #include "../Resource/Baked/BanditCampLayout.h"
 #include "../Resource/Baked/PatrolRouteLayout.h"
+#include "../Resource/Baked/FortressLayout.h"
 #include "GameStorage.h"
 #include "Platform.h"
 #include <fstream>
@@ -94,6 +95,14 @@ void Renderer::PatrolProp(Point feet,int asset,int direction)
     if (asset<0 || asset>3) return;
     ResourceQuad(PatrolRouteResources::First[asset]+static_cast<unsigned>(direction%2),feet,
         1.f/PatrolRouteResources::Scales[asset],{1,1,1});
+}
+
+void Renderer::FortressProp(Point feet,int asset,int direction)
+{
+    if (asset<0 || asset>=8) return;
+    direction=(direction%4+4)%4;
+    ResourceQuad(FortressResources::First[asset][direction],feet,
+        1.f/FortressResources::Scales[asset][direction],{1,1,1});
 }
 
 bool Renderer::LoadResourceAssets()
