@@ -1040,6 +1040,7 @@ class LevelOne
     static float Distance(Point a, Point b);
     static Point Normalize(Point value);
     void DrawWorld(Renderer& renderer);
+    void DrawPlayer(Renderer& renderer);
     void DrawHud(Renderer& renderer);
     void DrawMap(Renderer& renderer);
     void DrawWorldMap(Renderer& renderer);
@@ -1109,7 +1110,7 @@ class LevelOne
     int health = 100;
     int facing = 0, attackFacing = 0;
     float clock = 0;
-    float steps = 0;
+    float walkPhase = 0;
     float attackAge = 10;
     float attackCooldown = 0;
     float attackInputBuffer = 0;

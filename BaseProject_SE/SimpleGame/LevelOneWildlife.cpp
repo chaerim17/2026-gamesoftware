@@ -1002,18 +1002,6 @@ void LevelOne::DrawBearCave(Renderer& r)
     r.WildCave(Project({0, 0}));
     Point cache = {WildlifeResources::Reward_Position.x, WildlifeResources::Reward_Position.y};
     r.WildProp(Project(cache), bearCave.claimed ? 6 : 5);
-    auto drawPlayer = [&]()
-    {
-        if (immunity == 0 || static_cast<int>(clock * 18) % 2 == 0 || health == 0)
-            r.ArmedCharacter(Project(player),
-                static_cast<int>(progress.equippedWeapon),
-                attackAge < progress.AttackDuration() ? attackFacing : facing,
-                steps,
-                attackAge,
-                attackAge < progress.AttackDuration() ? 2
-                : moving                              ? 3
-                                                      : 0);
-    };
     auto drawBoss = [&]()
     {
         const auto& boss = bearCave.boss;
@@ -1021,13 +1009,13 @@ void LevelOne::DrawBearCave(Renderer& r)
     };
     if (player.x + player.y < bearCave.boss.position.x + bearCave.boss.position.y)
     {
-        drawPlayer();
+        DrawPlayer(r);
         drawBoss();
     }
     else
     {
         drawBoss();
-        drawPlayer();
+        DrawPlayer(r);
     }
     Point exit = Project({WildlifeResources::Transition_Inside.x, WildlifeResources::Transition_Inside.y});
     r.Text(exit.x - 55, exit.y - 30, "[E] 바깥으로 철수", {.85f, .85f, .65f}, 1.f);

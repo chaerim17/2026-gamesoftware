@@ -10,6 +10,18 @@ namespace
     // Wolves acquire targets within 10 units; leave room for short obstacle detours.
     constexpr int EnemyPathRadius = 24;
 
+    constexpr float GroundScreenX = 28.f, GroundScreenY = 15.f;
+    constexpr float PlayerScreenSpeed = 180.f;
+    // One full left/right walking cycle, in projected ground pixels.
+    constexpr float PlayerWalkStridePixels = 128.f;
+
+    float GroundScreenDistance(Point delta)
+    {
+        float x = (delta.x - delta.y) * GroundScreenX;
+        float y = (delta.x + delta.y) * GroundScreenY;
+        return std::sqrt(x * x + y * y);
+    }
+
 }
 
 LevelOne::LevelOne(const std::function<void(const char*)>& loading)
@@ -93,13 +105,13 @@ Point LevelOne::Project(Point p, float height) const
 {
     float x = p.x - camera.x;
     float y = p.y - camera.y;
-    return {640 + (x - y) * 28, 420 + (x + y) * 15 - height};
+    return {640 + (x - y) * GroundScreenX, 420 + (x + y) * GroundScreenY - height};
 }
 
 Point LevelOne::World(Point p) const
 {
-    float x = (p.x - 640) / 28;
-    float y = (p.y - 420) / 15;
+    float x = (p.x - 640) / GroundScreenX;
+    float y = (p.y - 420) / GroundScreenY;
     return {camera.x + (x + y) * .5f, camera.y + (y - x) * .5f};
 }
 
@@ -146,7 +158,7 @@ void LevelOne::RestartWorld(const std::function<void(const char*)>& loading)
     landmarks = {};
     lookoutElevation = 0;
     lookoutDirection = 0;
-    clock = steps = 0;
+    clock = walkPhase = 0;
     aim = attackAim = {1, 1};
     facing = 0;
     player = map.Villages()[1].center;
@@ -1091,19 +1103,24 @@ void LevelOne::Update(float dt)
         player = MoveCombatActor(player, dodgeDirection, duration * 15.f);
         dodgeTime = std::max(0.f, dodgeTime - dt);
         moving = Distance(old, player) > .001f;
-        steps += Distance(old, player);
     }
     else if (sx != 0 || sy != 0)
     {
-        Point direction = Normalize({sx / 28 + sy / 15, sy / 15 - sx / 28});
+        Point direction = Normalize({sx / GroundScreenX + sy / GroundScreenY,
+            sy / GroundScreenY - sx / GroundScreenX});
         aim = direction;
         facing = std::fabs(sx) > std::fabs(sy) ? (sx < 0 ? 1 : 2) : (sy < 0 ? 3 : 0);
-        float speed = attackAge < progress.AttackDuration() ? 3.6f : 6.f;
+        // Normalize after projection, so vertical/horizontal/diagonal travel looks equally fast.
+        float speed = PlayerScreenSpeed / GroundScreenDistance(direction);
+        if (attackAge < progress.AttackDuration())
+            speed *= .6f;
         Point old = player;
+        float travelledPixels = 0;
         // 보행도 짧게 나눠 검사해 프레임 간격이 커져도 얇은 방벽을 넘지 않음.
         float remaining = speed * dt;
         while (remaining > .0001f)
         {
+            Point beforeStep = player;
             float amount = std::min(remaining, .12f);
             Point delta = {direction.x * amount, direction.y * amount};
             Point next = {player.x + delta.x, player.y + delta.y};
@@ -1118,11 +1135,13 @@ void LevelOne::Update(float dt)
                 if (CanMoveActor(vertical))
                     player = vertical;
             }
+            travelledPixels += GroundScreenDistance({player.x - beforeStep.x, player.y - beforeStep.y});
             remaining -= amount;
         }
 
         moving = Distance(old, player) > .001f;
-        steps += Distance(old, player);
+        // Collisions, wall sliding and attack slowdown advance the feet by actual travel only.
+        walkPhase = std::fmod(walkPhase + travelledPixels / PlayerWalkStridePixels, 1.f);
     }
 
     if ((keys[' '] || attackInputBuffer > 0) && attackCooldown == 0)

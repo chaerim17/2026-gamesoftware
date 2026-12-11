@@ -876,28 +876,7 @@ void LevelOne::DrawWorld(Renderer& r)
         }
         else if (item.type == 4)
         {
-            if (immunity == 0 || static_cast<int>(clock * 18) % 2 == 0 || health == 0)
-            {
-                if (lookoutDirection != 0)
-                {
-                    r.ClimbingCharacter(
-                        Project(player, lookoutElevation), lookoutDirection > 0 ? lookoutElevation : 0);
-                }
-                else
-                {
-                    // Visual root motion only: collision and attack origin stay at the player.
-                    float thrust = progress.AttackVisualOffset(attackAge);
-                    Point pose = {player.x + attackAim.x * thrust, player.y + attackAim.y * thrust};
-                    r.ArmedCharacter(Project(pose, lookoutElevation),
-                        static_cast<int>(progress.equippedWeapon),
-                        attackAge < progress.AttackDuration() ? attackFacing : facing,
-                        steps,
-                        progress.AttackAnimationAge(attackAge),
-                        attackAge < progress.AttackDuration() ? 2
-                        : moving                              ? 3
-                                                              : 0);
-                }
-            }
+            DrawPlayer(r);
         }
         else
         {
@@ -1023,6 +1002,27 @@ void LevelOne::DrawWorld(Renderer& r)
             }
         }
     }
+}
+
+void LevelOne::DrawPlayer(Renderer& r)
+{
+    if (immunity > 0 && static_cast<int>(clock * 18) % 2 != 0 && health > 0)
+        return;
+    if (lookoutDirection != 0)
+    {
+        r.ClimbingCharacter(Project(player, lookoutElevation), lookoutDirection > 0 ? lookoutElevation : 0);
+        return;
+    }
+    bool attacking = attackAge < progress.AttackDuration();
+    int weapon = static_cast<int>(progress.equippedWeapon);
+    float thrust = progress.AttackVisualOffset(attackAge);
+    Point pose = {player.x + attackAim.x * thrust, player.y + attackAim.y * thrust};
+    r.ArmedCharacter(Project(pose, lookoutElevation),
+        weapon,
+        attacking ? attackFacing : facing,
+        walkPhase * ResourceAnimation::CombatWalkStride[weapon],
+        progress.AttackAnimationAge(attackAge),
+        attacking ? 2 : moving ? 1 : 0);
 }
 
 void LevelOne::DrawMap(Renderer& r)
