@@ -161,6 +161,7 @@ void LevelOne::RestartWorld(const std::function<void(const char*)>& loading)
     clock = walkPhase = 0;
     aim = attackAim = {1, 1};
     facing = 0;
+    walkDiagonal = -1;
     player = map.Villages()[1].center;
     player.y += 2;
     camera = player;
@@ -1091,6 +1092,7 @@ void LevelOne::Update(float dt)
 
     float sx = (keys['d'] ? 1.f : 0.f) - (keys['a'] ? 1.f : 0.f);
     float sy = (keys['s'] ? 1.f : 0.f) - (keys['w'] ? 1.f : 0.f);
+    walkDiagonal = -1;
 
     if (UpdateLookoutMovement(dt))
     {
@@ -1110,6 +1112,8 @@ void LevelOne::Update(float dt)
             sy / GroundScreenY - sx / GroundScreenX});
         aim = direction;
         facing = std::fabs(sx) > std::fabs(sy) ? (sx < 0 ? 1 : 2) : (sy < 0 ? 3 : 0);
+        if (sx != 0 && sy != 0)
+            walkDiagonal = sy > 0 ? (sx < 0 ? 0 : 1) : (sx > 0 ? 2 : 3);
         // Normalize after projection, so vertical/horizontal/diagonal travel looks equally fast.
         float speed = PlayerScreenSpeed / GroundScreenDistance(direction);
         if (attackAge < progress.AttackDuration())

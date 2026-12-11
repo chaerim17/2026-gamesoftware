@@ -150,6 +150,8 @@ void Renderer::ReleaseAssets()
         glDeleteTextures(1, &resourceAtlas);
     if (terrainAtlas)
         glDeleteTextures(1, &terrainAtlas);
+    if (playerDiagonalAtlas)
+        glDeleteTextures(1, &playerDiagonalAtlas);
     delete font;
     font = nullptr;
     if (fontTex)

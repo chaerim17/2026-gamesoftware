@@ -1022,7 +1022,8 @@ void LevelOne::DrawPlayer(Renderer& r)
         attacking ? attackFacing : facing,
         walkPhase * ResourceAnimation::CombatWalkStride[weapon],
         progress.AttackAnimationAge(attackAge),
-        attacking ? 2 : moving ? 1 : 0);
+        attacking ? 2 : moving ? 1 : 0,
+        walkDiagonal);
 }
 
 void LevelOne::DrawMap(Renderer& r)

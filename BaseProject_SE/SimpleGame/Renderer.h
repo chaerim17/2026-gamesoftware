@@ -31,7 +31,8 @@ enum class Material
     Font = 9,
     Flame = 10,
     Resource = 11,
-    ResourceFlash = 12
+    ResourceFlash = 12,
+    PlayerDiagonal = 13
 };
 
 enum class ModelKind
@@ -405,7 +406,8 @@ class Renderer
     void Flame(Point base, float scale = 1);
     bool ToCanvas(int x, int y, Point& output) const;
     void Character(Point feet, int appearance, int direction, float frame, int motion = 1);
-    void ArmedCharacter(Point feet, int weapon, int direction, float steps, float attackAge, int motion);
+    void ArmedCharacter(Point feet, int weapon, int direction, float steps, float attackAge, int motion,
+        int diagonal = -1);
     void GuardCharacter(Point feet, int direction, float steps, float attackAge, bool walking);
     void CheckpointAsset(
         Point feet, int asset, int direction, int clip = 0, float age = 0, bool flash = false);
@@ -457,6 +459,7 @@ class Renderer
 
     std::vector<ResourceSprite> resourceSprites;
     GLuint resourceAtlas = 0, terrainAtlas = 0;
+    GLuint playerDiagonalAtlas = 0;
     bool LoadResourceAssets();
     void ResourceQuad(unsigned index, Point base, float scale, Color tint, bool flash = false);
     struct FontCache;

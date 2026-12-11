@@ -1109,6 +1109,7 @@ class LevelOne
     Panel mapReturnPanel = Panel::None;
     int health = 100;
     int facing = 0, attackFacing = 0;
+    int walkDiagonal = -1; // Screen directions: SW=0, SE=1, NE=2, NW=3; cardinal=-1.
     float clock = 0;
     float walkPhase = 0;
     float attackAge = 10;

@@ -1,6 +1,7 @@
 ﻿#include "stdafx.h"
 #include "Renderer.h"
 #include "../Resource/Baked/AnimationLayout.h"
+#include "../Resource/Baked/PlayerDiagonals/PlayerDiagonalLayout.h"
 #include "../Resource/Baked/CheckpointLayout.h"
 #include "../Resource/Baked/CommunityLayout.h"
 #include "../Resource/Baked/SurveyLayout.h"
@@ -23,6 +24,40 @@
 #include <cmath>
 #include <cstdint>
 #include <algorithm>
+
+namespace
+{
+    bool ReadAtlasPixels(std::ifstream& file, std::vector<unsigned char>& pixels)
+    {
+        // Shared lossless RGBA run/literal decoding for world and player atlases.
+        size_t written = 0, total = pixels.size() / 4;
+        while (written < total)
+        {
+            uint32_t token = 0;
+            file.read(reinterpret_cast<char*>(&token), sizeof(token));
+            size_t count = token & 0x7fffffffu;
+            if (!file || !count || count > total - written)
+                return false;
+            if (token & 0x80000000u)
+            {
+                unsigned char color[4];
+                file.read(reinterpret_cast<char*>(color), sizeof(color));
+                if (!file)
+                    return false;
+                for (size_t i = 0; i < count; ++i)
+                    std::copy(color, color + 4, pixels.data() + (written + i) * 4);
+            }
+            else
+            {
+                file.read(reinterpret_cast<char*>(pixels.data() + written * 4), count * 4);
+                if (!file)
+                    return false;
+            }
+            written += count;
+        }
+        return file.peek() == std::char_traits<char>::eof();
+    }
+}
 
 void Renderer::WildAnimal(Point feet, int species, int clip, int facing, float age, float gait, float flash)
 {
@@ -164,33 +199,7 @@ bool Renderer::LoadResourceAssets()
             return false;
     }
     std::vector<unsigned char> pixels(static_cast<size_t>(header[1]) * header[2] * 4);
-    // RAT3: 연속 색상 반복과 원본 픽셀 블록을 손실 없이 복원함.
-    size_t written = 0, total = pixels.size() / 4;
-    while (written < total)
-    {
-        uint32_t token = 0;
-        file.read(reinterpret_cast<char*>(&token), sizeof(token));
-        size_t count = token & 0x7fffffffu;
-        if (!file || !count || count > total - written)
-            return false;
-        if (token & 0x80000000u)
-        {
-            unsigned char color[4];
-            file.read(reinterpret_cast<char*>(color), sizeof(color));
-            if (!file)
-                return false;
-            for (size_t i = 0; i < count; ++i)
-                std::copy(color, color + 4, pixels.data() + (written + i) * 4);
-        }
-        else
-        {
-            file.read(reinterpret_cast<char*>(pixels.data() + written * 4), count * 4);
-            if (!file)
-                return false;
-        }
-        written += count;
-    }
-    if (file.peek() != std::char_traits<char>::eof())
+    if (!ReadAtlasPixels(file, pixels))
         return false;
     GLint maximum = 0;
     glGetIntegerv(GL_MAX_TEXTURE_SIZE, &maximum);
@@ -218,6 +227,21 @@ bool Renderer::LoadResourceAssets()
     if (!terrain)
         return false;
     upload(terrainAtlas, 1024, 128, pixels.data());
+    std::ifstream diagonals(directory / "PlayerDiagonals" / "player-diagonals.bin", std::ios::binary);
+    uint32_t diagonalHeader[6] = {};
+    diagonals.read(reinterpret_cast<char*>(diagonalHeader), sizeof(diagonalHeader));
+    using namespace PlayerDiagonalAnimation;
+    if (!diagonals || diagonalHeader[0] != Magic || diagonalHeader[1] != AtlasWidth ||
+        diagonalHeader[2] != AtlasHeight || diagonalHeader[3] != Rows ||
+        diagonalHeader[4] != FingerprintLow || diagonalHeader[5] != FingerprintHigh)
+    {
+        std::cerr << "PlayerDiagonals/player-diagonals.bin이 없거나 형식이 다릅니다.\n";
+        return false;
+    }
+    pixels.resize(static_cast<size_t>(AtlasWidth) * AtlasHeight * 4);
+    if (!ReadAtlasPixels(diagonals, pixels))
+        return false;
+    upload(playerDiagonalAtlas, AtlasWidth, AtlasHeight, pixels.data());
     std::cout << "Resource 개선 모델·애니메이션 캐시 로딩 완료 | build_id=" << ResourceAnimation::BuildId
               << "\n";
     return true;
@@ -356,10 +380,25 @@ void Renderer::Model(ModelKind kind,
     ResourceQuad(sprite, base, scale, tint, flash > 0);
 }
 
-void Renderer::ArmedCharacter(Point feet, int weapon, int direction, float steps, float attackAge, int motion)
+void Renderer::ArmedCharacter(Point feet, int weapon, int direction, float steps, float attackAge, int motion,
+    int diagonal)
 {
     if (weapon < 0 || weapon > 1)
     {
+        return;
+    }
+    if (motion == 1 && diagonal >= 0 && diagonal < 4)
+    {
+        using namespace PlayerDiagonalAnimation;
+        unsigned frame = static_cast<unsigned>(steps / ResourceAnimation::CombatWalkStride[weapon] * Frames) % Frames;
+        unsigned row = static_cast<unsigned>(weapon * 4 + diagonal);
+        float x = feet.x - AnchorX, y = feet.y - AnchorY;
+        float u0 = frame * FrameSize / static_cast<float>(AtlasWidth);
+        float u1 = (frame + 1) * FrameSize / static_cast<float>(AtlasWidth);
+        float v0 = row * FrameSize / static_cast<float>(AtlasHeight);
+        float v1 = (row + 1) * FrameSize / static_cast<float>(AtlasHeight);
+        SurfaceQuad({x, y}, {x + FrameSize, y}, {x + FrameSize, y + FrameSize}, {x, y + FrameSize},
+            {u0, v0}, {u1, v0}, {u1, v1}, {u0, v1}, Material::PlayerDiagonal, {1.08f, 1.05f, .96f});
         return;
     }
     unsigned offset = 0;
