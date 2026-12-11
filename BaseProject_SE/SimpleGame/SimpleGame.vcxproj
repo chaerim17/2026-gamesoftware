@@ -50,6 +50,7 @@
     <ClCompile Include="LevelOneBanditLeader.cpp" />
     <ClCompile Include="LevelOneFortressRewards.cpp" />
     <ClCompile Include="LevelOneFortress.cpp" />
+    <ClCompile Include="LevelOneNorthwestUi.cpp" />
     <ClCompile Include="LevelOneNorthwest.cpp" />
     <ClCompile Include="LevelOneWildlife.cpp" />
     <ClCompile Include="LevelOneSettledLife.cpp" />

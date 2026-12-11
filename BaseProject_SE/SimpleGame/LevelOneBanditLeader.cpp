@@ -101,6 +101,16 @@ void LevelOne::MoveBanditLeader(Point goal, float speed, float dt)
     }
 }
 
+void LevelOne::DiscoverBanditLeader()
+{
+    if (banditLeader.encountered || !banditLeader.placed || bearCave.inside || health <= 0)
+        return;
+    banditLeader.encountered = true;
+    fortress.discovered = true;
+    journal.push_back("폐허 산성: 큰 검을 든 산적 대장을 직접 확인했다. 성문으로 물러날 수 있다.");
+    Notice("산적 대장 · 준비 동작을 보고 회피 · 회복 중 반격");
+}
+
 void LevelOne::UpdateBanditLeader(float dt)
 {
     if (!banditLeader.placed || bearCave.inside)
@@ -144,13 +154,7 @@ void LevelOne::UpdateBanditLeader(float dt)
         {
             actor.facing = BanditFacing({player.x - actor.position.x, player.y - actor.position.y});
             SetBanditState(actor, BanditState::Alert, 3);
-            if (!leader.encountered)
-            {
-                leader.encountered = true;
-                journal.push_back(
-                    "폐허 산성: 큰 검을 든 산적 대장이 전투장을 지키고 있다. 성문으로 물러날 수 있다.");
-                Notice("산적 대장 · 준비 동작을 보고 회피 · 회복 중 반격");
-            }
+            DiscoverBanditLeader();
         }
         return;
     }
@@ -255,6 +259,7 @@ void LevelOne::HurtBanditLeader()
     Point edge = {actor.position.x + toward.x * .3f, actor.position.y + toward.y * .3f};
     if (!WeaponHits(actor.position) && !WeaponHits(edge))
         return;
+    DiscoverBanditLeader();
     int damage = std::max(1, progress.Attack() - LeaderSettings::Armor);
     if (actor.state == BanditState::Recover)
         damage += damage / 2;

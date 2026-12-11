@@ -166,7 +166,7 @@ bool LevelOne::NorthwestReserved(Point point, float margin) const
 void LevelOne::BeginNorthwestRegion()
 {
     northwestRegion = NorthwestRegion{};
-    // 0 초소, 1 야영지, 2 산성, 3 산성 안 대장 전투장. 건물·적은 후속 단계에서 연결함.
+    // 0 초소, 1 야영지, 2 산성, 3 산성 안 대장 전투장. 원본 기준 부지를 먼저 확보함.
     const std::array<Point, 4> offsets = {Point{22, 46}, Point{-4, 20}, Point{0, -26}, Point{0, -31}};
     const std::array<Point, 4> halfSizes = {Point{6, 5}, Point{13, 11}, Point{26, 22}, Point{11, 10}};
     auto reachable = map.Distances(map.Index(map.Camp()));

@@ -1045,6 +1045,8 @@ void LevelOne::DrawMap(Renderer& r)
             r.Rect(p.x, p.y, 1.8f * mapScale, 1.5f * mapScale, color);
         }
     }
+    for (int site = 0; site < 3; ++site)
+        DrawNorthwestMapMarker(r, position(northwestRegion.sites[site]), site, true);
     for (const Enemy& enemy : enemies)
     {
         float distance = Distance(player, enemy.position);
@@ -1203,7 +1205,7 @@ void LevelOne::DrawMap(Renderer& r)
     }
     Point hero = position(player);
     r.Ellipse(hero.x, hero.y, 3, 3, Cream, 8);
-    r.Text(1054, 207, "발견 지형·굴 / 근처 적·동물", Cream, .9f);
+    r.Text(1054, 207, "발견 장소·굴 / 근처 적·동물", Cream, .9f);
 }
 
 void LevelOne::DrawHud(Renderer& r)
@@ -1297,6 +1299,7 @@ void LevelOne::DrawHud(Renderer& r)
         }
     }
     DrawJourney(r);
+    DrawNorthwestHud(r);
     if (playerVillageCargo >= 0)
     {
         const auto& link = villageLinks[playerVillageCargo];
@@ -1795,6 +1798,7 @@ void LevelOne::DrawPanels(Renderer& r)
                     : "J 또는 Esc 닫기 · 금빛 지도 표식이 현재 목적지입니다.",
                 Gold,
                 1.2f);
+            DrawNorthwestJournal(r);
         }
         return;
     }
@@ -1977,6 +1981,30 @@ void LevelOne::DrawWorldMap(Renderer& r)
             std::max(2.f, building.halfSize.y * scale * 2),
             {.73f, .57f, .37f});
     }
+    // 전체 지도는 배치를 공개하지만 발견·목격·회수 상태는 읽기만 함.
+    for (const auto& path : northwestRegion.paths)
+        for (size_t i = 1; i < path.size(); ++i)
+            r.Line(position(path[i - 1]), position(path[i]), 1, {.35f, .55f, .58f});
+    for (size_t i = 1; i < banditCamp.patrolPath.size(); ++i)
+        r.Line(
+            position(banditCamp.patrolPath[i - 1]), position(banditCamp.patrolPath[i]), 1, {.9f, .55f, .25f});
+    for (size_t i = 1; i < banditCamp.bypass.size(); ++i)
+        r.Line(position(banditCamp.bypass[i - 1]), position(banditCamp.bypass[i]), 1, {.5f, .85f, .6f});
+    if (!banditCamp.bypass.empty())
+    {
+        Point p = position(banditCamp.bypass.front());
+        r.Text(p.x - 10, p.y + 5, "숲 우회", {.5f, .85f, .6f}, .8f);
+    }
+    for (int site = 0; site < 3; ++site)
+        DrawNorthwestMapMarker(r, position(northwestRegion.sites[site]), site, false);
+    if (banditLeader.defeated && fortressRewards.placed && fortressRewards.chestReady &&
+        !fortressRewards.claimed)
+    {
+        Point p = position(fortressRewards.chest);
+        r.Rect(p.x - 3, p.y - 2, 6, 5, {.5f, .9f, .65f});
+        r.Line({p.x - 3, p.y}, {p.x + 3, p.y}, 1, Ink);
+        r.Text(p.x + 6, p.y - 17, "보관함", {.5f, .9f, .65f}, .75f);
+    }
     for (const auto& enemy : enemies)
         if (!enemy.dead)
         {
@@ -1989,55 +2017,18 @@ void LevelOne::DrawWorldMap(Renderer& r)
             Point p = position(npc.position);
             r.Ellipse(p.x, p.y, 1.5f, 1.5f, {.35f, .72f, 1.f}, 6);
         }
-    for (const auto& actor:banditCamp.actors)
-        if (actor.health>0)
+    for (const auto& actor : banditCamp.actors)
+        if (actor.health > 0)
         {
-            Point p=position(actor.position);r.Ellipse(p.x,p.y,1.8f,1.8f,{.9f,.32f,.25f},6);
+            Point p = position(actor.position);
+            r.Ellipse(p.x, p.y, 1.8f, 1.8f, {.9f, .32f, .25f}, 6);
         }
-    if (banditLeader.placed && banditLeader.actor.health>0)
+    if (banditLeader.placed && banditLeader.actor.health > 0)
     {
-        Point p=position(banditLeader.actor.position);
-        r.Ellipse(p.x,p.y,1.8f,1.8f,{.9f,.32f,.25f},6);
+        Point p = position(banditLeader.actor.position);
+        r.Ellipse(p.x, p.y, 1.8f, 1.8f, {.9f, .32f, .25f}, 6);
     }
     const int order[] = {0, 1, 2, 3, 4};
-    // 1단계에서는 실제 건물 아이콘 대신 개발용 지도에 확보한 부지와 내부 접근 동선만 표시함.
-    if (northwestRegion.placed)
-    {
-        const Color plotColor(.45f, .78f, .9f);
-        const char* names[] = {northwestRegion.outpostReady ? "버려진 초소" : "초소 터",
-            banditCamp.placed ? "산적 야영지" : "야영지 터",
-            fortress.placed ? "폐허 산성" : "산성 터",
-            "전투장"};
-        for (const auto& path : northwestRegion.paths)
-            for (size_t i = 1; i < path.size(); ++i)
-                r.Line(position(path[i - 1]), position(path[i]), 1, plotColor);
-        for (size_t i = 0; i < northwestRegion.sites.size(); ++i)
-        {
-            Point site = northwestRegion.sites[i], half = northwestRegion.halfSizes[i];
-            Point a = position({site.x - half.x, site.y - half.y});
-            Point b = position({site.x + half.x, site.y + half.y});
-            r.Line(a, {b.x, a.y}, 1, plotColor);
-            r.Line({b.x, a.y}, b, 1, plotColor);
-            r.Line(b, {a.x, b.y}, 1, plotColor);
-            r.Line({a.x, b.y}, a, 1, plotColor);
-            if (i == 3)
-            {
-                Point p = position(site);
-                r.Text(p.x - 12, p.y + 3, names[i], plotColor, .7f);
-            }
-            else
-                r.Text(b.x + 3, a.y, names[i], plotColor, .8f);
-        }
-    }
-    for (size_t i=1;i<banditCamp.patrolPath.size();++i)
-        r.Line(position(banditCamp.patrolPath[i-1]),position(banditCamp.patrolPath[i]),1,{.9f,.55f,.25f});
-    for (size_t i=1;i<banditCamp.bypass.size();++i)
-        r.Line(position(banditCamp.bypass[i-1]),position(banditCamp.bypass[i]),1,{.5f,.85f,.6f});
-    if (!banditCamp.bypass.empty())
-    {
-        Point p = position(banditCamp.bypass.front());
-        r.Text(p.x - 10, p.y + 5, "숲 우회", {.5f, .85f, .6f}, .8f);
-    }
     for (const auto& animal : wildlife)
     {
         if (animal.health <= 0)
@@ -2074,32 +2065,28 @@ void LevelOne::DrawWorldMap(Renderer& r)
     Point direction = Normalize(aim);
     r.Line(hero, {hero.x + direction.x * 15, hero.y + direction.y * 15}, 3, Gold);
     r.Text(hero.x + 10, hero.y - 22, "현재 위치", Gold, 1.f);
-    r.Text(760, 365, "현재 위치", Gold, 1.5f);
-    r.Text(760,
-        330,
-        fortress.placed
-            ? (fortressRewards.completed  ? "폐허 산성 · 대장 처치·회수 완료"
-                  : banditLeader.defeated ? "폐허 산성 · 보관함 회수 가능"
-                  : banditLeader.placed   ? "폐허 산성 · 대장 미처치"
-                  : fortress.connected    ? "폐허 산성 · 성문 통행 연결"
-                                          : "폐허 산성 · 통행 미확인")
-            : (northwestRegion.placed ? "북서 산성 권역 · 공간 확보" : "북서 산성 권역 · 배치 공간 없음"),
-        Cream,
-        1.f);
+    r.Text(760, 330, "북서 탐험 · 선택 지역", Gold, 1.15f);
+    std::string northwestPlaces = std::string("초소 ") + (NorthwestKnown(0) ? "발견" : "미발견") +
+                                  " / 야영지 " + (NorthwestKnown(1) ? "발견" : "미발견") + " / 산성 " +
+                                  (NorthwestKnown(2) ? "발견" : "미발견");
+    r.Text(760, 355, northwestPlaces, Cream, .95f, 470);
+    r.Text(760, 380, NorthwestStatus(), Gold, 1.05f);
+    r.Text(760, 405, NorthwestHint(), Cream, .95f, 470);
+    r.Text(760, 457, "현재 위치", Gold, 1.2f);
     char coordinates[96];
     std::snprintf(coordinates,
         sizeof(coordinates),
         "X %.1f / Y %.1f",
         static_cast<double>(player.x),
         static_cast<double>(player.y));
-    r.Text(760, 407, coordinates, Cream, 1.2f);
+    r.Text(760, 486, coordinates, Cream, 1.05f);
     int village = map.VillageAt(player);
-    r.Text(760, 447, village >= 0 ? map.Villages()[village].name : "마을 바깥 탐험 지역", Cream, 1.1f);
+    r.Text(760, 511, village >= 0 ? map.Villages()[village].name : "마을 바깥 탐험 지역", Cream, 1.f);
     r.Text(760,
-        510,
-        "금색·흰색: 내 위치와 바라보는 방향\n파란 점: 살아 있는 NPC\n붉은 점: 살아 있는 몬스터·야생 동물\n보라색: 탐험 지점 / 갈색: 마을 길과 건물\n동굴: 주황 미처치·초록 보상 남음·회색 완료",
+        545,
+        "붉은 점: 살아 있는 적·동물 / 파랑: NPC\n깃발: 초소 · 천막: 야영지 · 성벽: 산성\n산성: 회녹 미발견·금색 발견·초록 보관함 남음·체크 완료\n동굴: 주황 미처치·초록 보상 남음·회색 완료",
         Cream,
-        1.05f,
+        .9f,
         470);
     r.Text(760, 635, "곰의 굴 " + std::to_string(bearCaves.size()) + "곳", Gold, 1.05f);
     for (size_t i = 0; i < bearCaves.size() && i < 4; ++i)
@@ -2117,7 +2104,7 @@ void LevelOne::DrawWorldMap(Renderer& r)
         r.Text(760, 665, "배치 가능한 위치 없음", Gold, 1.05f);
     r.Text(45,
         750,
-        "개발용 지도: 몬스터·동물은 붉은 점, 곰의 굴은 별도 표시 · 탐험 발견 기록은 바꾸지 않습니다.",
+        "개발용 전체 지도는 배치 공개 · 미니맵은 발견 장소만 표시 · 지도 열기로 발견·완료되지 않습니다.",
         Cream,
         1.f);
 }

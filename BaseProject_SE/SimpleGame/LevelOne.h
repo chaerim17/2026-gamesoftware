@@ -716,6 +716,22 @@ class LevelOne
     void LinkFortressRoutes();
     void UpdateFortress();
     void DrawFortress(Renderer& renderer, int index);
+    enum class FortressProgress
+    {
+        Unseen,
+        Found,
+        Leader,
+        Reward,
+        Complete
+    };
+    bool NorthwestKnown(int site) const;
+    FortressProgress NorthwestProgress() const;
+    const char* NorthwestStatus() const;
+    const char* NorthwestHint() const;
+    void DiscoverBanditLeader();
+    void DrawNorthwestMapMarker(Renderer& renderer, Point position, int site, bool compact) const;
+    void DrawNorthwestHud(Renderer& renderer) const;
+    void DrawNorthwestJournal(Renderer& renderer) const;
     bool NorthwestReserved(Point point, float margin = 0) const;
     enum class BanditState
     {

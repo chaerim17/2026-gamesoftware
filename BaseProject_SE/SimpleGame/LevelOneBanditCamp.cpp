@@ -210,7 +210,7 @@ void LevelOne::UpdateBanditCamp(float dt)
     if (!camp.placed || bearCave.inside)
         return;
     UpdateBanditRoutes();
-    if (!camp.discovered && Distance(player, camp.entrance) < 17 && map.ClearLine(player, camp.entrance))
+    if (health > 0 && !camp.discovered && Distance(player, camp.entrance) < 17 && map.ClearLine(player, camp.entrance))
     {
         camp.discovered = true;
         journal.push_back("북서 야영지: 낡은 천막과 취사도구, 보급품이 놓인 야영지를 발견했다.");
