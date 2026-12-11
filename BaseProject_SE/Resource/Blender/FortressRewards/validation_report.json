@@ -1,0 +1,50 @@
+{
+  "roundtrips": [
+    {
+      "file": "Bandit_Leader_Record.glb",
+      "meshes": 9,
+      "ok": true
+    },
+    {
+      "file": "Fortress_Reward_Chest.glb",
+      "meshes": 19,
+      "ok": true
+    },
+    {
+      "file": "Fortress_Reward_Chest_Collision.glb",
+      "meshes": 1,
+      "ok": true
+    },
+    {
+      "file": "Fortress_Reward_Chest_Open.glb",
+      "meshes": 50,
+      "ok": true
+    }
+  ],
+  "root_body_bottom_center": [
+    0,
+    0,
+    0
+  ],
+  "all_object_scales_one": true,
+  "open_lid_min_y": 0.3788882791996002,
+  "interact_to_body_collider_clearance_m": 0.75,
+  "placement": {
+    "world_position": [
+      4.0,
+      -17.399999618530273,
+      0.0
+    ],
+    "interact_world": [
+      4.0,
+      -16.149999618530273,
+      0.0
+    ],
+    "outside_arena_and_passage": true,
+    "open_lid_and_body_do_not_overlap_existing_fortress": true,
+    "existing_collision_boxes_checked": 74
+  },
+  "same_body_and_origin_in_both_states": true,
+  "body_only_collision": true,
+  "passed": true
+}

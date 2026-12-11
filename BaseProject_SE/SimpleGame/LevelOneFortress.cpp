@@ -44,6 +44,8 @@ void LevelOne::BeginFortress()
     site.arena = {site.origin.x + FortressResources::Battle_Arena_Center.x,
         site.origin.y + FortressResources::Battle_Arena_Center.y};
     site.placed = true;
+    // 보관함 몸통을 먼저 등록한 뒤 성문·후퇴 동선을 확인함.
+    BeginFortressRewards();
     auto chain = [&](std::initializer_list<Point> points)
     {
         std::vector<Point> result;

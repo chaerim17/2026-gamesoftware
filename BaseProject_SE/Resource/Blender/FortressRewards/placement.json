@@ -1,0 +1,91 @@
+{
+  "id": "Fortress_Reward_Chest",
+  "units": "meters",
+  "front": "Blender -Y",
+  "origin": "body bottom center",
+  "closed_glb": "Fortress_Reward_Chest.glb",
+  "open_glb": "Fortress_Reward_Chest_Open.glb",
+  "collision_glb": "Fortress_Reward_Chest_Collision.glb",
+  "animation_included": false,
+  "lid": {
+    "object": "Lid_Main",
+    "pivot": "Lid_Pivot",
+    "pivot_position": [
+      0,
+      0.38,
+      0.68
+    ],
+    "axis": "local X",
+    "closed_degrees": 0,
+    "open_degrees": -105
+  },
+  "interaction": {
+    "marker": "Interact_Point",
+    "local_position": [
+      0,
+      -1.25,
+      0
+    ],
+    "local_yaw_rad": 3.141592653589793
+  },
+  "collision": {
+    "center": [
+      0,
+      0,
+      0.35
+    ],
+    "dimensions": [
+      1.4,
+      1.0,
+      0.7
+    ],
+    "body_only": true,
+    "lid_collision": false
+  },
+  "open_only_contents": [
+    "iron_scraps",
+    "coin_purse",
+    "loose_coins",
+    "cloth_bundle"
+  ],
+  "placement": {
+    "fortress_source": "RuinedFortress/Ruined_Fortress_Site.blend",
+    "position": [
+      4,
+      -17.4,
+      0
+    ],
+    "yaw_rad": 3.141592653589793,
+    "front_world_direction": "+Y",
+    "interact_world_position": [
+      4,
+      -16.15,
+      0
+    ],
+    "approach_world_position": [
+      4,
+      -15.8,
+      0
+    ],
+    "battle_arena": {
+      "x": [
+        -11,
+        11
+      ],
+      "y": [
+        -15,
+        5
+      ]
+    },
+    "central_passage": {
+      "x": [
+        -2.1,
+        2.1
+      ],
+      "y": [
+        -15,
+        22
+      ]
+    }
+  }
+}

@@ -25,6 +25,7 @@
     <ClCompile Include="LevelOneBanditPatrol.cpp"><Filter>소스 파일</Filter></ClCompile>
     <ClCompile Include="LevelOneBanditCamp.cpp"><Filter>소스 파일</Filter></ClCompile>
     <ClCompile Include="LevelOneBanditLeader.cpp"><Filter>소스 파일</Filter></ClCompile>
+    <ClCompile Include="LevelOneFortressRewards.cpp"><Filter>소스 파일</Filter></ClCompile>
     <ClCompile Include="LevelOneFortress.cpp"><Filter>소스 파일</Filter></ClCompile>
     <ClCompile Include="LevelOneNorthwest.cpp"><Filter>소스 파일</Filter></ClCompile>
     <ClCompile Include="LevelOneWildlife.cpp"><Filter>소스 파일</Filter></ClCompile>

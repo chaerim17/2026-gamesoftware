@@ -264,9 +264,10 @@ void LevelOne::HurtBanditLeader()
     if (actor.health <= 0)
     {
         banditLeader.defeated = true;
+        RewardBanditLeader();
         SetBanditState(actor, BanditState::Dead, 5);
         journal.push_back("폐허 산성: 산적 대장을 쓰러뜨렸다. 이번 탐험에서는 다시 나타나지 않는다.");
-        Notice("산적 대장 처치 · 산성 안을 자유롭게 탐험할 수 있습니다.");
+        Notice("산적 대장 처치 · 안쪽 벽 근처 보관함을 회수할 수 있습니다.");
         Save();
         return;
     }

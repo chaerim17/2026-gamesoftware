@@ -126,6 +126,7 @@ void LevelOne::RestartWorld(const std::function<void(const char*)>& loading)
     banditCamp = BanditCamp{};
     fortress = FortressState{};
     banditLeader = BanditLeader{};
+    fortressRewards = FortressRewards{};
     random.seed(LevelMap::LayoutSeed);
     checkpoint = Checkpoint{};
     communityScene = CommunityScene{};
@@ -823,6 +824,8 @@ void LevelOne::UpdateEnemies(float dt)
 void LevelOne::Interact()
 {
     if (InteractBearCave())
+        return;
+    if (InteractFortressRewards())
         return;
     if (InteractNorthwestOutpost())
         return;

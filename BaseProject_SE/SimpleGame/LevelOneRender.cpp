@@ -444,6 +444,13 @@ void LevelOne::DrawWorld(Renderer& r)
                 static_cast<int>(fortress.props.size()) + i});
     if (banditLeader.placed && Visible(banditLeader.actor.position, 200))
         items.push_back({banditLeader.actor.position.x + banditLeader.actor.position.y, 40, 0});
+    if (fortressRewards.placed)
+    {
+        if (Visible(fortressRewards.chest, 200))
+            items.push_back({fortressRewards.chest.x + fortressRewards.chest.y, 41, 0});
+        if (Visible(fortressRewards.record, 200))
+            items.push_back({fortressRewards.record.x + fortressRewards.record.y, 41, 1});
+    }
     std::stable_sort(items.begin(),
         items.end(),
         [](const DrawItem& a, const DrawItem& b)
@@ -453,6 +460,11 @@ void LevelOne::DrawWorld(Renderer& r)
 
     for (const DrawItem& item : items)
     {
+        if (item.type == 41)
+        {
+            DrawFortressReward(r, item.index);
+            continue;
+        }
         if (item.type == 40)
         {
             DrawBanditLeader(r);
@@ -2066,7 +2078,11 @@ void LevelOne::DrawWorldMap(Renderer& r)
     r.Text(760,
         330,
         fortress.placed
-            ? (fortress.connected ? "폐허 산성 · 성문 통행 연결" : "폐허 산성 · 통행 미확인")
+            ? (fortressRewards.completed  ? "폐허 산성 · 대장 처치·회수 완료"
+                  : banditLeader.defeated ? "폐허 산성 · 보관함 회수 가능"
+                  : banditLeader.placed   ? "폐허 산성 · 대장 미처치"
+                  : fortress.connected    ? "폐허 산성 · 성문 통행 연결"
+                                          : "폐허 산성 · 통행 미확인")
             : (northwestRegion.placed ? "북서 산성 권역 · 공간 확보" : "북서 산성 권역 · 배치 공간 없음"),
         Cream,
         1.f);

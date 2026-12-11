@@ -15,6 +15,7 @@
 #include "../Resource/Baked/PatrolRouteLayout.h"
 #include "../Resource/Baked/FortressLayout.h"
 #include "../Resource/Baked/LeaderLayout.h"
+#include "../Resource/Baked/FortressRewardLayout.h"
 #include "GameStorage.h"
 #include "Platform.h"
 #include <fstream>
@@ -89,6 +90,14 @@ void Renderer::BanditCharacter(Point feet, int direction, int clip, float age, f
         1.f / BanditCampResources::ActorScales[direction],
         {1, 1, 1},
         flash > 0);
+}
+
+void Renderer::FortressRewardProp(Point feet, int asset)
+{
+    if (asset < 0 || asset > 2)
+        return;
+    ResourceQuad(
+        FortressRewardResources::First[asset], feet, 1.f / FortressRewardResources::Scales[asset], {1, 1, 1});
 }
 
 void Renderer::LeaderCharacter(Point feet, int direction, int clip, float age, float gait, float flash)

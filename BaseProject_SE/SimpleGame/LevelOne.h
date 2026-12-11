@@ -747,11 +747,23 @@ class LevelOne
 
     struct BanditLeader
     {
-        bool placed = false, encountered = false, defeated = false;
+        bool placed = false, encountered = false, defeated = false, killRewarded = false;
         int attack = 0, sequence = 0;
         BanditActor actor;
     } banditLeader;
 
+    struct FortressRewards
+    {
+        bool placed = false, chestReady = false, recordReady = false;
+        bool claimed = false, recordRead = false, completed = false;
+        Point chest = {}, inspect = {}, approach = {}, record = {}, recordInspect = {};
+    } fortressRewards;
+
+    void BeginFortressRewards();
+    int NearbyFortressReward() const;
+    bool InteractFortressRewards();
+    void RewardBanditLeader();
+    void DrawFortressReward(Renderer& renderer, int index);
     void BeginBanditLeader();
     void UpdateBanditLeader(float dt);
     void HurtBanditLeader();

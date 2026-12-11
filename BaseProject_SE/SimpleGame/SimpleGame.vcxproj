@@ -48,6 +48,7 @@
     <ClCompile Include="LevelOneBanditPatrol.cpp" />
     <ClCompile Include="LevelOneBanditCamp.cpp" />
     <ClCompile Include="LevelOneBanditLeader.cpp" />
+    <ClCompile Include="LevelOneFortressRewards.cpp" />
     <ClCompile Include="LevelOneFortress.cpp" />
     <ClCompile Include="LevelOneNorthwest.cpp" />
     <ClCompile Include="LevelOneWildlife.cpp" />

@@ -16750,6 +16750,93 @@
         0.0,
         0.0
       ]
+    },
+    "RewardFortress_Reward_Chest": {
+      "first": 2817,
+      "count": 1,
+      "source": "FortressRewards\\Fortress_Reward_Chest.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.6690000295639038,
+          0.0,
+          -0.46000000834465027
+        ],
+        [
+          0.6690000891685486,
+          0.8250000234693289,
+          0.4768051207065582
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "RewardFortress_Reward_Chest_Open": {
+      "first": 2818,
+      "count": 1,
+      "source": "FortressRewards\\Fortress_Reward_Chest_Open.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.6690000295639038,
+          0.0,
+          -0.6885491771131563
+        ],
+        [
+          0.6690000891685486,
+          1.5048412744877349,
+          0.4768051207065582
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "RewardBandit_Leader_Record": {
+      "first": 2819,
+      "count": 1,
+      "source": "FortressRewards\\Bandit_Leader_Record.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.24999999906867743,
+          0.0,
+          -0.18000000715255737
+        ],
+        [
+          0.24500000476837158,
+          0.07700000330805779,
+          0.18000000715255737
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
     }
   },
   "animation": {
@@ -16772,7 +16859,7 @@
       2.0
     ]
   },
-  "fingerprint": "a84ff85e3826591bedfa8bcc39002f19ba864119a020e3a217415ee1f0496728",
+  "fingerprint": "43904426bb397a7bdb4199c024919706e3f453667cbf8517a671386fbb9552c9",
   "sha256": {
     "Characters\\Humanoid_TribalWarrior.glb": "16fab967c988114644985723bbd7f3925337fd3b003ecea2bc5986027050a14b",
     "Combat\\Player_Spear.glb": "14130c90a147705df027a7804b25b1f151ccda60c5e17e89d026576ee1246366",
@@ -17113,7 +17200,13 @@
     "BanditLeader\\Bandit_Leader_Collision.glb": "194d2ec48d1d12437d69ad1f5142008be8d865f43cd8e0a5198d930b575417d5",
     "BanditLeader\\Bandit_Leader_Sword.glb": "8d3753bdb6e1423a540f24619050d399fab08693ba9ea4995d896d1420fa6e7c",
     "BanditLeader\\leader_manifest.json": "1d6838ecf478776c5179d3d8e1935c2217321fd012594e69eba429b44ad74bec",
-    "BanditLeader\\validation_report.json": "d3340aaee290864a76fb50918ff7bf375a4a25b5f6927193543dfd38a916bfa1"
+    "BanditLeader\\validation_report.json": "d3340aaee290864a76fb50918ff7bf375a4a25b5f6927193543dfd38a916bfa1",
+    "FortressRewards\\Bandit_Leader_Record.glb": "8f4881f36d3e1e159a9d2224aef1ed91429180676d56ad6bee5a030cc31d4fd3",
+    "FortressRewards\\Fortress_Reward_Chest.glb": "2e61a85ff2e2c3fa6b42d39f78496d62167ac14c150d77b942fb41c295ba247f",
+    "FortressRewards\\Fortress_Reward_Chest_Collision.glb": "536e71fb0c675f83c2678c7239fb43533523bc1feb690f8df20267a95add2dba",
+    "FortressRewards\\Fortress_Reward_Chest_Open.glb": "461b53b3c5b48c8cff08fb0a2c4e1725c3e4ef2cc60e6f3a83ea60c698da432c",
+    "FortressRewards\\placement.json": "9fa4f1171991da7deca35686e53c03af834f91a831064081ec2482dceae49321",
+    "FortressRewards\\validation_report.json": "7cc4b7132de20966ab15b0d90268107cf8636b7430a570d23a316d57b5a5ed63"
   },
   "checkpoint": {
     "first": 903,
@@ -18129,5 +18222,28 @@
       ]
     ]
   },
-  "leader_base_fingerprint": "e745011332c9156bac46f03f3f1fb65b9af384fd19503310c75b1499797daf58"
+  "leader_base_fingerprint": "e745011332c9156bac46f03f3f1fb65b9af384fd19503310c75b1499797daf58",
+  "fortress_rewards": {
+    "first": 2817,
+    "assets": [
+      "RewardFortress_Reward_Chest",
+      "RewardFortress_Reward_Chest_Open",
+      "RewardBandit_Leader_Record"
+    ],
+    "tiles": [
+      [
+        128,
+        0
+      ],
+      [
+        512,
+        0
+      ],
+      [
+        896,
+        0
+      ]
+    ]
+  },
+  "fortress_rewards_base_fingerprint": "a84ff85e3826591bedfa8bcc39002f19ba864119a020e3a217415ee1f0496728"
 }
