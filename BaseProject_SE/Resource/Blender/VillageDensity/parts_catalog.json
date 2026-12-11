@@ -1,0 +1,2829 @@
+{
+  "units": "meters",
+  "up": "Blender +Z",
+  "front": "Blender -Y",
+  "object_scale": 1,
+  "sets": [
+    {
+      "set": "Village_Small_House_A",
+      "parts": [
+        {
+          "name": "Village_Small_House_A_Foundation",
+          "file": "Parts/Village_Small_House_A_Foundation.glb",
+          "origin": "module bottom / attachment center; see local bounds",
+          "forward": "Blender -Y",
+          "example_position": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "dimensions": [
+            3.7233598232269287,
+            3.7799999713897705,
+            0.25999999791383743
+          ],
+          "bounds_local": [
+            [
+              -1.8616799116134644,
+              -1.8899999856948853,
+              -0.009999997913837433
+            ],
+            [
+              1.8616799116134644,
+              1.8899999856948853,
+              0.25
+            ]
+          ],
+          "collision_file": null,
+          "anchors": {},
+          "swap_group": null
+        },
+        {
+          "name": "Village_Small_House_A_Floor",
+          "file": "Parts/Village_Small_House_A_Floor.glb",
+          "origin": "module bottom / attachment center; see local bounds",
+          "forward": "Blender -Y",
+          "example_position": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "dimensions": [
+            3.4000000953674316,
+            3.590000033378601,
+            0.09000000357627869
+          ],
+          "bounds_local": [
+            [
+              -1.7000000476837158,
+              -1.8949999809265137,
+              0.0
+            ],
+            [
+              1.7000000476837158,
+              1.6950000524520874,
+              0.09000000357627869
+            ]
+          ],
+          "collision_file": null,
+          "anchors": {},
+          "swap_group": null
+        },
+        {
+          "name": "Village_Small_House_A_Rear_Wall",
+          "file": "Parts/Village_Small_House_A_Rear_Wall.glb",
+          "origin": "module bottom / attachment center; see local bounds",
+          "forward": "Blender -Y",
+          "example_position": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "dimensions": [
+            3.4000000953674316,
+            0.15000009536743164,
+            2.2200000286102295
+          ],
+          "bounds_local": [
+            [
+              -1.7000000476837158,
+              1.8249999284744263,
+              0.06999993324279785
+            ],
+            [
+              1.7000000476837158,
+              1.975000023841858,
+              2.2899999618530273
+            ]
+          ],
+          "collision_file": "Parts/Village_Small_House_A_Rear_Wall_Collision.glb",
+          "anchors": {},
+          "swap_group": null
+        },
+        {
+          "name": "Village_Small_House_A_Left_Wall",
+          "file": "Parts/Village_Small_House_A_Left_Wall.glb",
+          "origin": "module bottom / attachment center; see local bounds",
+          "forward": "Blender -Y",
+          "example_position": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "dimensions": [
+            0.15000009536743164,
+            3.8000001907348633,
+            2.2300000190734863
+          ],
+          "bounds_local": [
+            [
+              -1.7750000953674316,
+              -1.9000000953674316,
+              0.06999993324279785
+            ],
+            [
+              -1.625,
+              1.9000000953674316,
+              2.299999952316284
+            ]
+          ],
+          "collision_file": "Parts/Village_Small_House_A_Left_Wall_Collision.glb",
+          "anchors": {},
+          "swap_group": null
+        },
+        {
+          "name": "Village_Small_House_A_Window_L",
+          "file": "Parts/Village_Small_House_A_Window_L.glb",
+          "origin": "module bottom / attachment center; see local bounds",
+          "forward": "Blender -Y",
+          "example_position": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "dimensions": [
+            0.2424999475479126,
+            1.6339999437332153,
+            0.7599998712539673
+          ],
+          "bounds_local": [
+            [
+              -1.8274999856948853,
+              -0.8169999718666077,
+              1.1500000953674316
+            ],
+            [
+              -1.5850000381469727,
+              0.8169999718666077,
+              1.909999966621399
+            ]
+          ],
+          "collision_file": null,
+          "anchors": {},
+          "swap_group": null
+        },
+        {
+          "name": "Village_Small_House_A_Right_Wall",
+          "file": "Parts/Village_Small_House_A_Right_Wall.glb",
+          "origin": "module bottom / attachment center; see local bounds",
+          "forward": "Blender -Y",
+          "example_position": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "dimensions": [
+            0.15000009536743164,
+            3.8000001907348633,
+            2.2300000190734863
+          ],
+          "bounds_local": [
+            [
+              1.625,
+              -1.9000000953674316,
+              0.06999993324279785
+            ],
+            [
+              1.7750000953674316,
+              1.9000000953674316,
+              2.299999952316284
+            ]
+          ],
+          "collision_file": "Parts/Village_Small_House_A_Right_Wall_Collision.glb",
+          "anchors": {},
+          "swap_group": null
+        },
+        {
+          "name": "Village_Small_House_A_Window_R",
+          "file": "Parts/Village_Small_House_A_Window_R.glb",
+          "origin": "module bottom / attachment center; see local bounds",
+          "forward": "Blender -Y",
+          "example_position": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "dimensions": [
+            0.2424999475479126,
+            1.6339999437332153,
+            0.7599998712539673
+          ],
+          "bounds_local": [
+            [
+              1.5850000381469727,
+              -0.8169999718666077,
+              1.1500000953674316
+            ],
+            [
+              1.8274999856948853,
+              0.8169999718666077,
+              1.909999966621399
+            ]
+          ],
+          "collision_file": null,
+          "anchors": {},
+          "swap_group": null
+        },
+        {
+          "name": "Village_Small_House_A_Front_Wall",
+          "file": "Parts/Village_Small_House_A_Front_Wall.glb",
+          "origin": "module bottom / attachment center; see local bounds",
+          "forward": "Blender -Y",
+          "example_position": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "dimensions": [
+            3.4000000953674316,
+            0.20000004768371582,
+            2.2350001335144043
+          ],
+          "bounds_local": [
+            [
+              -1.7000000476837158,
+              -2.0,
+              0.06999993324279785
+            ],
+            [
+              1.7000000476837158,
+              -1.7999999523162842,
+              2.305000066757202
+            ]
+          ],
+          "collision_file": "Parts/Village_Small_House_A_Front_Wall_Collision.glb",
+          "anchors": {},
+          "swap_group": null
+        },
+        {
+          "name": "Village_Small_House_A_Posts",
+          "file": "Parts/Village_Small_House_A_Posts.glb",
+          "origin": "module bottom / attachment center; see local bounds",
+          "forward": "Blender -Y",
+          "example_position": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "dimensions": [
+            3.570000171661377,
+            3.9700000286102295,
+            2.3299999237060547
+          ],
+          "bounds_local": [
+            [
+              -1.7850000858306885,
+              -1.9850000143051147,
+              0.07999992370605469
+            ],
+            [
+              1.7850000858306885,
+              1.9850000143051147,
+              2.4099998474121094
+            ]
+          ],
+          "collision_file": null,
+          "anchors": {},
+          "swap_group": null
+        },
+        {
+          "name": "Village_Small_House_A_Door",
+          "file": "Parts/Village_Small_House_A_Door.glb",
+          "origin": "module bottom / attachment center; see local bounds",
+          "forward": "Blender -Y",
+          "example_position": [
+            -0.5,
+            -2.009999990463257,
+            0.0
+          ],
+          "dimensions": [
+            0.3044607937335968,
+            1.0104646682739258,
+            1.9600000381469727
+          ],
+          "bounds_local": [
+            [
+              -0.2560455799102783,
+              -0.9755978584289551,
+              0.0
+            ],
+            [
+              0.04841521382331848,
+              0.0348668098449707,
+              1.9600000381469727
+            ]
+          ],
+          "collision_file": "Parts/Village_Small_House_A_Door_Collision.glb",
+          "anchors": {},
+          "swap_group": null
+        },
+        {
+          "name": "Village_Small_House_A_Roof",
+          "file": "Parts/Village_Small_House_A_Roof.glb",
+          "origin": "module bottom / attachment center; see local bounds",
+          "forward": "Blender -Y",
+          "example_position": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "dimensions": [
+            3.97982120513916,
+            4.500000476837158,
+            1.084399938583374
+          ],
+          "bounds_local": [
+            [
+              -1.98991060256958,
+              -2.250000238418579,
+              2.350600242614746
+            ],
+            [
+              1.98991060256958,
+              2.250000238418579,
+              3.43500018119812
+            ]
+          ],
+          "collision_file": null,
+          "anchors": {},
+          "swap_group": null
+        }
+      ],
+      "anchors": {
+        "Entrance": [
+          0.0,
+          -2.1500000953674316,
+          0.0
+        ],
+        "Approach_Point": [
+          0.0,
+          -4.199999809265137,
+          0.0
+        ]
+      }
+    },
+    {
+      "set": "Village_Small_House_B",
+      "parts": [
+        {
+          "name": "Village_Small_House_B_Foundation",
+          "file": "Parts/Village_Small_House_B_Foundation.glb",
+          "origin": "module bottom / attachment center; see local bounds",
+          "forward": "Blender -Y",
+          "example_position": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "dimensions": [
+            4.123359680175781,
+            3.204444408416748,
+            0.25999999791383743
+          ],
+          "bounds_local": [
+            [
+              -2.0616798400878906,
+              -1.602222204208374,
+              -0.009999997913837433
+            ],
+            [
+              2.0616798400878906,
+              1.602222204208374,
+              0.25
+            ]
+          ],
+          "collision_file": null,
+          "anchors": {},
+          "swap_group": null
+        },
+        {
+          "name": "Village_Small_House_B_Floor",
+          "file": "Parts/Village_Small_House_B_Floor.glb",
+          "origin": "module bottom / attachment center; see local bounds",
+          "forward": "Blender -Y",
+          "example_position": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "dimensions": [
+            3.799999952316284,
+            3.190000057220459,
+            0.09000000357627869
+          ],
+          "bounds_local": [
+            [
+              -1.899999976158142,
+              -1.5950000286102295,
+              0.0
+            ],
+            [
+              1.899999976158142,
+              1.5950000286102295,
+              0.09000000357627869
+            ]
+          ],
+          "collision_file": null,
+          "anchors": {},
+          "swap_group": null
+        },
+        {
+          "name": "Village_Small_House_B_Rear_Wall",
+          "file": "Parts/Village_Small_House_B_Rear_Wall.glb",
+          "origin": "module bottom / attachment center; see local bounds",
+          "forward": "Blender -Y",
+          "example_position": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "dimensions": [
+            3.799999952316284,
+            0.15000009536743164,
+            2.2200000286102295
+          ],
+          "bounds_local": [
+            [
+              -1.899999976158142,
+              1.524999976158142,
+              0.06999993324279785
+            ],
+            [
+              1.899999976158142,
+              1.6750000715255737,
+              2.2899999618530273
+            ]
+          ],
+          "collision_file": "Parts/Village_Small_House_B_Rear_Wall_Collision.glb",
+          "anchors": {},
+          "swap_group": null
+        },
+        {
+          "name": "Village_Small_House_B_Left_Wall",
+          "file": "Parts/Village_Small_House_B_Left_Wall.glb",
+          "origin": "module bottom / attachment center; see local bounds",
+          "forward": "Blender -Y",
+          "example_position": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "dimensions": [
+            0.15000009536743164,
+            3.200000047683716,
+            2.2300000190734863
+          ],
+          "bounds_local": [
+            [
+              -1.975000023841858,
+              -1.600000023841858,
+              0.06999993324279785
+            ],
+            [
+              -1.8249999284744263,
+              1.600000023841858,
+              2.299999952316284
+            ]
+          ],
+          "collision_file": "Parts/Village_Small_House_B_Left_Wall_Collision.glb",
+          "anchors": {},
+          "swap_group": null
+        },
+        {
+          "name": "Village_Small_House_B_Window_L",
+          "file": "Parts/Village_Small_House_B_Window_L.glb",
+          "origin": "module bottom / attachment center; see local bounds",
+          "forward": "Blender -Y",
+          "example_position": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "dimensions": [
+            0.2424999475479126,
+            1.3760000467300415,
+            0.7599998712539673
+          ],
+          "bounds_local": [
+            [
+              -2.0274999141693115,
+              -0.6880000233650208,
+              1.1500000953674316
+            ],
+            [
+              -1.784999966621399,
+              0.6880000233650208,
+              1.909999966621399
+            ]
+          ],
+          "collision_file": null,
+          "anchors": {},
+          "swap_group": null
+        },
+        {
+          "name": "Village_Small_House_B_Right_Wall",
+          "file": "Parts/Village_Small_House_B_Right_Wall.glb",
+          "origin": "module bottom / attachment center; see local bounds",
+          "forward": "Blender -Y",
+          "example_position": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "dimensions": [
+            0.15000009536743164,
+            3.200000047683716,
+            2.2300000190734863
+          ],
+          "bounds_local": [
+            [
+              1.8249999284744263,
+              -1.600000023841858,
+              0.06999993324279785
+            ],
+            [
+              1.975000023841858,
+              1.600000023841858,
+              2.299999952316284
+            ]
+          ],
+          "collision_file": "Parts/Village_Small_House_B_Right_Wall_Collision.glb",
+          "anchors": {},
+          "swap_group": null
+        },
+        {
+          "name": "Village_Small_House_B_Window_R",
+          "file": "Parts/Village_Small_House_B_Window_R.glb",
+          "origin": "module bottom / attachment center; see local bounds",
+          "forward": "Blender -Y",
+          "example_position": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "dimensions": [
+            0.2424999475479126,
+            1.3760000467300415,
+            0.7599998712539673
+          ],
+          "bounds_local": [
+            [
+              1.784999966621399,
+              -0.6880000233650208,
+              1.1500000953674316
+            ],
+            [
+              2.0274999141693115,
+              0.6880000233650208,
+              1.909999966621399
+            ]
+          ],
+          "collision_file": null,
+          "anchors": {},
+          "swap_group": null
+        },
+        {
+          "name": "Village_Small_House_B_Front_Wall",
+          "file": "Parts/Village_Small_House_B_Front_Wall.glb",
+          "origin": "module bottom / attachment center; see local bounds",
+          "forward": "Blender -Y",
+          "example_position": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "dimensions": [
+            3.8000000715255737,
+            0.20000004768371582,
+            2.2350001335144043
+          ],
+          "bounds_local": [
+            [
+              -1.9000000953674316,
+              -1.7000000476837158,
+              0.06999993324279785
+            ],
+            [
+              1.899999976158142,
+              -1.5,
+              2.305000066757202
+            ]
+          ],
+          "collision_file": "Parts/Village_Small_House_B_Front_Wall_Collision.glb",
+          "anchors": {},
+          "swap_group": null
+        },
+        {
+          "name": "Village_Small_House_B_Posts",
+          "file": "Parts/Village_Small_House_B_Posts.glb",
+          "origin": "module bottom / attachment center; see local bounds",
+          "forward": "Blender -Y",
+          "example_position": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "dimensions": [
+            3.9700000286102295,
+            3.370000123977661,
+            2.3299999237060547
+          ],
+          "bounds_local": [
+            [
+              -1.9850000143051147,
+              -1.6850000619888306,
+              0.07999992370605469
+            ],
+            [
+              1.9850000143051147,
+              1.6850000619888306,
+              2.4099998474121094
+            ]
+          ],
+          "collision_file": null,
+          "anchors": {},
+          "swap_group": null
+        },
+        {
+          "name": "Village_Small_House_B_Door",
+          "file": "Parts/Village_Small_House_B_Door.glb",
+          "origin": "module bottom / attachment center; see local bounds",
+          "forward": "Blender -Y",
+          "example_position": [
+            -0.07999999821186066,
+            -1.7100000381469727,
+            0.0
+          ],
+          "dimensions": [
+            0.3044607788324356,
+            1.0104646682739258,
+            1.9600000381469727
+          ],
+          "bounds_local": [
+            [
+              -0.25604553520679474,
+              -0.9755978584289551,
+              0.0
+            ],
+            [
+              0.04841524362564087,
+              0.0348668098449707,
+              1.9600000381469727
+            ]
+          ],
+          "collision_file": "Parts/Village_Small_House_B_Door_Collision.glb",
+          "anchors": {},
+          "swap_group": null
+        },
+        {
+          "name": "Village_Small_House_B_Roof",
+          "file": "Parts/Village_Small_House_B_Roof.glb",
+          "origin": "module bottom / attachment center; see local bounds",
+          "forward": "Blender -Y",
+          "example_position": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "dimensions": [
+            4.369189262390137,
+            3.8999996185302734,
+            0.7777488231658936
+          ],
+          "bounds_local": [
+            [
+              -2.1845946311950684,
+              -1.9499998092651367,
+              2.3472511768341064
+            ],
+            [
+              2.1845946311950684,
+              1.9499998092651367,
+              3.125
+            ]
+          ],
+          "collision_file": null,
+          "anchors": {},
+          "swap_group": null
+        },
+        {
+          "name": "Village_Small_House_B_Porch",
+          "file": "Parts/Village_Small_House_B_Porch.glb",
+          "origin": "module bottom / attachment center; see local bounds",
+          "forward": "Blender -Y",
+          "example_position": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "dimensions": [
+            1.8200000524520874,
+            1.2000000476837158,
+            2.134999990463257
+          ],
+          "bounds_local": [
+            [
+              -0.49000000953674316,
+              -2.75,
+              0.0
+            ],
+            [
+              1.3300000429153442,
+              -1.5499999523162842,
+              2.134999990463257
+            ]
+          ],
+          "collision_file": null,
+          "anchors": {},
+          "swap_group": null
+        }
+      ],
+      "anchors": {
+        "Entrance": [
+          0.41999998688697815,
+          -1.850000023841858,
+          0.0
+        ],
+        "Approach_Point": [
+          0.41999998688697815,
+          -3.9000000953674316,
+          0.0
+        ]
+      }
+    },
+    {
+      "set": "Village_Row_House",
+      "parts": [
+        {
+          "name": "Village_Row_House_Foundation",
+          "file": "Parts/Village_Row_House_Foundation.glb",
+          "origin": "module bottom / attachment center; see local bounds",
+          "forward": "Blender -Y",
+          "example_position": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "dimensions": [
+            3.1233596801757812,
+            4.393333435058594,
+            0.25999999791383743
+          ],
+          "bounds_local": [
+            [
+              -1.5616798400878906,
+              -2.196666717529297,
+              -0.009999997913837433
+            ],
+            [
+              1.5616798400878906,
+              2.196666717529297,
+              0.25
+            ]
+          ],
+          "collision_file": null,
+          "anchors": {},
+          "swap_group": null
+        },
+        {
+          "name": "Village_Row_House_Floor",
+          "file": "Parts/Village_Row_House_Floor.glb",
+          "origin": "module bottom / attachment center; see local bounds",
+          "forward": "Blender -Y",
+          "example_position": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "dimensions": [
+            2.799999952316284,
+            4.389999866485596,
+            0.09000000357627869
+          ],
+          "bounds_local": [
+            [
+              -1.399999976158142,
+              -2.194999933242798,
+              0.0
+            ],
+            [
+              1.399999976158142,
+              2.194999933242798,
+              0.09000000357627869
+            ]
+          ],
+          "collision_file": null,
+          "anchors": {},
+          "swap_group": null
+        },
+        {
+          "name": "Village_Row_House_Rear_Wall",
+          "file": "Parts/Village_Row_House_Rear_Wall.glb",
+          "origin": "module bottom / attachment center; see local bounds",
+          "forward": "Blender -Y",
+          "example_position": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "dimensions": [
+            2.799999952316284,
+            0.15000009536743164,
+            2.2200000286102295
+          ],
+          "bounds_local": [
+            [
+              -1.399999976158142,
+              2.125,
+              0.06999993324279785
+            ],
+            [
+              1.399999976158142,
+              2.2750000953674316,
+              2.2899999618530273
+            ]
+          ],
+          "collision_file": "Parts/Village_Row_House_Rear_Wall_Collision.glb",
+          "anchors": {},
+          "swap_group": null
+        },
+        {
+          "name": "Village_Row_House_Left_Wall",
+          "file": "Parts/Village_Row_House_Left_Wall.glb",
+          "origin": "module bottom / attachment center; see local bounds",
+          "forward": "Blender -Y",
+          "example_position": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "dimensions": [
+            0.15000009536743164,
+            4.400000095367432,
+            2.2300000190734863
+          ],
+          "bounds_local": [
+            [
+              -1.475000023841858,
+              -2.200000047683716,
+              0.06999993324279785
+            ],
+            [
+              -1.3249999284744263,
+              2.200000047683716,
+              2.299999952316284
+            ]
+          ],
+          "collision_file": "Parts/Village_Row_House_Left_Wall_Collision.glb",
+          "anchors": {},
+          "swap_group": null
+        },
+        {
+          "name": "Village_Row_House_Window_L",
+          "file": "Parts/Village_Row_House_Window_L.glb",
+          "origin": "module bottom / attachment center; see local bounds",
+          "forward": "Blender -Y",
+          "example_position": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "dimensions": [
+            0.24250006675720215,
+            1.8919999599456787,
+            0.7599998712539673
+          ],
+          "bounds_local": [
+            [
+              -1.527500033378601,
+              -0.9459999799728394,
+              1.1500000953674316
+            ],
+            [
+              -1.284999966621399,
+              0.9459999799728394,
+              1.909999966621399
+            ]
+          ],
+          "collision_file": null,
+          "anchors": {},
+          "swap_group": null
+        },
+        {
+          "name": "Village_Row_House_Right_Wall",
+          "file": "Parts/Village_Row_House_Right_Wall.glb",
+          "origin": "module bottom / attachment center; see local bounds",
+          "forward": "Blender -Y",
+          "example_position": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "dimensions": [
+            0.15000009536743164,
+            4.400000095367432,
+            2.2300000190734863
+          ],
+          "bounds_local": [
+            [
+              1.3249999284744263,
+              -2.200000047683716,
+              0.06999993324279785
+            ],
+            [
+              1.475000023841858,
+              2.200000047683716,
+              2.299999952316284
+            ]
+          ],
+          "collision_file": "Parts/Village_Row_House_Right_Wall_Collision.glb",
+          "anchors": {},
+          "swap_group": null
+        },
+        {
+          "name": "Village_Row_House_Window_R",
+          "file": "Parts/Village_Row_House_Window_R.glb",
+          "origin": "module bottom / attachment center; see local bounds",
+          "forward": "Blender -Y",
+          "example_position": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "dimensions": [
+            0.24250006675720215,
+            1.8919999599456787,
+            0.7599998712539673
+          ],
+          "bounds_local": [
+            [
+              1.284999966621399,
+              -0.9459999799728394,
+              1.1500000953674316
+            ],
+            [
+              1.527500033378601,
+              0.9459999799728394,
+              1.909999966621399
+            ]
+          ],
+          "collision_file": null,
+          "anchors": {},
+          "swap_group": null
+        },
+        {
+          "name": "Village_Row_House_Front_Wall",
+          "file": "Parts/Village_Row_House_Front_Wall.glb",
+          "origin": "module bottom / attachment center; see local bounds",
+          "forward": "Blender -Y",
+          "example_position": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "dimensions": [
+            2.799999952316284,
+            0.19999980926513672,
+            2.2350001335144043
+          ],
+          "bounds_local": [
+            [
+              -1.399999976158142,
+              -2.299999952316284,
+              0.06999993324279785
+            ],
+            [
+              1.399999976158142,
+              -2.1000001430511475,
+              2.305000066757202
+            ]
+          ],
+          "collision_file": "Parts/Village_Row_House_Front_Wall_Collision.glb",
+          "anchors": {},
+          "swap_group": null
+        },
+        {
+          "name": "Village_Row_House_Posts",
+          "file": "Parts/Village_Row_House_Posts.glb",
+          "origin": "module bottom / attachment center; see local bounds",
+          "forward": "Blender -Y",
+          "example_position": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "dimensions": [
+            2.9700000286102295,
+            4.570000171661377,
+            2.3299999237060547
+          ],
+          "bounds_local": [
+            [
+              -1.4850000143051147,
+              -2.2850000858306885,
+              0.07999992370605469
+            ],
+            [
+              1.4850000143051147,
+              2.2850000858306885,
+              2.4099998474121094
+            ]
+          ],
+          "collision_file": null,
+          "anchors": {},
+          "swap_group": null
+        },
+        {
+          "name": "Village_Row_House_Door",
+          "file": "Parts/Village_Row_House_Door.glb",
+          "origin": "module bottom / attachment center; see local bounds",
+          "forward": "Blender -Y",
+          "example_position": [
+            -0.5,
+            -2.309999942779541,
+            0.0
+          ],
+          "dimensions": [
+            0.3044607937335968,
+            1.0104646682739258,
+            1.9600000381469727
+          ],
+          "bounds_local": [
+            [
+              -0.2560455799102783,
+              -0.9755978584289551,
+              0.0
+            ],
+            [
+              0.04841521382331848,
+              0.0348668098449707,
+              1.9600000381469727
+            ]
+          ],
+          "collision_file": "Parts/Village_Row_House_Door_Collision.glb",
+          "anchors": {},
+          "swap_group": null
+        },
+        {
+          "name": "Village_Row_House_Roof",
+          "file": "Parts/Village_Row_House_Roof.glb",
+          "origin": "module bottom / attachment center; see local bounds",
+          "forward": "Blender -Y",
+          "example_position": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "dimensions": [
+            3.383979320526123,
+            5.100000381469727,
+            1.0825510025024414
+          ],
+          "bounds_local": [
+            [
+              -1.6919896602630615,
+              -2.5500001907348633,
+              2.3524491786956787
+            ],
+            [
+              1.6919896602630615,
+              2.5500001907348633,
+              3.43500018119812
+            ]
+          ],
+          "collision_file": null,
+          "anchors": {},
+          "swap_group": null
+        }
+      ],
+      "anchors": {
+        "Entrance": [
+          0.0,
+          -2.450000047683716,
+          0.0
+        ],
+        "Approach_Point": [
+          0.0,
+          -4.5,
+          0.0
+        ]
+      }
+    },
+    {
+      "set": "Village_House_Annex",
+      "parts": [
+        {
+          "name": "Village_House_Annex_Foundation",
+          "file": "Parts/Village_House_Annex_Foundation.glb",
+          "origin": "module bottom / attachment center; see local bounds",
+          "forward": "Blender -Y",
+          "example_position": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "dimensions": [
+            2.7233598232269287,
+            2.809999942779541,
+            0.25999999791383743
+          ],
+          "bounds_local": [
+            [
+              -1.3616799116134644,
+              -1.4049999713897705,
+              -0.009999997913837433
+            ],
+            [
+              1.3616799116134644,
+              1.4049999713897705,
+              0.25
+            ]
+          ],
+          "collision_file": null,
+          "anchors": {},
+          "swap_group": null
+        },
+        {
+          "name": "Village_House_Annex_Floor",
+          "file": "Parts/Village_House_Annex_Floor.glb",
+          "origin": "module bottom / attachment center; see local bounds",
+          "forward": "Blender -Y",
+          "example_position": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "dimensions": [
+            2.4000000953674316,
+            2.590000033378601,
+            0.09000000357627869
+          ],
+          "bounds_local": [
+            [
+              -1.2000000476837158,
+              -1.3949999809265137,
+              0.0
+            ],
+            [
+              1.2000000476837158,
+              1.1950000524520874,
+              0.09000000357627869
+            ]
+          ],
+          "collision_file": null,
+          "anchors": {},
+          "swap_group": null
+        },
+        {
+          "name": "Village_House_Annex_Rear_Wall",
+          "file": "Parts/Village_House_Annex_Rear_Wall.glb",
+          "origin": "module bottom / attachment center; see local bounds",
+          "forward": "Blender -Y",
+          "example_position": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "dimensions": [
+            2.4000000953674316,
+            0.15000009536743164,
+            2.2200000286102295
+          ],
+          "bounds_local": [
+            [
+              -1.2000000476837158,
+              1.3249999284744263,
+              0.06999993324279785
+            ],
+            [
+              1.2000000476837158,
+              1.475000023841858,
+              2.2899999618530273
+            ]
+          ],
+          "collision_file": "Parts/Village_House_Annex_Rear_Wall_Collision.glb",
+          "anchors": {},
+          "swap_group": null
+        },
+        {
+          "name": "Village_House_Annex_Left_Wall",
+          "file": "Parts/Village_House_Annex_Left_Wall.glb",
+          "origin": "module bottom / attachment center; see local bounds",
+          "forward": "Blender -Y",
+          "example_position": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "dimensions": [
+            0.15000009536743164,
+            2.799999952316284,
+            2.2300000190734863
+          ],
+          "bounds_local": [
+            [
+              -1.2750000953674316,
+              -1.399999976158142,
+              0.06999993324279785
+            ],
+            [
+              -1.125,
+              1.399999976158142,
+              2.299999952316284
+            ]
+          ],
+          "collision_file": "Parts/Village_House_Annex_Left_Wall_Collision.glb",
+          "anchors": {},
+          "swap_group": null
+        },
+        {
+          "name": "Village_House_Annex_Window_L",
+          "file": "Parts/Village_House_Annex_Window_L.glb",
+          "origin": "module bottom / attachment center; see local bounds",
+          "forward": "Blender -Y",
+          "example_position": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "dimensions": [
+            0.2424999475479126,
+            1.2039999961853027,
+            0.7599998712539673
+          ],
+          "bounds_local": [
+            [
+              -1.3274999856948853,
+              -0.6019999980926514,
+              1.1500000953674316
+            ],
+            [
+              -1.0850000381469727,
+              0.6019999980926514,
+              1.909999966621399
+            ]
+          ],
+          "collision_file": null,
+          "anchors": {},
+          "swap_group": null
+        },
+        {
+          "name": "Village_House_Annex_Right_Wall",
+          "file": "Parts/Village_House_Annex_Right_Wall.glb",
+          "origin": "module bottom / attachment center; see local bounds",
+          "forward": "Blender -Y",
+          "example_position": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "dimensions": [
+            0.15000009536743164,
+            2.799999952316284,
+            2.2300000190734863
+          ],
+          "bounds_local": [
+            [
+              1.125,
+              -1.399999976158142,
+              0.06999993324279785
+            ],
+            [
+              1.2750000953674316,
+              1.399999976158142,
+              2.299999952316284
+            ]
+          ],
+          "collision_file": "Parts/Village_House_Annex_Right_Wall_Collision.glb",
+          "anchors": {},
+          "swap_group": null
+        },
+        {
+          "name": "Village_House_Annex_Window_R",
+          "file": "Parts/Village_House_Annex_Window_R.glb",
+          "origin": "module bottom / attachment center; see local bounds",
+          "forward": "Blender -Y",
+          "example_position": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "dimensions": [
+            0.2424999475479126,
+            1.2039999961853027,
+            0.7599998712539673
+          ],
+          "bounds_local": [
+            [
+              1.0850000381469727,
+              -0.6019999980926514,
+              1.1500000953674316
+            ],
+            [
+              1.3274999856948853,
+              0.6019999980926514,
+              1.909999966621399
+            ]
+          ],
+          "collision_file": null,
+          "anchors": {},
+          "swap_group": null
+        },
+        {
+          "name": "Village_House_Annex_Front_Wall",
+          "file": "Parts/Village_House_Annex_Front_Wall.glb",
+          "origin": "module bottom / attachment center; see local bounds",
+          "forward": "Blender -Y",
+          "example_position": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "dimensions": [
+            2.4000000953674316,
+            0.20000004768371582,
+            2.2350001335144043
+          ],
+          "bounds_local": [
+            [
+              -1.2000000476837158,
+              -1.5,
+              0.06999993324279785
+            ],
+            [
+              1.2000000476837158,
+              -1.2999999523162842,
+              2.305000066757202
+            ]
+          ],
+          "collision_file": "Parts/Village_House_Annex_Front_Wall_Collision.glb",
+          "anchors": {},
+          "swap_group": null
+        },
+        {
+          "name": "Village_House_Annex_Posts",
+          "file": "Parts/Village_House_Annex_Posts.glb",
+          "origin": "module bottom / attachment center; see local bounds",
+          "forward": "Blender -Y",
+          "example_position": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "dimensions": [
+            2.570000171661377,
+            2.9700000286102295,
+            2.3299999237060547
+          ],
+          "bounds_local": [
+            [
+              -1.2850000858306885,
+              -1.4850000143051147,
+              0.07999992370605469
+            ],
+            [
+              1.2850000858306885,
+              1.4850000143051147,
+              2.4099998474121094
+            ]
+          ],
+          "collision_file": null,
+          "anchors": {},
+          "swap_group": null
+        },
+        {
+          "name": "Village_House_Annex_Door",
+          "file": "Parts/Village_House_Annex_Door.glb",
+          "origin": "module bottom / attachment center; see local bounds",
+          "forward": "Blender -Y",
+          "example_position": [
+            -0.5,
+            -1.5099999904632568,
+            0.0
+          ],
+          "dimensions": [
+            0.3044607937335968,
+            1.0104646682739258,
+            1.9600000381469727
+          ],
+          "bounds_local": [
+            [
+              -0.2560455799102783,
+              -0.9755978584289551,
+              0.0
+            ],
+            [
+              0.04841521382331848,
+              0.0348668098449707,
+              1.9600000381469727
+            ]
+          ],
+          "collision_file": "Parts/Village_House_Annex_Door_Collision.glb",
+          "anchors": {},
+          "swap_group": null
+        },
+        {
+          "name": "Village_House_Annex_Roof",
+          "file": "Parts/Village_House_Annex_Roof.glb",
+          "origin": "module bottom / attachment center; see local bounds",
+          "forward": "Blender -Y",
+          "example_position": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "dimensions": [
+            2.7999565601348877,
+            3.135999917984009,
+            0.5939109325408936
+          ],
+          "bounds_local": [
+            [
+              -1.3999782800674438,
+              -1.5679999589920044,
+              2.250640630722046
+            ],
+            [
+              1.3999782800674438,
+              1.5679999589920044,
+              2.8445515632629395
+            ]
+          ],
+          "collision_file": null,
+          "anchors": {},
+          "swap_group": null
+        }
+      ],
+      "anchors": {
+        "Entrance": [
+          0.0,
+          -1.649999976158142,
+          0.0
+        ],
+        "Approach_Point": [
+          0.0,
+          -3.700000047683716,
+          0.0
+        ]
+      }
+    },
+    {
+      "set": "Village_Residential_Boundary_Kit",
+      "parts": [
+        {
+          "name": "Boundary_Timber_Straight",
+          "file": "Parts/Boundary_Timber_Straight.glb",
+          "origin": "module bottom / attachment center; see local bounds",
+          "forward": "Blender -Y",
+          "example_position": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "dimensions": [
+            2.130000054836273,
+            0.12999999523162842,
+            0.949999988079071
+          ],
+          "bounds_local": [
+            [
+              -0.06499999761581421,
+              -0.06499999761581421,
+              0.0
+            ],
+            [
+              2.065000057220459,
+              0.06499999761581421,
+              0.949999988079071
+            ]
+          ],
+          "collision_file": "Parts/Boundary_Timber_Straight_Collision.glb",
+          "anchors": {},
+          "swap_group": null
+        },
+        {
+          "name": "Boundary_Timber_Corner",
+          "file": "Parts/Boundary_Timber_Corner.glb",
+          "origin": "module bottom / attachment center; see local bounds",
+          "forward": "Blender -Y",
+          "example_position": [
+            3.200000047683716,
+            0.0,
+            0.0
+          ],
+          "dimensions": [
+            2.129999876022339,
+            2.130000054836273,
+            0.949999988079071
+          ],
+          "bounds_local": [
+            [
+              -0.06500005722045898,
+              -0.06499999761581421,
+              0.0
+            ],
+            [
+              2.06499981880188,
+              2.065000057220459,
+              0.949999988079071
+            ]
+          ],
+          "collision_file": "Parts/Boundary_Timber_Corner_Collision.glb",
+          "anchors": {},
+          "swap_group": null
+        },
+        {
+          "name": "Boundary_Timber_End",
+          "file": "Parts/Boundary_Timber_End.glb",
+          "origin": "module bottom / attachment center; see local bounds",
+          "forward": "Blender -Y",
+          "example_position": [
+            6.400000095367432,
+            0.0,
+            0.0
+          ],
+          "dimensions": [
+            0.630000114440918,
+            0.12999999523162842,
+            0.949999988079071
+          ],
+          "bounds_local": [
+            [
+              -0.06500005722045898,
+              -0.06499999761581421,
+              0.0
+            ],
+            [
+              0.565000057220459,
+              0.06499999761581421,
+              0.949999988079071
+            ]
+          ],
+          "collision_file": "Parts/Boundary_Timber_End_Collision.glb",
+          "anchors": {},
+          "swap_group": null
+        },
+        {
+          "name": "Boundary_Stone_Straight",
+          "file": "Parts/Boundary_Stone_Straight.glb",
+          "origin": "module bottom / attachment center; see local bounds",
+          "forward": "Blender -Y",
+          "example_position": [
+            0.0,
+            2.5999999046325684,
+            0.0
+          ],
+          "dimensions": [
+            1.9900263994932175,
+            0.32000017166137695,
+            0.5999999716877937
+          ],
+          "bounds_local": [
+            [
+              0.0049868375062942505,
+              -0.16000008583068848,
+              -0.009999997913837433
+            ],
+            [
+              1.9950132369995117,
+              0.16000008583068848,
+              0.5899999737739563
+            ]
+          ],
+          "collision_file": "Parts/Boundary_Stone_Straight_Collision.glb",
+          "anchors": {},
+          "swap_group": null
+        },
+        {
+          "name": "Boundary_Stone_Corner",
+          "file": "Parts/Boundary_Stone_Corner.glb",
+          "origin": "module bottom / attachment center; see local bounds",
+          "forward": "Blender -Y",
+          "example_position": [
+            3.200000047683716,
+            2.5999999046325684,
+            0.0
+          ],
+          "dimensions": [
+            2.1566927433013916,
+            2.1533334255218506,
+            0.5999999716877937
+          ],
+          "bounds_local": [
+            [
+              -0.16167974472045898,
+              -0.16000008583068848,
+              -0.009999997913837433
+            ],
+            [
+              1.9950129985809326,
+              1.993333339691162,
+              0.5899999737739563
+            ]
+          ],
+          "collision_file": "Parts/Boundary_Stone_Corner_Collision.glb",
+          "anchors": {},
+          "swap_group": null
+        },
+        {
+          "name": "Boundary_Stone_End",
+          "file": "Parts/Boundary_Stone_End.glb",
+          "origin": "module bottom / attachment center; see local bounds",
+          "forward": "Blender -Y",
+          "example_position": [
+            6.400000095367432,
+            2.5999999046325684,
+            0.0
+          ],
+          "dimensions": [
+            0.32335948944091797,
+            0.32000017166137695,
+            0.5999999716877937
+          ],
+          "bounds_local": [
+            [
+              0.08832025527954102,
+              -0.16000008583068848,
+              -0.009999997913837433
+            ],
+            [
+              0.411679744720459,
+              0.16000008583068848,
+              0.5899999737739563
+            ]
+          ],
+          "collision_file": "Parts/Boundary_Stone_End_Collision.glb",
+          "anchors": {},
+          "swap_group": null
+        },
+        {
+          "name": "Boundary_Hedge_Straight",
+          "file": "Parts/Boundary_Hedge_Straight.glb",
+          "origin": "module bottom / attachment center; see local bounds",
+          "forward": "Blender -Y",
+          "example_position": [
+            0.0,
+            5.199999809265137,
+            0.0
+          ],
+          "dimensions": [
+            2.5706347823143005,
+            0.5199995040893555,
+            0.7400000095367432
+          ],
+          "bounds_local": [
+            [
+              -0.2853173613548279,
+              -0.25999975204467773,
+              0.06000000238418579
+            ],
+            [
+              2.2853174209594727,
+              0.25999975204467773,
+              0.800000011920929
+            ]
+          ],
+          "collision_file": "Parts/Boundary_Hedge_Straight_Collision.glb",
+          "anchors": {},
+          "swap_group": null
+        },
+        {
+          "name": "Boundary_Hedge_Corner",
+          "file": "Parts/Boundary_Hedge_Corner.glb",
+          "origin": "module bottom / attachment center; see local bounds",
+          "forward": "Blender -Y",
+          "example_position": [
+            3.200000047683716,
+            5.199999809265137,
+            0.0
+          ],
+          "dimensions": [
+            2.570634603500366,
+            2.5199995040893555,
+            0.7400000095367432
+          ],
+          "bounds_local": [
+            [
+              -0.28531742095947266,
+              -0.25999975204467773,
+              0.06000000238418579
+            ],
+            [
+              2.2853171825408936,
+              2.2599997520446777,
+              0.800000011920929
+            ]
+          ],
+          "collision_file": "Parts/Boundary_Hedge_Corner_Collision.glb",
+          "anchors": {},
+          "swap_group": null
+        },
+        {
+          "name": "Boundary_Open_Garden_Gate",
+          "file": "Parts/Boundary_Open_Garden_Gate.glb",
+          "origin": "module bottom / attachment center; see local bounds",
+          "forward": "Blender -Y",
+          "example_position": [
+            0.0,
+            8.0,
+            0.0
+          ],
+          "dimensions": [
+            0.23694879189133644,
+            1.0850000381469727,
+            0.9200000166893005
+          ],
+          "bounds_local": [
+            [
+              -0.18694879114627838,
+              -1.0500001907348633,
+              0.0
+            ],
+            [
+              0.05000000074505806,
+              0.034999847412109375,
+              0.9200000166893005
+            ]
+          ],
+          "collision_file": "Parts/Boundary_Open_Garden_Gate_Collision.glb",
+          "anchors": {},
+          "swap_group": null
+        },
+        {
+          "name": "Boundary_Laundry_Line",
+          "file": "Parts/Boundary_Laundry_Line.glb",
+          "origin": "module bottom / attachment center; see local bounds",
+          "forward": "Blender -Y",
+          "example_position": [
+            3.0,
+            8.0,
+            0.0
+          ],
+          "dimensions": [
+            2.090000033378601,
+            0.09000015258789062,
+            1.850000023841858
+          ],
+          "bounds_local": [
+            [
+              -1.0449999570846558,
+              -0.04500007629394531,
+              0.0
+            ],
+            [
+              1.0450000762939453,
+              0.04500007629394531,
+              1.850000023841858
+            ]
+          ],
+          "collision_file": "Parts/Boundary_Laundry_Line_Collision.glb",
+          "anchors": {},
+          "swap_group": null
+        },
+        {
+          "name": "Boundary_Firewood_Pile",
+          "file": "Parts/Boundary_Firewood_Pile.glb",
+          "origin": "module bottom / attachment center; see local bounds",
+          "forward": "Blender -Y",
+          "example_position": [
+            6.0,
+            8.0,
+            0.0
+          ],
+          "dimensions": [
+            0.9499998092651367,
+            0.9700007438659668,
+            0.530000165104866
+          ],
+          "bounds_local": [
+            [
+              -0.47499990463256836,
+              -0.49000024795532227,
+              0.004999920725822449
+            ],
+            [
+              0.47499990463256836,
+              0.48000049591064453,
+              0.5350000858306885
+            ]
+          ],
+          "collision_file": "Parts/Boundary_Firewood_Pile_Collision.glb",
+          "anchors": {},
+          "swap_group": null
+        },
+        {
+          "name": "Boundary_Yard_Bench",
+          "file": "Parts/Boundary_Yard_Bench.glb",
+          "origin": "module bottom / attachment center; see local bounds",
+          "forward": "Blender -Y",
+          "example_position": [
+            8.0,
+            8.0,
+            0.0
+          ],
+          "dimensions": [
+            1.299999713897705,
+            0.4099998474121094,
+            0.48249998688697815
+          ],
+          "bounds_local": [
+            [
+              -0.6500000953674316,
+              -0.2049999237060547,
+              0.0
+            ],
+            [
+              0.6499996185302734,
+              0.2049999237060547,
+              0.48249998688697815
+            ]
+          ],
+          "collision_file": "Parts/Boundary_Yard_Bench_Collision.glb",
+          "anchors": {
+            "Sit_Point": [
+              0.0,
+              -0.10000000149011612,
+              0.47999998927116394
+            ]
+          },
+          "swap_group": null
+        }
+      ],
+      "anchors": {}
+    },
+    {
+      "set": "Village_Kitchen_Garden_Kit",
+      "parts": [
+        {
+          "name": "Garden_Bed_Square",
+          "file": "Parts/Garden_Bed_Square.glb",
+          "origin": "module bottom / attachment center; see local bounds",
+          "forward": "Blender -Y",
+          "example_position": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "dimensions": [
+            1.8700000047683716,
+            1.8000001907348633,
+            0.14000000059604645
+          ],
+          "bounds_local": [
+            [
+              -0.9350000023841858,
+              -0.9000000953674316,
+              -0.015000000596046448
+            ],
+            [
+              0.9350000023841858,
+              0.9000000953674316,
+              0.125
+            ]
+          ],
+          "collision_file": null,
+          "anchors": {
+            "Entrance": [
+              0.0,
+              -1.399999976158142,
+              0.0
+            ],
+            "Harvest_Point": [
+              1.4500000476837158,
+              0.0,
+              0.0
+            ],
+            "Work_Point": [
+              -1.4500000476837158,
+              0.0,
+              0.0
+            ]
+          },
+          "swap_group": null
+        },
+        {
+          "name": "Garden_Bed_Long",
+          "file": "Parts/Garden_Bed_Long.glb",
+          "origin": "module bottom / attachment center; see local bounds",
+          "forward": "Blender -Y",
+          "example_position": [
+            3.0,
+            0.0,
+            0.0
+          ],
+          "dimensions": [
+            1.2699999809265137,
+            3.000000476837158,
+            0.14000000059604645
+          ],
+          "bounds_local": [
+            [
+              -0.6349999904632568,
+              -1.500000238418579,
+              -0.015000000596046448
+            ],
+            [
+              0.6349999904632568,
+              1.500000238418579,
+              0.125
+            ]
+          ],
+          "collision_file": null,
+          "anchors": {
+            "Entrance.001": [
+              0.0,
+              -2.0,
+              0.0
+            ],
+            "Harvest_Point.001": [
+              1.149999976158142,
+              0.0,
+              0.0
+            ],
+            "Work_Point.001": [
+              -1.149999976158142,
+              0.0,
+              0.0
+            ]
+          },
+          "swap_group": null
+        },
+        {
+          "name": "Crop_Leaf_Planted",
+          "file": "Parts/Crop_Leaf_Planted.glb",
+          "origin": "module bottom / attachment center; see local bounds",
+          "forward": "Blender -Y",
+          "example_position": [
+            0.0,
+            4.0,
+            0.0
+          ],
+          "dimensions": [
+            0.9888593852519989,
+            1.0914201736450195,
+            0.05810285732150078
+          ],
+          "bounds_local": [
+            [
+              -0.49056702852249146,
+              -0.5457100868225098,
+              0.040948573499917984
+            ],
+            [
+              0.49829235672950745,
+              0.5457100868225098,
+              0.09905143082141876
+            ]
+          ],
+          "collision_file": null,
+          "anchors": {},
+          "swap_group": "Leaf"
+        },
+        {
+          "name": "Crop_Leaf_Growing",
+          "file": "Parts/Crop_Leaf_Growing.glb",
+          "origin": "module bottom / attachment center; see local bounds",
+          "forward": "Blender -Y",
+          "example_position": [
+            0.0,
+            6.300000190734863,
+            0.0
+          ],
+          "dimensions": [
+            1.2332226634025574,
+            1.342824935913086,
+            0.21788568049669266
+          ],
+          "bounds_local": [
+            [
+              -0.60212641954422,
+              -0.671412467956543,
+              0.016057156026363373
+            ],
+            [
+              0.6310962438583374,
+              0.671412467956543,
+              0.23394283652305603
+            ]
+          ],
+          "collision_file": null,
+          "anchors": {},
+          "swap_group": "Leaf"
+        },
+        {
+          "name": "Crop_Leaf_Ripe",
+          "file": "Parts/Crop_Leaf_Ripe.glb",
+          "origin": "module bottom / attachment center; see local bounds",
+          "forward": "Blender -Y",
+          "example_position": [
+            0.0,
+            8.600000381469727,
+            0.0
+          ],
+          "dimensions": [
+            1.4553711414337158,
+            1.5713748931884766,
+            0.36314281821250916
+          ],
+          "bounds_local": [
+            [
+              -0.703544020652771,
+              -0.7856874465942383,
+              -0.006571412086486816
+            ],
+            [
+              0.7518271207809448,
+              0.7856874465942383,
+              0.35657140612602234
+            ]
+          ],
+          "collision_file": null,
+          "anchors": {},
+          "swap_group": "Leaf"
+        },
+        {
+          "name": "Crop_Leaf_Harvested",
+          "file": "Parts/Crop_Leaf_Harvested.glb",
+          "origin": "module bottom / attachment center; see local bounds",
+          "forward": "Blender -Y",
+          "example_position": [
+            0.0,
+            10.899999618530273,
+            0.0
+          ],
+          "dimensions": [
+            0.9259999990463257,
+            1.0259990692138672,
+            0.05000000819563866
+          ],
+          "bounds_local": [
+            [
+              -0.46299999952316284,
+              -0.5129995346069336,
+              0.03999999538064003
+            ],
+            [
+              0.46299999952316284,
+              0.5129995346069336,
+              0.09000000357627869
+            ]
+          ],
+          "collision_file": null,
+          "anchors": {},
+          "swap_group": "Leaf"
+        },
+        {
+          "name": "Crop_Root_Planted",
+          "file": "Parts/Crop_Root_Planted.glb",
+          "origin": "module bottom / attachment center; see local bounds",
+          "forward": "Blender -Y",
+          "example_position": [
+            2.5,
+            4.0,
+            0.0
+          ],
+          "dimensions": [
+            0.9888591766357422,
+            1.0914201736450195,
+            0.05810285732150078
+          ],
+          "bounds_local": [
+            [
+              -0.4905669689178467,
+              -0.5457100868225098,
+              0.040948573499917984
+            ],
+            [
+              0.4982922077178955,
+              0.5457100868225098,
+              0.09905143082141876
+            ]
+          ],
+          "collision_file": null,
+          "anchors": {},
+          "swap_group": "Root"
+        },
+        {
+          "name": "Crop_Root_Growing",
+          "file": "Parts/Crop_Root_Growing.glb",
+          "origin": "module bottom / attachment center; see local bounds",
+          "forward": "Blender -Y",
+          "example_position": [
+            2.5,
+            6.300000190734863,
+            0.0
+          ],
+          "dimensions": [
+            1.2332226037979126,
+            1.342824935913086,
+            0.21788568049669266
+          ],
+          "bounds_local": [
+            [
+              -0.6021264791488647,
+              -0.671412467956543,
+              0.016057156026363373
+            ],
+            [
+              0.6310961246490479,
+              0.671412467956543,
+              0.23394283652305603
+            ]
+          ],
+          "collision_file": null,
+          "anchors": {},
+          "swap_group": "Root"
+        },
+        {
+          "name": "Crop_Root_Ripe",
+          "file": "Parts/Crop_Root_Ripe.glb",
+          "origin": "module bottom / attachment center; see local bounds",
+          "forward": "Blender -Y",
+          "example_position": [
+            2.5,
+            8.600000381469727,
+            0.0
+          ],
+          "dimensions": [
+            1.4553711414337158,
+            1.5713748931884766,
+            0.3815714046359062
+          ],
+          "bounds_local": [
+            [
+              -0.7035441398620605,
+              -0.7856874465942383,
+              -0.02499999850988388
+            ],
+            [
+              0.7518270015716553,
+              0.7856874465942383,
+              0.35657140612602234
+            ]
+          ],
+          "collision_file": null,
+          "anchors": {},
+          "swap_group": "Root"
+        },
+        {
+          "name": "Crop_Root_Harvested",
+          "file": "Parts/Crop_Root_Harvested.glb",
+          "origin": "module bottom / attachment center; see local bounds",
+          "forward": "Blender -Y",
+          "example_position": [
+            2.5,
+            10.899999618530273,
+            0.0
+          ],
+          "dimensions": [
+            0.9260001182556152,
+            1.0259990692138672,
+            0.05000000819563866
+          ],
+          "bounds_local": [
+            [
+              -0.4630000591278076,
+              -0.5129995346069336,
+              0.03999999538064003
+            ],
+            [
+              0.4630000591278076,
+              0.5129995346069336,
+              0.09000000357627869
+            ]
+          ],
+          "collision_file": null,
+          "anchors": {},
+          "swap_group": "Root"
+        },
+        {
+          "name": "Crop_Bean_Planted",
+          "file": "Parts/Crop_Bean_Planted.glb",
+          "origin": "module bottom / attachment center; see local bounds",
+          "forward": "Blender -Y",
+          "example_position": [
+            5.0,
+            4.0,
+            0.0
+          ],
+          "dimensions": [
+            1.2702112197875977,
+            1.0900001525878906,
+            0.12699999660253525
+          ],
+          "bounds_local": [
+            [
+              -0.6351056098937988,
+              -0.5450000762939453,
+              0.02499999850988388
+            ],
+            [
+              0.6351056098937988,
+              0.5450000762939453,
+              0.15199999511241913
+            ]
+          ],
+          "collision_file": null,
+          "anchors": {},
+          "swap_group": "Bean"
+        },
+        {
+          "name": "Crop_Bean_Growing",
+          "file": "Parts/Crop_Bean_Growing.glb",
+          "origin": "module bottom / attachment center; see local bounds",
+          "forward": "Blender -Y",
+          "example_position": [
+            5.0,
+            6.300000190734863,
+            0.0
+          ],
+          "dimensions": [
+            1.2702112197875977,
+            1.0900001525878906,
+            0.5449999943375587
+          ],
+          "bounds_local": [
+            [
+              -0.6351056098937988,
+              -0.5450000762939453,
+              0.02499999850988388
+            ],
+            [
+              0.6351056098937988,
+              0.5450000762939453,
+              0.5699999928474426
+            ]
+          ],
+          "collision_file": null,
+          "anchors": {},
+          "swap_group": "Bean"
+        },
+        {
+          "name": "Crop_Bean_Ripe",
+          "file": "Parts/Crop_Bean_Ripe.glb",
+          "origin": "module bottom / attachment center; see local bounds",
+          "forward": "Blender -Y",
+          "example_position": [
+            5.0,
+            8.600000381469727,
+            0.0
+          ],
+          "dimensions": [
+            1.2702112197875977,
+            1.1090002059936523,
+            0.9249999895691872
+          ],
+          "bounds_local": [
+            [
+              -0.6351056098937988,
+              -0.564000129699707,
+              0.02499999850988388
+            ],
+            [
+              0.6351056098937988,
+              0.5450000762939453,
+              0.949999988079071
+            ]
+          ],
+          "collision_file": null,
+          "anchors": {},
+          "swap_group": "Bean"
+        },
+        {
+          "name": "Crop_Bean_Harvested",
+          "file": "Parts/Crop_Bean_Harvested.glb",
+          "origin": "module bottom / attachment center; see local bounds",
+          "forward": "Blender -Y",
+          "example_position": [
+            5.0,
+            10.899999618530273,
+            0.0
+          ],
+          "dimensions": [
+            0.925999641418457,
+            1.0259990692138672,
+            0.05000000819563866
+          ],
+          "bounds_local": [
+            [
+              -0.4629998207092285,
+              -0.5129995346069336,
+              0.03999999538064003
+            ],
+            [
+              0.4629998207092285,
+              0.5129995346069336,
+              0.09000000357627869
+            ]
+          ],
+          "collision_file": null,
+          "anchors": {},
+          "swap_group": "Bean"
+        },
+        {
+          "name": "Garden_Bean_Trellis",
+          "file": "Parts/Garden_Bean_Trellis.glb",
+          "origin": "module bottom / attachment center; see local bounds",
+          "forward": "Blender -Y",
+          "example_position": [
+            9.0,
+            0.0,
+            0.0
+          ],
+          "dimensions": [
+            0.7487716674804688,
+            1.600000262260437,
+            1.5855064988136292
+          ],
+          "bounds_local": [
+            [
+              -0.3743858337402344,
+              -0.8000001311302185,
+              -0.005506455898284912
+            ],
+            [
+              0.3743858337402344,
+              0.8000001311302185,
+              1.5800000429153442
+            ]
+          ],
+          "collision_file": null,
+          "anchors": {},
+          "swap_group": null
+        },
+        {
+          "name": "Garden_Water_Barrel",
+          "file": "Parts/Garden_Water_Barrel.glb",
+          "origin": "module bottom / attachment center; see local bounds",
+          "forward": "Blender -Y",
+          "example_position": [
+            9.0,
+            2.0,
+            0.0
+          ],
+          "dimensions": [
+            0.6800003051757812,
+            0.6799999475479126,
+            0.6200000047683716
+          ],
+          "bounds_local": [
+            [
+              -0.3400001525878906,
+              -0.3400000333786011,
+              0.0
+            ],
+            [
+              0.3400001525878906,
+              0.3399999141693115,
+              0.6200000047683716
+            ]
+          ],
+          "collision_file": "Parts/Garden_Water_Barrel_Collision.glb",
+          "anchors": {},
+          "swap_group": null
+        },
+        {
+          "name": "Garden_Watering_Can",
+          "file": "Parts/Garden_Watering_Can.glb",
+          "origin": "module bottom / attachment center; see local bounds",
+          "forward": "Blender -Y",
+          "example_position": [
+            9.0,
+            4.0,
+            0.0
+          ],
+          "dimensions": [
+            0.589848518371582,
+            0.3599998950958252,
+            0.42000001668930054
+          ],
+          "bounds_local": [
+            [
+              -0.18000030517578125,
+              -0.18000006675720215,
+              0.0
+            ],
+            [
+              0.4098482131958008,
+              0.17999982833862305,
+              0.42000001668930054
+            ]
+          ],
+          "collision_file": null,
+          "anchors": {},
+          "swap_group": null
+        },
+        {
+          "name": "Garden_Compost_Bin",
+          "file": "Parts/Garden_Compost_Bin.glb",
+          "origin": "module bottom / attachment center; see local bounds",
+          "forward": "Blender -Y",
+          "example_position": [
+            9.0,
+            6.0,
+            0.0
+          ],
+          "dimensions": [
+            0.9699993133544922,
+            0.9699993133544922,
+            0.5599999725818634
+          ],
+          "bounds_local": [
+            [
+              -0.4849996566772461,
+              -0.4849996566772461,
+              0.030000001192092896
+            ],
+            [
+              0.4849996566772461,
+              0.4849996566772461,
+              0.5899999737739563
+            ]
+          ],
+          "collision_file": "Parts/Garden_Compost_Bin_Collision.glb",
+          "anchors": {},
+          "swap_group": null
+        },
+        {
+          "name": "Garden_Tool_Rack",
+          "file": "Parts/Garden_Tool_Rack.glb",
+          "origin": "module bottom / attachment center; see local bounds",
+          "forward": "Blender -Y",
+          "example_position": [
+            9.0,
+            8.0,
+            0.0
+          ],
+          "dimensions": [
+            1.2999992370605469,
+            0.25500011444091797,
+            1.399999976158142
+          ],
+          "bounds_local": [
+            [
+              -0.6499996185302734,
+              -0.21500015258789062,
+              0.0
+            ],
+            [
+              0.6499996185302734,
+              0.039999961853027344,
+              1.399999976158142
+            ]
+          ],
+          "collision_file": "Parts/Garden_Tool_Rack_Collision.glb",
+          "anchors": {},
+          "swap_group": null
+        }
+      ],
+      "anchors": {}
+    },
+    {
+      "set": "Village_Alley_Life_Kit",
+      "parts": [
+        {
+          "name": "Alley_Low_Door_Steps",
+          "file": "Parts/Alley_Low_Door_Steps.glb",
+          "origin": "module bottom / attachment center; see local bounds",
+          "forward": "Blender -Y",
+          "example_position": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "dimensions": [
+            1.25,
+            0.8249999582767487,
+            0.3799999952316284
+          ],
+          "bounds_local": [
+            [
+              -0.625,
+              -0.15000000596046448,
+              0.0
+            ],
+            [
+              0.625,
+              0.6749999523162842,
+              0.3799999952316284
+            ]
+          ],
+          "collision_file": "Parts/Alley_Low_Door_Steps_Collision.glb",
+          "anchors": {},
+          "swap_group": null
+        },
+        {
+          "name": "Alley_Small_Eave",
+          "file": "Parts/Alley_Small_Eave.glb",
+          "origin": "module bottom / attachment center; see local bounds",
+          "forward": "Blender -Y",
+          "example_position": [
+            2.5,
+            0.0,
+            0.0
+          ],
+          "dimensions": [
+            1.5244827270507812,
+            1.1500000953674316,
+            0.4177894592285156
+          ],
+          "bounds_local": [
+            [
+              -0.7622413635253906,
+              -0.5750000476837158,
+              1.9672105312347412
+            ],
+            [
+              0.7622413635253906,
+              0.5750000476837158,
+              2.384999990463257
+            ]
+          ],
+          "collision_file": null,
+          "anchors": {},
+          "swap_group": null
+        },
+        {
+          "name": "Alley_Storage_Jar",
+          "file": "Parts/Alley_Storage_Jar.glb",
+          "origin": "module bottom / attachment center; see local bounds",
+          "forward": "Blender -Y",
+          "example_position": [
+            5.0,
+            0.0,
+            0.0
+          ],
+          "dimensions": [
+            0.5,
+            0.5,
+            0.6499999761581421
+          ],
+          "bounds_local": [
+            [
+              -0.25,
+              -0.25,
+              0.0
+            ],
+            [
+              0.25,
+              0.25,
+              0.6499999761581421
+            ]
+          ],
+          "collision_file": "Parts/Alley_Storage_Jar_Collision.glb",
+          "anchors": {},
+          "swap_group": null
+        },
+        {
+          "name": "Alley_Woven_Basket",
+          "file": "Parts/Alley_Woven_Basket.glb",
+          "origin": "module bottom / attachment center; see local bounds",
+          "forward": "Blender -Y",
+          "example_position": [
+            7.0,
+            0.0,
+            0.0
+          ],
+          "dimensions": [
+            0.5575361251831055,
+            0.5575365126132965,
+            0.3820292353630066
+          ],
+          "bounds_local": [
+            [
+              -0.27876806259155273,
+              -0.27876824140548706,
+              0.0
+            ],
+            [
+              0.27876806259155273,
+              0.27876827120780945,
+              0.3820292353630066
+            ]
+          ],
+          "collision_file": "Parts/Alley_Woven_Basket_Collision.glb",
+          "anchors": {},
+          "swap_group": null
+        },
+        {
+          "name": "Alley_Wood_Barrel",
+          "file": "Parts/Alley_Wood_Barrel.glb",
+          "origin": "module bottom / attachment center; see local bounds",
+          "forward": "Blender -Y",
+          "example_position": [
+            9.0,
+            0.0,
+            0.0
+          ],
+          "dimensions": [
+            0.5897426605224609,
+            0.5897433757781982,
+            0.6499999761581421
+          ],
+          "bounds_local": [
+            [
+              -0.29487133026123047,
+              -0.2948716878890991,
+              0.0
+            ],
+            [
+              0.29487133026123047,
+              0.2948716878890991,
+              0.6499999761581421
+            ]
+          ],
+          "collision_file": "Parts/Alley_Wood_Barrel_Collision.glb",
+          "anchors": {},
+          "swap_group": null
+        },
+        {
+          "name": "Alley_Leaning_Farm_Tools",
+          "file": "Parts/Alley_Leaning_Farm_Tools.glb",
+          "origin": "module bottom / attachment center; see local bounds",
+          "forward": "Blender -Y",
+          "example_position": [
+            0.0,
+            3.0,
+            0.0
+          ],
+          "dimensions": [
+            0.5900000333786011,
+            0.3240480422973633,
+            1.3894363567233086
+          ],
+          "bounds_local": [
+            [
+              -0.29500001668930054,
+              -0.2025001049041748,
+              0.01499999314546585
+            ],
+            [
+              0.29500001668930054,
+              0.12154793739318848,
+              1.4044363498687744
+            ]
+          ],
+          "collision_file": null,
+          "anchors": {},
+          "swap_group": null
+        },
+        {
+          "name": "Alley_Broom",
+          "file": "Parts/Alley_Broom.glb",
+          "origin": "module bottom / attachment center; see local bounds",
+          "forward": "Blender -Y",
+          "example_position": [
+            2.0,
+            3.0,
+            0.0
+          ],
+          "dimensions": [
+            0.18225383758544922,
+            0.18681097030639648,
+            1.2343893498182297
+          ],
+          "bounds_local": [
+            [
+              -0.09112691879272461,
+              -0.04892301559448242,
+              0.01761670410633087
+            ],
+            [
+              0.09112691879272461,
+              0.13788795471191406,
+              1.2520060539245605
+            ]
+          ],
+          "collision_file": null,
+          "anchors": {},
+          "swap_group": null
+        },
+        {
+          "name": "Alley_Drain_Channel",
+          "file": "Parts/Alley_Drain_Channel.glb",
+          "origin": "module bottom / attachment center; see local bounds",
+          "forward": "Blender -Y",
+          "example_position": [
+            4.0,
+            3.0,
+            0.0
+          ],
+          "dimensions": [
+            0.46000003814697266,
+            1.5999999046325684,
+            0.09050000365823507
+          ],
+          "bounds_local": [
+            [
+              -0.23000001907348633,
+              -0.7999999523162842,
+              -0.0005000000819563866
+            ],
+            [
+              0.23000001907348633,
+              0.7999999523162842,
+              0.09000000357627869
+            ]
+          ],
+          "collision_file": null,
+          "anchors": {},
+          "swap_group": null
+        },
+        {
+          "name": "Alley_Drain_Crossing",
+          "file": "Parts/Alley_Drain_Crossing.glb",
+          "origin": "module bottom / attachment center; see local bounds",
+          "forward": "Blender -Y",
+          "example_position": [
+            6.0,
+            3.0,
+            0.0
+          ],
+          "dimensions": [
+            0.5,
+            0.6999998092651367,
+            0.07000000029802322
+          ],
+          "bounds_local": [
+            [
+              -0.25,
+              -0.34999990463256836,
+              0.015000000596046448
+            ],
+            [
+              0.25,
+              0.34999990463256836,
+              0.08500000089406967
+            ]
+          ],
+          "collision_file": null,
+          "anchors": {},
+          "swap_group": null
+        },
+        {
+          "name": "Alley_Laundry_Basket",
+          "file": "Parts/Alley_Laundry_Basket.glb",
+          "origin": "module bottom / attachment center; see local bounds",
+          "forward": "Blender -Y",
+          "example_position": [
+            8.0,
+            3.0,
+            0.0
+          ],
+          "dimensions": [
+            0.6170768737792969,
+            0.6170763969421387,
+            0.3799999952316284
+          ],
+          "bounds_local": [
+            [
+              -0.30853843688964844,
+              -0.30853819847106934,
+              0.0
+            ],
+            [
+              0.30853843688964844,
+              0.30853819847106934,
+              0.3799999952316284
+            ]
+          ],
+          "collision_file": null,
+          "anchors": {},
+          "swap_group": null
+        },
+        {
+          "name": "Alley_Small_Drying_Rack",
+          "file": "Parts/Alley_Small_Drying_Rack.glb",
+          "origin": "module bottom / attachment center; see local bounds",
+          "forward": "Blender -Y",
+          "example_position": [
+            0.0,
+            5.0,
+            0.0
+          ],
+          "dimensions": [
+            0.738596498966217,
+            0.8999996185302734,
+            0.8817853033542633
+          ],
+          "bounds_local": [
+            [
+              -0.3692982494831085,
+              -0.4499998092651367,
+              -0.01589265465736389
+            ],
+            [
+              0.3692982494831085,
+              0.4499998092651367,
+              0.8658926486968994
+            ]
+          ],
+          "collision_file": "Parts/Alley_Small_Drying_Rack_Collision.glb",
+          "anchors": {},
+          "swap_group": null
+        }
+      ],
+      "anchors": {}
+    }
+  ]
+}

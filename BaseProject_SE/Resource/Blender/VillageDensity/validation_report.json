@@ -1,0 +1,11 @@
+{
+  "status": "passed",
+  "glb_files_checked": 139,
+  "sets": 7,
+  "parts": 87,
+  "crop_states": 12,
+  "unit_scale_nodes": true,
+  "preview_geometry_excluded": true,
+  "clear_alley_width_m": 4,
+  "collision_overlaps_in_alley": []
+}

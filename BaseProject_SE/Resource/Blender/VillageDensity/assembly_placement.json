@@ -1,0 +1,817 @@
+{
+  "units": "meters",
+  "up": "+Z",
+  "front": "-Y",
+  "clear_alley": {
+    "x": [
+      -2,
+      2
+    ],
+    "y": [
+      -5,
+      11
+    ],
+    "width_m": 4
+  },
+  "placements": [
+    {
+      "file": "Village_Small_House_A.glb",
+      "position_m": [
+        -5,
+        0,
+        0
+      ],
+      "rotation_degrees": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "file": "Village_Small_House_B.glb",
+      "position_m": [
+        5,
+        0,
+        0
+      ],
+      "rotation_degrees": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "file": "Village_Row_House.glb",
+      "position_m": [
+        5,
+        7,
+        0
+      ],
+      "rotation_degrees": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "file": "Parts/Boundary_Timber_Straight.glb",
+      "position_m": [
+        -7,
+        -3,
+        0
+      ],
+      "rotation_degrees": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "file": "Parts/Boundary_Timber_Straight.glb",
+      "position_m": [
+        -4,
+        -3,
+        0
+      ],
+      "rotation_degrees": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "file": "Parts/Boundary_Open_Garden_Gate.glb",
+      "position_m": [
+        -5.5,
+        -3,
+        0
+      ],
+      "rotation_degrees": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "file": "Parts/Boundary_Hedge_Straight.glb",
+      "position_m": [
+        -7,
+        3,
+        0
+      ],
+      "rotation_degrees": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "file": "Parts/Boundary_Stone_Corner.glb",
+      "position_m": [
+        3,
+        10,
+        0
+      ],
+      "rotation_degrees": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "file": "Parts/Boundary_Laundry_Line.glb",
+      "position_m": [
+        -7,
+        1,
+        0
+      ],
+      "rotation_degrees": [
+        0,
+        0,
+        90
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "file": "Parts/Boundary_Firewood_Pile.glb",
+      "position_m": [
+        7,
+        1,
+        0
+      ],
+      "rotation_degrees": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "file": "Parts/Boundary_Yard_Bench.glb",
+      "position_m": [
+        7,
+        7,
+        0
+      ],
+      "rotation_degrees": [
+        0,
+        0,
+        90
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "file": "Parts/Garden_Bed_Square.glb",
+      "position_m": [
+        -5,
+        6,
+        0
+      ],
+      "rotation_degrees": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "file": "Parts/Crop_Leaf_Ripe.glb",
+      "position_m": [
+        -5,
+        6,
+        0
+      ],
+      "rotation_degrees": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "file": "Parts/Garden_Bed_Long.glb",
+      "position_m": [
+        -7.4,
+        6,
+        0
+      ],
+      "rotation_degrees": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "file": "Parts/Crop_Bean_Growing.glb",
+      "position_m": [
+        -7.4,
+        6,
+        0
+      ],
+      "rotation_degrees": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "file": "Parts/Garden_Bean_Trellis.glb",
+      "position_m": [
+        -7.4,
+        6,
+        0
+      ],
+      "rotation_degrees": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "file": "Parts/Garden_Water_Barrel.glb",
+      "position_m": [
+        -7,
+        8,
+        0
+      ],
+      "rotation_degrees": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "file": "Parts/Alley_Storage_Jar.glb",
+      "position_m": [
+        -6.2,
+        -2.2,
+        0
+      ],
+      "rotation_degrees": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "file": "Parts/Alley_Woven_Basket.glb",
+      "position_m": [
+        6.2,
+        -2.0,
+        0
+      ],
+      "rotation_degrees": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "file": "Parts/Alley_Broom.glb",
+      "position_m": [
+        6.5,
+        -1.6,
+        0
+      ],
+      "rotation_degrees": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "file": "Parts/Alley_Drain_Channel.glb",
+      "position_m": [
+        -2.4,
+        0,
+        0
+      ],
+      "rotation_degrees": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "file": "Parts/Alley_Drain_Channel.glb",
+      "position_m": [
+        -2.4,
+        1.6,
+        0
+      ],
+      "rotation_degrees": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "file": "Parts/Alley_Drain_Crossing.glb",
+      "position_m": [
+        -2.4,
+        0.4,
+        0
+      ],
+      "rotation_degrees": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "file": "Parts/Alley_Laundry_Basket.glb",
+      "position_m": [
+        -7.3,
+        1,
+        0
+      ],
+      "rotation_degrees": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    }
+  ],
+  "collisions": [
+    {
+      "file": "Parts/Village_Small_House_A_Rear_Wall_Collision.glb",
+      "parent_placement": 0,
+      "local_position_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_degrees": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "Parts/Village_Small_House_A_Left_Wall_Collision.glb",
+      "parent_placement": 0,
+      "local_position_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_degrees": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "Parts/Village_Small_House_A_Right_Wall_Collision.glb",
+      "parent_placement": 0,
+      "local_position_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_degrees": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "Parts/Village_Small_House_A_Front_Wall_Collision.glb",
+      "parent_placement": 0,
+      "local_position_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_degrees": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "Parts/Village_Small_House_A_Door_Collision.glb",
+      "parent_placement": 0,
+      "local_position_m": [
+        -0.5,
+        -2.009999990463257,
+        0.0
+      ],
+      "rotation_degrees": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "Parts/Village_Small_House_B_Rear_Wall_Collision.glb",
+      "parent_placement": 1,
+      "local_position_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_degrees": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "Parts/Village_Small_House_B_Left_Wall_Collision.glb",
+      "parent_placement": 1,
+      "local_position_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_degrees": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "Parts/Village_Small_House_B_Right_Wall_Collision.glb",
+      "parent_placement": 1,
+      "local_position_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_degrees": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "Parts/Village_Small_House_B_Front_Wall_Collision.glb",
+      "parent_placement": 1,
+      "local_position_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_degrees": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "Parts/Village_Small_House_B_Door_Collision.glb",
+      "parent_placement": 1,
+      "local_position_m": [
+        -0.07999999821186066,
+        -1.7100000381469727,
+        0.0
+      ],
+      "rotation_degrees": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "Parts/Village_Row_House_Rear_Wall_Collision.glb",
+      "parent_placement": 2,
+      "local_position_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_degrees": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "Parts/Village_Row_House_Left_Wall_Collision.glb",
+      "parent_placement": 2,
+      "local_position_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_degrees": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "Parts/Village_Row_House_Right_Wall_Collision.glb",
+      "parent_placement": 2,
+      "local_position_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_degrees": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "Parts/Village_Row_House_Front_Wall_Collision.glb",
+      "parent_placement": 2,
+      "local_position_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_degrees": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "Parts/Village_Row_House_Door_Collision.glb",
+      "parent_placement": 2,
+      "local_position_m": [
+        -0.5,
+        -2.309999942779541,
+        0.0
+      ],
+      "rotation_degrees": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "Parts/Boundary_Timber_Straight_Collision.glb",
+      "parent_placement": 3,
+      "local_position_m": [
+        0,
+        0,
+        0
+      ],
+      "rotation_degrees": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "Parts/Boundary_Timber_Straight_Collision.glb",
+      "parent_placement": 4,
+      "local_position_m": [
+        0,
+        0,
+        0
+      ],
+      "rotation_degrees": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "Parts/Boundary_Open_Garden_Gate_Collision.glb",
+      "parent_placement": 5,
+      "local_position_m": [
+        0,
+        0,
+        0
+      ],
+      "rotation_degrees": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "Parts/Boundary_Hedge_Straight_Collision.glb",
+      "parent_placement": 6,
+      "local_position_m": [
+        0,
+        0,
+        0
+      ],
+      "rotation_degrees": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "Parts/Boundary_Stone_Corner_Collision.glb",
+      "parent_placement": 7,
+      "local_position_m": [
+        0,
+        0,
+        0
+      ],
+      "rotation_degrees": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "Parts/Boundary_Laundry_Line_Collision.glb",
+      "parent_placement": 8,
+      "local_position_m": [
+        0,
+        0,
+        0
+      ],
+      "rotation_degrees": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "Parts/Boundary_Firewood_Pile_Collision.glb",
+      "parent_placement": 9,
+      "local_position_m": [
+        0,
+        0,
+        0
+      ],
+      "rotation_degrees": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "Parts/Boundary_Yard_Bench_Collision.glb",
+      "parent_placement": 10,
+      "local_position_m": [
+        0,
+        0,
+        0
+      ],
+      "rotation_degrees": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "Parts/Garden_Water_Barrel_Collision.glb",
+      "parent_placement": 16,
+      "local_position_m": [
+        0,
+        0,
+        0
+      ],
+      "rotation_degrees": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "Parts/Alley_Storage_Jar_Collision.glb",
+      "parent_placement": 17,
+      "local_position_m": [
+        0,
+        0,
+        0
+      ],
+      "rotation_degrees": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "Parts/Alley_Woven_Basket_Collision.glb",
+      "parent_placement": 18,
+      "local_position_m": [
+        0,
+        0,
+        0
+      ],
+      "rotation_degrees": [
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "usage": "Use assembly OR individual placements, never both. Collision files follow corresponding placement/module transforms; there is no whole-scene collider."
+}
