@@ -705,13 +705,13 @@ void Tutorial::Hud(Renderer& r)
 
     if (!dialogue.empty())
     {
-        r.GradientQuad({110,574},{1170,574},{1170,739},{110,739},
+        r.GradientQuad({110,554},{1170,554},{1170,739},{110,739},
             {.025f,.045f,.035f,.93f},{.025f,.045f,.035f,.38f});
-        r.Text(200,578,speaker,Gold,1.5f,880);
-        auto block=Ui::LayoutText(r,dialogue[page],880,1.5f);
-        dialogueSubpages=std::max(1,block.PageCount(75));
+        Ui::Label(r,180,567,speaker,Gold,1.7f,920,true);
+        auto block=Ui::LayoutText(r,dialogue[page],920,1.8f);
+        dialogueSubpages=std::max(1,block.PageCount(90));
         dialogueSubpage=std::max(0,std::min(dialogueSubpage,dialogueSubpages-1));
-        block.DrawPage(r,{200,609,880,75},dialogueSubpage);
+        block.DrawPage(r,{180,601,920,90},dialogueSubpage);
         Ui::KeyHint(r,{200,704},"Q","이전");
         Ui::KeyHint(r,{340,704},"E","다음");
         Ui::KeyHint(r,{500,704},"Esc","닫기");

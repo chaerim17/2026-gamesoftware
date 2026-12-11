@@ -1064,6 +1064,7 @@ class LevelOne
     std::vector<UiRecord> uiRecords;
     std::vector<UiHit> uiHits;
     Point uiPointer = {-1, -1};
+    Ui::Bounds uiTrackerBounds = {-1, -1, 0, 0};
     Ui::ListState uiQuestList, uiRecordList, uiItemList, uiChoiceList;
     int uiPage = 0, uiPages = 1, uiDetailLine = 0, uiDetailMax = 0;
     int uiResumePage = -1;

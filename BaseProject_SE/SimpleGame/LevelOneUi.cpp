@@ -331,20 +331,20 @@ bool LevelOne::UiTrackedTarget(Point& target) const
 void LevelOne::DrawUiChrome(Renderer& r, const std::string& title)
 {
     r.Rect(0, 0, 1280, 800, {.025f, .045f, .04f, .96f});
-    r.Text(44, 20, title, Gold, Ui::Style::Title);
+    Ui::Label(r, 44, 20, title, Gold, Ui::Style::Title);
     const char* names[] = {"지도", "여정", "가방", "능력치", "기록"};
     Panel panels[] = {Panel::WorldMap, Panel::Journal, Panel::Inventory, Panel::Stats, Panel::Records};
     for (int i = 0; i < 5; ++i)
     {
         Ui::Bounds b{44.f + i * 237, 65, 225, 42};
         Ui::Selection(r, b, panel == panels[i]);
-        r.Text(b.x + 18, b.y + 8, names[i], panel == panels[i] ? Gold : Cream, 1.4f);
+        Ui::Label(r, b.x + 18, b.y + 8, names[i], panel == panels[i] ? Gold : Cream, 1.4f);
         uiHits.push_back({b, 100 + i});
     }
     r.Line({44, 117}, {1236, 117}, 1, Muted);
     Ui::KeyHint(r, {44, 753}, "Esc", "닫기");
     uiHits.push_back({{44, 747, 150, 40}, 927});
-    r.Text(250, 757, "M 지도 · J 여정 · I 가방 · C 능력치 · L 기록", Muted, 1.f);
+    Ui::Label(r, 250, 757, "M 지도 · J 여정 · I 가방 · C 능력치 · L 기록", Muted, 1.f);
 }
 
 void LevelOne::DrawUiDialogue(Renderer& r)
@@ -365,24 +365,24 @@ void LevelOne::DrawUiDialogue(Renderer& r)
             record += "\n[" + std::string(1, c.key) + "] " + c.label;
         UiAddRecord(d.title, record);
     }
-    Ui::Bounds body = d.investigation ? Ui::Bounds{110, 526, 1060, 150} : Ui::Bounds{200, 609, 880, 75};
-    auto block = Ui::LayoutText(r, d.body, body.width, 1.5f);
+    Ui::Bounds body = d.investigation ? Ui::Bounds{110, 526, 1060, 150} : Ui::Bounds{180, 601, 920, 90};
+    auto block = Ui::LayoutText(r, d.body, body.width, 1.8f);
     uiPages = std::max(1, block.PageCount(body.height));
     uiPage = std::max(0, std::min(uiPage, uiPages - 1));
     if (d.investigation)
     {
         Ui::Panel(r, {88, 465, 1104, 268}, true);
-        r.Text(110, 480, "조사 · " + d.title, Gold, 1.5f, 1060);
+        Ui::Label(r, 110, 480, "조사 · " + d.title, Gold, 1.5f, 1060);
     }
     else
     {
-        r.GradientQuad({110, 574},
-            {1170, 574},
+        r.GradientQuad({110, 554},
+            {1170, 554},
             {1170, 739},
             {110, 739},
             {.025f, .045f, .035f, .93f},
             {.025f, .045f, .035f, .38f});
-        r.Text(200, 578, d.title, Gold, 1.5f, 880);
+        Ui::Label(r, 180, 567, d.title, Gold, 1.7f, 920, true);
     }
     block.DrawPage(r, body, uiPage);
     bool last = uiPage == uiPages - 1;
@@ -400,7 +400,7 @@ void LevelOne::DrawUiDialogue(Renderer& r)
             std::string label = std::string(1, c.key) + "  " + c.label;
             if (!c.unavailable.empty())
                 label += " · " + c.unavailable;
-            Ui::LayoutText(r, label, 492, 1.15f)
+            Ui::LayoutText(r, label, 492, 1.35f)
                 .Draw(r,
                     {b.x + 14, b.y + 9, 492, 50},
                     0,
@@ -412,7 +412,8 @@ void LevelOne::DrawUiDialogue(Renderer& r)
     Ui::KeyHint(r, {110, 704}, "Esc", "닫기");
     Ui::KeyHint(r, {245, 704}, "Q", "이전");
     Ui::KeyHint(r, {365, 704}, "L", "기록");
-    r.Text(655,
+    Ui::Label(r,
+        655,
         710,
         std::to_string(uiPage + 1) + " / " + std::to_string(uiPages) +
             (last ? (d.choices.empty() ? "   E 대화 종료" : "   ↑↓ 선택 · Enter 확인") : "   E 다음"),
@@ -434,9 +435,9 @@ void LevelOne::DrawUiJournal(Renderer& r)
 {
     DrawUiChrome(r, "여정과 의뢰");
     Ui::Selection(r, {44, 134, 145, 36}, uiQuestFilter == 0);
-    r.Text(57, 142, "진행 중", Cream, 1.2f);
+    Ui::Label(r, 57, 142, "진행 중", Cream, 1.2f);
     Ui::Selection(r, {197, 134, 145, 36}, uiQuestFilter == 1);
-    r.Text(210, 142, "완료", Cream, 1.2f);
+    Ui::Label(r, 210, 142, "완료", Cream, 1.2f);
     uiHits.push_back({{44, 134, 145, 36}, 400});
     uiHits.push_back({{197, 134, 145, 36}, 401});
     auto all = UiQuests();
@@ -458,21 +459,22 @@ void LevelOne::DrawUiJournal(Renderer& r)
     Ui::Scrollbar(r, {350, 192, 3, 490}, uiQuestList.first, 8, static_cast<int>(list.size()));
     if (list.empty())
     {
-        r.Text(390, 160, "표시할 의뢰가 없습니다.", Muted, 1.4f);
+        Ui::Label(r, 390, 160, "표시할 의뢰가 없습니다.", Muted, 1.4f);
         uiDetailMax = 0;
         return;
     }
     const auto& q = list[uiQuestList.selected];
-    r.Text(394, 153, q.title, Gold, 1.8f, 810);
+    Ui::Label(r, 394, 153, q.title, Gold, 1.8f, 810);
     std::string text = std::string(q.complete ? "완료한 목표\n" : "현재 목표\n") + q.objective +
                        "\n\n확인한 내용\n" + q.detail;
-    auto block = Ui::LayoutText(r, text, 800, 1.35f);
+    auto block = Ui::LayoutText(r, text, 800, 1.65f);
     uiDetailMax = std::max(0, static_cast<int>(block.lines.size()) - block.LinesIn(440));
     uiDetailLine = std::min(uiDetailLine, uiDetailMax);
     block.Draw(r, {394, 207, 800, 440}, uiDetailLine);
     Ui::Scrollbar(
         r, {1215, 207, 3, 440}, uiDetailLine, block.LinesIn(440), static_cast<int>(block.lines.size()));
-    r.Text(394,
+    Ui::Label(r,
+        394,
         688,
         q.complete ? "완료한 의뢰는 추적하지 않습니다." : "E 추적 전환 · ↑↓ 목록 · PgUp/PgDn 본문",
         Gold,
@@ -484,14 +486,14 @@ void LevelOne::DrawUiInventory(Renderer& r)
 {
     DrawUiChrome(r, "여행 가방");
     Ui::Panel(r, {44, 135, 224, 594});
-    r.Text(62, 152, "장비", Gold, 1.4f);
+    Ui::Label(r, 62, 152, "장비", Gold, 1.4f);
     for (int i = 0; i < 2; ++i)
     {
         Ui::Bounds b{58, 198.f + i * 154, 196, 140};
         Ui::Selection(r, b, static_cast<int>(progress.equippedWeapon) == i);
         r.EquipmentIcon(i, {b.x + 8, b.y + 18}, 72);
         bool owned = progress.OwnsWeapon(static_cast<PlayerProgress::Weapon>(i));
-        r.Text(b.x + 88, b.y + 20, i == 0 ? "한손검" : "양손창", owned ? Cream : Muted, 1.2f);
+        Ui::Label(r, b.x + 88, b.y + 20, i == 0 ? "한손검" : "양손창", owned ? Cream : Muted, 1.2f);
         Ui::LayoutText(r,
             !owned                                           ? "미보유"
             : static_cast<int>(progress.equippedWeapon) == i ? "장착 중"
@@ -501,13 +503,13 @@ void LevelOne::DrawUiInventory(Renderer& r)
             .Draw(r, {b.x + 88, b.y + 56, 90, 65});
         uiHits.push_back({b, 600 + i});
     }
-    r.Text(62, 541, "1 / 2 장비 교체", Muted, 1.f);
+    Ui::Label(r, 62, 541, "1 / 2 장비 교체", Muted, 1.f);
     const char* categories[] = {"전체", "소모품", "재료", "중요 물품"};
     for (int i = 0; i < 4; ++i)
     {
         Ui::Bounds b{284.f + i * 141, 135, 134, 40};
         Ui::Selection(r, b, uiCategory == i);
-        r.Text(b.x + 12, b.y + 10, categories[i], uiCategory == i ? Gold : Cream, 1.1f);
+        Ui::Label(r, b.x + 12, b.y + 10, categories[i], uiCategory == i ? Gold : Cream, 1.1f);
         uiHits.push_back({b, 610 + i});
     }
     // Existing inventory has three stackable resource types. Records stay in the Records menu.
@@ -549,13 +551,13 @@ void LevelOne::DrawUiInventory(Renderer& r)
                 {b.x + 93, b.y + 43},
                 {b.x + 60, b.y + 69},
                 {.55f, .59f, .56f});
-        r.Text(b.x + 12, b.y + 81, names[item], Cream, 1.2f);
-        r.Text(b.x + 75, b.y + 98, std::to_string(counts[item]), Gold, 1.f);
+        Ui::Label(r, b.x + 12, b.y + 81, names[item], Cream, 1.2f);
+        Ui::Label(r, b.x + 75, b.y + 98, std::to_string(counts[item]), Gold, 1.f);
         uiHits.push_back({b, 630 + slot});
     }
     if (items.empty())
     {
-        r.Text(882, 161, "비어 있습니다.", Muted, 1.4f);
+        Ui::Label(r, 882, 161, "비어 있습니다.", Muted, 1.4f);
         Ui::LayoutText(r,
             uiCategory == 3 ? "중요 문서와 조사 내용은 기록 메뉴에서 다시 읽을 수 있습니다."
                             : "이 분류에 보유한 물품이 없습니다.",
@@ -565,17 +567,17 @@ void LevelOne::DrawUiInventory(Renderer& r)
         return;
     }
     int item = items[uiItemList.selected];
-    r.Text(882, 159, names[item], Gold, 1.9f);
-    r.Text(882, 204, "보유 " + std::to_string(counts[item]) + "개", Cream, 1.3f);
+    Ui::Label(r, 882, 159, names[item], Gold, 1.9f);
+    Ui::Label(r, 882, 204, "보유 " + std::to_string(counts[item]) + "개", Cream, 1.3f);
     std::string description =
         item == 0   ? "상처를 다스리는 약초.\n\n생명력 " + std::to_string(progress.HerbHealing()) + " 회복"
         : item == 1 ? "사냥으로 얻은 가죽.\n마을 거래와 의뢰의 재료로 쓰입니다."
                     : "수거한 금속 자재.\n마을 의뢰와 장비 보강에 쓰입니다.";
-    Ui::LayoutText(r, description, 322, 1.35f).Draw(r, {882, 270, 322, 240});
-    r.Text(882, 654, item == 0 ? "F 또는 Enter 사용" : "제출과 거래는 현장에서", Gold, 1.1f, 322);
+    Ui::LayoutText(r, description, 322, 1.6f).Draw(r, {882, 270, 322, 240});
+    Ui::Label(r, 882, 654, item == 0 ? "F 또는 Enter 사용" : "제출과 거래는 현장에서", Gold, 1.1f, 322);
     if (item == 0)
         uiHits.push_back({{876, 640, 344, 50}, 620});
-    r.Text(300, 680, "방향키 선택 · Tab 분류 변경", Muted, 1.05f);
+    Ui::Label(r, 300, 680, "방향키 선택 · Tab 분류 변경", Muted, 1.05f);
     if (noticeTimer > 0)
         Ui::LayoutText(r, notice, 322, 1.1f).Draw(r, {882, 530, 322, 90}, 0, Gold);
 }
@@ -585,7 +587,7 @@ void LevelOne::DrawUiStats(Renderer& r)
     DrawUiChrome(r, "능력치");
     Ui::Panel(r, {44, 135, 360, 594});
     Ui::Panel(r, {420, 135, 816, 594});
-    r.Text(68, 158, "레벨 " + std::to_string(progress.Level()), Gold, 2.f);
+    Ui::Label(r, 68, 158, "레벨 " + std::to_string(progress.Level()), Gold, 2.f);
     Ui::LayoutText(r,
         "생명력 " + std::to_string(health) + " / " + std::to_string(progress.MaxHealth()) + "\n공격력 " +
             std::to_string(progress.Attack()) + "\n방어력 " + std::to_string(progress.Defense()) +
@@ -594,15 +596,16 @@ void LevelOne::DrawUiStats(Renderer& r)
         310,
         1.5f)
         .Draw(r, {68, 220, 310, 420});
-    r.Text(446, 158, "남은 성장 포인트 " + std::to_string(progress.AvailablePoints()), Gold, 1.7f);
+    Ui::Label(r, 446, 158, "남은 성장 포인트 " + std::to_string(progress.AvailablePoints()), Gold, 1.7f);
     const char* labels[] = {"힘 · 공격력 +2", "체력 · 최대 생명력 +10", "방어 · 방어력 +1"};
     int values[] = {progress.strength, progress.vitality, progress.toughness};
     for (int i = 0; i < 3; ++i)
     {
         Ui::Bounds b{446, 225.f + i * 113, 764, 94};
         Ui::Panel(r, b, true);
-        r.Text(b.x + 18, b.y + 15, std::to_string(i + 1) + "  " + labels[i], Cream, 1.5f);
-        r.Text(b.x + 18,
+        Ui::Label(r, b.x + 18, b.y + 15, std::to_string(i + 1) + "  " + labels[i], Cream, 1.5f);
+        Ui::Label(r,
+            b.x + 18,
             b.y + 52,
             "현재 배분 " + std::to_string(values[i]) +
                 (progress.AvailablePoints() > 0 ? "     클릭 또는 숫자키로 +1"
@@ -614,7 +617,7 @@ void LevelOne::DrawUiStats(Renderer& r)
     Ui::LayoutText(r, "레벨 상승마다 생명력 +20 · 공격 +4 · 방어 +1 · 성장 포인트 +3", 750, 1.2f)
         .Draw(r, {446, 602, 750, 78});
     if (noticeTimer > 0)
-        r.Text(446, 689, notice, Gold, 1.1f, 750);
+        Ui::Label(r, 446, 689, notice, Gold, 1.1f, 750);
 }
 
 void LevelOne::DrawUiRecords(Renderer& r)
@@ -639,19 +642,19 @@ void LevelOne::DrawUiRecords(Renderer& r)
     Ui::Scrollbar(r, {399, 143, 3, 550}, uiRecordList.first, 9, static_cast<int>(records.size()));
     if (records.empty())
     {
-        r.Text(444, 160, "아직 남긴 기록이 없습니다.", Muted, 1.4f);
+        Ui::Label(r, 444, 160, "아직 남긴 기록이 없습니다.", Muted, 1.4f);
         uiDetailMax = 0;
         return;
     }
     const auto& record = records[uiRecordList.selected];
     Ui::LayoutText(r, record.title, 764, 1.7f).Draw(r, {444, 153, 764, 64});
-    auto block = Ui::LayoutText(r, record.text, 750, 1.35f);
+    auto block = Ui::LayoutText(r, record.text, 750, 1.65f);
     uiDetailMax = std::max(0, static_cast<int>(block.lines.size()) - block.LinesIn(440));
     uiDetailLine = std::min(uiDetailLine, uiDetailMax);
     block.Draw(r, {444, 230, 750, 440}, uiDetailLine);
     Ui::Scrollbar(
         r, {1215, 230, 3, 440}, uiDetailLine, block.LinesIn(440), static_cast<int>(block.lines.size()));
-    r.Text(444, 688, "↑↓ 기록 선택 · PgUp/PgDn 본문 · 이번 실행에서 읽은 내용", Muted, 1.05f);
+    Ui::Label(r, 444, 688, "↑↓ 기록 선택 · PgUp/PgDn 본문 · 이번 실행에서 읽은 내용", Muted, 1.05f);
 }
 
 void LevelOne::DrawUiHelp(Renderer& r)
@@ -688,7 +691,8 @@ void LevelOne::DrawPanels(Renderer& r)
     {
         r.Rect(0, 0, 1280, 800, {.025f, .045f, .04f, .72f});
         Ui::Panel(r, {270, 218, 740, 380}, true);
-        r.Text(310,
+        Ui::Label(r,
+            310,
             248,
             panel == Panel::Pause ? "잠시 쉬어가기"
             : health <= 0         ? "쓰러졌습니다"
@@ -879,14 +883,14 @@ bool LevelOne::UiClick(Point p)
                         Heal();
                     return true;
                 }
-            if (Ui::Bounds{920, showMap ? 258.f : 24.f, 336, 156}.Contains(p))
+            if (uiTrackerBounds.Contains(p))
             {
                 panel = Panel::Journal;
                 ClearInput();
                 return true;
             }
             if ((showMap && Ui::Bounds{1038, 24, 218, 214}.Contains(p)) ||
-                Ui::Bounds{24, 24, 280, 88}.Contains(p))
+                Ui::Bounds{24, 24, 304, 100}.Contains(p))
                 return true;
         }
         return false;
@@ -1096,6 +1100,7 @@ bool LevelOne::HandleUiKey(unsigned char& key)
 
 void LevelOne::DrawHud(Renderer& r)
 {
+    uiTrackerBounds = {-1, -1, 0, 0};
     if (panel != Panel::None)
         return;
     if (bearCave.inside)
@@ -1103,55 +1108,91 @@ void LevelOne::DrawHud(Renderer& r)
         DrawBearCaveHud(r);
         return;
     }
-    Ui::Panel(r, {24, 24, 280, 88});
-    r.Text(40, 32, "Lv. " + std::to_string(progress.Level()), Gold, 1.45f);
-    r.Text(120, 36, std::to_string(health) + " / " + std::to_string(progress.MaxHealth()), Cream, 1.15f);
-    Meter(r, {40, 65, 248, 10}, static_cast<float>(health) / progress.MaxHealth(), {.72f, .24f, .18f});
+    Ui::Panel(r, {24, 24, 304, 100}, true);
+    // A geometric heart keeps the health label legible without another texture dependency.
+    r.Ellipse(46, 46, 5, 5, {.94f, .30f, .22f}, 10);
+    r.Ellipse(54, 46, 5, 5, {.94f, .30f, .22f}, 10);
+    r.Triangle({41, 48}, {59, 48}, {50, 59}, {.94f, .30f, .22f});
+    Ui::Label(r, 70, 33, "Lv. " + std::to_string(progress.Level()), Gold, 1.6f, 0, true);
+    Ui::Label(r,
+        154,
+        35,
+        std::to_string(health) + " / " + std::to_string(progress.MaxHealth()),
+        Cream,
+        1.55f,
+        0,
+        true);
+    Meter(r, {40, 74, 272, 16}, static_cast<float>(health) / progress.MaxHealth(), {.84f, .23f, .15f});
+    r.Rect(40, 74, 272, 1, {1, .66f, .45f, .65f});
+    for (int i = 1; i < 4; ++i)
+        r.Rect(40 + 68.f * i, 75, 1, 14, {0, 0, 0, .4f});
     Meter(r,
-        {40, 87, 248, 4},
+        {40, 104, 272, 5},
         progress.Level() == 50 ? 1.f
                                : static_cast<float>(progress.ExperienceInLevel()) / progress.NextExperience(),
-        {.46f, .62f, .28f});
+        {.69f, .76f, .35f});
     int region = map.VillageAt(player);
     const char* wild[] = {"불씨 숲길", "그을린 고향 숲", "교역 초원", "갈림길 황야", "계곡 돌길"};
     std::string location = region < 0 ? wild[map.RegionAt(player)] : map.Villages()[region].name;
-    r.Text(640 - r.TextWidth(location, 1.2f) * .5f, 28, location, Cream, 1.2f);
+    float locationWidth = r.TextWidth(location, 1.55f) + 42;
+    Ui::Panel(r, {640 - locationWidth * .5f, 24, locationWidth, 40});
+    Ui::Label(r, 661 - locationWidth * .5f, 30, location, Cream, 1.55f, 0, true);
     if (showMap)
         DrawMap(r);
-    float top = showMap ? 258.f : 24.f;
+    float top = showMap ? 254.f : 24.f;
     for (const auto& q : UiQuests(false))
         if (q.id == uiTrackedQuest && !q.complete)
         {
-            auto text = Ui::LayoutText(r, q.objective, 280, 1.15f);
-            Ui::Panel(r, {920, top, 336, 156}, true);
-            r.Text(938, top + 13, q.title, Gold, 1.25f, 298);
-            text.Draw(r, {938, top + 47, 280, 66});
-            r.Text(938, top + 122, "J  여정 보기", Muted, 1.f);
+            auto text = Ui::LayoutText(r, q.objective, 282, 1.5f);
+            int shown = std::max(1, std::min(3, static_cast<int>(text.lines.size())));
+            float bodyHeight = 18.f * text.scale + (shown - 1) * text.LineHeight();
+            float height = bodyHeight + 82;
+            uiTrackerBounds = {920, top, 336, height};
+            Ui::Panel(r, uiTrackerBounds, true);
+            r.Quad({938, top + 21}, {943, top + 16}, {948, top + 21}, {943, top + 26}, Gold);
+            Ui::Label(r, 957, top + 10, q.title, Gold, 1.6f, 270, true);
+            text.Draw(r, {940, top + 47, 282, bodyHeight});
+            Ui::Label(r, 940, top + height - 26, "J  여정 보기", Muted, 1.2f);
             break;
         }
     for (int slot = 0; slot < 3; ++slot)
     {
         float x = 24.f + slot * 78;
-        Ui::Selection(r, {x, 686, 70, 86}, slot < 2 && static_cast<int>(progress.equippedWeapon) == slot);
-        r.Text(x + 8, 690, slot == 0 ? "1" : slot == 1 ? "2" : "F", Gold, 1.f);
+        bool equipped = slot < 2 && static_cast<int>(progress.equippedWeapon) == slot;
+        Ui::Selection(r, {x, 686, 70, 86}, equipped);
         if (slot < 2)
         {
             if (progress.OwnsWeapon(static_cast<PlayerProgress::Weapon>(slot)))
-                r.EquipmentIcon(slot, {x + 8, 709}, 52);
+                r.EquipmentIcon(slot, {x + 4, 705}, 62);
             else
-                r.Text(x + 9, 730, "미보유", Muted, .95f);
+                Ui::Label(r, x + 9, 733, "미보유", Muted, 1.2f);
         }
         else
         {
-            r.Line({x + 28, 752}, {x + 43, 719}, 3, {.45f, .65f, .3f});
-            r.Ellipse(x + 31, 736, 8, 12, {.38f, .53f, .22f}, 10);
-            r.Text(x + 46, 750, std::to_string(progress.herbs), Cream, .95f);
+            for (int leaf = 0; leaf < 3; ++leaf)
+            {
+                float stem = x + 22 + leaf * 8;
+                r.Line({stem, 754}, {stem + 14, 715}, 2, {.74f, .79f, .43f});
+                r.Ellipse(stem + 5, 730, 6, 13, {.50f, .70f, .30f}, 10);
+            }
+            Ui::Panel(r, {x + 41, 748, 25, 23});
+            Ui::Label(r, x + 46, 749, std::to_string(progress.herbs), Cream, 1.2f, 0, true);
         }
+        Ui::Panel(r, {x + 5, 681, 24, 25}, true);
+        Ui::Label(r, x + 11, 683, slot == 0 ? "1" : slot == 1 ? "2" : "F", Gold, 1.2f, 0, true);
+        if (equipped)
+            r.Rect(x + 6, 768, 58, 3, Gold);
     }
-    r.Text(24, 658, dodgeCooldown > 0 ? "V 회피 대기" : "V 회피 가능", dodgeCooldown > 0 ? Muted : Gold, 1.f);
-    r.Text(950, 754, "J 여정 · I 가방 · H 안내", Muted, 1.05f);
+    Ui::Panel(r, {24, 640, 226, 33});
+    Ui::KeyHint(r, {33, 643}, "V", dodgeCooldown > 0 ? "회피 대기" : "회피 가능");
+    Ui::Panel(r, {930, 741, 326, 38});
+    Ui::Label(r, 944, 747, "J 여정 · I 가방 · H 안내", Cream, 1.35f);
     if (progress.AvailablePoints() > 0)
-        r.Text(24, 124, "C 성장 포인트 " + std::to_string(progress.AvailablePoints()), Gold, 1.05f);
+    {
+        Ui::Panel(r, {24, 133, 244, 35}, true);
+        Ui::Label(
+            r, 37, 138, "C 성장 포인트 " + std::to_string(progress.AvailablePoints()), Gold, 1.3f, 0, true);
+    }
     if (noticeTimer > 0)
     {
         auto text = Ui::LayoutText(r, notice, 672, 1.2f);
@@ -1190,10 +1231,13 @@ void LevelOne::DrawHud(Renderer& r)
         float width = std::min(620.f, r.TextWidth(prompt, 1.2f) + 65);
         anchor.x = std::max(24.f + width * .5f, std::min(anchor.x, 900.f - width * .5f));
         Ui::Panel(r, {anchor.x - width * .5f, anchor.y, width, 35});
-        r.Text(anchor.x - width * .5f + 12, anchor.y + 6, "[E] " + prompt, Gold, 1.2f, width - 24);
+        Ui::Label(r, anchor.x - width * .5f + 12, anchor.y + 6, "[E] " + prompt, Gold, 1.2f, width - 24);
     }
     else
-        r.Text(480, 750, "E 조사 · 대화 · 주변 상호작용", Muted, 1.f);
+    {
+        Ui::Panel(r, {415, 741, 416, 38});
+        Ui::Label(r, 431, 747, "E 조사 · 대화 · 주변 상호작용", Cream, 1.35f);
+    }
     if (playerVillageCargo >= 0)
     {
         const auto& link = villageLinks[playerVillageCargo];
@@ -1207,20 +1251,20 @@ void LevelOne::DrawHud(Renderer& r)
         for (int i : caravan.wolves)
             if (i >= 0 && i < static_cast<int>(enemies.size()) && !enemies[i].dead)
                 ++remaining;
-        r.Text(350, 84, "짐수레를 막은 늑대 " + std::to_string(remaining) + "마리", Gold, 1.2f);
+        Ui::Label(r, 350, 84, "짐수레를 막은 늑대 " + std::to_string(remaining) + "마리", Gold, 1.2f);
     }
     if (warriorCamp.discovered && warriorCamp.health > 0 && Distance(player, warriorCamp.site) < 16)
-        r.Text(350, 84, "전사 야영지 · 방패의 측면과 공격 후 빈틈을 노리세요", Gold, 1.05f);
+        Ui::Label(r, 350, 84, "전사 야영지 · 방패의 측면과 공격 후 빈틈을 노리세요", Gold, 1.05f);
     DrawUiAmbient(r);
     for (const auto& popup : popups)
     {
         Point p = Project(popup.position, 55 + (1.3f - popup.life) * 26);
         Color c = popup.color;
         c.a = std::min(1.f, popup.life * 2);
-        r.Text(p.x - r.TextWidth(popup.text, 1.3f) * .5f, p.y, popup.text, c, 1.3f);
+        Ui::Label(r, p.x - r.TextWidth(popup.text, 1.3f) * .5f, p.y, popup.text, c, 1.3f);
     }
     if (saveFailed)
-        r.Text(350, 674, "진행 저장 실패 · 실행 폴더의 쓰기 권한을 확인하세요.", {1, .43f, .26f}, 1.1f);
+        Ui::Label(r, 350, 674, "진행 저장 실패 · 실행 폴더의 쓰기 권한을 확인하세요.", {1, .43f, .26f}, 1.1f);
 }
 
 void LevelOne::UiAmbientLine(int actor, const std::string& text)
@@ -1303,13 +1347,13 @@ void LevelOne::DrawWorldMap(Renderer& r)
                 color);
         }
     float row = 195;
-    r.Text(900, 151, "발견한 장소", Gold, 1.45f);
+    Ui::Label(r, 900, 151, "발견한 장소", Gold, 1.45f);
     for (const auto& village : map.Villages())
         if (MapExplored(village.center))
         {
             Point p = position(village.center);
             r.Rect(p.x - 3, p.y - 3, 6, 6, Gold);
-            r.Text(p.x + 6, p.y - 12, village.name, Cream, .85f);
+            Ui::Label(r, p.x + 6, p.y - 12, village.name, Cream, .85f);
             Ui::LayoutText(r, village.name, 312, 1.1f).Draw(r, {900, row, 312, 43});
             row += 47;
         }
@@ -1335,7 +1379,7 @@ void LevelOne::DrawWorldMap(Renderer& r)
     {
         Point p = position(target);
         r.Ellipse(p.x, p.y, 6, 6, Gold, 10);
-        r.Text(p.x + 7, p.y, "추적 목표", Gold, .9f);
+        Ui::Label(r, p.x + 7, p.y, "추적 목표", Gold, .9f);
     }
     Ui::LayoutText(r,
         "흰색: 현재 위치\n금색: 발견 장소 · 추적 목표\n보라색: 탐험 지점\n\n어두운 곳은 아직 탐험하지 않은 지역입니다.\n\n목표 추적은 여정 메뉴에서 선택합니다.",

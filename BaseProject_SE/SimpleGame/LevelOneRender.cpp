@@ -1024,191 +1024,88 @@ void LevelOne::DrawWorld(Renderer& r)
 
 void LevelOne::DrawMap(Renderer& r)
 {
-    r.Rect(1040, 24, 216, 214, Ink);
-    r.Text(1054, 34, "여정의 탐험 지도", Cream, 1.5f);
-    const float mapScale = 992.f / (LevelMap::Width + LevelMap::Height);
-    auto position = [mapScale](Point p)
+    Ui::Panel(r,{1040,24,216,214},true);
+    Ui::Label(r,1054,34,"주변 탐험 지도",Cream,1.45f,0,true);
+    const Ui::Bounds inner{1050,70,196,125};
+    auto pos=[&](Point p) { return Point{1148+(p.x-player.x-p.y+player.y)*2.1f,
+        132+(p.x-player.x+p.y-player.y)*1.15f}; };
+    auto inside=[&](Point p) { return p.x>=inner.x+5 && p.x<inner.x+inner.width-5 &&
+        p.y>=inner.y+5 && p.y<inner.y+inner.height-5; };
+    int cx=static_cast<int>(player.x)+LevelMap::Width/2;
+    int cy=static_cast<int>(player.y)+LevelMap::Height/2;
+    for(int y=std::max(0,cy-40);y<std::min(LevelMap::Height,cy+41);y+=2)
+        for(int x=std::max(0,cx-40);x<std::min(LevelMap::Width,cx+41);x+=2)
+        {
+            int cell=y*LevelMap::Width+x;
+            Point world=map.Center(cell), p=pos(world);
+            if(!inside(p)) continue;
+            auto ground=map.GroundAt(cell);
+            Color color=!MapExplored(world)?Color(.075f,.09f,.08f):
+                ground==LevelMap::Tile::Water?Color(.22f,.48f,.55f):
+                ground==LevelMap::Tile::Dirt?Color(.65f,.50f,.31f):
+                map.At(cell)==LevelMap::Tile::Rock?Color(.39f,.43f,.39f):Color(.40f,.49f,.29f);
+            r.Quad({p.x,p.y-2.3f},{p.x+4.2f,p.y},{p.x,p.y+2.3f},{p.x-4.2f,p.y},color);
+        }
+    for(const auto& village:map.Villages())
     {
-        return Point{1147 + (p.x - p.y) * .16875f * mapScale,
-            140 + (p.x + p.y) * .10375f * mapScale};
+        Point p=pos(village.center);
+        if(inside(p)&&MapExplored(village.center)) r.Rect(p.x-3,p.y-3,6,6,Gold);
+    }
+    for(const auto& npc:npcs)
+    {
+        Point p=pos(npc.position);
+        if(npc.health>0&&inside(p)&&Distance(player,npc.position)<20&&map.ClearLine(player,npc.position))
+            r.Ellipse(p.x,p.y,2.5f,2.5f,{.45f,.80f,1.f},8);
+    }
+    for(const auto& enemy:enemies)
+    {
+        Point p=pos(enemy.position);
+        if(!enemy.dead&&inside(p)&&Distance(player,enemy.position)<12&&map.ClearLine(player,enemy.position))
+            r.Ellipse(p.x,p.y,2.5f,2.5f,{1.f,.34f,.22f},8);
+    }
+    for(const auto& animal:wildlife)
+    {
+        Point p=pos(animal.position);
+        if(animal.health>0&&inside(p)&&Distance(player,animal.position)<12&&map.ClearLine(player,animal.position))
+            r.Ellipse(p.x,p.y,2.5f,2.5f,{1.f,.48f,.25f},8);
+    }
+    for(const auto& cave:bearCaves)
+    {
+        Point p=pos(cave.position);
+        if(cave.placed&&cave.discovered&&inside(p)) r.Rect(p.x-3,p.y-3,6,6,{.75f,.67f,1.f});
+    }
+    for(int i=0;i<3;++i)
+    {
+        Point p=pos(landmarks[i].position);
+        if(landmarks[i].placed && (progress.discoveredLandmarks&(1u<<i)) && inside(p))
+            r.Rect(p.x-3,p.y-3,6,6,{.62f,.84f,1.f});
+        if(NorthwestKnown(i))
+        {
+            Point place=pos(northwestRegion.sites[i]);
+            if(inside(place)) DrawNorthwestMapMarker(r,place,i,true);
+        }
+    }
+    auto hostile=[&](Point world)
+    {
+        Point p=pos(world);
+        if(inside(p)&&Distance(player,world)<12&&map.ClearLine(player,world))
+            r.Ellipse(p.x,p.y,2.5f,2.5f,{1.f,.34f,.22f},8);
     };
-    for (int y = 0; y < LevelMap::Height; y += 8)
+    for(const auto& actor:banditCamp.actors) if(actor.health>0) hostile(actor.position);
+    if(banditLeader.placed&&banditLeader.actor.health>0) hostile(banditLeader.actor.position);
+    Point target;
+    if(UiTrackedTarget(target)&&MapExplored(target))
     {
-        for (int x = 0; x < LevelMap::Width; x += 8)
-        {
-            int cell = y * LevelMap::Width + x;
-            Point center = map.Center(cell);
-            Point p = position(center);
-            bool known = progress.MapCellExplored(x / 8, y / 8);
-            Color color = !known                                  ? Color(.055f, .07f, .07f)
-                          : map.At(cell) == LevelMap::Tile::Water ? Color(.18f, .40f, .43f)
-                          : map.Open(cell) ? RegionGroundColor(center, {.39f, .43f, .28f})
-                                           : Color(.20f, .29f, .21f);
-            r.Rect(p.x, p.y, 1.8f * mapScale, 1.5f * mapScale, color);
-        }
+        Point p=pos(target);
+        if(inside(p)) r.Quad({p.x,p.y-5},{p.x+5,p.y},{p.x,p.y+5},{p.x-5,p.y},Gold);
     }
-    for (int site = 0; site < 3; ++site)
-        DrawNorthwestMapMarker(r, position(northwestRegion.sites[site]), site, true);
-    for (const Enemy& enemy : enemies)
-    {
-        float distance = Distance(player, enemy.position);
-        if (enemy.dead || distance > 12 || !MapExplored(enemy.position) ||
-            !map.ClearLine(player, enemy.position))
-        {
-            continue;
-        }
-        bool clear = true;
-        for (float t = .5f; t < distance; t += .5f)
-        {
-            Point point = {player.x + (enemy.position.x - player.x) * t / distance,
-                player.y + (enemy.position.y - player.y) * t / distance};
-            int cell = map.Index(point);
-            if (cell >= 0 && map.At(cell) == LevelMap::Tile::Tree)
-            {
-                clear = false;
-                break;
-            }
-        }
-        if (clear)
-        {
-            Point p = position(enemy.position);
-            r.Ellipse(p.x, p.y, 2, 2, {.88f, .34f, .23f}, 6);
-        }
-    }
-    for (const auto& animal : wildlife)
-    {
-        float distance = Distance(player, animal.position);
-        if (animal.health <= 0 || distance > 12 || !MapExplored(animal.position) ||
-            !map.ClearLine(player, animal.position))
-            continue;
-        bool clear = true;
-        for (float t = .5f; t < distance; t += .5f)
-        {
-            Point sample = {player.x + (animal.position.x - player.x) * t / distance,
-                player.y + (animal.position.y - player.y) * t / distance};
-            int cell = map.Index(sample);
-            if (cell >= 0 && map.At(cell) == LevelMap::Tile::Tree)
-            {
-                clear = false;
-                break;
-            }
-        }
-        if (clear)
-        {
-            Point p = position(animal.position);
-            r.Ellipse(p.x, p.y, 2, 2, {.88f, .34f, .23f}, 6);
-        }
-    }
-    for (const auto& actor : banditCamp.actors)
-    {
-        float distance = Distance(player, actor.position);
-        if (actor.health <= 0 || distance > 12 || !MapExplored(actor.position) ||
-            !map.ClearLine(player, actor.position))
-            continue;
-        bool clear = true;
-        for (float t = .5f; t < distance; t += .5f)
-        {
-            Point sample = {player.x + (actor.position.x - player.x) * t / distance,
-                player.y + (actor.position.y - player.y) * t / distance};
-            int cell = map.Index(sample);
-            if (cell >= 0 && map.At(cell) == LevelMap::Tile::Tree)
-            {
-                clear = false;
-                break;
-            }
-        }
-        if (clear)
-        {
-            Point p = position(actor.position);
-            r.Ellipse(p.x, p.y, 2, 2, {.88f, .34f, .23f}, 6);
-        }
-    }
-    for (const auto* entry : {banditLeader.placed ? &banditLeader.actor : nullptr})
-    {
-        if (!entry)
-            continue;
-        const auto& actor = *entry;
-        float distance = Distance(player, actor.position);
-        if (actor.health <= 0 || distance > 12 || !MapExplored(actor.position) ||
-            !map.ClearLine(player, actor.position))
-            continue;
-        bool clear = true;
-        for (float t = .5f; t < distance; t += .5f)
-        {
-            Point sample = {player.x + (actor.position.x - player.x) * t / distance,
-                player.y + (actor.position.y - player.y) * t / distance};
-            int cell = map.Index(sample);
-            if (cell >= 0 && map.At(cell) == LevelMap::Tile::Tree)
-            {
-                clear = false;
-                break;
-            }
-        }
-        if (clear)
-        {
-            Point p = position(actor.position);
-            r.Ellipse(p.x, p.y, 2, 2, {.88f, .34f, .23f}, 6);
-        }
-    }
-    for (size_t i = 0; i < bearCaves.size(); ++i)
-    {
-        const auto& cave = bearCaves[i];
-        if (cave.placed && cave.discovered)
-            CaveMapMarker(
-                r, position(cave.position), cave.cleared, cave.claimed, true, static_cast<int>(i) + 1);
-    }
-    for (size_t i = 0; i < map.Villages().size(); ++i)
-    {
-        const auto& village = map.Villages()[i];
-        if (MapExplored(village.center))
-        {
-            Point p = position(village.center);
-            r.Rect(p.x - 3, p.y - 3, 6, 6, village.ruined ? Color(.6f, .5f, .4f) : Gold);
-            r.Text(p.x + 4, p.y - 4, std::to_string(i + 1), Cream, .9f);
-        }
-    }
-    for (int village : {1, 3, 4})
-    {
-        if (villageActivities[village].placed && progress.townStates[village] == 1 &&
-            MapExplored(villageActivities[village].spawns[0]))
-        {
-            Point p = position(villageActivities[village].spawns[0]);
-            r.Ellipse(p.x, p.y, 4, 4, {1.f, .6f, .2f}, 8);
-            r.Text(p.x + 4, p.y - 10, "사냥", Gold, .8f);
-        }
-    }
-    bool hideBypassGuide =
-        routeChoice == 1 && (journeyStage == JourneyStage::Camp || journeyStage == JourneyStage::Arrival);
-    if (!hideBypassGuide && (journeyStage == JourneyStage::Camp || journeyStage == JourneyStage::Arrival))
-    {
-        for (size_t i = 1; i < journeyRoute.size(); ++i)
-        {
-            if (MapExplored(journeyRoute[i - 1]) && MapExplored(journeyRoute[i]))
-            {
-                r.Line(position(journeyRoute[i - 1]), position(journeyRoute[i]), 1, Gold);
-            }
-        }
-    }
-    Point trackedTarget;
-    if (!hideBypassGuide && UiTrackedTarget(trackedTarget) && MapExplored(trackedTarget))
-    {
-        Point target = position(trackedTarget);
-        r.Ellipse(target.x, target.y, 5, 5, {1, .85f, .3f}, 8);
-        r.Text(target.x + 5, target.y - 10, "목표", Gold, .9f);
-    }
-    for (int i = 0; i < 3; ++i)
-    {
-        if (landmarks[i].placed && (progress.discoveredLandmarks & (1u << i)) != 0)
-        {
-            Point p = position(landmarks[i].position);
-            r.Rect(p.x - 2, p.y - 2, 4, 4, {.65f, .85f, 1});
-            const char* labels[] = {"탑", "쉼터", "고목"};
-            r.Text(p.x + 3, p.y, labels[i], Cream, .8f);
-        }
-    }
-    Point hero = position(player);
-    r.Ellipse(hero.x, hero.y, 3, 3, Cream, 8);
-    r.Text(1054, 207, "발견 장소·굴 / 근처 적·동물", Cream, .9f);
+    Point facing=pos({player.x+aim.x*4,player.y+aim.y*4});
+    Point direction=Normalize({facing.x-1148,facing.y-132});
+    r.Ellipse(1148,132,6,6,{.02f,.025f,.02f},12);
+    r.Triangle({1148+direction.x*7,132+direction.y*7},
+        {1148-direction.x*4-direction.y*4,132-direction.y*4+direction.x*4},
+        {1148-direction.x*4+direction.y*4,132-direction.y*4-direction.x*4},Cream);
+    Ui::Label(r,1054,203,"M 전체 지도 · Tab 접기",Ui::Style::Muted,1.15f);
 }
 
 void LevelOne::Render(Renderer& r)
