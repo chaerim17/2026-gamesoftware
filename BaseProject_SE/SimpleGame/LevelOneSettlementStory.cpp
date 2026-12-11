@@ -389,34 +389,9 @@ bool LevelOne::InteractSettlementStory(int index)
 
 std::string LevelOne::SettlementStoryDescription() const
 {
-    if (settlementStory.selected < 0)
+    if (settlementStory.selected < 0 || settlementStory.selected >= static_cast<int>(npcs.size()))
         return "";
-    const auto& n = npcs[settlementStory.selected];
-    std::string text =
-        n.name + "\n목표: " + n.personalGoal + "\n지금: " + n.action + "\n기억: " + n.personalMemory +
-        "\n구조 순서: " + (settlementStory.priority == 1 ? "응급 처치 먼저" : "늑대 길 정리 먼저") +
-        " / 시아 귀환: " + (settlementStory.returned ? "실제로 귀환함" : "귀환 전") +
-        "\n경계 보수: " + (settlementStory.repaired ? "완료" : "자재와 작업 필요") +
-        " / 나린에게 소식: " + (settlementStory.reported ? "직접 전달" : "아직 전달 전");
-    text += "\n인연: ";
-    bool connected = false;
-    for (int actor : settlementStory.actors)
-    {
-        if (actor < 0 || actor == settlementStory.selected)
-            continue;
-        auto relation = n.relations.find(actor);
-        if (relation != n.relations.end() && relation->second != 0)
-        {
-            text += (connected ? " / " : "") + npcs[actor].name + " " + std::to_string(relation->second);
-            connected = true;
-        }
-    }
-    if (!connected)
-        text += "아직 함께 해결한 일이 없다.";
-    for (int actor : settlementStory.actors)
-        if (actor >= 0 && npcs[actor].health <= 0)
-            text += "\n" + npcs[actor].name + " 사망 · 맡은 일 중단";
-    return text;
+    return NpcConversationText(settlementStory.selected);
 }
 
 void LevelOne::SettlementStoryAction(int action)

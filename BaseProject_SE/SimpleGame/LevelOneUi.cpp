@@ -141,8 +141,6 @@ LevelOne::UiConversation LevelOne::UiDialogue() const
             add(3, "들은 계획을 여정에 기록");
             if (selectedStoryActor == 0)
                 add(4, "가죽 2개 → 약초 1개", need(progress.hides, 2));
-            if (supplyStory.broken)
-                d.body += "\n행렬에서 지키지 못한 약속이나 공격의 기록이 남아 있습니다.";
             break;
         case Panel::Hometown:
             d.title = "남은 사람들의 저녁";
@@ -195,12 +193,13 @@ LevelOne::UiConversation LevelOne::UiDialogue() const
             add(6, "사정 기록 · 도움 결과 확인");
             break;
         case Panel::VillageLinks:
-            d.title = "다섯 마을을 잇는 약속";
+            d.title = selectedVillageLink >= 0 && selectedVillageLink < static_cast<int>(villageLinks.size()) &&
+                villageLinks[selectedVillageLink].courier >= 0
+                ? npcs[villageLinks[selectedVillageLink].courier].name : "전령";
             d.body = VillageLinkDescription();
             add(1, "직접 들은 경위 기록 · 회신 보상 확인");
             add(2, "전령의 운반에 동행 약속");
             add(3, "운반 중인 짐 대신 전달");
-            d.body += "\n직접 운반은 수령인에게 전달한 뒤 발신자에게 회신해야 합니다.";
             break;
         case Panel::LakeSurvivor:
             d.title = "호숫가에서 돌아온 사람";
@@ -210,8 +209,7 @@ LevelOne::UiConversation LevelOne::UiDialogue() const
         case Panel::Checkpoint:
             d.title = "잔병";
             d.body = "식량이 떨어졌다. 이 길을 쓰려면 먹을 것을 구할 몫을 내라.\n\n"
-                     "신뢰 8 이상인 마로 또는 아델에게 직접 소개를 받을 수 있다.\n"
-                     "요구를 거절하거나 대화를 닫고 주변 지형으로 우회할 수 있다.";
+                     "마로든 아델이든, 네 말을 보증할 사람이 있다면 들어는 보지. 빈말만 가져오진 마라.";
             add(1, "가죽 3개를 교환물로 지불", need(progress.hides, 3));
             add(2, "약초 2개로 부상자 지원", need(progress.herbs, 2));
             add(3, "마로·아델의 소개로 협상", checkpoint.introduction ? "" : "직접 받은 소개 필요");
@@ -228,7 +226,6 @@ LevelOne::UiConversation LevelOne::UiDialogue() const
                                                     : -1;
     if (speaker >= 0 && speaker < static_cast<int>(npcs.size()))
     {
-        d.body = d.title + "\n\n" + d.body;
         d.title = npcs[speaker].name;
     }
     return d;

@@ -926,6 +926,8 @@ class LevelOne
     bool InteractNpcStory(int npc);
     void NpcStoryAction(int action);
     std::string NpcStoryDescription(int actor) const;
+    std::string NpcSpokenLine(int index) const;
+    std::string NpcConversationText(int index) const;
 
     struct Landmark
     {

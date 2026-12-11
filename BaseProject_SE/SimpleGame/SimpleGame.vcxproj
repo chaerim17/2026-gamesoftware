@@ -68,6 +68,7 @@
     <ClCompile Include="LevelOneCampStory.cpp" />
     <ClCompile Include="LevelOneRelationships.cpp" />
     <ClCompile Include="LevelOneHometown.cpp" />
+    <ClCompile Include="LevelOneDialogue.cpp" />
     <ClCompile Include="LevelOneNpcStory.cpp" />
     <ClCompile Include="LevelOne.cpp" />
     <ClCompile Include="LevelOneRender.cpp" />

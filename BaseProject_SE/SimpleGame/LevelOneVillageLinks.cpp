@@ -305,22 +305,20 @@ bool LevelOne::InteractVillageLink(int index)
 
 std::string LevelOne::VillageLinkDescription() const
 {
-    if (selectedVillageLink < 0)
+    if (selectedVillageLink < 0 || selectedVillageLink >= static_cast<int>(villageLinks.size()))
         return "";
     const auto& link = villageLinks[selectedVillageLink];
     if (link.courier < 0 || link.sender < 0 || link.receiver < 0)
-        return "이 경로의 담당자를 확인할 수 없다.";
-    const char* stages[] = {
-        "발신자와 직접 확인 중", "수령인에게 운반 중", "실제 수령 뒤 회신 대기", "회신까지 완료"};
-    std::string text =
-        npcs[link.courier].name + "\n연결: " + LinkNames[selectedVillageLink] +
-        "\n발신: " + npcs[link.sender].name + " / 수령: " + npcs[link.receiver].name +
-        "\n내용: " + LinkCargo[selectedVillageLink] + "\n진행: " + stages[link.stage] +
-        (link.playerResponsible ? " · 플레이어가 운송·회신 담당" : " · 전령이 운송·회신 담당") +
-        "\n이유: " + npcs[link.courier].reason + "\n기억: " + npcs[link.courier].personalMemory;
-    if (playerVillageCargo >= 0)
-        text += "\n내가 보관 중인 짐: " + std::string(LinkCargo[playerVillageCargo]);
-    return text;
+        return "지금은 전할 말을 확인할 수 없어요.";
+    const auto& courier = npcs[link.courier];
+    const std::string ren = "렌";
+    bool blunt = courier.name.size() >= ren.size() &&
+                 courier.name.compare(courier.name.size() - ren.size(), ren.size(), ren) == 0;
+    std::string request =
+        npcs[link.sender].name + " 쪽과 " + npcs[link.receiver].name +
+        (blunt ? " 쪽을 오가는 일이야. 맡겠다면 전한 뒤 대답까지 돌려줘. 짐만 내려놓고 끝내면 안 돼."
+               : " 쪽을 오가는 일이에요. 맡으신다면 전한 뒤 대답까지 돌려주세요. 짐만 내려놓으면 기다리는 쪽은 모르니까요.");
+    return NpcConversationText(link.courier) + "\n\n“" + request + "”";
 }
 
 void LevelOne::VillageLinkAction(int action)

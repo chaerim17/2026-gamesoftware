@@ -947,12 +947,12 @@ void LevelOne::Interact()
         auto relation = npc.relations.find(-1);
         if (relation != npc.relations.end() && relation->second < -10)
         {
-            Notice(std::string(npc.name) + ": 당신을 믿지 않습니다.");
+            Notice(npc.name + ": " + NpcSpokenLine(nearNpc));
             return;
         }
         if (nearNpc == caravan.merchant && caravan.stage != CaravanStage::Arrived)
         {
-            OpenDialogue(npc.name, npc.line);
+            OpenDialogue(npc.name, NpcConversationText(nearNpc) + "\n\n“" + npc.line + "”");
             return;
         }
         if (npc.service == 0)
@@ -965,45 +965,40 @@ void LevelOne::Interact()
                 Save();
                 NpcEvent(
                     "trade", nearNpc, -1, npc.position, std::string(npc.name) + "이 플레이어와 물자 교환");
-                Notice(std::string(npc.name) + ": 가죽 2개를 약초 1개로 교환했습니다.");
+                Notice(npc.name + ": " + NpcSpokenLine(nearNpc) + " [가죽 2개 → 약초 1개 교환 완료]");
             }
             else
             {
-                Notice(std::string(npc.name) +
-                       ": 가죽 2개로 약초 1개를 교환합니다. 약초가 가득 차면 교환할 수 없습니다.");
+                Notice(npc.name + ": " + NpcSpokenLine(nearNpc) + " [가죽 2개 → 약초 1개 · 재고와 소지 여유 필요]");
             }
         }
         else if (npc.service == 1)
         {
             if (npc.supplies <= 0)
             {
-                Notice(std::string(npc.name) + ": 치료할 약초가 없습니다.");
+                Notice(npc.name + ": 빈 약초 주머니로는 상처를 돌볼 수가 없네요. 지금은 치료해 드릴 수 없어요.");
                 return;
             }
             if (health >= progress.MaxHealth())
             {
-                Notice(std::string(npc.name) + ": 이미 건강합니다. / " + npc.personalGoal + " / " +
-                       npc.personalMemory);
+                Notice(npc.name + ": 다친 곳은 안 보이네요. 괜찮은 몸까지 붙잡아 놓을 순 없죠.");
                 return;
             }
             --npc.supplies;
             health = progress.MaxHealth();
             Save();
             NpcEvent("heal", nearNpc, -1, npc.position, std::string(npc.name) + "이 플레이어 치료");
-            Notice(std::string(npc.name) + ": 상처를 치료했습니다. / " + npc.personalGoal + " / " +
-                   npc.personalMemory);
+            Notice(npc.name + ": 됐어요. 바로 뛰어가지 말고 숨부터 고르세요. [생명력 회복]");
         }
         else if (npc.service == 4)
         {
             panel = Panel::Stats;
             ClearInput();
-            Notice(std::string(npc.name) + ": 경험치로 얻은 성장 포인트를 배분하세요.");
+            Notice(npc.name + ": " + NpcSpokenLine(nearNpc) + " [성장 포인트 배분]");
         }
         else
         {
-            OpenDialogue(npc.name, std::string(npc.line) + "\n\n" + npc.personalGoal + "\n" +
-                   npc.personalMemory + " / " + npc.action +
-                   (npc.memory.empty() ? "" : " / " + npc.knowledgeSource + ": " + npc.memory));
+            OpenDialogue(npc.name, NpcConversationText(nearNpc));
         }
         return;
     }

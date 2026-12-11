@@ -353,34 +353,9 @@ bool LevelOne::InteractCampStory(int index)
 
 std::string LevelOne::CampStoryDescription() const
 {
-    if (campStory.selected < 0)
+    if (campStory.selected < 0 || campStory.selected >= static_cast<int>(npcs.size()))
         return "";
-    const auto& n = npcs[campStory.selected];
-    std::string text =
-        n.name + "\n목표: " + n.personalGoal + "\n지금: " + n.action + "\n기억: " + n.personalMemory +
-        "\n공동 식량 " + std::to_string(supplyStory.campStock) +
-        " · 우선 배급: " + (campStory.priority == 1 ? "부상 운반꾼 치료" : "정찰꾼 회복과 출발") +
-        "\n사냥 식량: " + ((campStory.flags & FoodReturned) ? "캠프에 실제 전달됨" : "아직 전달되지 않음") +
-        " / 치료소 운반: " + ((campStory.flags & ClinicDelivery) ? "완료" : "대기");
-    text += "\n인연: ";
-    bool hasRelation = false;
-    for (int actor : campStory.actors)
-    {
-        if (actor < 0 || actor == campStory.selected)
-            continue;
-        auto relation = n.relations.find(actor);
-        if (relation != n.relations.end() && relation->second != 0)
-        {
-            text += (hasRelation ? " / " : "") + npcs[actor].name + " " + std::to_string(relation->second);
-            hasRelation = true;
-        }
-    }
-    if (!hasRelation)
-        text += "아직 함께 해결한 일이 없다.";
-    for (int actor : campStory.actors)
-        if (actor >= 0 && npcs[actor].health <= 0)
-            text += "\n" + npcs[actor].name + " 사망 · 맡은 일이 중단됨";
-    return text;
+    return NpcConversationText(campStory.selected);
 }
 
 void LevelOne::CampStoryAction(int action)

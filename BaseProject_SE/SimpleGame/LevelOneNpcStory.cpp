@@ -715,10 +715,9 @@ void LevelOne::UpdateNpcStory(float dt)
 
 std::string LevelOne::NpcStoryDescription(int actor) const
 {
-    const auto& npc = npcs[supplyStory.actors[actor]];
-    return npc.name + " · " + npc.personality + "\n목표: " + npc.personalGoal + "\n지금: " + npc.action +
-           "\n이유: " + npc.reason + "\n기억: " + npc.personalMemory +
-           "\n당신에 대한 신뢰: " + std::to_string(npc.relations.count(-1) ? npc.relations.at(-1) : 0);
+    if (actor < 0 || actor >= 3)
+        return "";
+    return NpcConversationText(supplyStory.actors[actor]);
 }
 
 bool LevelOne::InteractNpcStory(int npc)
