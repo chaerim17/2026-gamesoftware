@@ -280,6 +280,7 @@ void LevelOne::RestartWorld(const std::function<void(const char*)>& loading)
 void LevelOne::ClearInput()
 {
     keys.fill(false);
+    attackInputBuffer = 0;
     moving = false;
 }
 
@@ -618,12 +619,21 @@ void LevelOne::AttackAt(Point canvas)
 
 void LevelOne::StartAttack()
 {
-    if (health <= 0 || panel != Panel::None || attackCooldown > 0 || dodgeTime > 0 || lookoutElevation > 0 ||
+    if (health <= 0 || panel != Panel::None || dodgeTime > 0 || lookoutElevation > 0 ||
         lookoutDirection != 0)
     {
         return;
     }
 
+    // Accept a press just before recovery ends, including a short tap or click.
+    if (attackCooldown > 0)
+    {
+        if (attackCooldown <= .12f)
+            attackInputBuffer = .12f;
+        return;
+    }
+
+    attackInputBuffer = 0;
     attackAim = Normalize(aim);
     attackFacing = facing;
     attackAge = 0;
@@ -1115,10 +1125,11 @@ void LevelOne::Update(float dt)
         steps += Distance(old, player);
     }
 
-    if (keys[' '] && attackCooldown == 0)
+    if ((keys[' '] || attackInputBuffer > 0) && attackCooldown == 0)
     {
         StartAttack();
     }
+    attackInputBuffer = std::max(0.f, attackInputBuffer - dt);
 
     if (hitPending && attackAge >= progress.AttackHitTime())
     {
@@ -2047,7 +2058,7 @@ bool LevelOne::WeaponHits(Point target) const
     if (progress.equippedWeapon == PlayerProgress::Weapon::Spear)
     {
         float side = std::fabs(delta.x * attackAim.y - delta.y * attackAim.x);
-        return forward >= 0 && side <= .45f;
+        return distance <= .5f || (forward >= 0 && side <= .65f);
     }
     return distance <= .4f || forward >= distance * .38f;
 }

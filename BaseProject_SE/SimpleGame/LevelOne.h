@@ -1112,6 +1112,7 @@ class LevelOne
     float steps = 0;
     float attackAge = 10;
     float attackCooldown = 0;
+    float attackInputBuffer = 0;
     float immunity = 0;
     float pathTimer = 0;
     int flowTarget = -1;

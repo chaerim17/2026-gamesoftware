@@ -23,7 +23,7 @@
 | Run | 1–21 | 반복 |
 | Attack | 1–37 | 단발 |
 
-검 Attack은 전방 수평 베기, 창 Attack은 찌른 뒤 회수다. 타격 창 표식은 14–24프레임, 최대 전개는 19프레임이다. 이 표식은 실제 판정 구현이 아니다. 위치·방향·루트 회전은 게임에서 처리한다. 모든 클립의 root 위치·회전은 기준 포즈로 고정했으며 골반·사지의 보행 동작만 움직인다.
+검 Attack은 몸통과 어깨가 먼저 회전하는 전방 베기다. 5프레임에 오른쪽 뒤로 준비하고, 9프레임부터 검을 내보내 13프레임에 정면을 베며, 17–23프레임에 몸 반대편까지 지나간 뒤 37프레임에 대기 자세로 돌아온다. 검 타격 창 표식은 10–17프레임, Hit_Peak은 13프레임이다. 창 Attack의 기존 표식은 14–24프레임, 최대 전개 19프레임이다. 위치·방향·루트 회전은 게임에서 처리하며 root는 제자리를 유지한다.
 
 ## 부착 좌표
 단위 m. 아래 수치는 Blender 원본 좌표 기준이다. 파일의 weapon object 원점은 그립이고 로컬 +Y는 날끝 방향, +Z는 날 넓은 면의 법선이다.
@@ -40,5 +40,17 @@
 ## 현재 GLB → 쿼터뷰 변환 흐름
 정적 무기 파일만 변환하지 말고 Player_Sword.glb와 Player_Spear.glb를 각각 로드하여 해당 접두어의 전체 캐릭터 애니메이션을 샘플링한다. 무기는 별도 메시 노드이지만 hand.R에 스킨되어 있어 캐릭터와 함께 움직인다. 다른 무기로 바꾸어 변환할 때는 해당 변형본을 선택한다.
 
-게임 코드, GLB 변환기와 스프라이트 시트는 수정하거나 재생성하지 않았다. 실제 게임 화면 반영은 별도 연결 작업이다. 장비 교체 전용 클립은 포함하지 않았으며 초기에는 즉시 변형본을 교체하는 방식을 사용한다.
+검 공격은 manifest의 bake_frames(1, 5, 9, 13, 17, 23, 30, 37)를 사용한다. 준비·타격·마무리 자세를 직접 샘플링하고 AnimationLayout.h의 CombatAttackSamplePhases에 기록한다. 렌더러는 이 비균등 샘플 시각을 사용하며, 검 Hit_Peak 자세가 실제 타격보다 먼저 표시되지 않게 한다. PlayerProgress는 원본 Hit_Peak을 게임 시간 0.16초에 맞추고, 0.56초 동안 준비 → 가속 베기 → 마무리 → 회수를 재생한다.
+
+원본 수정부터 다시 생성하려면 저장소 루트에서 다음 순서로 실행한다. Blender 경로는 설치 위치에 맞춘다. 아래 작업은 리소스 생성이며 게임 빌드나 실행이 아니다.
+
+```powershell
+& E:\Blender\blender.exe --background --python Resource/Tools/author_sword_attack.py
+python Resource/Tools/bake_resources.py --source Resource/Blender --output Resource/Baked --only-sword
+python Resource/Tools/preview_sword_attack.py
+```
+
+`--only-sword`는 기존 아틀라스에서 검 외 소스 해시와 프레임 배치를 확인한 뒤 검 캐릭터 그룹만 다시 그린다. 검 이외 소스가 바뀐 경우에는 전체 베이크를 요구한다. 기존 스프라이트 ID는 유지하며 아틀라스 바이너리·PNG·manifest·헤더의 식별자를 함께 갱신한다.
+
+최신 검 공격 미리보기는 `Previews/Sword_Attack_Baked.png`(네 방향 8자세)와 `Previews/Sword_Attack_Baked.gif`(게임 재생 곡선 기준)다. 이전 `Sword_Attack_0..3.png`와 `Combat_MotionSheet.png`는 최초 제작 당시 참고 이미지다. `sword_attack_report.json`은 이번 원본의 루트 고정·시작/끝 자세 일치 및 칼 방향 샘플 기록이며, 기존 `validation_report.json`은 최초 리소스 검사 기록이다. 게임 빌드·실행 검증은 포함하지 않는다.
 

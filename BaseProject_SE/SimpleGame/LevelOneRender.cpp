@@ -885,11 +885,14 @@ void LevelOne::DrawWorld(Renderer& r)
                 }
                 else
                 {
-                    r.ArmedCharacter(Project(player, lookoutElevation),
+                    // Visual root motion only: collision and attack origin stay at the player.
+                    float thrust = progress.AttackVisualOffset(attackAge);
+                    Point pose = {player.x + attackAim.x * thrust, player.y + attackAim.y * thrust};
+                    r.ArmedCharacter(Project(pose, lookoutElevation),
                         static_cast<int>(progress.equippedWeapon),
                         attackAge < progress.AttackDuration() ? attackFacing : facing,
                         steps,
-                        attackAge,
+                        progress.AttackAnimationAge(attackAge),
                         attackAge < progress.AttackDuration() ? 2
                         : moving                              ? 3
                                                               : 0);

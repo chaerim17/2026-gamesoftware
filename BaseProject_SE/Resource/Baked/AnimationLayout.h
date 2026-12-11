@@ -3,8 +3,8 @@
 namespace ResourceAnimation
 {
 constexpr unsigned AtlasWidth=8192, AtlasHeight=8192;
-constexpr std::uint32_t Magic=0x33544152, Count=2820, FingerprintLow=0xbb397a7bu, FingerprintHigh=0x43904426u;
-constexpr const char* BuildId="43904426bb397a7b";
+constexpr std::uint32_t Magic=0x33544152, Count=2820, FingerprintLow=0x695af76au, FingerprintHigh=0xda159cdeu;
+constexpr const char* BuildId="da159cde695af76a";
 constexpr float WalkStride[]={0.66670000f,0.95388000f,0.82032000f,1.03020000f};
 constexpr float RunStride[]={1.95009750f,2.25000000f,1.93496000f,2.43000000f};
 constexpr float IdleSeconds[]={2.00000000f,2.00000000f,2.00000000f,2.00000000f};
@@ -32,7 +32,8 @@ constexpr float CombatIdleSeconds[]={2.00000000f,2.00000000f};
 constexpr float CombatWalkStride[]={0.66670000f,0.66670000f};
 constexpr float CombatRunStride[]={1.95009750f,1.95009750f};
 constexpr float CombatAttackSeconds[]={1.20000000f,1.20000000f};
-constexpr float CombatHitSeconds[]={0.60000000f,0.60000000f};
+constexpr float CombatHitSeconds[]={0.40000000f,0.60000000f};
+constexpr float CombatAttackSamplePhases[][8]={{0.00000000f,0.11111111f,0.22222222f,0.33333333f,0.44444444f,0.61111111f,0.80555556f,1.00000000f},{0.00000000f,0.14285714f,0.28571429f,0.42857143f,0.57142857f,0.71428571f,0.85714286f,1.00000000f}};
 constexpr float VillageGuardScale=1.00000000f;
 constexpr float SurvivorScale=1.00000000f;
 constexpr float SurvivorIdleSeconds=3.00000000f, SurvivorRecoverySeconds=4.00000000f;

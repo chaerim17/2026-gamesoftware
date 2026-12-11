@@ -365,9 +365,18 @@ void Renderer::ArmedCharacter(Point feet, int weapon, int direction, float steps
     unsigned offset = 0;
     if (motion == 2)
     {
-        offset = 10 + std::min(7u,
-                          static_cast<unsigned>(
-                              attackAge / ResourceAnimation::CombatAttackSeconds[weapon] * 7.f + .5f));
+        float phase = std::max(0.f, std::min(1.f,
+            attackAge / ResourceAnimation::CombatAttackSeconds[weapon]));
+        const auto& samples = ResourceAnimation::CombatAttackSamplePhases[weapon];
+        unsigned frame = 0;
+        while (frame < 7 && phase >= (samples[frame] + samples[frame + 1]) * .5f)
+            ++frame;
+        // Sword's authored impact sample starts on the gameplay hit, never early.
+        float hitPhase = ResourceAnimation::CombatHitSeconds[weapon] /
+                         ResourceAnimation::CombatAttackSeconds[weapon];
+        if (weapon == 0 && frame > 0 && phase < hitPhase && samples[frame] >= hitPhase)
+            --frame;
+        offset = 10 + frame;
     }
     else if (motion == 3)
     {

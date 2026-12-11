@@ -675,22 +675,37 @@
           "frame": 1
         },
         {
+          "name": "Blade_Release",
+          "frame": 9
+        },
+        {
           "name": "Hit_Window_Open",
-          "frame": 14
+          "frame": 10
         },
         {
           "name": "Hit_Peak",
-          "frame": 19
+          "frame": 13
         },
         {
           "name": "Hit_Window_Close",
-          "frame": 24
+          "frame": 17
         },
         {
           "name": "Recover_End",
           "frame": 37
         }
-      ]
+      ],
+      "bake_frames": [
+        1,
+        5,
+        9,
+        13,
+        17,
+        23,
+        30,
+        37
+      ],
+      "motion_revision": "committed_cross_body_cut_v1"
     },
     {
       "name": "Spear_Idle",

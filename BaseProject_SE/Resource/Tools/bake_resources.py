@@ -11,7 +11,9 @@ parser=argparse.ArgumentParser()
 parser.add_argument('--source',type=Path,required=True)
 parser.add_argument('--output',type=Path,required=True)
 parser.add_argument('--reuse-base',action='store_true',help='Reuse validated base atlas frames; rebake story props only')
+parser.add_argument('--only-sword',action='store_true',help='Rebake sword sprites and timing; preserve validated existing sprite groups')
 args=parser.parse_args();args.output.mkdir(parents=True,exist_ok=True)
+if args.only_sword:args.reuse_base=True
 ATLAS_W=8192; ATLAS_H=8192
 SIZE=192; SS=2; ANCHOR=np.array([96,144])*SS
 records=[];atlas=Image.new('RGBA',(ATLAS_W,ATLAS_H));manifest={'format':3,'source':'Resource/Blender GLB','assets':{}}
@@ -129,6 +131,13 @@ def draw(parts,origin,angle,scale,tint=(1,1,1)):
  return Image.fromarray(np.uint8(np.clip(image,0,1)*255)).resize((SIZE,SIZE),Image.Resampling.LANCZOS)
 
 def bake(name,source,select,scale,frames,angles,tint=(1,1,1),max_width=None,body_anchor=False,fixed_origin=None,modules=None,rotations=None,asset_override=None,tile_origin=None,tile_columns=None):
+ if args.only_sword and name!='PlayerSword':
+  item=previous['assets'][name]
+  if item['first']!=len(records) or item['count']!=len(frames)*len(angles):
+   raise RuntimeError('Sprite layout changed; run a full bake: '+name)
+  records.extend(struct.unpack_from('<IIIIffff',raw,24+i*32) for i in range(item['first'],item['first']+item['count']))
+  manifest['assets'][name]=item
+  return
  asset=asset_override or Glb(source)
  for node in asset.g['nodes']:
   if node.get('name') in (rotations or {}):
@@ -196,6 +205,11 @@ if args.reuse_base:
  if len(pixel_data)!=w*h*4:raise RuntimeError('Invalid atlas pixel length')
  atlas.paste(Image.frombytes('RGBA',(w,h),pixel_data),(0,0))
  manifest['assets'].update(base_assets)
+ if args.only_sword:
+  allowed={'Combat/Player_Sword.glb','Combat/combat_manifest.json','Combat/sword_attack_report.json'}
+  for source,digest in previous['sha256'].items():
+   if source.replace('\\','/') not in allowed and hashlib.sha256((args.source/source).read_bytes()).hexdigest()!=digest:
+    raise RuntimeError('Unrelated source changed; run a full bake: '+source)
 else:
  bake('human','Humanoid_TribalWarrior',lambda n:True,1,human,[math.pi/4,-math.pi/4,3*math.pi/4,5*math.pi/4])
  for name,source in [('cat','Feline_Wildcat'),('canine','Canine_WildDog'),('deer','Cervid_ForestDeer')]:bake(name,source,lambda n:True,1,animal,[3*math.pi/4,-math.pi/4])
@@ -238,7 +252,10 @@ def reuse_sprite_group(name):
  print(name,'cached',item['count'],flush=True)
  return True
 for weapon in ('Sword','Spear'):
- frames=[(weapon+'_Idle',i/2) for i in range(2)]+[(weapon+'_Walk',i/8) for i in range(8)]+[(weapon+'_Attack',i/7) for i in range(8)]+[(weapon+'_Run',i/4) for i in range(4)]
+ attack=next(c for c in combat['clips'] if c['name']==weapon+'_Attack')
+ attack_phases=[(f-attack['frames'][0])/(attack['frames'][1]-attack['frames'][0]) for f in attack['bake_frames']] if 'bake_frames' in attack else [i/7 for i in range(8)]
+ if len(attack_phases)!=8 or attack_phases[0]!=0 or attack_phases[-1]!=1 or any(a>=b for a,b in zip(attack_phases,attack_phases[1:])):raise RuntimeError('Expected eight ordered attack samples including endpoints')
+ frames=[(weapon+'_Idle',i/2) for i in range(2)]+[(weapon+'_Walk',i/8) for i in range(8)]+[(weapon+'_Attack',p) for p in attack_phases]+[(weapon+'_Run',i/4) for i in range(4)]
  name='Player'+weapon;combat_names.append(name)
  if not reuse_sprite_group(name):
   bake(name,'Player_'+weapon,lambda n:True,1,frames,[math.pi/4,-math.pi/4,3*math.pi/4,5*math.pi/4],body_anchor=True)
@@ -378,6 +395,7 @@ for prefix,clip_suffix in [('CombatIdleSeconds','Idle'),('CombatWalkStride','Wal
   values.append(value)
  header+='constexpr float '+prefix+'[]={'+','.join(f'{v:.8f}f' for v in values)+'};\n'
 header+='constexpr float CombatHitSeconds[]={'+','.join(f"{(next(e['frame'] for e in next(c for c in combat['clips'] if c['name']==weapon+'_Attack')['events'] if e['name']=='Hit_Peak')-1)/30:.8f}f" for weapon in ('Sword','Spear'))+'};\n'
+header+='constexpr float CombatAttackSamplePhases[][8]={'+','.join('{'+','.join(f"{sample['phase']:.8f}f" for sample in manifest['assets']['Player'+weapon]['frames'] if sample['clip']==weapon+'_Attack')+'}' for weapon in ('Sword','Spear'))+'};\n'
 header+=f'constexpr float VillageGuardScale={manifest["assets"]["VillageGuard"]["render_scale"]:.8f}f;\n'
 header+=f'constexpr float SurvivorScale={manifest["assets"]["InjuredSurvivor"]["render_scale"]:.8f}f;\n'
 header+=f'constexpr float SurvivorIdleSeconds={survivor_clips["SURV_Injured_Idle"]["duration_seconds"]:.8f}f, SurvivorRecoverySeconds={survivor_clips["SURV_Recovery_Idle"]["duration_seconds"]:.8f}f;\n'
