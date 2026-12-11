@@ -1,5 +1,6 @@
 ﻿#include "stdafx.h"
 #include "Tutorial.h"
+#include "Ui.h"
 #include <algorithm>
 #include <cmath>
 #include <cctype>
@@ -8,7 +9,7 @@
 
 namespace
 {
-    const Color Ink(.07f, .11f, .12f, .94f), Cream(.91f, .86f, .71f), Gold(.94f, .68f, .32f);
+    const Color Ink = Ui::Style::Panel, Cream = Ui::Style::Text, Gold = Ui::Style::Accent;
 
     float Clamp(float x, float a, float b)
     {
@@ -352,6 +353,7 @@ void Tutorial::Speak(const std::string& name, const std::vector<std::string>& pa
     speaker = name;
     dialogue = pages;
     page = 0;
+    dialogueSubpage = 0; dialogueSubpages = 1;
     moving = false;
 }
 
@@ -359,6 +361,8 @@ void Tutorial::Interact()
 {
     if (!dialogue.empty())
     {
+        if (dialogueSubpage + 1 < dialogueSubpages) { ++dialogueSubpage; return; }
+        dialogueSubpage = 0;
         if (++page >= dialogue.size())
         {
             dialogue.clear();
@@ -449,6 +453,18 @@ void Tutorial::KeyDown(unsigned char raw)
         return;
 
     keys[key] = true;
+
+    if (!dialogue.empty() && (key == 'q' || key == 130 || key == 132))
+    {
+        if (dialogueSubpage > 0) --dialogueSubpage;
+        else if (page > 0) { --page; dialogueSubpage = 0; }
+        return;
+    }
+    if (!dialogue.empty() && (key == '\r' || key == 131 || key == 133))
+    {
+        Interact();
+        return;
+    }
 
     if (villageTest && key == 'f' && !paused && dialogue.empty())
     {
@@ -645,39 +661,16 @@ void Tutorial::MiniMap(Renderer& r)
 
 void Tutorial::Hud(Renderer& r)
 {
-    r.Rect(24, 24, 680, 150, Ink);
-    r.Rect(24, 24, 3, 150, Gold);
-    r.Text(44, 32, "재와 갈대", Cream, 2.7f);
-    r.Text(44, 76, "첫 번째 여정  /  마지막 모닥불", Gold, 1.45f);
-    r.Text(44, 105, Objective(), Cream, 1.7f);
-    int step = quest == Quest::Complete ? 5 : static_cast<int>(quest) + 1;
-    r.Text(44,
-        141,
-        std::to_string(step) + " / 5 단계    " + TimeLabel(elapsed) + "    목표: 5분 이내",
-        {.66f, .73f, .65f},
-        1.15f);
-
-    if (map)
-        MiniMap(r);
-    r.Rect(24, 750, 1232, 34, Ink);
-    r.Text(40,
-        754,
-        "WASD 이동    F 공격    E 상호작용    Tab 지도    H 도움말    Esc 일시정지    P 후처리",
-        Cream,
-        1.4f);
-    const char* region = player.x < -14 && player.y < -15 ? "황야들개의 숲"
-                         : player.y > 18                  ? "남쪽 초원"
-                         : player.y < -6                  ? "잿빛 숲길"
-                         : player.x > 5 && player.y < 6   ? "갈대 호수"
-                                                          : "잿골 마을";
-    r.Text(40,
-        680,
-        "마을 테스트 · 주민 " + std::to_string(npcs.size()) + "명 · 체력 " + std::to_string(playerHealth),
-        Cream,
-        1.2f);
-    r.Text(40, 710, region, {.87f, .82f, .67f}, 1.65f);
-    r.Text(1070, 711, postEffects ? "후처리 켜짐" : "후처리 꺼짐", {.67f, .73f, .66f}, 1.2f);
-
+    if (dialogue.empty() && !paused && !help)
+    {
+        Ui::Panel(r,{24,24,252,75});
+        r.Text(40,35,"재와 갈대 · 첫 여정",Gold,1.4f);
+        r.Text(40,68,"생명력 " + std::to_string(playerHealth),Cream,1.1f);
+        if (map) MiniMap(r);
+        Ui::Panel(r,{920,252,336,115},true);
+        Ui::LayoutText(r,Objective(),298,1.25f).Draw(r,{938,268,298,75});
+        r.Text(24,752,"WASD 이동 · E 상호작용 · H 안내",Ui::Style::Muted,1.05f);
+    }
     if (dialogue.empty() && quest != Quest::Complete && !paused)
     {
         int near = Nearest();
@@ -712,12 +705,18 @@ void Tutorial::Hud(Renderer& r)
 
     if (!dialogue.empty())
     {
-        r.Rect(110, 542, 1060, 192, Ink);
-        r.Rect(110, 542, 1060, 3, Gold);
-        r.Text(134, 556, speaker, Gold, 1.9f);
-        r.Text(134, 598, dialogue[page], Cream, 1.65f, 1000);
-        r.Text(134, 699, "E / Space 다음    Esc 닫기", {.68f, .75f, .67f}, 1.35f);
-        r.Text(1080, 699, std::to_string(page + 1) + " / " + std::to_string(dialogue.size()), Gold, 1.35f);
+        r.GradientQuad({110,574},{1170,574},{1170,739},{110,739},
+            {.025f,.045f,.035f,.93f},{.025f,.045f,.035f,.38f});
+        r.Text(200,578,speaker,Gold,1.5f,880);
+        auto block=Ui::LayoutText(r,dialogue[page],880,1.5f);
+        dialogueSubpages=std::max(1,block.PageCount(75));
+        dialogueSubpage=std::max(0,std::min(dialogueSubpage,dialogueSubpages-1));
+        block.DrawPage(r,{200,609,880,75},dialogueSubpage);
+        Ui::KeyHint(r,{200,704},"Q","이전");
+        Ui::KeyHint(r,{340,704},"E","다음");
+        Ui::KeyHint(r,{500,704},"Esc","닫기");
+        r.Text(870,710,std::to_string(page+1)+" / "+std::to_string(dialogue.size())+
+            "  ("+std::to_string(dialogueSubpage+1)+" / "+std::to_string(dialogueSubpages)+")",Gold,1.f);
     }
 
     if (help && !paused && quest != Quest::Complete)
@@ -876,4 +875,24 @@ void Tutorial::Render(Renderer& r)
     r.FinishWorld();
     Hud(r);
     r.End();
+}
+
+void Tutorial::UiClick(Point canvas)
+{
+    if(dialogue.empty() || paused) return;
+    if(Ui::Bounds{200,700,115,36}.Contains(canvas))
+    { keys['q']=false; KeyDown('q'); keys['q']=false; }
+    else if(Ui::Bounds{340,700,140,36}.Contains(canvas))
+        Interact();
+    else if(Ui::Bounds{500,700,150,36}.Contains(canvas))
+    { dialogue.clear(); page=0; dialogueSubpage=0; ClearInput(); }
+}
+
+void Tutorial::UiScroll(int direction)
+{
+    if(dialogue.empty() || paused) return;
+    if(direction<0)
+    { keys['q']=false; KeyDown('q'); keys['q']=false; }
+    else if(dialogueSubpage+1<dialogueSubpages) ++dialogueSubpage;
+    else if(page+1<dialogue.size()) { ++page; dialogueSubpage=0; }
 }

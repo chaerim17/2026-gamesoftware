@@ -1,0 +1,1345 @@
+﻿#include "stdafx.h"
+#include "LevelOne.h"
+#include <algorithm>
+#include <cmath>
+#include <sstream>
+
+namespace
+{
+    const Color Cream = Ui::Style::Text, Gold = Ui::Style::Accent, Muted = Ui::Style::Muted;
+    constexpr unsigned char Up = 128, Down = 129, Left = 130, Right = 131, PageUp = 132, PageDown = 133;
+
+    std::string JoinLines(const std::vector<std::string>& lines)
+    {
+        std::string result;
+        for (const auto& line : lines)
+        {
+            if (!result.empty())
+                result += '\n';
+            result += line;
+        }
+        return result;
+    }
+
+    void Meter(Renderer& r, Ui::Bounds b, float fraction, Color color)
+    {
+        r.Rect(b.x, b.y, b.width, b.height, {.1f, .13f, .12f});
+        r.Rect(b.x, b.y, b.width * std::max(0.f, std::min(1.f, fraction)), b.height, color);
+    }
+
+    bool Overlap(Ui::Bounds a, Ui::Bounds b)
+    {
+        return a.x < b.x + b.width && a.x + a.width > b.x && a.y < b.y + b.height && a.y + a.height > b.y;
+    }
+}
+
+bool LevelOne::UiConversationOpen() const
+{
+    return panel == Panel::Story || panel == Panel::Village || panel == Panel::NpcPlan ||
+           panel == Panel::Hometown || panel == Panel::CampStory || panel == Panel::MarketStory ||
+           panel == Panel::SettlementStory || panel == Panel::ValleyStory || panel == Panel::VillageLinks ||
+           panel == Panel::LakeSurvivor || panel == Panel::Checkpoint;
+}
+
+void LevelOne::UiAddRecord(const std::string& title, const std::string& text)
+{
+    if (text.empty())
+        return;
+    if (!uiRecords.empty() && uiRecords.back().title == title && uiRecords.back().text == text)
+        return;
+    uiRecords.push_back({title, text});
+}
+
+void LevelOne::OpenDialogue(const std::string& speaker, const std::string& text)
+{
+    OpenStory(speaker, text);
+    uiSpokenStory = true;
+}
+
+LevelOne::UiConversation LevelOne::UiDialogue() const
+{
+    UiConversation d;
+    auto add = [&](int key, const std::string& text, const std::string& reason = "")
+    {
+        d.choices.push_back({static_cast<unsigned char>('0' + key), text, reason});
+    };
+    auto need = [](int have, int amount)
+    {
+        return have < amount ? "재료 부족" : "";
+    };
+    switch (panel)
+    {
+        case Panel::Story:
+        {
+            d.title = storyTitle;
+            d.body = storyText;
+            // Only active story menus expose numbered actions. Numerals in ordinary records are prose.
+            int limit = settledLife.menu > 0                                                     ? 2
+                        : settlementFinale.menu > 0                                              ? 4
+                        : convoyJourney.menu > 0                                                 ? 4
+                        : settlementCouncil.menu > 0                                             ? 5
+                        : departurePreparation.choosing >= 0 || choosingCouncil || choosingRoute ? 2
+                                                                                                 : 0;
+            if (limit)
+            {
+                std::istringstream input(storyText);
+                std::string line, prose;
+                while (std::getline(input, line))
+                {
+                    size_t first = line.find_first_not_of(" \t\r");
+                    if (first != std::string::npos && line[first] >= '1' && line[first] <= '0' + limit &&
+                        first + 1 < line.size() &&
+                        (line[first + 1] == ' ' || line[first + 1] == '.' || line[first + 1] == ')'))
+                    {
+                        size_t start = line.find_first_not_of(" .)\t", first + 1);
+                        add(line[first] - '0', start == std::string::npos ? "선택" : line.substr(start));
+                    }
+                    else
+                    {
+                        if (!prose.empty())
+                            prose += '\n';
+                        prose += line;
+                    }
+                }
+                d.body = prose;
+            }
+            d.investigation = !uiSpokenStory && !npcRelationshipPanel && d.choices.empty();
+            break;
+        }
+        case Panel::Village:
+            if (selectedVillage < 0 || selectedVillage >= 5)
+                break;
+            d.title = VillageTitle(selectedVillage);
+            d.body = VillageDescription(selectedVillage) + "\n\n" + VillageQuestStatus(selectedVillage);
+            add(1,
+                progress.townStates[selectedVillage] == 0   ? "의뢰 받기"
+                : progress.townStates[selectedVillage] == 3 ? "완료한 의뢰 확인"
+                                                            : "조건 확인 · 재료 제출 · 보상 받기");
+            add(2,
+                selectedVillage == 0   ? "공동 보급 또는 약초로 회복"
+                : selectedVillage == 2 ? "가죽 1개 → 약초 1개"
+                : selectedVillage == 3 ? "가죽 3개 → 고철 1개"
+                                       : "다른 마을 특산품 안내",
+                selectedVillage == 2   ? need(progress.hides, 1)
+                : selectedVillage == 3 ? need(progress.hides, 3)
+                                       : "");
+            break;
+        case Panel::NpcPlan:
+            if (selectedStoryActor < 0 || selectedStoryActor >= 3)
+            {
+                d.title = "대화";
+                d.body = "대화 상대를 다시 확인하세요.";
+                break;
+            }
+            d.title = selectedStoryActor >= 0 && selectedStoryActor < 3 &&
+                              supplyStory.actors[selectedStoryActor] >= 0
+                          ? npcs[supplyStory.actors[selectedStoryActor]].name
+                          : "이 사람의 사정과 약속";
+            d.body = NpcStoryDescription(selectedStoryActor);
+            add(1, selectedStoryActor == 2 ? "통행과 식량 이야기 듣기" : "보급 행렬 호위 약속");
+            add(2, "약초 2개 나누기", need(progress.herbs, 2));
+            add(3, "들은 계획을 여정에 기록");
+            if (selectedStoryActor == 0)
+                add(4, "가죽 2개 → 약초 1개", need(progress.hides, 2));
+            if (supplyStory.broken)
+                d.body += "\n행렬에서 지키지 못한 약속이나 공격의 기록이 남아 있습니다.";
+            break;
+        case Panel::Hometown:
+            d.title = "남은 사람들의 저녁";
+            d.body = HometownDescription();
+            add(1, "보리 먼저 치료 부탁");
+            add(2, "무크 먼저 치료 부탁");
+            add(3, "세라에게 약초 2개 지원", need(progress.herbs, 2));
+            add(4, "무크에게 고철 2개 지원", need(progress.salvage, 2));
+            add(5, "가죽 2개를 공동 식량으로 교환", need(progress.hides, 2));
+            add(6, "사정 기록 · 공동 저녁 확인");
+            break;
+        case Panel::CampStory:
+            d.title = "한 솥의 몫";
+            d.body = CampStoryDescription();
+            add(1, "유나 치료 우선 부탁");
+            add(2, "다무 회복과 출발 우선 부탁");
+            add(3, "이샤에게 약초 2개 지원", need(progress.herbs, 2));
+            add(4, "가죽 2개 → 공동 식량 2몫", need(progress.hides, 2));
+            add(5, "다무와 동행 약속");
+            add(6, "사정 기록 · 도움 결과 확인");
+            break;
+        case Panel::MarketStory:
+            d.title = "멈춘 대장간의 두 주문";
+            d.body = MarketStoryDescription();
+            add(1, "캠프 치료소 주문 우선 부탁");
+            add(2, "길목 경비 주문 우선 부탁");
+            add(3, "리바에게 고철 2개 지원", need(progress.salvage, 2));
+            add(4, "리바에게 가죽 2개 지원", need(progress.hides, 2));
+            add(5, "네도와 운송 동행 약속");
+            add(6, "사정 기록 · 두 납품 결과 확인");
+            break;
+        case Panel::SettlementStory:
+            d.title = "돌아올 사람의 자리";
+            d.body = SettlementStoryDescription();
+            add(1, "부상자 응급 처치 우선 부탁");
+            add(2, "늑대 길 정리 우선 부탁");
+            add(3, "시아에게 약초 1개 사용", need(progress.herbs, 1));
+            add(4, "코단에게 가죽 2개 지원", need(progress.hides, 2));
+            add(5, "시아의 귀환 동행 약속");
+            add(6, "사정 기록 · 귀환과 보수 결과 확인");
+            break;
+        case Panel::ValleyStory:
+            d.title = "같은 물을 나누는 약속";
+            d.body = ValleyStoryDescription();
+            add(1, "공동 물길 보수 우선 부탁");
+            add(2, "피난민 쉼터 보수 우선 부탁");
+            add(3, "에론에게 고철 2개 지원", need(progress.salvage, 2));
+            add(4, "미나에게 약초 1개 사용", need(progress.herbs, 1));
+            add(5, "미나의 밭일 돕기 약속");
+            add(6, "사정 기록 · 도움 결과 확인");
+            break;
+        case Panel::VillageLinks:
+            d.title = "다섯 마을을 잇는 약속";
+            d.body = VillageLinkDescription();
+            add(1, "직접 들은 경위 기록 · 회신 보상 확인");
+            add(2, "전령의 운반에 동행 약속");
+            add(3, "운반 중인 짐 대신 전달");
+            d.body += "\n직접 운반은 수령인에게 전달한 뒤 발신자에게 회신해야 합니다.";
+            break;
+        case Panel::LakeSurvivor:
+            d.title = "호숫가에서 돌아온 사람";
+            d.body = LakeSurvivorDescription();
+            add(1, "세라에게 치료용 약초 1개 전달", need(progress.herbs, 1));
+            break;
+        case Panel::Checkpoint:
+            d.title = "잔병";
+            d.body = "식량이 떨어졌다. 이 길을 쓰려면 먹을 것을 구할 몫을 내라.\n\n"
+                     "신뢰 8 이상인 마로 또는 아델에게 직접 소개를 받을 수 있다.\n"
+                     "요구를 거절하거나 대화를 닫고 주변 지형으로 우회할 수 있다.";
+            add(1, "가죽 3개를 교환물로 지불", need(progress.hides, 3));
+            add(2, "약초 2개로 부상자 지원", need(progress.herbs, 2));
+            add(3, "마로·아델의 소개로 협상", checkpoint.introduction ? "" : "직접 받은 소개 필요");
+            add(4, "요구를 거절하고 전투");
+            break;
+        default:
+            break;
+    }
+    int speaker = panel == Panel::Hometown          ? hometown.selected
+                  : panel == Panel::CampStory       ? campStory.selected
+                  : panel == Panel::MarketStory     ? marketStory.selected
+                  : panel == Panel::SettlementStory ? settlementStory.selected
+                  : panel == Panel::ValleyStory     ? valleyStory.selected
+                                                    : -1;
+    if (speaker >= 0 && speaker < static_cast<int>(npcs.size()))
+    {
+        d.body = d.title + "\n\n" + d.body;
+        d.title = npcs[speaker].name;
+    }
+    return d;
+}
+
+std::vector<LevelOne::UiQuest> LevelOne::UiQuests(bool details) const
+{
+    std::vector<UiQuest> result;
+    result.push_back({0,
+        "불씨를 따라",
+        JourneyObjective(),
+        details ? JoinLines(journal) : "",
+        JourneyTarget(),
+        journeyStage == JourneyStage::JourneyComplete,
+        true});
+    for (int i = 0; i < 5; ++i)
+        if (progress.townStates[i] > 0)
+            result.push_back({i + 1,
+                VillageTitle(i),
+                VillageQuestStatus(i),
+                details ? VillageDescription(i) : "",
+                map.Villages()[i].center,
+                progress.townStates[i] == 3,
+                true});
+    if (lakeEncounter.found || lakeEncounter.completed)
+        result.push_back({6,
+            "호숫가의 생존자",
+            lakeEncounter.completed   ? "고향 치료사에게 인계함"
+            : lakeEncounter.following ? "생존자와 고향 치료사에게 돌아가기"
+                                      : "생존자가 기다리는 곳으로 돌아가기",
+            details ? lakeEncounter.memory : "",
+            lakeEncounter.completed ? lakeEncounter.destination : lakeEncounter.survivor,
+            lakeEncounter.completed,
+            true});
+    if (NorthwestKnown(0) || NorthwestKnown(1) || NorthwestKnown(2) || banditCamp.patrolSeen ||
+        banditCamp.bypassSeen)
+    {
+        int site = NorthwestKnown(2) ? 2 : NorthwestKnown(1) ? 1 : 0;
+        bool known = NorthwestKnown(site);
+        result.push_back({7,
+            "북서쪽의 흔적",
+            NorthwestHint(),
+            NorthwestStatus(),
+            known ? northwestRegion.sites[site] : player,
+            NorthwestProgress() == FortressProgress::Complete,
+            known});
+    }
+    const char* titles[] = {"남은 사람들의 저녁",
+        "한 솥의 몫",
+        "멈춘 대장간의 두 주문",
+        "돌아올 사람의 자리",
+        "같은 물을 나누는 약속"};
+    int villages[] = {1, 0, 2, 3, 4};
+    bool completed[] = {(hometown.flags & 128u) != 0,
+        (campStory.flags & 64u) != 0,
+        marketStory.rewarded,
+        settlementStory.rewarded,
+        valleyStory.rewarded};
+    for (int i = 0; i < 5; ++i)
+    {
+        std::string known;
+        for (const auto& line : journal)
+            if (line.find(std::string(titles[i]) + ":") == 0)
+                known = line;
+        if (!known.empty())
+            result.push_back({10 + i,
+                titles[i],
+                completed[i] ? "도움 결과와 보상을 확인했습니다." : "현장에서 약속과 도움 결과를 확인하세요.",
+                details ? known : "",
+                map.Villages()[villages[i]].center,
+                completed[i],
+                true});
+    }
+    if (supplyStory.known || supplyStory.promised)
+        result.push_back({15,
+            "보급 행렬의 약속",
+            supplyStory.rewarded ? "행렬의 도움 결과를 확인했습니다."
+                                 : "약속한 행렬의 이동과 물자 전달을 확인하세요.",
+            details ? NpcStoryDescription(0) : "",
+            map.Camp(),
+            supplyStory.rewarded,
+            true});
+    return result;
+}
+
+bool LevelOne::UiTrackedTarget(Point& target) const
+{
+    for (const auto& q : UiQuests(false))
+        if (q.id == uiTrackedQuest && !q.complete && q.hasTarget)
+        {
+            if (q.id == 0 && routeChoice == 1 &&
+                (journeyStage == JourneyStage::Camp || journeyStage == JourneyStage::Arrival))
+                return false;
+            target = q.target;
+            return true;
+        }
+    return false;
+}
+
+void LevelOne::DrawUiChrome(Renderer& r, const std::string& title)
+{
+    r.Rect(0, 0, 1280, 800, {.025f, .045f, .04f, .96f});
+    r.Text(44, 20, title, Gold, Ui::Style::Title);
+    const char* names[] = {"지도", "여정", "가방", "능력치", "기록"};
+    Panel panels[] = {Panel::WorldMap, Panel::Journal, Panel::Inventory, Panel::Stats, Panel::Records};
+    for (int i = 0; i < 5; ++i)
+    {
+        Ui::Bounds b{44.f + i * 237, 65, 225, 42};
+        Ui::Selection(r, b, panel == panels[i]);
+        r.Text(b.x + 18, b.y + 8, names[i], panel == panels[i] ? Gold : Cream, 1.4f);
+        uiHits.push_back({b, 100 + i});
+    }
+    r.Line({44, 117}, {1236, 117}, 1, Muted);
+    Ui::KeyHint(r, {44, 753}, "Esc", "닫기");
+    uiHits.push_back({{44, 747, 150, 40}, 927});
+    r.Text(250, 757, "M 지도 · J 여정 · I 가방 · C 능력치 · L 기록", Muted, 1.f);
+}
+
+void LevelOne::DrawUiDialogue(Renderer& r)
+{
+    auto d = UiDialogue();
+    std::string signature = std::to_string(static_cast<int>(panel)) + d.title + d.body;
+    for (const auto& c : d.choices)
+        signature += c.label;
+    if (uiSignature != signature)
+    {
+        uiSignature = signature;
+        uiPage = uiResumePage < 0 ? 0 : uiResumePage;
+        uiResumePage = -1;
+        uiChoiceList = {};
+        uiFeedback.clear();
+        std::string record = d.body;
+        for (const auto& c : d.choices)
+            record += "\n[" + std::string(1, c.key) + "] " + c.label;
+        UiAddRecord(d.title, record);
+    }
+    Ui::Bounds body = d.investigation ? Ui::Bounds{110, 526, 1060, 150} : Ui::Bounds{200, 609, 880, 75};
+    auto block = Ui::LayoutText(r, d.body, body.width, 1.5f);
+    uiPages = std::max(1, block.PageCount(body.height));
+    uiPage = std::max(0, std::min(uiPage, uiPages - 1));
+    if (d.investigation)
+    {
+        Ui::Panel(r, {88, 465, 1104, 268}, true);
+        r.Text(110, 480, "조사 · " + d.title, Gold, 1.5f, 1060);
+    }
+    else
+    {
+        r.GradientQuad({110, 574},
+            {1170, 574},
+            {1170, 739},
+            {110, 739},
+            {.025f, .045f, .035f, .93f},
+            {.025f, .045f, .035f, .38f});
+        r.Text(200, 578, d.title, Gold, 1.5f, 880);
+    }
+    block.DrawPage(r, body, uiPage);
+    bool last = uiPage == uiPages - 1;
+    uiChoiceList.Normalize(static_cast<int>(d.choices.size()), 4);
+    if (last && !d.choices.empty())
+    {
+        // Four rows at once; long choices wrap inside their own row and never overlap subtitles.
+        for (int n = uiChoiceList.first;
+            n < std::min(uiChoiceList.first + 4, static_cast<int>(d.choices.size()));
+            ++n)
+        {
+            const auto& c = d.choices[n];
+            Ui::Bounds b{710, 264.f + (n - uiChoiceList.first) * 74, 526, 68};
+            Ui::Selection(r, b, n == uiChoiceList.selected || b.Contains(uiPointer));
+            std::string label = std::string(1, c.key) + "  " + c.label;
+            if (!c.unavailable.empty())
+                label += " · " + c.unavailable;
+            Ui::LayoutText(r, label, 492, 1.15f)
+                .Draw(r,
+                    {b.x + 14, b.y + 9, 492, 50},
+                    0,
+                    c.unavailable.empty() ? (n == uiChoiceList.selected ? Gold : Cream) : Muted);
+            uiHits.push_back({b, 200 + n});
+        }
+        Ui::Scrollbar(r, {1241, 264, 3, 290}, uiChoiceList.first, 4, static_cast<int>(d.choices.size()));
+    }
+    Ui::KeyHint(r, {110, 704}, "Esc", "닫기");
+    Ui::KeyHint(r, {245, 704}, "Q", "이전");
+    Ui::KeyHint(r, {365, 704}, "L", "기록");
+    r.Text(655,
+        710,
+        std::to_string(uiPage + 1) + " / " + std::to_string(uiPages) +
+            (last ? (d.choices.empty() ? "   E 대화 종료" : "   ↑↓ 선택 · Enter 확인") : "   E 다음"),
+        Gold,
+        1.f);
+    uiHits.push_back({{110, 700, 125, 35}, 927});
+    uiHits.push_back({{245, 700, 110, 35}, 301});
+    uiHits.push_back({{365, 700, 110, 35}, 1008});
+    uiHits.push_back({{650, 700, 520, 35}, 302});
+    if (noticeTimer > 0 || !uiFeedback.empty())
+    {
+        Ui::Panel(r, {96, 177, 1088, 85});
+        Ui::LayoutText(r, uiFeedback.empty() ? notice : uiFeedback, 1060, 1.1f)
+            .Draw(r, {110, 185, 1060, 65}, 0, Gold);
+    }
+}
+
+void LevelOne::DrawUiJournal(Renderer& r)
+{
+    DrawUiChrome(r, "여정과 의뢰");
+    Ui::Selection(r, {44, 134, 145, 36}, uiQuestFilter == 0);
+    r.Text(57, 142, "진행 중", Cream, 1.2f);
+    Ui::Selection(r, {197, 134, 145, 36}, uiQuestFilter == 1);
+    r.Text(210, 142, "완료", Cream, 1.2f);
+    uiHits.push_back({{44, 134, 145, 36}, 400});
+    uiHits.push_back({{197, 134, 145, 36}, 401});
+    auto all = UiQuests();
+    std::vector<UiQuest> list;
+    for (const auto& q : all)
+        if (q.complete == (uiQuestFilter == 1))
+            list.push_back(q);
+    uiQuestList.Normalize(static_cast<int>(list.size()), 8);
+    Ui::Panel(r, {44, 184, 310, 545});
+    Ui::Panel(r, {370, 134, 866, 595});
+    for (int i = uiQuestList.first; i < std::min(uiQuestList.first + 8, static_cast<int>(list.size())); ++i)
+    {
+        Ui::Bounds b{52, 192.f + (i - uiQuestList.first) * 61, 294, 56};
+        Ui::Selection(r, b, i == uiQuestList.selected);
+        Ui::LayoutText(r, (list[i].id == uiTrackedQuest ? "◆ " : "") + list[i].title, 270, 1.2f)
+            .Draw(r, {b.x + 12, b.y + 7, 270, 44});
+        uiHits.push_back({b, 500 + i});
+    }
+    Ui::Scrollbar(r, {350, 192, 3, 490}, uiQuestList.first, 8, static_cast<int>(list.size()));
+    if (list.empty())
+    {
+        r.Text(390, 160, "표시할 의뢰가 없습니다.", Muted, 1.4f);
+        uiDetailMax = 0;
+        return;
+    }
+    const auto& q = list[uiQuestList.selected];
+    r.Text(394, 153, q.title, Gold, 1.8f, 810);
+    std::string text = std::string(q.complete ? "완료한 목표\n" : "현재 목표\n") + q.objective +
+                       "\n\n확인한 내용\n" + q.detail;
+    auto block = Ui::LayoutText(r, text, 800, 1.35f);
+    uiDetailMax = std::max(0, static_cast<int>(block.lines.size()) - block.LinesIn(440));
+    uiDetailLine = std::min(uiDetailLine, uiDetailMax);
+    block.Draw(r, {394, 207, 800, 440}, uiDetailLine);
+    Ui::Scrollbar(
+        r, {1215, 207, 3, 440}, uiDetailLine, block.LinesIn(440), static_cast<int>(block.lines.size()));
+    r.Text(394,
+        688,
+        q.complete ? "완료한 의뢰는 추적하지 않습니다." : "E 추적 전환 · ↑↓ 목록 · PgUp/PgDn 본문",
+        Gold,
+        1.1f);
+    uiHits.push_back({{386, 675, 810, 43}, 402});
+}
+
+void LevelOne::DrawUiInventory(Renderer& r)
+{
+    DrawUiChrome(r, "여행 가방");
+    Ui::Panel(r, {44, 135, 224, 594});
+    r.Text(62, 152, "장비", Gold, 1.4f);
+    for (int i = 0; i < 2; ++i)
+    {
+        Ui::Bounds b{58, 198.f + i * 154, 196, 140};
+        Ui::Selection(r, b, static_cast<int>(progress.equippedWeapon) == i);
+        r.EquipmentIcon(i, {b.x + 8, b.y + 18}, 72);
+        bool owned = progress.OwnsWeapon(static_cast<PlayerProgress::Weapon>(i));
+        r.Text(b.x + 88, b.y + 20, i == 0 ? "한손검" : "양손창", owned ? Cream : Muted, 1.2f);
+        Ui::LayoutText(r,
+            !owned                                           ? "미보유"
+            : static_cast<int>(progress.equippedWeapon) == i ? "장착 중"
+                                                             : "클릭 장착",
+            90,
+            1.05f)
+            .Draw(r, {b.x + 88, b.y + 56, 90, 65});
+        uiHits.push_back({b, 600 + i});
+    }
+    r.Text(62, 541, "1 / 2 장비 교체", Muted, 1.f);
+    const char* categories[] = {"전체", "소모품", "재료", "중요 물품"};
+    for (int i = 0; i < 4; ++i)
+    {
+        Ui::Bounds b{284.f + i * 141, 135, 134, 40};
+        Ui::Selection(r, b, uiCategory == i);
+        r.Text(b.x + 12, b.y + 10, categories[i], uiCategory == i ? Gold : Cream, 1.1f);
+        uiHits.push_back({b, 610 + i});
+    }
+    // Existing inventory has three stackable resource types. Records stay in the Records menu.
+    const char* names[] = {"약초", "가죽", "고철"};
+    int counts[] = {progress.herbs, progress.hides, progress.salvage};
+    std::vector<int> items;
+    for (int i = 0; i < 3; ++i)
+        if (counts[i] > 0 && (uiCategory == 0 || (uiCategory == 1 && i == 0) || (uiCategory == 2 && i > 0)))
+            items.push_back(i);
+    uiItemList.Normalize(static_cast<int>(items.size()), 12);
+    Ui::Panel(r, {284, 188, 560, 541});
+    Ui::Panel(r, {860, 135, 376, 594});
+    for (int slot = 0; slot < 12; ++slot)
+    {
+        Ui::Bounds b{298.f + (slot % 4) * 135, 204.f + (slot / 4) * 139, 120, 122};
+        Ui::Selection(r, b, slot < static_cast<int>(items.size()) && slot == uiItemList.selected);
+        if (slot >= static_cast<int>(items.size()))
+            continue;
+        int item = items[slot];
+        // Simple procedural symbols until dedicated resource icons are supplied.
+        if (item == 0)
+        {
+            for (int leaf = 0; leaf < 3; ++leaf)
+            {
+                float x = b.x + 39 + leaf * 12;
+                r.Line({x, b.y + 66}, {x + 12, b.y + 27}, 3, {.48f, .62f, .28f});
+                r.Ellipse(x + 4, b.y + 42, 8, 13, {.38f, .53f, .22f}, 10);
+            }
+        }
+        else if (item == 1)
+            r.Quad({b.x + 30, b.y + 23},
+                {b.x + 86, b.y + 31},
+                {b.x + 77, b.y + 72},
+                {b.x + 23, b.y + 62},
+                {.53f, .36f, .22f});
+        else
+            r.Quad({b.x + 24, b.y + 44},
+                {b.x + 58, b.y + 22},
+                {b.x + 93, b.y + 43},
+                {b.x + 60, b.y + 69},
+                {.55f, .59f, .56f});
+        r.Text(b.x + 12, b.y + 81, names[item], Cream, 1.2f);
+        r.Text(b.x + 75, b.y + 98, std::to_string(counts[item]), Gold, 1.f);
+        uiHits.push_back({b, 630 + slot});
+    }
+    if (items.empty())
+    {
+        r.Text(882, 161, "비어 있습니다.", Muted, 1.4f);
+        Ui::LayoutText(r,
+            uiCategory == 3 ? "중요 문서와 조사 내용은 기록 메뉴에서 다시 읽을 수 있습니다."
+                            : "이 분류에 보유한 물품이 없습니다.",
+            322,
+            1.25f)
+            .Draw(r, {882, 220, 322, 160});
+        return;
+    }
+    int item = items[uiItemList.selected];
+    r.Text(882, 159, names[item], Gold, 1.9f);
+    r.Text(882, 204, "보유 " + std::to_string(counts[item]) + "개", Cream, 1.3f);
+    std::string description =
+        item == 0   ? "상처를 다스리는 약초.\n\n생명력 " + std::to_string(progress.HerbHealing()) + " 회복"
+        : item == 1 ? "사냥으로 얻은 가죽.\n마을 거래와 의뢰의 재료로 쓰입니다."
+                    : "수거한 금속 자재.\n마을 의뢰와 장비 보강에 쓰입니다.";
+    Ui::LayoutText(r, description, 322, 1.35f).Draw(r, {882, 270, 322, 240});
+    r.Text(882, 654, item == 0 ? "F 또는 Enter 사용" : "제출과 거래는 현장에서", Gold, 1.1f, 322);
+    if (item == 0)
+        uiHits.push_back({{876, 640, 344, 50}, 620});
+    r.Text(300, 680, "방향키 선택 · Tab 분류 변경", Muted, 1.05f);
+    if (noticeTimer > 0)
+        Ui::LayoutText(r, notice, 322, 1.1f).Draw(r, {882, 530, 322, 90}, 0, Gold);
+}
+
+void LevelOne::DrawUiStats(Renderer& r)
+{
+    DrawUiChrome(r, "능력치");
+    Ui::Panel(r, {44, 135, 360, 594});
+    Ui::Panel(r, {420, 135, 816, 594});
+    r.Text(68, 158, "레벨 " + std::to_string(progress.Level()), Gold, 2.f);
+    Ui::LayoutText(r,
+        "생명력 " + std::to_string(health) + " / " + std::to_string(progress.MaxHealth()) + "\n공격력 " +
+            std::to_string(progress.Attack()) + "\n방어력 " + std::to_string(progress.Defense()) +
+            "\n\n장착 무기\n" + progress.WeaponName() + "\n\n누적 경험치 " +
+            std::to_string(progress.totalExperience),
+        310,
+        1.5f)
+        .Draw(r, {68, 220, 310, 420});
+    r.Text(446, 158, "남은 성장 포인트 " + std::to_string(progress.AvailablePoints()), Gold, 1.7f);
+    const char* labels[] = {"힘 · 공격력 +2", "체력 · 최대 생명력 +10", "방어 · 방어력 +1"};
+    int values[] = {progress.strength, progress.vitality, progress.toughness};
+    for (int i = 0; i < 3; ++i)
+    {
+        Ui::Bounds b{446, 225.f + i * 113, 764, 94};
+        Ui::Panel(r, b, true);
+        r.Text(b.x + 18, b.y + 15, std::to_string(i + 1) + "  " + labels[i], Cream, 1.5f);
+        r.Text(b.x + 18,
+            b.y + 52,
+            "현재 배분 " + std::to_string(values[i]) +
+                (progress.AvailablePoints() > 0 ? "     클릭 또는 숫자키로 +1"
+                                                : "     성장 포인트가 없습니다."),
+            Muted,
+            1.1f);
+        uiHits.push_back({b, 650 + i});
+    }
+    Ui::LayoutText(r, "레벨 상승마다 생명력 +20 · 공격 +4 · 방어 +1 · 성장 포인트 +3", 750, 1.2f)
+        .Draw(r, {446, 602, 750, 78});
+    if (noticeTimer > 0)
+        r.Text(446, 689, notice, Gold, 1.1f, 750);
+}
+
+void LevelOne::DrawUiRecords(Renderer& r)
+{
+    DrawUiChrome(r, "대화와 발견 기록");
+    std::vector<UiRecord> records;
+    for (const auto& line : journal)
+        records.push_back({"여정 · " + line, line});
+    records.insert(records.end(), uiRecords.begin(), uiRecords.end());
+    uiRecordList.Normalize(static_cast<int>(records.size()), 9);
+    Ui::Panel(r, {44, 135, 360, 594});
+    Ui::Panel(r, {420, 135, 816, 594});
+    for (int i = uiRecordList.first; i < std::min(uiRecordList.first + 9, static_cast<int>(records.size()));
+        ++i)
+    {
+        Ui::Bounds b{52, 143.f + (i - uiRecordList.first) * 61, 344, 56};
+        Ui::Selection(r, b, i == uiRecordList.selected);
+        Ui::LayoutText(r, std::to_string(i + 1) + "  " + records[i].title, 312, 1.15f)
+            .Draw(r, {b.x + 14, b.y + 8, 312, 43});
+        uiHits.push_back({b, 2000 + i});
+    }
+    Ui::Scrollbar(r, {399, 143, 3, 550}, uiRecordList.first, 9, static_cast<int>(records.size()));
+    if (records.empty())
+    {
+        r.Text(444, 160, "아직 남긴 기록이 없습니다.", Muted, 1.4f);
+        uiDetailMax = 0;
+        return;
+    }
+    const auto& record = records[uiRecordList.selected];
+    Ui::LayoutText(r, record.title, 764, 1.7f).Draw(r, {444, 153, 764, 64});
+    auto block = Ui::LayoutText(r, record.text, 750, 1.35f);
+    uiDetailMax = std::max(0, static_cast<int>(block.lines.size()) - block.LinesIn(440));
+    uiDetailLine = std::min(uiDetailLine, uiDetailMax);
+    block.Draw(r, {444, 230, 750, 440}, uiDetailLine);
+    Ui::Scrollbar(
+        r, {1215, 230, 3, 440}, uiDetailLine, block.LinesIn(440), static_cast<int>(block.lines.size()));
+    r.Text(444, 688, "↑↓ 기록 선택 · PgUp/PgDn 본문 · 이번 실행에서 읽은 내용", Muted, 1.05f);
+}
+
+void LevelOne::DrawUiHelp(Renderer& r)
+{
+    DrawUiChrome(r, "길 위의 안내");
+    Ui::Panel(r, {100, 145, 1080, 582});
+    auto text = Ui::LayoutText(r,
+        "탐험\nWASD 이동 · 마우스 클릭 / Space 공격 · V 회피 · E 상호작용\n1 검 · 2 창 · F 약초 회복\n\n"
+        "메뉴\nJ 여정과 의뢰 · I 가방 · C 능력치 · M 지도 · L 기록\nTab 미니맵 표시 전환 · P 후처리 · H 도움말 · Esc 일시정지\n\n"
+        "대화와 조사\nE / Space 다음 · Q 이전 · Esc 대화 종료\n마지막 페이지에서 ↑↓ 선택 · Enter 또는 숫자키로 결정\n선택 결과는 기존 사건 조건을 확인한 뒤 적용됩니다.\n\n"
+        "목록과 기록\n↑↓ 항목 선택 · PgUp/PgDn 긴 본문 읽기 · 마우스 휠 스크롤\n"
+        "가방은 Tab으로 분류 변경 · 여정은 Tab으로 진행 중 / 완료 전환\n"
+        "지도는 직접 발견한 지역만 표시하며, 클릭은 이동이나 순간이동을 실행하지 않습니다.",
+        1020,
+        1.35f);
+    uiDetailMax = std::max(0, static_cast<int>(text.lines.size()) - text.LinesIn(530));
+    uiDetailLine = std::min(uiDetailLine, uiDetailMax);
+    text.Draw(r, {130, 166, 1020, 530}, uiDetailLine);
+}
+
+void LevelOne::DrawPanels(Renderer& r)
+{
+    if (uiLastPanel != panel)
+    {
+        uiDetailLine = uiDetailMax = 0;
+        uiPage = 0;
+        uiPages = 1;
+        uiFeedback.clear();
+        uiSignature.clear();
+        uiLastPanel = panel;
+    }
+    uiHits.clear();
+    if (health <= 0 || panel == Panel::Pause || panel == Panel::Complete)
+    {
+        r.Rect(0, 0, 1280, 800, {.025f, .045f, .04f, .72f});
+        Ui::Panel(r, {270, 218, 740, 380}, true);
+        r.Text(310,
+            248,
+            panel == Panel::Pause ? "잠시 쉬어가기"
+            : health <= 0         ? "쓰러졌습니다"
+                                  : "첫 여정 완료",
+            Gold,
+            2.2f);
+        std::string text =
+            panel == Panel::Pause ? "Esc 계속하기\nN 여정 다시 시작 · 성장과 아이템 유지\nQ 종료"
+            : health <= 0 ? "경험치와 아이템은 잃지 않습니다.\nR 거점으로 돌아가기\nEsc 일시정지 / 종료"
+                          : "Esc 계속 탐험하기\nN 같은 월드에서 다시 시작\nQ 종료";
+        Ui::LayoutText(r, text, 660, 1.65f).Draw(r, {310, 315, 660, 225});
+        uiHits.push_back({{310, 315, 660, 40},
+            900 + static_cast<int>(panel == Panel::Pause ? 27
+                                   : health <= 0         ? 'r'
+                                                         : 27)});
+        return;
+    }
+    if (UiConversationOpen())
+    {
+        DrawUiDialogue(r);
+        return;
+    }
+    switch (panel)
+    {
+        case Panel::Journal:
+            DrawUiJournal(r);
+            break;
+        case Panel::Inventory:
+            DrawUiInventory(r);
+            break;
+        case Panel::Stats:
+            DrawUiStats(r);
+            break;
+        case Panel::Records:
+            DrawUiRecords(r);
+            break;
+        case Panel::Help:
+            DrawUiHelp(r);
+            break;
+        case Panel::WorldMap:
+            DrawWorldMap(r);
+            break;
+        default:
+            break;
+    }
+}
+
+void LevelOne::UiCommand(int command)
+{
+    if (command >= 100 && command <= 104)
+    {
+        if (uiRecordReturn != Panel::None)
+            return;
+        if (command == 100 && bearCave.inside)
+        {
+            Notice("동굴 밖에서 지도를 확인할 수 있습니다.");
+            return;
+        }
+        Panel targets[] = {Panel::WorldMap, Panel::Journal, Panel::Inventory, Panel::Stats, Panel::Records};
+        panel = targets[command - 100];
+        uiDetailLine = 0;
+        ClearInput();
+        return;
+    }
+    if (command >= 200 && command < 300)
+    {
+        auto d = UiDialogue();
+        int index = command - 200;
+        if (index >= static_cast<int>(d.choices.size()) || uiPage != uiPages - 1)
+            return;
+        const auto& choice = d.choices[index];
+        if (!choice.unavailable.empty())
+        {
+            uiFeedback = choice.unavailable;
+            return;
+        }
+        UiAddRecord("선택 · " + d.title, choice.label);
+        uiApplyingChoice = true;
+        keys[choice.key] = false;
+        KeyDown(choice.key);
+        keys[choice.key] = false;
+        uiApplyingChoice = false;
+        return;
+    }
+    if (command == 301)
+    {
+        uiPage = std::max(0, uiPage - 1);
+        return;
+    }
+    if (command == 302)
+    {
+        if (uiPage < uiPages - 1)
+            ++uiPage;
+        else if (UiDialogue().choices.empty())
+        {
+            keys['e'] = false;
+            KeyDown('e');
+            keys['e'] = false;
+        }
+        else
+            UiCommand(200 + uiChoiceList.selected);
+        return;
+    }
+    if (command == 400 || command == 401)
+    {
+        uiQuestFilter = command - 400;
+        uiQuestList = {};
+        uiDetailLine = 0;
+        return;
+    }
+    if (command == 402)
+    {
+        std::vector<UiQuest> list;
+        for (const auto& q : UiQuests())
+            if (q.complete == (uiQuestFilter == 1))
+                list.push_back(q);
+        uiQuestList.Normalize(static_cast<int>(list.size()), 8);
+        if (!list.empty() && !list[uiQuestList.selected].complete)
+        {
+            int id = list[uiQuestList.selected].id;
+            uiTrackedQuest = uiTrackedQuest == id ? -1 : id;
+            Notice(uiTrackedQuest < 0 ? "목표 추적 해제" : "목표 추적: " + list[uiQuestList.selected].title);
+        }
+        return;
+    }
+    if (command >= 500 && command < 600)
+    {
+        uiQuestList.selected = command - 500;
+        uiDetailLine = 0;
+        return;
+    }
+    if (command == 600 || command == 601)
+    {
+        EquipWeapon(command - 600);
+        return;
+    }
+    if (command >= 610 && command <= 613)
+    {
+        uiCategory = command - 610;
+        uiItemList = {};
+        return;
+    }
+    if (command == 620)
+    {
+        Heal();
+        return;
+    }
+    if (command >= 630 && command < 642)
+    {
+        uiItemList.selected = command - 630;
+        return;
+    }
+    if (command >= 650 && command < 653)
+    {
+        unsigned char key = static_cast<unsigned char>('1' + command - 650);
+        keys[key] = false;
+        KeyDown(key);
+        keys[key] = false;
+        return;
+    }
+    if (command >= 2000)
+    {
+        uiRecordList.selected = command - 2000;
+        uiDetailLine = 0;
+        return;
+    }
+    if (command >= 900 && command < 1156)
+    {
+        unsigned char key = static_cast<unsigned char>(command - 900);
+        keys[key] = false;
+        KeyDown(key);
+        keys[key] = false;
+    }
+}
+
+bool LevelOne::UiClick(Point p)
+{
+    if (panel == Panel::None && health > 0)
+    {
+        if (!bearCave.inside)
+        {
+            for (int i = 0; i < 3; ++i)
+                if (Ui::Bounds{24.f + i * 78, 686, 70, 86}.Contains(p))
+                {
+                    if (i < 2)
+                        EquipWeapon(i);
+                    else
+                        Heal();
+                    return true;
+                }
+            if (Ui::Bounds{920, showMap ? 258.f : 24.f, 336, 156}.Contains(p))
+            {
+                panel = Panel::Journal;
+                ClearInput();
+                return true;
+            }
+            if ((showMap && Ui::Bounds{1038, 24, 218, 214}.Contains(p)) ||
+                Ui::Bounds{24, 24, 280, 88}.Contains(p))
+                return true;
+        }
+        return false;
+    }
+    // Copy command before dispatch: the action may replace this screen's hit regions.
+    for (const auto& hit : uiHits)
+        if (hit.bounds.Contains(p))
+        {
+            int command = hit.command;
+            UiCommand(command);
+            return true;
+        }
+    return true;
+}
+
+void LevelOne::UiScroll(int direction)
+{
+    if (!direction)
+        return;
+    if (panel == Panel::Journal && uiPointer.x < 370)
+    {
+        int count = 0;
+        for (const auto& q : UiQuests())
+            if (q.complete == (uiQuestFilter == 1))
+                ++count;
+        uiQuestList.Move(direction, count, 8);
+        uiDetailLine = 0;
+        return;
+    }
+    if (panel == Panel::Records && uiPointer.x < 420)
+    {
+        uiRecordList.Move(direction, static_cast<int>(journal.size() + uiRecords.size()), 9);
+        uiDetailLine = 0;
+        return;
+    }
+    if (UiConversationOpen())
+    {
+        if (uiPage < uiPages - 1 || UiDialogue().choices.empty())
+            uiPage = std::max(0, std::min(uiPage + direction, uiPages - 1));
+        else
+        {
+            auto d = UiDialogue();
+            uiChoiceList.Move(direction, static_cast<int>(d.choices.size()), 4);
+        }
+    }
+    else
+        uiDetailLine = std::max(0, std::min(uiDetailLine + direction * 3, uiDetailMax));
+}
+
+bool LevelOne::HandleUiKey(unsigned char& key)
+{
+    if (uiApplyingChoice)
+        return false;
+    if (bearCave.inside && key == 'm')
+        return false;
+    if (panel == Panel::Records && uiRecordReturn != Panel::None)
+    {
+        if (key == 27 || key == 'l')
+        {
+            panel = uiRecordReturn;
+            uiRecordReturn = Panel::None;
+            ClearInput();
+            return true;
+        }
+        if (key == 'm' || key == 'j' || key == 'i' || key == 'c' || key == 'h')
+            return true;
+    }
+    if (UiConversationOpen())
+    {
+        if (key == 'l')
+        {
+            uiResumePage = uiPage;
+            uiRecordReturn = panel;
+            panel = Panel::Records;
+            ClearInput();
+            return true;
+        }
+        if (key == 'm' || key == 'j' || key == 'i' || key == 'c' || key == 'h' || key == '\t')
+            return true;
+        if (key == 'q' || key == Left || key == PageUp)
+        {
+            uiPage = std::max(0, uiPage - 1);
+            return true;
+        }
+        if (key == Right || key == PageDown || key == ' ' || key == 'e')
+        {
+            if (uiPage < uiPages - 1)
+            {
+                ++uiPage;
+                return true;
+            }
+            if (!UiDialogue().choices.empty())
+            {
+                if (key == 'e' || key == ' ')
+                    return true;
+            }
+            else
+            {
+                key = 'e';
+                return false;
+            }
+        }
+        if (key == Up || key == Down)
+        {
+            auto d = UiDialogue();
+            uiChoiceList.Move(key == Up ? -1 : 1, static_cast<int>(d.choices.size()), 4);
+            return true;
+        }
+        if (key == '\r')
+        {
+            UiCommand(302);
+            return true;
+        }
+        if (key >= '1' && key <= '9')
+        {
+            auto d = UiDialogue();
+            for (size_t i = 0; i < d.choices.size(); ++i)
+                if (d.choices[i].key == key)
+                {
+                    UiCommand(200 + static_cast<int>(i));
+                    return true;
+                }
+            return true;
+        }
+        return false; // Esc still uses the scene's original cleanup for every story branch.
+    }
+    bool menu = panel == Panel::Journal || panel == Panel::Inventory || panel == Panel::Stats ||
+                panel == Panel::Records || panel == Panel::WorldMap || panel == Panel::Help;
+    if (health > 0 && panel != Panel::Pause && panel != Panel::Complete && key == 'l')
+    {
+        panel = panel == Panel::Records ? Panel::None : Panel::Records;
+        ClearInput();
+        return true;
+    }
+    if (!menu)
+        return false;
+    if (key == 'm' || key == 'j' || key == 'i' || key == 'c')
+    {
+        Panel target = key == 'm'   ? Panel::WorldMap
+                       : key == 'j' ? Panel::Journal
+                       : key == 'i' ? Panel::Inventory
+                                    : Panel::Stats;
+        panel = panel == target ? Panel::None : target;
+        ClearInput();
+        return true;
+    }
+    if (key == PageUp || key == PageDown)
+    {
+        UiScroll(key == PageUp ? -1 : 1);
+        return true;
+    }
+    if (panel == Panel::Journal)
+    {
+        if (key == '\t')
+        {
+            UiCommand(400 + (1 - uiQuestFilter));
+            return true;
+        }
+        if (key == 'e' || key == '\r')
+        {
+            UiCommand(402);
+            return true;
+        }
+        if (key == Up || key == Down)
+        {
+            int count = 0;
+            for (const auto& q : UiQuests())
+                if (q.complete == (uiQuestFilter == 1))
+                    ++count;
+            uiQuestList.Move(key == Up ? -1 : 1, count, 8);
+            uiDetailLine = 0;
+            return true;
+        }
+    }
+    if (panel == Panel::Records && (key == Up || key == Down))
+    {
+        uiRecordList.Move(key == Up ? -1 : 1, static_cast<int>(journal.size() + uiRecords.size()), 9);
+        uiDetailLine = 0;
+        return true;
+    }
+    if (panel == Panel::Inventory)
+    {
+        if (key == '\t')
+        {
+            UiCommand(610 + (uiCategory + 1) % 4);
+            return true;
+        }
+        if (key == Up || key == Down || key == Left || key == Right)
+        {
+            int count = 0;
+            if (progress.herbs > 0 && (uiCategory == 0 || uiCategory == 1))
+                ++count;
+            if (uiCategory == 0 || uiCategory == 2)
+                count += (progress.hides > 0) + (progress.salvage > 0);
+            uiItemList.Move(key == Left ? -1 : key == Right ? 1 : key == Up ? -4 : 4, count, 12);
+            return true;
+        }
+        if (key == '\r')
+        {
+            if (progress.herbs > 0 && (uiCategory == 0 || uiCategory == 1) && uiItemList.selected == 0)
+                Heal();
+            return true;
+        }
+    }
+    return false;
+}
+
+void LevelOne::DrawHud(Renderer& r)
+{
+    if (panel != Panel::None)
+        return;
+    if (bearCave.inside)
+    {
+        DrawBearCaveHud(r);
+        return;
+    }
+    Ui::Panel(r, {24, 24, 280, 88});
+    r.Text(40, 32, "Lv. " + std::to_string(progress.Level()), Gold, 1.45f);
+    r.Text(120, 36, std::to_string(health) + " / " + std::to_string(progress.MaxHealth()), Cream, 1.15f);
+    Meter(r, {40, 65, 248, 10}, static_cast<float>(health) / progress.MaxHealth(), {.72f, .24f, .18f});
+    Meter(r,
+        {40, 87, 248, 4},
+        progress.Level() == 50 ? 1.f
+                               : static_cast<float>(progress.ExperienceInLevel()) / progress.NextExperience(),
+        {.46f, .62f, .28f});
+    int region = map.VillageAt(player);
+    const char* wild[] = {"불씨 숲길", "그을린 고향 숲", "교역 초원", "갈림길 황야", "계곡 돌길"};
+    std::string location = region < 0 ? wild[map.RegionAt(player)] : map.Villages()[region].name;
+    r.Text(640 - r.TextWidth(location, 1.2f) * .5f, 28, location, Cream, 1.2f);
+    if (showMap)
+        DrawMap(r);
+    float top = showMap ? 258.f : 24.f;
+    for (const auto& q : UiQuests(false))
+        if (q.id == uiTrackedQuest && !q.complete)
+        {
+            auto text = Ui::LayoutText(r, q.objective, 280, 1.15f);
+            Ui::Panel(r, {920, top, 336, 156}, true);
+            r.Text(938, top + 13, q.title, Gold, 1.25f, 298);
+            text.Draw(r, {938, top + 47, 280, 66});
+            r.Text(938, top + 122, "J  여정 보기", Muted, 1.f);
+            break;
+        }
+    for (int slot = 0; slot < 3; ++slot)
+    {
+        float x = 24.f + slot * 78;
+        Ui::Selection(r, {x, 686, 70, 86}, slot < 2 && static_cast<int>(progress.equippedWeapon) == slot);
+        r.Text(x + 8, 690, slot == 0 ? "1" : slot == 1 ? "2" : "F", Gold, 1.f);
+        if (slot < 2)
+        {
+            if (progress.OwnsWeapon(static_cast<PlayerProgress::Weapon>(slot)))
+                r.EquipmentIcon(slot, {x + 8, 709}, 52);
+            else
+                r.Text(x + 9, 730, "미보유", Muted, .95f);
+        }
+        else
+        {
+            r.Line({x + 28, 752}, {x + 43, 719}, 3, {.45f, .65f, .3f});
+            r.Ellipse(x + 31, 736, 8, 12, {.38f, .53f, .22f}, 10);
+            r.Text(x + 46, 750, std::to_string(progress.herbs), Cream, .95f);
+        }
+    }
+    r.Text(24, 658, dodgeCooldown > 0 ? "V 회피 대기" : "V 회피 가능", dodgeCooldown > 0 ? Muted : Gold, 1.f);
+    r.Text(950, 754, "J 여정 · I 가방 · H 안내", Muted, 1.05f);
+    if (progress.AvailablePoints() > 0)
+        r.Text(24, 124, "C 성장 포인트 " + std::to_string(progress.AvailablePoints()), Gold, 1.05f);
+    if (noticeTimer > 0)
+    {
+        auto text = Ui::LayoutText(r, notice, 672, 1.2f);
+        Ui::Panel(r, {290, 125, 700, std::min(92.f, text.Height() + 18)});
+        text.Draw(r, {304, 134, 672, 75}, 0, Gold);
+    }
+    // A single prompt. Scene-specific handlers retain the original interaction priority.
+    std::string prompt;
+    Point anchor = {640, 617};
+    bool lootNear = false;
+    for (const auto& item : loot)
+        if (Distance(player, item.position) <= 1.6f && map.ClearLine(player, item.position))
+            lootNear = true;
+    int landmark = NearbyLandmark(), facility = NearbyVillageFacility(), npc = NearestNpc();
+    if (landmark >= 0)
+        prompt = landmark == 0   ? (lookoutElevation > 0 ? "지름길 내려가기" : "감시탑 오르기")
+                 : landmark == 1 ? "휴식 거점 지정"
+                                 : "약초 채집";
+    else if (facility >= 0)
+        prompt = VillageTitle(facility);
+    else if (NearbyStorySite() >= 0)
+        prompt = "흔적 조사";
+    else if (lootNear)
+        prompt = "아이템 획득";
+    else if (npc >= 0)
+    {
+        prompt = npcs[npc].name + " 대화";
+        anchor = Project(npcs[npc].position, 90);
+        anchor.x = std::max(180.f, std::min(anchor.x, 850.f));
+        anchor.y = std::max(180.f, std::min(anchor.y, 610.f));
+    }
+    else if (Distance(player, map.Camp()) < 2)
+        prompt = "캠프에서 회복";
+    if (!prompt.empty())
+    {
+        float width = std::min(620.f, r.TextWidth(prompt, 1.2f) + 65);
+        anchor.x = std::max(24.f + width * .5f, std::min(anchor.x, 900.f - width * .5f));
+        Ui::Panel(r, {anchor.x - width * .5f, anchor.y, width, 35});
+        r.Text(anchor.x - width * .5f + 12, anchor.y + 6, "[E] " + prompt, Gold, 1.2f, width - 24);
+    }
+    else
+        r.Text(480, 750, "E 조사 · 대화 · 주변 상호작용", Muted, 1.f);
+    if (playerVillageCargo >= 0)
+    {
+        const auto& link = villageLinks[playerVillageCargo];
+        if (link.receiver >= 0 && link.receiver < static_cast<int>(npcs.size()))
+            Ui::LayoutText(r, "운반 중 · " + npcs[link.receiver].name + "에게 E 전달", 550, 1.1f)
+                .Draw(r, {350, 704, 550, 40}, 0, Gold);
+    }
+    if (caravan.discovered && caravan.stage == CaravanStage::Blocked && Distance(player, caravan.site) < 22)
+    {
+        int remaining = 0;
+        for (int i : caravan.wolves)
+            if (i >= 0 && i < static_cast<int>(enemies.size()) && !enemies[i].dead)
+                ++remaining;
+        r.Text(350, 84, "짐수레를 막은 늑대 " + std::to_string(remaining) + "마리", Gold, 1.2f);
+    }
+    if (warriorCamp.discovered && warriorCamp.health > 0 && Distance(player, warriorCamp.site) < 16)
+        r.Text(350, 84, "전사 야영지 · 방패의 측면과 공격 후 빈틈을 노리세요", Gold, 1.05f);
+    DrawUiAmbient(r);
+    for (const auto& popup : popups)
+    {
+        Point p = Project(popup.position, 55 + (1.3f - popup.life) * 26);
+        Color c = popup.color;
+        c.a = std::min(1.f, popup.life * 2);
+        r.Text(p.x - r.TextWidth(popup.text, 1.3f) * .5f, p.y, popup.text, c, 1.3f);
+    }
+    if (saveFailed)
+        r.Text(350, 674, "진행 저장 실패 · 실행 폴더의 쓰기 권한을 확인하세요.", {1, .43f, .26f}, 1.1f);
+}
+
+void LevelOne::UiAmbientLine(int actor, const std::string& text)
+{
+    if (actor < 0 || actor >= static_cast<int>(npcs.size()) || text.empty() || bearCave.inside)
+        return;
+    const auto& n = npcs[actor];
+    if (n.health <= 0 || Distance(player, n.position) > 8 || !map.ClearLine(player, n.position))
+        return;
+    for (const auto& line : uiSpeech)
+        if (line.actor == actor && line.text == text && line.until > clock)
+            return;
+    if (uiSpeech.size() >= 32)
+        uiSpeech.erase(uiSpeech.begin());
+    uiSpeech.push_back({actor, text, clock + 6});
+    UiAddRecord("주변에서 들은 말 · " + n.name, text);
+}
+
+void LevelOne::DrawUiAmbient(Renderer& r)
+{
+    uiSpeech.erase(std::remove_if(uiSpeech.begin(),
+                       uiSpeech.end(),
+                       [&](const UiSpeech& s)
+                       {
+                           return s.until <= clock;
+                       }),
+        uiSpeech.end());
+    std::vector<Ui::Bounds> occupied;
+    for (auto it = uiSpeech.rbegin(); it != uiSpeech.rend() && occupied.size() < 2; ++it)
+    {
+        if (it->actor < 0 || it->actor >= static_cast<int>(npcs.size()))
+            continue;
+        const auto& n = npcs[it->actor];
+        if (n.health <= 0 || Distance(player, n.position) > 8 || !map.ClearLine(player, n.position))
+            continue;
+        Point p = Project(n.position, 97);
+        auto text = Ui::LayoutText(r, n.name + "\n" + it->text, 254, 1.f);
+        Ui::Bounds box{p.x - 139, p.y - 50, 278, std::min(95.f, text.Height() + 20)};
+        if (box.x < 320 || box.x + box.width > 900 || box.y < 215 || box.y + box.height > 570)
+            continue;
+        bool collision = false;
+        for (const auto& b : occupied)
+            collision = collision || Overlap(b, box);
+        if (collision)
+            continue;
+        Ui::Panel(r, box);
+        text.Draw(r, {box.x + 12, box.y + 8, 254, 76});
+        occupied.push_back(box);
+    }
+}
+
+void LevelOne::DrawWorldMap(Renderer& r)
+{
+    uiHits.clear();
+    DrawUiChrome(r, "발견한 세계");
+    constexpr float left = 58, top = 143;
+    float scale = std::min(795.f / LevelMap::Width, 570.f / LevelMap::Height);
+    auto position = [=](Point p)
+    {
+        return Point{
+            left + (p.x + LevelMap::Width * .5f) * scale, top + (p.y + LevelMap::Height * .5f) * scale};
+    };
+    Ui::Panel(r, {44, 134, 820, 595});
+    Ui::Panel(r, {880, 134, 356, 595});
+    for (int y = 0; y < LevelMap::Height; y += 4)
+        for (int x = 0; x < LevelMap::Width; x += 4)
+        {
+            int cell = y * LevelMap::Width + x;
+            Point center = map.Center(cell);
+            bool known = MapExplored(center);
+            auto ground = map.GroundAt(cell);
+            Color color = !known                            ? Color(.045f, .06f, .055f)
+                          : ground == LevelMap::Tile::Water ? Color(.16f, .39f, .42f)
+                          : ground == LevelMap::Tile::Dirt  ? Color(.5f, .4f, .26f)
+                                                            : Color(.26f, .34f, .22f);
+            r.Rect(left + x * scale,
+                top + y * scale,
+                scale * std::min(4, LevelMap::Width - x) + .1f,
+                scale * std::min(4, LevelMap::Height - y) + .1f,
+                color);
+        }
+    float row = 195;
+    r.Text(900, 151, "발견한 장소", Gold, 1.45f);
+    for (const auto& village : map.Villages())
+        if (MapExplored(village.center))
+        {
+            Point p = position(village.center);
+            r.Rect(p.x - 3, p.y - 3, 6, 6, Gold);
+            r.Text(p.x + 6, p.y - 12, village.name, Cream, .85f);
+            Ui::LayoutText(r, village.name, 312, 1.1f).Draw(r, {900, row, 312, 43});
+            row += 47;
+        }
+    for (int i = 0; i < 3; ++i)
+        if (NorthwestKnown(i))
+            DrawNorthwestMapMarker(r, position(northwestRegion.sites[i]), i, true);
+    for (size_t i = 0; i < bearCaves.size(); ++i)
+        if (bearCaves[i].placed && bearCaves[i].discovered)
+        {
+            Point p = position(bearCaves[i].position);
+            r.Ellipse(p.x, p.y, 4, 4, bearCaves[i].cleared ? Muted : Gold, 8);
+        }
+    for (int i = 0; i < 3; ++i)
+        if (landmarks[i].placed && MapExplored(landmarks[i].position))
+        {
+            Point p = position(landmarks[i].position);
+            r.Rect(p.x - 2, p.y - 2, 4, 4, {.76f, .62f, .95f});
+        }
+    Point hero = position(bearCave.inside ? bearCave.returnPoint : player);
+    r.Ellipse(hero.x, hero.y, 5, 5, Cream, 10);
+    Point target;
+    if (UiTrackedTarget(target) && MapExplored(target))
+    {
+        Point p = position(target);
+        r.Ellipse(p.x, p.y, 6, 6, Gold, 10);
+        r.Text(p.x + 7, p.y, "추적 목표", Gold, .9f);
+    }
+    Ui::LayoutText(r,
+        "흰색: 현재 위치\n금색: 발견 장소 · 추적 목표\n보라색: 탐험 지점\n\n어두운 곳은 아직 탐험하지 않은 지역입니다.\n\n목표 추적은 여정 메뉴에서 선택합니다.",
+        312,
+        1.25f)
+        .Draw(r, {900, 478, 312, 210});
+}

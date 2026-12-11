@@ -71,6 +71,7 @@
     <ClCompile Include="LevelOneNpcStory.cpp" />
     <ClCompile Include="LevelOne.cpp" />
     <ClCompile Include="LevelOneRender.cpp" />
+    <ClCompile Include="LevelOneUi.cpp" />
     <ClCompile Include="Renderer.cpp" />
     <ClCompile Include="TutorialSimulation.cpp" />
     <ClCompile Include="Tutorial.cpp" />
@@ -89,6 +90,7 @@
     <ClInclude Include="BanditSettings.h" />
     <ClInclude Include="LevelOne.h" />
     <ClInclude Include="Renderer.h" />
+    <ClInclude Include="Ui.h" />
     <ClInclude Include="Tutorial.h" />
     <ClInclude Include="stdafx.h" />
     <ClInclude Include="targetver.h" />

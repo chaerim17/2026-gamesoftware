@@ -111,6 +111,10 @@ bool LevelOne::Visible(Point p, float margin) const
 
 void LevelOne::RestartWorld(const std::function<void(const char*)>& loading)
 {
+    uiRecords.clear(); uiSpeech.clear(); uiHits.clear(); uiSignature.clear();
+    uiQuestList = {}; uiRecordList = {}; uiItemList = {}; uiChoiceList = {};
+    uiTrackedQuest = 0; uiPage = 0; uiPages = 1; uiDetailLine = 0;
+    uiRecordReturn = Panel::None; uiLastPanel = Panel::None; uiSpokenStory = false;
     auto report = [&](const char* stage)
     {
         if (loading)
@@ -294,6 +298,9 @@ void LevelOne::KeyDown(unsigned char raw)
     }
 
     keys[key] = true;
+
+    if (HandleUiKey(key))
+        return;
 
     if (bearCave.inside && key == 'm')
     {
@@ -945,7 +952,7 @@ void LevelOne::Interact()
         }
         if (nearNpc == caravan.merchant && caravan.stage != CaravanStage::Arrived)
         {
-            Notice(npc.name + ": " + npc.line);
+            OpenDialogue(npc.name, npc.line);
             return;
         }
         if (npc.service == 0)
@@ -994,7 +1001,7 @@ void LevelOne::Interact()
         }
         else
         {
-            Notice(std::string(npc.name) + ": " + npc.line + " / " + npc.personalGoal + " / " +
+            OpenDialogue(npc.name, std::string(npc.line) + "\n\n" + npc.personalGoal + "\n" +
                    npc.personalMemory + " / " + npc.action +
                    (npc.memory.empty() ? "" : " / " + npc.knowledgeSource + ": " + npc.memory));
         }
@@ -1299,6 +1306,7 @@ bool LevelOne::RespawnEnemy(Enemy& enemy)
 
 void LevelOne::OpenStory(const std::string& title, const std::string& text)
 {
+    uiSpokenStory = false;
     surveyReportPanel = false;
     settledLife.menu = 0;
     settlementFinale.menu = 0;

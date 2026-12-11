@@ -488,11 +488,11 @@ bool LevelOne::InteractCommunityScene()
         }
         else
         {
-            OpenStory(Roles[actor], CommunityReunionText(actor));
+            OpenDialogue(Roles[actor], CommunityReunionText(actor));
         }
         return true;
     }
-    OpenStory(Roles[actor], lines[actor]);
+    OpenDialogue(Roles[actor], lines[actor]);
     return true;
 }
 

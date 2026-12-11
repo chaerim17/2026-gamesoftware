@@ -125,7 +125,9 @@
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Platform.cpp" />
+    <ClCompile Include="LevelOneUi.cpp" />
     <ClInclude Include="Platform.h" />
+    <ClInclude Include="Ui.h" />
   </ItemGroup>
 </Project>
 

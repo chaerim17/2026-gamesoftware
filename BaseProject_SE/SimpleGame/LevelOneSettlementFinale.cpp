@@ -144,7 +144,7 @@ void LevelOne::OpenFinalePerson(int actor)
         text += "\n3  지켜 온 불씨 한 몫을 나누어 받고 새 화덕에 옮기는 도움을 청한다";
     }
     text += "\n\n현재 대면 답변만 남긴다. 재회가 용서나 완치를 뜻하지는 않는다.";
-    OpenStory(FinalRoles[actor], text);
+    OpenDialogue(FinalRoles[actor], text);
     settlementFinale.menu = 1;
     settlementFinale.actor = actor;
     surveyReportPanel = true;

@@ -437,6 +437,9 @@ class Renderer
     void Text(
         float x, float y, const std::string& utf8, Color color, float scale = 2.f, float maxWidth = 0.f);
     float TextWidth(const std::string& utf8, float scale = 2.f);
+    // Uses the same glyph advances and line spacing as Text(). Empty lines are preserved.
+    std::vector<std::string> WrapText(const std::string& utf8, float scale, float maxWidth);
+    static float TextLineHeight(float scale) { return scale * 17.f; }
     void DrawSolidRect(float x, float y, float z, float size, float r, float g, float b, float a);
     static constexpr float Width = 1280.f, Height = 800.f;
 

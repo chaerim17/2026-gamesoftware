@@ -176,6 +176,45 @@ float Renderer::TextWidth(const std::string& text, float scale)
     return std::max(width, line);
 }
 
+std::vector<std::string> Renderer::WrapText(const std::string& text, float scale, float maxWidth)
+{
+    std::vector<std::string> lines(1);
+    float width = 0;
+    for (char32_t ch : Decode(text))
+    {
+        if (ch == U'\n')
+        {
+            lines.emplace_back();
+            width = 0;
+            continue;
+        }
+        float advance = font ? font->Get(ch, fontTex).advance * scale * .375f : 0;
+        if (maxWidth > 0 && !lines.back().empty() && width + advance > maxWidth)
+        {
+            lines.emplace_back();
+            width = 0;
+        }
+        // Re-encode decoded code points so Korean is never split at a byte boundary.
+        auto append = [&](unsigned value) { lines.back() += static_cast<char>(value); };
+        if (ch < 0x80) append(ch);
+        else if (ch < 0x800)
+        {
+            append(0xC0 | (ch >> 6)); append(0x80 | (ch & 63));
+        }
+        else if (ch < 0x10000)
+        {
+            append(0xE0 | (ch >> 12)); append(0x80 | ((ch >> 6) & 63)); append(0x80 | (ch & 63));
+        }
+        else
+        {
+            append(0xF0 | (ch >> 18)); append(0x80 | ((ch >> 12) & 63));
+            append(0x80 | ((ch >> 6) & 63)); append(0x80 | (ch & 63));
+        }
+        width += advance;
+    }
+    return lines;
+}
+
 void Renderer::Text(float x, float y, const std::string& text, Color color, float scale, float maxWidth)
 {
     if (!font)

@@ -57,6 +57,12 @@ namespace
             mapped = '\t';
         else if (key == GLFW_KEY_ENTER)
             mapped = '\r';
+        else if (key == GLFW_KEY_UP) mapped = 128;
+        else if (key == GLFW_KEY_DOWN) mapped = 129;
+        else if (key == GLFW_KEY_LEFT) mapped = 130;
+        else if (key == GLFW_KEY_RIGHT) mapped = 131;
+        else if (key == GLFW_KEY_PAGE_UP) mapped = 132;
+        else if (key == GLFW_KEY_PAGE_DOWN) mapped = 133;
         if (!mapped)
             return;
         if (action == GLFW_PRESS)
@@ -77,7 +83,7 @@ namespace
 
     void Mouse(GLFWwindow* target, int button, int action, int)
     {
-        if (!level || !renderer || button != GLFW_MOUSE_BUTTON_LEFT || action != GLFW_PRESS)
+        if ((!level && !tutorial) || !renderer || button != GLFW_MOUSE_BUTTON_LEFT || action != GLFW_PRESS)
             return;
         int width = 0, height = 0, fbWidth = 0, fbHeight = 0;
         double x = 0, y = 0;
@@ -89,7 +95,13 @@ namespace
         Point canvas;
         if (renderer->ToCanvas(
                 static_cast<int>(x * fbWidth / width), static_cast<int>(y * fbHeight / height), canvas))
-            level->AttackAt(canvas);
+        {
+            if (level)
+            {
+                if (!level->UiClick(canvas)) level->AttackAt(canvas);
+            }
+            else if (tutorial) tutorial->UiClick(canvas);
+        }
     }
 
     void Resize(GLFWwindow*, int width, int height)
@@ -263,6 +275,21 @@ int main(int argc, char** argv)
     Monitor::StartServer();
     glfwSetKeyCallback(window, Key);
     glfwSetMouseButtonCallback(window, Mouse);
+    glfwSetScrollCallback(window, [](GLFWwindow*, double, double y)
+        {
+            if (level && y != 0) level->UiScroll(y > 0 ? -1 : 1);
+            else if (tutorial && y != 0) tutorial->UiScroll(y > 0 ? -1 : 1);
+        });
+    glfwSetCursorPosCallback(window, [](GLFWwindow* target, double x, double y)
+        {
+            if (!level || !renderer) return;
+            int w=0,h=0,fw=0,fh=0;
+            glfwGetWindowSize(target,&w,&h); glfwGetFramebufferSize(target,&fw,&fh);
+            Point p={-1,-1};
+            if (w>0 && h>0)
+                renderer->ToCanvas(static_cast<int>(x*fw/w),static_cast<int>(y*fh/h),p);
+            level->UiPointer(p);
+        });
     glfwSetFramebufferSizeCallback(window, Resize);
     glfwSetWindowFocusCallback(window,
         [](GLFWwindow*, int focused)
