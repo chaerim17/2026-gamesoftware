@@ -25,38 +25,71 @@
 #include <cmath>
 #include <cstdint>
 #include <algorithm>
+#include <cstring>
 
 namespace
 {
     bool ReadAtlasPixels(std::ifstream& file, std::vector<unsigned char>& pixels)
     {
-        // Shared lossless RGBA run/literal decoding for world and player atlases.
-        size_t written = 0, total = pixels.size() / 4;
+        if (pixels.size() % 4)
+            return false;
+        // 압축 블록을 한 번에 읽고 메모리에서 해석함. 픽셀마다 스트림·알고리즘 호출하지 않음.
+        auto begin = file.tellg();
+        if (begin < 0)
+            return false;
+        file.seekg(0, std::ios::end);
+        auto end = file.tellg();
+        if (end < begin || static_cast<uint64_t>(end - begin) > static_cast<uint64_t>(pixels.size()) * 2)
+            return false;
+        std::vector<unsigned char> encoded(static_cast<size_t>(end - begin));
+        file.seekg(begin);
+        if (!encoded.empty())
+            file.read(reinterpret_cast<char*>(encoded.data()), static_cast<std::streamsize>(encoded.size()));
+        if (!file)
+            return false;
+        size_t cursor = 0, written = 0, total = pixels.size() / 4;
         while (written < total)
         {
-            uint32_t token = 0;
-            file.read(reinterpret_cast<char*>(&token), sizeof(token));
-            size_t count = token & 0x7fffffffu;
-            if (!file || !count || count > total - written)
+            if (encoded.size() - cursor < sizeof(uint32_t))
                 return false;
+            uint32_t token = 0;
+            std::memcpy(&token, encoded.data() + cursor, sizeof(token));
+            cursor += sizeof(token);
+            size_t count = token & 0x7fffffffu;
+            if (!count || count > total - written)
+                return false;
+            size_t bytes = count * 4;
+            auto* output = pixels.data() + written * 4;
             if (token & 0x80000000u)
             {
-                unsigned char color[4];
-                file.read(reinterpret_cast<char*>(color), sizeof(color));
-                if (!file)
+                if (encoded.size() - cursor < 4)
                     return false;
-                for (size_t i = 0; i < count; ++i)
-                    std::copy(color, color + 4, pixels.data() + (written + i) * 4);
+                const auto* color = encoded.data() + cursor;
+                cursor += 4;
+                if (color[0] == color[1] && color[0] == color[2] && color[0] == color[3])
+                    std::memset(output, color[0], bytes);
+                else
+                {
+                    std::memcpy(output, color, 4);
+                    for (size_t filled = 4; filled < bytes;)
+                    {
+                        size_t copy = std::min(filled, bytes - filled);
+                        // 읽는 영역과 쓰는 영역이 겹치지 않는 길이로 복사량을 두 배씩 늘림.
+                        std::memcpy(output + filled, output, copy);
+                        filled += copy;
+                    }
+                }
             }
             else
             {
-                file.read(reinterpret_cast<char*>(pixels.data() + written * 4), count * 4);
-                if (!file)
+                if (bytes > encoded.size() - cursor)
                     return false;
+                std::memcpy(output, encoded.data() + cursor, bytes);
+                cursor += bytes;
             }
             written += count;
         }
-        return file.peek() == std::char_traits<char>::eof();
+        return cursor == encoded.size();
     }
 }
 

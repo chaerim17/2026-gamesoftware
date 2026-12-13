@@ -34,7 +34,7 @@ cmake --build --preset macos-release -j
 ./build/macos-release/bin/Release/SimpleGame
 ```
 
-빌드 시 Resource/Baked·Resource/Fonts·Monitor·licenses가 실행 파일 옆으로 자동 복사된다. 실행 파일의 재링크가 없어도 리소스 복사를 수행한다. 다른 PC로 옮길 때도 이 디렉터리를 함께 복사한다. 캐시가 포함되어 있어 일반 게임 빌드에 Blender·numpy·Pillow가 필요하지 않다. 원본 리소스를 재변환하는 경우만 기존 Resource 도구를 사용한다.
+빌드 시 Resource/Baked·Resource/Fonts·Monitor·licenses가 실행 파일 옆으로 자동 복사된다. 실행 파일의 재링크가 없어도 리소스가 바뀌거나 출력 파일이 없으면 복사한다. 입력과 출력이 그대로인 반복 빌드에서는 폴더 전체 복사를 건너뛴다. 다른 PC로 옮길 때도 이 디렉터리를 함께 복사한다. 캐시가 포함되어 있어 일반 게임 빌드에 Blender·numpy·Pillow가 필요하지 않다. 원본 리소스를 재변환하는 경우만 기존 Resource 도구를 사용한다.
 
 ## 바꾼 부분과 유지한 부분
 - FreeGLUT 초기화·콜백·타이머를 GLFW 창/입력/이벤트 처리로 교체했다. 물리 키 W/A/S/D, 숫자·Space·E·Tab·Esc·마우스 왼쪽 클릭을 기존 KeyDown/KeyUp/AttackAt에 전달한다. 키 자동 반복은 무시하고 포커스를 잃으면 입력 상태를 해제한다.
@@ -61,3 +61,17 @@ cmake --build --preset macos-release -j
 - stb: dependency-lock.json에 고정 커밋·파일 SHA256 기록.
 - Nanum Gothic: https://github.com/google/fonts/tree/main/ofl/nanumgothic (SIL OFL 원문 동봉).
 - 정적 링크 코드의 재배포 라이선스는 licenses에 동봉한다. 원본 third_party 라이선스를 삭제하지 않는다.
+
+## 반복 빌드 비용 개선
+
+MSVC의 게임 소스는 기본 `/MP4`로 컴파일하고 솔루션의 CMake 호출과 Windows 빌드 프리셋도 작업 수 4를 사용한다. `SIMPLEGAME_COMPILE_JOBS` CMake 설정으로 컴파일 프로세스 수를 조정할 수 있다. 표준 헤더만 `Precompiled.h`로 사전 컴파일하며 LevelOne·LevelMap·생성 리소스 헤더는 포함하지 않는다.
+
+리소스는 디렉터리별 입력 파일과 구성별 출력·완료 표시를 추적해 바뀐 폴더만 복사한다. 출력 리소스를 지웠을 때도 다시 복사할 수 있도록 각 출력 파일을 등록한다.
+
+설정 변경 직후 첫 빌드는 사전 컴파일 헤더 생성과 전체 재컴파일이 필요할 수 있다. 이후에는 보통 ‘빌드’를 사용하고, 필요할 때만 ‘다시 빌드’를 사용한다. 공용 헤더를 바꾸면 그 헤더를 사용하는 소스가 다시 컴파일되는 것은 정상이다. C4244 경고는 이 빌드 지연의 직접 원인으로 확인된 것이 아니며 이번 변경에서 숨기지 않는다.
+
+빌드·CMake 구성·실행은 수행하지 않았다. 병렬 작업 수·출력 경로·CMake/프로젝트/프리셋 연결만 정적으로 확인했으며 실제 빌드 단축 시간은 미측정이다.
+
+### 한글 경로의 사전 컴파일 헤더
+
+PCH 항목은 `<Precompiled.h>`로 지정하고 기존 SimpleGame include 경로에서 찾는다. 상대 파일 경로를 직접 지정하면 CMake가 한글 절대 경로를 로컬 코드페이지로 생성해 `/utf-8`과 충돌할 수 있다. 생성된 `cmake_pch.hxx`는 직접 고치지 않고 다음 일반 빌드의 CMake 재구성에서 다시 생성한다.

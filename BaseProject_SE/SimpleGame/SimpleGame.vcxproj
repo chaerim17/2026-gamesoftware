@@ -20,8 +20,8 @@
     <CMakeExecutable>cmake</CMakeExecutable>
     <CMakeExecutable Condition="Exists('$(VSInstallDir)Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\bin\cmake.exe')">$(VSInstallDir)Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\bin\cmake.exe</CMakeExecutable>
     <CMakeBuildDir>$(ProjectDir)..\build\vs-$(Platform)</CMakeBuildDir>
-    <NMakeBuildCommandLine>"$(CMakeExecutable)" -S "$(ProjectDir).." -B "$(CMakeBuildDir)" -A $(Platform) &amp;&amp; "$(CMakeExecutable)" --build "$(CMakeBuildDir)" --config $(Configuration)</NMakeBuildCommandLine>
-    <NMakeReBuildCommandLine>"$(CMakeExecutable)" -S "$(ProjectDir).." -B "$(CMakeBuildDir)" -A $(Platform) &amp;&amp; "$(CMakeExecutable)" --build "$(CMakeBuildDir)" --config $(Configuration) --clean-first</NMakeReBuildCommandLine>
+    <NMakeBuildCommandLine>"$(CMakeExecutable)" -S "$(ProjectDir).." -B "$(CMakeBuildDir)" -A $(Platform) &amp;&amp; "$(CMakeExecutable)" --build "$(CMakeBuildDir)" --config $(Configuration) --parallel 4</NMakeBuildCommandLine>
+    <NMakeReBuildCommandLine>"$(CMakeExecutable)" -S "$(ProjectDir).." -B "$(CMakeBuildDir)" -A $(Platform) &amp;&amp; "$(CMakeExecutable)" --build "$(CMakeBuildDir)" --config $(Configuration) --parallel 4 --clean-first</NMakeReBuildCommandLine>
     <NMakeCleanCommandLine>if exist "$(CMakeBuildDir)\CMakeCache.txt" "$(CMakeExecutable)" --build "$(CMakeBuildDir)" --config $(Configuration) --target clean</NMakeCleanCommandLine>
     <NMakeOutput>$(CMakeBuildDir)\bin\$(Configuration)\SimpleGame.exe</NMakeOutput>
     <NMakeIncludeSearchPath>$(ProjectDir);$(ProjectDir)..\third_party\glfw\include;$(ProjectDir)..\third_party\glew\include;$(ProjectDir)..\third_party\stb</NMakeIncludeSearchPath>
@@ -96,6 +96,7 @@
     <ClInclude Include="Ui.h" />
     <ClInclude Include="LoadingScreen.h" />
     <ClInclude Include="Tutorial.h" />
+    <ClInclude Include="Precompiled.h" />
     <ClInclude Include="stdafx.h" />
     <ClInclude Include="targetver.h" />
     <None Include="Shaders\SolidRect.fs" />

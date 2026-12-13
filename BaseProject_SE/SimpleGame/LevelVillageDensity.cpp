@@ -61,6 +61,65 @@ void LevelMap::BuildVillageDensity()
     for (int village = 0; village < static_cast<int>(villages.size()); ++village)
     {
         Point center = villages[village].center;
+        // 판정 범위는 모든 후보와 부품의 실측 바닥 범위를 포함함.
+        float extent = 0;
+        for (const auto& b : Footprints)
+            extent = std::max(
+                extent, std::max({std::fabs(b.x0), std::fabs(b.x1), std::fabs(b.y0), std::fabs(b.y1)}));
+        int radius = 48 + static_cast<int>(std::ceil(extent)) + 8;
+        int left = std::max(0, static_cast<int>(std::floor(center.x + Width * .5f)) - radius);
+        int right = std::min(Width - 1, static_cast<int>(std::ceil(center.x + Width * .5f)) + radius);
+        int top = std::max(0, static_cast<int>(std::floor(center.y + Height * .5f)) - radius);
+        int bottom = std::min(Height - 1, static_cast<int>(std::ceil(center.y + Height * .5f)) + radius);
+        int localWidth = right - left + 1, localHeight = bottom - top + 1, pitch = localWidth + 1;
+        std::vector<unsigned char> blocked(localWidth * localHeight);
+        std::vector<int> prefix(pitch * (localHeight + 1), 0);
+        bool prefixDirty = true;
+        auto refreshCell = [&](int x, int y)
+        {
+            if (x < left || x > right || y < top || y > bottom)
+                return;
+            int cell = y * Width + x;
+            blocked[(y - top) * localWidth + x - left] =
+                !ContainsVillage(village, Center(cell)) || reserved[cell] || structures[cell] ||
+                dirtSurface[cell] || cells[cell] == Tile::Water || cells[cell] == Tile::Rock ||
+                !CanOccupy(Center(cell));
+            prefixDirty = true;
+        };
+        for (int y = top; y <= bottom; ++y)
+            for (int x = left; x <= right; ++x)
+                refreshCell(x, y);
+        auto rebuildPrefix = [&]()
+        {
+            if (!prefixDirty)
+                return;
+            for (int y = 0; y < localHeight; ++y)
+            {
+                int row = 0;
+                for (int x = 0; x < localWidth; ++x)
+                {
+                    row += blocked[y * localWidth + x];
+                    prefix[(y + 1) * pitch + x + 1] = prefix[y * pitch + x + 1] + row;
+                }
+            }
+            prefixDirty = false;
+        };
+        auto freeRectangle = [&](Point low, Point high)
+        {
+            int x0 = static_cast<int>(std::floor(low.x + Width * .5f)),
+                x1 = static_cast<int>(std::ceil(high.x + Width * .5f));
+            int y0 = static_cast<int>(std::floor(low.y + Height * .5f)),
+                y1 = static_cast<int>(std::ceil(high.y + Height * .5f));
+            if (x0 < left || x1 > right || y0 < top || y1 > bottom)
+                return false;
+            x0 -= left;
+            y0 -= top;
+            x1 = x1 - left + 1;
+            y1 = y1 - top + 1;
+            return prefix[y1 * pitch + x1] - prefix[y0 * pitch + x1] - prefix[y1 * pitch + x0] +
+                       prefix[y0 * pitch + x0] ==
+                   0;
+        };
         std::vector<Point> candidates;
         for (int y = -48; y <= 48; y += 2)
             for (int x = -48; x <= 48; x += 2)
@@ -74,6 +133,7 @@ void LevelMap::BuildVillageDensity()
             });
         for (int plot = 0; plot < targets[village]; ++plot)
         {
+            rebuildPrefix();
             int house =
                 village == 2 ? Village_Row_House : (plot % 2 ? Village_Small_House_B : Village_Small_House_A);
             const int cropStages[3][4] = {
@@ -144,30 +204,7 @@ void LevelMap::BuildVillageDensity()
                 float score = std::hypot(origin.x - center.x, origin.y - center.y);
                 if (score >= best)
                     continue;
-                bool free = true;
-                for (int gy = static_cast<int>(std::floor(low.y + Height * .5f));
-                    gy <= static_cast<int>(std::ceil(high.y + Height * .5f)) && free;
-                    ++gy)
-                    for (int gx = static_cast<int>(std::floor(low.x + Width * .5f));
-                        gx <= static_cast<int>(std::ceil(high.x + Width * .5f));
-                        ++gx)
-                    {
-                        if (gx < 0 || gx >= Width || gy < 0 || gy >= Height)
-                        {
-                            free = false;
-                            break;
-                        }
-                        int cell = gy * Width + gx;
-                        Point point = Center(cell);
-                        if (!ContainsVillage(village, point) || reserved[cell] || structures[cell] ||
-                            dirtSurface[cell] || cells[cell] == Tile::Water || cells[cell] == Tile::Rock ||
-                            !CanOccupy(point))
-                        {
-                            free = false;
-                            break;
-                        }
-                    }
-                if (!free)
+                if (!freeRectangle(low, high))
                     continue;
                 std::vector<Box> boxes;
                 for (const auto& part : parts)
@@ -290,6 +327,20 @@ void LevelMap::BuildVillageDensity()
                             cells[cell] == Tile::Tree)
                             cells[cell] = Tile::Grass;
                     }
+            // 구획 충돌·예약 여백과 새 골목만 갱신함. 실패한 후보는 캐시를 무효화하지 않음.
+            for (int y = static_cast<int>(std::floor(low.y + Height * .5f)) - 4;
+                y <= static_cast<int>(std::ceil(high.y + Height * .5f)) + 4;
+                ++y)
+                for (int x = static_cast<int>(std::floor(low.x + Width * .5f)) - 4;
+                    x <= static_cast<int>(std::ceil(high.x + Width * .5f)) + 4;
+                    ++x)
+                    refreshCell(x, y);
+            for (Point point : lane)
+            {
+                int cell = Index(point);
+                if (cell >= 0)
+                    refreshCell(cell % Width, cell / Width);
+            }
         }
     }
 }

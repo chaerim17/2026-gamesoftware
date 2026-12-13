@@ -48,7 +48,8 @@
     {
       "name": "windows-x64-release",
       "configurePreset": "windows-x64",
-      "configuration": "Release"
+      "configuration": "Release",
+      "jobs": 4
     },
     {
       "name": "linux-release",

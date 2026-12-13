@@ -28,23 +28,45 @@ file(GLOB GAME_SOURCES CONFIGURE_DEPENDS "SimpleGame/*.cpp")
 add_executable(SimpleGame ${GAME_SOURCES})
 target_include_directories(SimpleGame PRIVATE SimpleGame third_party/stb)
 target_compile_definitions(SimpleGame PRIVATE NOMINMAX GLFW_INCLUDE_NONE)
+# Keep generated PCH includes ASCII-only when the checkout path contains Korean characters.
+target_precompile_headers(SimpleGame PRIVATE "<Precompiled.h>")
 target_link_libraries(SimpleGame PRIVATE glfw glew_static Threads::Threads)
 if(MSVC)
-    target_compile_options(SimpleGame PRIVATE /utf-8 /W3)
+    set(SIMPLEGAME_COMPILE_JOBS "4" CACHE STRING "Maximum concurrent SimpleGame compiler processes")
+    if(NOT SIMPLEGAME_COMPILE_JOBS MATCHES "^[1-9][0-9]*$")
+        message(FATAL_ERROR "SIMPLEGAME_COMPILE_JOBS must be a positive integer")
+    endif()
+    target_compile_options(SimpleGame PRIVATE /utf-8 /W3 "/MP${SIMPLEGAME_COMPILE_JOBS}")
 elseif(CMAKE_CXX_COMPILER_ID STREQUAL "GNU" AND CMAKE_CXX_COMPILER_VERSION VERSION_LESS 9)
     target_link_libraries(SimpleGame PRIVATE stdc++fs)
 endif()
-set_target_properties(SimpleGame PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin/$<CONFIG>")
+set(simplegame_runtime_dir "${CMAKE_BINARY_DIR}/bin/$<CONFIG>")
+set_target_properties(SimpleGame PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${simplegame_runtime_dir}")
 set_property(DIRECTORY PROPERTY VS_STARTUP_PROJECT SimpleGame)
 
-add_custom_target(SimpleGameAssets ALL)
+set(simplegame_asset_stamps)
 foreach(asset IN ITEMS Resource/Baked Resource/Fonts Monitor licenses)
-    add_custom_command(TARGET SimpleGameAssets POST_BUILD
-        COMMAND ${CMAKE_COMMAND} -E make_directory "$<TARGET_FILE_DIR:SimpleGame>/${asset}"
+    file(GLOB_RECURSE asset_sources CONFIGURE_DEPENDS LIST_DIRECTORIES false
+        "${CMAKE_CURRENT_SOURCE_DIR}/${asset}/*")
+    set(asset_outputs)
+    foreach(source IN LISTS asset_sources)
+        file(RELATIVE_PATH relative "${CMAKE_CURRENT_SOURCE_DIR}" "${source}")
+        list(APPEND asset_outputs "${simplegame_runtime_dir}/${relative}")
+    endforeach()
+    string(REPLACE "/" "-" asset_key "${asset}")
+    set(stamp "${CMAKE_BINARY_DIR}/asset-stamps/$<CONFIG>/${asset_key}.stamp")
+    add_custom_command(OUTPUT "${stamp}" ${asset_outputs}
+        COMMAND ${CMAKE_COMMAND} -E make_directory "${CMAKE_BINARY_DIR}/asset-stamps/$<CONFIG>"
+        COMMAND ${CMAKE_COMMAND} -E make_directory "${simplegame_runtime_dir}/${asset}"
         COMMAND ${CMAKE_COMMAND} -E copy_directory
-            "${CMAKE_CURRENT_SOURCE_DIR}/${asset}" "$<TARGET_FILE_DIR:SimpleGame>/${asset}"
+            "${CMAKE_CURRENT_SOURCE_DIR}/${asset}" "${simplegame_runtime_dir}/${asset}"
+        COMMAND ${CMAKE_COMMAND} -E touch "${stamp}"
+        DEPENDS ${asset_sources}
+        COMMENT "Updating ${asset}"
         VERBATIM)
+    list(APPEND simplegame_asset_stamps "${stamp}")
 endforeach()
+add_custom_target(SimpleGameAssets ALL DEPENDS ${simplegame_asset_stamps})
 add_dependencies(SimpleGame SimpleGameAssets)
 install(TARGETS SimpleGame RUNTIME DESTINATION .)
 install(DIRECTORY Resource/Baked Resource/Fonts DESTINATION Resource)
