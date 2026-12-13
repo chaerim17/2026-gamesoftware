@@ -153,6 +153,9 @@ void LevelOne::DrawWorld(Renderer& r)
         if (Visible(building.position, 180))
             r.SoftShadow(Project(building.position), 45, 18, 55, .8f);
     }
+    for (const auto& prop : map.DensityProps())
+        if (prop.asset < 4 && Visible(prop.position, 180))
+            r.SoftShadow(Project(prop.position), 32, 12, 40, .75f);
     for (const auto& prop : map.Props())
         if (Visible(prop.position))
             r.SoftShadow(Project(prop.position), 14, 6, 20, .7f);
@@ -451,6 +454,12 @@ void LevelOne::DrawWorld(Renderer& r)
         if (Visible(fortressRewards.record, 200))
             items.push_back({fortressRewards.record.x + fortressRewards.record.y, 41, 1});
     }
+    for (int i = 0; i < static_cast<int>(map.DensityProps().size()); ++i)
+    {
+        const auto& prop = map.DensityProps()[i];
+        if (Visible(prop.position, 220))
+            items.push_back({prop.position.x + prop.position.y, 42, i});
+    }
     std::stable_sort(items.begin(),
         items.end(),
         [](const DrawItem& a, const DrawItem& b)
@@ -460,6 +469,15 @@ void LevelOne::DrawWorld(Renderer& r)
 
     for (const DrawItem& item : items)
     {
+        if (item.type == 42)
+        {
+            const auto& prop = map.DensityProps()[item.index];
+            Point p = Project(prop.position), hero = Project(player);
+            bool covers = prop.asset < 4 && hero.y < p.y && hero.y > p.y - 155 &&
+                          std::fabs(hero.x - p.x) < (prop.halfSize.x + prop.halfSize.y) * 16;
+            r.DensityProp(p, prop.asset, prop.facing, covers ? .4f : 1.f);
+            continue;
+        }
         if (item.type == 41)
         {
             DrawFortressReward(r, item.index);
@@ -1981,6 +1999,16 @@ void LevelOne::DrawWorldMap(Renderer& r)
             std::max(2.f, building.halfSize.y * scale * 2),
             {.73f, .57f, .37f});
     }
+    for (const auto& prop : map.DensityProps())
+        if (prop.asset < 4)
+        {
+            Point p = position(prop.position);
+            r.Rect(p.x - prop.halfSize.x * scale,
+                p.y - prop.halfSize.y * scale,
+                prop.halfSize.x * scale * 2,
+                prop.halfSize.y * scale * 2,
+                {.73f, .57f, .37f});
+        }
     // 전체 지도는 배치를 공개하지만 발견·목격·회수 상태는 읽기만 함.
     for (const auto& path : northwestRegion.paths)
         for (size_t i = 1; i < path.size(); ++i)

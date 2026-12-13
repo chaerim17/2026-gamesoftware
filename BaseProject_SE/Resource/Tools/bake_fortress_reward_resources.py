@@ -26,6 +26,8 @@ tool = Path(__file__).with_name('bake_resources.py')
 manifest = json.loads((args.output / 'manifest.json').read_text(encoding='utf-8'))
 if 'leader' not in manifest:
     raise ValueError('Leader base extension required; use full bake first')
+if 'village_density' in manifest:
+    raise ValueError('Village density extension present; use full bake to preserve it')
 raw = (args.output / 'world-atlas.bin').read_bytes()
 magic, width, height, count, identity = struct.unpack_from('<IIIIQ', raw)
 if magic != MAGIC or height != 8192 or width != 8192:

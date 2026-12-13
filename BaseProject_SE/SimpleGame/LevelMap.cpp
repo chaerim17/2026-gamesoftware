@@ -477,6 +477,7 @@ void LevelMap::LoadFixedWorld()
     const auto waterCount = std::count(cells.begin(), cells.end(), Tile::Water);
     BuildVillageLayouts();
     ConnectVillagePaths();
+    BuildVillageDensity();
     const auto& buildingFootprint = structures;
     // 마을 간 도로를 만들지 않음. 고립된 마을이 있을 때만 흙길 없이 최소 보행 연결을 복구함.
     for (const auto& link : SettlementLinks)

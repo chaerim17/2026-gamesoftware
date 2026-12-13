@@ -16837,6 +16837,2674 @@
         0.0,
         0.0
       ]
+    },
+    "Density0Direction0": {
+      "first": 2820,
+      "count": 1,
+      "source": "VillageDensity\\Village_Small_House_A.glb",
+      "render_scale": 0.44805376242100814,
+      "bounds": [
+        [
+          -1.98991060256958,
+          -0.009999997913837433,
+          -2.250000238418579
+        ],
+        [
+          1.98991060256958,
+          3.4350001960992813,
+          2.9855979248530686
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Density0Direction1": {
+      "first": 2821,
+      "count": 1,
+      "source": "VillageDensity\\Village_Small_House_A.glb",
+      "render_scale": 0.4562466524173998,
+      "bounds": [
+        [
+          -1.98991060256958,
+          -0.009999997913837433,
+          -2.250000238418579
+        ],
+        [
+          1.98991060256958,
+          3.4350001960992813,
+          2.9855979248530686
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Density1Direction0": {
+      "first": 2822,
+      "count": 1,
+      "source": "VillageDensity\\Village_Small_House_B.glb",
+      "render_scale": 0.4052908831808161,
+      "bounds": [
+        [
+          -2.1845946311950684,
+          -0.009999997913837433,
+          -1.9499998092651367
+        ],
+        [
+          2.1845946311950684,
+          3.125,
+          2.75
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Density1Direction1": {
+      "first": 2823,
+      "count": 1,
+      "source": "VillageDensity\\Village_Small_House_B.glb",
+      "render_scale": 0.46096225761478155,
+      "bounds": [
+        [
+          -2.1845946311950684,
+          -0.009999997913837433,
+          -1.9499998092651367
+        ],
+        [
+          2.1845946311950684,
+          3.125,
+          2.75
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Density2Direction0": {
+      "first": 2824,
+      "count": 1,
+      "source": "VillageDensity\\Village_Row_House.glb",
+      "render_scale": 0.44805377737821117,
+      "bounds": [
+        [
+          -1.6919896602630615,
+          -0.009999997913837433,
+          -2.5500001907348633
+        ],
+        [
+          1.6919896602630615,
+          3.4350002333521843,
+          3.285597877169353
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Density2Direction1": {
+      "first": 2825,
+      "count": 1,
+      "source": "VillageDensity\\Village_Row_House.glb",
+      "render_scale": 0.44805377737821117,
+      "bounds": [
+        [
+          -1.6919896602630615,
+          -0.009999997913837433,
+          -2.5500001907348633
+        ],
+        [
+          1.6919896602630615,
+          3.4350002333521843,
+          3.285597877169353
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Density3Direction0": {
+      "first": 2826,
+      "count": 1,
+      "source": "VillageDensity\\Village_House_Annex.glb",
+      "render_scale": 0.6223259354362485,
+      "bounds": [
+        [
+          -1.3999782800674438,
+          -0.009999997913837433,
+          -1.5679999589920044
+        ],
+        [
+          1.3999782800674438,
+          2.844551682472229,
+          2.4855980436087304
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Density3Direction1": {
+      "first": 2827,
+      "count": 1,
+      "source": "VillageDensity\\Village_House_Annex.glb",
+      "render_scale": 0.563183070821388,
+      "bounds": [
+        [
+          -1.3999782800674438,
+          -0.009999997913837433,
+          -1.5679999589920044
+        ],
+        [
+          1.3999782800674438,
+          2.844551682472229,
+          2.4855980436087304
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Density4Direction0": {
+      "first": 2828,
+      "count": 1,
+      "source": "VillageDensity\\Parts\\Boundary_Timber_Straight.glb",
+      "render_scale": 0.7648461863908911,
+      "bounds": [
+        [
+          -0.06499999761581421,
+          0.0,
+          -0.06499999761581421
+        ],
+        [
+          2.064999997615814,
+          0.949999988079071,
+          0.06499999761581421
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Density4Direction1": {
+      "first": 2829,
+      "count": 1,
+      "source": "VillageDensity\\Parts\\Boundary_Timber_Straight.glb",
+      "render_scale": 0.9560577329886142,
+      "bounds": [
+        [
+          -0.06499999761581421,
+          0.0,
+          -0.06499999761581421
+        ],
+        [
+          2.064999997615814,
+          0.949999988079071,
+          0.06499999761581421
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Density5Direction0": {
+      "first": 2830,
+      "count": 1,
+      "source": "VillageDensity\\Parts\\Boundary_Timber_Corner.glb",
+      "render_scale": 0.7648461863908911,
+      "bounds": [
+        [
+          -0.06499999761581421,
+          0.0,
+          -2.064999997615814
+        ],
+        [
+          2.064999997615814,
+          0.949999988079071,
+          0.06499999761581421
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Density5Direction1": {
+      "first": 2831,
+      "count": 1,
+      "source": "VillageDensity\\Parts\\Boundary_Timber_Corner.glb",
+      "render_scale": 0.7648461863908913,
+      "bounds": [
+        [
+          -0.06499999761581421,
+          0.0,
+          -2.064999997615814
+        ],
+        [
+          2.064999997615814,
+          0.949999988079071,
+          0.06499999761581421
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Density6Direction0": {
+      "first": 2832,
+      "count": 1,
+      "source": "VillageDensity\\Parts\\Boundary_Timber_End.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.06499999761581421,
+          0.0,
+          -0.06499999761581421
+        ],
+        [
+          0.5649999976158142,
+          0.949999988079071,
+          0.06499999761581421
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Density6Direction1": {
+      "first": 2833,
+      "count": 1,
+      "source": "VillageDensity\\Parts\\Boundary_Timber_End.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.06499999761581421,
+          0.0,
+          -0.06499999761581421
+        ],
+        [
+          0.5649999976158142,
+          0.949999988079071,
+          0.06499999761581421
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Density7Direction0": {
+      "first": 2834,
+      "count": 1,
+      "source": "VillageDensity\\Parts\\Boundary_Stone_Straight.glb",
+      "render_scale": 0.8273197317543568,
+      "bounds": [
+        [
+          0.0049868375062942505,
+          -0.009999997913837433,
+          -0.15999998152256012
+        ],
+        [
+          1.9950132071971893,
+          0.5899999961256981,
+          0.15999998152256012
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Density7Direction1": {
+      "first": 2835,
+      "count": 1,
+      "source": "VillageDensity\\Parts\\Boundary_Stone_Straight.glb",
+      "render_scale": 0.9696031351234339,
+      "bounds": [
+        [
+          0.0049868375062942505,
+          -0.009999997913837433,
+          -0.15999998152256012
+        ],
+        [
+          1.9950132071971893,
+          0.5899999961256981,
+          0.15999998152256012
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Density8Direction0": {
+      "first": 2836,
+      "count": 1,
+      "source": "VillageDensity\\Parts\\Boundary_Stone_Corner.glb",
+      "render_scale": 0.8273197317543568,
+      "bounds": [
+        [
+          -0.16167983412742615,
+          -0.009999997913837433,
+          -1.9933333545923233
+        ],
+        [
+          1.9950132071971893,
+          0.5899999961256981,
+          0.15999998152256012
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Density8Direction1": {
+      "first": 2837,
+      "count": 1,
+      "source": "VillageDensity\\Parts\\Boundary_Stone_Corner.glb",
+      "render_scale": 0.833408804276623,
+      "bounds": [
+        [
+          -0.16167983412742615,
+          -0.009999997913837433,
+          -1.9933333545923233
+        ],
+        [
+          1.9950132071971893,
+          0.5899999961256981,
+          0.15999998152256012
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Density9Direction0": {
+      "first": 2838,
+      "count": 1,
+      "source": "VillageDensity\\Parts\\Boundary_Stone_End.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          0.08832016587257385,
+          -0.009999997913837433,
+          -0.15999998152256012
+        ],
+        [
+          0.41167983412742615,
+          0.5899999961256981,
+          0.15999998152256012
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Density9Direction1": {
+      "first": 2839,
+      "count": 1,
+      "source": "VillageDensity\\Parts\\Boundary_Stone_End.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          0.08832016587257385,
+          -0.009999997913837433,
+          -0.15999998152256012
+        ],
+        [
+          0.41167983412742615,
+          0.5899999961256981,
+          0.15999998152256012
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Density10Direction0": {
+      "first": 2840,
+      "count": 1,
+      "source": "VillageDensity\\Parts\\Boundary_Hedge_Straight.glb",
+      "render_scale": 0.8379841376569893,
+      "bounds": [
+        [
+          -0.2853173613548279,
+          0.06000000238418579,
+          -0.25999996066093445
+        ],
+        [
+          2.285317361354828,
+          0.800000011920929,
+          0.25999996066093445
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Density10Direction1": {
+      "first": 2841,
+      "count": 1,
+      "source": "VillageDensity\\Parts\\Boundary_Hedge_Straight.glb",
+      "render_scale": 0.8379841376569894,
+      "bounds": [
+        [
+          -0.2853173613548279,
+          0.06000000238418579,
+          -0.25999996066093445
+        ],
+        [
+          2.285317361354828,
+          0.800000011920929,
+          0.25999996066093445
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Density11Direction0": {
+      "first": 2842,
+      "count": 1,
+      "source": "VillageDensity\\Parts\\Boundary_Hedge_Corner.glb",
+      "render_scale": 0.8379841376569893,
+      "bounds": [
+        [
+          -0.2853173613548279,
+          0.06000000238418579,
+          -2.2599999606609344
+        ],
+        [
+          2.285317361354828,
+          0.800000011920929,
+          0.25999996066093445
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Density11Direction1": {
+      "first": 2843,
+      "count": 1,
+      "source": "VillageDensity\\Parts\\Boundary_Hedge_Corner.glb",
+      "render_scale": 0.8379841376569891,
+      "bounds": [
+        [
+          -0.2853173613548279,
+          0.06000000238418579,
+          -2.2599999606609344
+        ],
+        [
+          2.285317361354828,
+          0.800000011920929,
+          0.25999996066093445
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Density12Direction0": {
+      "first": 2844,
+      "count": 1,
+      "source": "VillageDensity\\Parts\\Boundary_Open_Garden_Gate.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.18694889417002755,
+          0.0,
+          -0.035000004851572016
+        ],
+        [
+          0.050000005313259925,
+          0.9200000166893005,
+          1.0500000877500049
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Density12Direction1": {
+      "first": 2845,
+      "count": 1,
+      "source": "VillageDensity\\Parts\\Boundary_Open_Garden_Gate.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.18694889417002755,
+          0.0,
+          -0.035000004851572016
+        ],
+        [
+          0.050000005313259925,
+          0.9200000166893005,
+          1.0500000877500049
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Density13Direction0": {
+      "first": 2846,
+      "count": 1,
+      "source": "VillageDensity\\Parts\\Boundary_Laundry_Line.glb",
+      "render_scale": 0.97827131436498,
+      "bounds": [
+        [
+          -1.0450000017881393,
+          0.0,
+          -0.04500000178813934
+        ],
+        [
+          1.0450000017881393,
+          1.850000023841858,
+          0.04500000178813934
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Density13Direction1": {
+      "first": 2847,
+      "count": 1,
+      "source": "VillageDensity\\Parts\\Boundary_Laundry_Line.glb",
+      "render_scale": 0.97827131436498,
+      "bounds": [
+        [
+          -1.0450000017881393,
+          0.0,
+          -0.04500000178813934
+        ],
+        [
+          1.0450000017881393,
+          1.850000023841858,
+          0.04500000178813934
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Density14Direction0": {
+      "first": 2848,
+      "count": 1,
+      "source": "VillageDensity\\Parts\\Boundary_Firewood_Pile.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.4750000163912773,
+          0.004999920725822449,
+          -0.4800000488758087
+        ],
+        [
+          0.4750000163912773,
+          0.5350000783801079,
+          0.49000003980472684
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Density14Direction1": {
+      "first": 2849,
+      "count": 1,
+      "source": "VillageDensity\\Parts\\Boundary_Firewood_Pile.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.4750000163912773,
+          0.004999920725822449,
+          -0.4800000488758087
+        ],
+        [
+          0.4750000163912773,
+          0.5350000783801079,
+          0.49000003980472684
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Density15Direction0": {
+      "first": 2850,
+      "count": 1,
+      "source": "VillageDensity\\Parts\\Boundary_Yard_Bench.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.6499999761581421,
+          0.0,
+          -0.20499999821186066
+        ],
+        [
+          0.6499999761581421,
+          0.48249998688697815,
+          0.20499999821186066
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Density15Direction1": {
+      "first": 2851,
+      "count": 1,
+      "source": "VillageDensity\\Parts\\Boundary_Yard_Bench.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.6499999761581421,
+          0.0,
+          -0.20499999821186066
+        ],
+        [
+          0.6499999761581421,
+          0.48249998688697815,
+          0.20499999821186066
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Density16Direction0": {
+      "first": 2852,
+      "count": 1,
+      "source": "VillageDensity\\Parts\\Garden_Bed_Square.glb",
+      "render_scale": 0.9375001317749379,
+      "bounds": [
+        [
+          -0.9349999837577343,
+          -0.015000000596046448,
+          -0.9000000953674316
+        ],
+        [
+          0.9349999837577343,
+          0.125,
+          0.9000000953674316
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Density16Direction1": {
+      "first": 2853,
+      "count": 1,
+      "source": "VillageDensity\\Parts\\Garden_Bed_Square.glb",
+      "render_scale": 0.9374997791674116,
+      "bounds": [
+        [
+          -0.9349999837577343,
+          -0.015000000596046448,
+          -0.9000000953674316
+        ],
+        [
+          0.9349999837577343,
+          0.125,
+          0.9000000953674316
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Density17Direction0": {
+      "first": 2854,
+      "count": 1,
+      "source": "VillageDensity\\Parts\\Garden_Bed_Long.glb",
+      "render_scale": 0.7973422990624875,
+      "bounds": [
+        [
+          -0.6350000314414501,
+          -0.015000000596046448,
+          -1.500000238418579
+        ],
+        [
+          0.6350000314414501,
+          0.125,
+          1.500000238418579
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Density17Direction1": {
+      "first": 2855,
+      "count": 1,
+      "source": "VillageDensity\\Parts\\Garden_Bed_Long.glb",
+      "render_scale": 0.7973418703243418,
+      "bounds": [
+        [
+          -0.6350000314414501,
+          -0.015000000596046448,
+          -1.500000238418579
+        ],
+        [
+          0.6350000314414501,
+          0.125,
+          1.500000238418579
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Density18Direction0": {
+      "first": 2856,
+      "count": 1,
+      "source": "VillageDensity\\Parts\\Crop_Leaf_Planted.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.49056703816978003,
+          0.04094857355735225,
+          -0.5457099774344965
+        ],
+        [
+          0.4982923480998132,
+          0.0990514270386942,
+          0.5457099773515451
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Density18Direction1": {
+      "first": 2857,
+      "count": 1,
+      "source": "VillageDensity\\Parts\\Crop_Leaf_Planted.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.49056703816978003,
+          0.04094857355735225,
+          -0.5457099774344965
+        ],
+        [
+          0.4982923480998132,
+          0.0990514270386942,
+          0.5457099773515451
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Density19Direction0": {
+      "first": 2858,
+      "count": 1,
+      "source": "VillageDensity\\Parts\\Crop_Leaf_Growing.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.6021264323546309,
+          0.01605715150250024,
+          -0.6714124778463572
+        ],
+        [
+          0.6310962503229214,
+          0.23394284849749974,
+          0.6714124775352897
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Density19Direction1": {
+      "first": 2859,
+      "count": 1,
+      "source": "VillageDensity\\Parts\\Crop_Leaf_Growing.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.6021264323546309,
+          0.01605715150250024,
+          -0.6714124778463572
+        ],
+        [
+          0.6310962503229214,
+          0.23394284849749974,
+          0.6714124775352897
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Density20Direction0": {
+      "first": 2860,
+      "count": 1,
+      "source": "VillageDensity\\Parts\\Crop_Leaf_Ripe.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.703544040729346,
+          -0.006571414769376643,
+          -0.7856874262911404
+        ],
+        [
+          0.7518270870736139,
+          0.35657140880891214,
+          0.7856874257726947
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Density20Direction1": {
+      "first": 2861,
+      "count": 1,
+      "source": "VillageDensity\\Parts\\Crop_Leaf_Ripe.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.703544040729346,
+          -0.006571414769376643,
+          -0.7856874262911404
+        ],
+        [
+          0.7518270870736139,
+          0.35657140880891214,
+          0.7856874257726947
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Density21Direction0": {
+      "first": 2862,
+      "count": 1,
+      "source": "VillageDensity\\Parts\\Crop_Leaf_Harvested.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.46299998834729195,
+          0.03999999538064003,
+          -0.5130000002682209
+        ],
+        [
+          0.46299998834729195,
+          0.08999999985098839,
+          0.5130000002682209
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Density21Direction1": {
+      "first": 2863,
+      "count": 1,
+      "source": "VillageDensity\\Parts\\Crop_Leaf_Harvested.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.46299998834729195,
+          0.03999999538064003,
+          -0.5130000002682209
+        ],
+        [
+          0.46299998834729195,
+          0.08999999985098839,
+          0.5130000002682209
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Density22Direction0": {
+      "first": 2864,
+      "count": 1,
+      "source": "VillageDensity\\Parts\\Crop_Root_Planted.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.49056703816978003,
+          0.04094857355735225,
+          -0.5457099774344965
+        ],
+        [
+          0.4982923480998132,
+          0.0990514270386942,
+          0.5457099773515451
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Density22Direction1": {
+      "first": 2865,
+      "count": 1,
+      "source": "VillageDensity\\Parts\\Crop_Root_Planted.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.49056703816978003,
+          0.04094857355735225,
+          -0.5457099774344965
+        ],
+        [
+          0.4982923480998132,
+          0.0990514270386942,
+          0.5457099773515451
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Density23Direction0": {
+      "first": 2866,
+      "count": 1,
+      "source": "VillageDensity\\Parts\\Crop_Root_Growing.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.6021264323546309,
+          0.01605715150250024,
+          -0.6714124778463572
+        ],
+        [
+          0.6310962503229214,
+          0.23394284849749974,
+          0.6714124775352897
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Density23Direction1": {
+      "first": 2867,
+      "count": 1,
+      "source": "VillageDensity\\Parts\\Crop_Root_Growing.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.6021264323546309,
+          0.01605715150250024,
+          -0.6714124778463572
+        ],
+        [
+          0.6310962503229214,
+          0.23394284849749974,
+          0.6714124775352897
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Density24Direction0": {
+      "first": 2868,
+      "count": 1,
+      "source": "VillageDensity\\Parts\\Crop_Root_Ripe.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.703544040729346,
+          -0.02499999850988388,
+          -0.7856874262911404
+        ],
+        [
+          0.7518270870736139,
+          0.35657140880891214,
+          0.7856874257726947
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Density24Direction1": {
+      "first": 2869,
+      "count": 1,
+      "source": "VillageDensity\\Parts\\Crop_Root_Ripe.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.703544040729346,
+          -0.02499999850988388,
+          -0.7856874262911404
+        ],
+        [
+          0.7518270870736139,
+          0.35657140880891214,
+          0.7856874257726947
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Density25Direction0": {
+      "first": 2870,
+      "count": 1,
+      "source": "VillageDensity\\Parts\\Crop_Root_Harvested.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.46299998834729195,
+          0.03999999538064003,
+          -0.5130000002682209
+        ],
+        [
+          0.46299998834729195,
+          0.08999999985098839,
+          0.5130000002682209
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Density25Direction1": {
+      "first": 2871,
+      "count": 1,
+      "source": "VillageDensity\\Parts\\Crop_Root_Harvested.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.46299998834729195,
+          0.03999999538064003,
+          -0.5130000002682209
+        ],
+        [
+          0.46299998834729195,
+          0.08999999985098839,
+          0.5130000002682209
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Density26Direction0": {
+      "first": 2872,
+      "count": 1,
+      "source": "VillageDensity\\Parts\\Crop_Bean_Planted.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.635105811059475,
+          0.02499999850988388,
+          -0.544999998062849
+        ],
+        [
+          0.635105811059475,
+          0.15199999511241913,
+          0.544999998062849
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Density26Direction1": {
+      "first": 2873,
+      "count": 1,
+      "source": "VillageDensity\\Parts\\Crop_Bean_Planted.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.635105811059475,
+          0.02499999850988388,
+          -0.544999998062849
+        ],
+        [
+          0.635105811059475,
+          0.15199999511241913,
+          0.544999998062849
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Density27Direction0": {
+      "first": 2874,
+      "count": 1,
+      "source": "VillageDensity\\Parts\\Crop_Bean_Growing.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.635105811059475,
+          0.02499999850988388,
+          -0.544999998062849
+        ],
+        [
+          0.635105811059475,
+          0.5699999928474426,
+          0.544999998062849
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Density27Direction1": {
+      "first": 2875,
+      "count": 1,
+      "source": "VillageDensity\\Parts\\Crop_Bean_Growing.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.635105811059475,
+          0.02499999850988388,
+          -0.544999998062849
+        ],
+        [
+          0.635105811059475,
+          0.5699999928474426,
+          0.544999998062849
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Density28Direction0": {
+      "first": 2876,
+      "count": 1,
+      "source": "VillageDensity\\Parts\\Crop_Bean_Ripe.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.635105811059475,
+          0.02499999850988388,
+          -0.544999998062849
+        ],
+        [
+          0.635105811059475,
+          0.949999988079071,
+          0.5640000198036432
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Density28Direction1": {
+      "first": 2877,
+      "count": 1,
+      "source": "VillageDensity\\Parts\\Crop_Bean_Ripe.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.635105811059475,
+          0.02499999850988388,
+          -0.544999998062849
+        ],
+        [
+          0.635105811059475,
+          0.949999988079071,
+          0.5640000198036432
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Density29Direction0": {
+      "first": 2878,
+      "count": 1,
+      "source": "VillageDensity\\Parts\\Crop_Bean_Harvested.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.46299998834729195,
+          0.03999999538064003,
+          -0.5130000002682209
+        ],
+        [
+          0.46299998834729195,
+          0.08999999985098839,
+          0.5130000002682209
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Density29Direction1": {
+      "first": 2879,
+      "count": 1,
+      "source": "VillageDensity\\Parts\\Crop_Bean_Harvested.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.46299998834729195,
+          0.03999999538064003,
+          -0.5130000002682209
+        ],
+        [
+          0.46299998834729195,
+          0.08999999985098839,
+          0.5130000002682209
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Density30Direction0": {
+      "first": 2880,
+      "count": 1,
+      "source": "VillageDensity\\Parts\\Garden_Bean_Trellis.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.3743860274553299,
+          -0.005506455898284912,
+          -0.8000001311302185
+        ],
+        [
+          0.3743860274553299,
+          1.5800000634044409,
+          0.8000001311302185
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Density30Direction1": {
+      "first": 2881,
+      "count": 1,
+      "source": "VillageDensity\\Parts\\Garden_Bean_Trellis.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.3743860274553299,
+          -0.005506455898284912,
+          -0.8000001311302185
+        ],
+        [
+          0.3743860274553299,
+          1.5800000634044409,
+          0.8000001311302185
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Density31Direction0": {
+      "first": 2882,
+      "count": 1,
+      "source": "VillageDensity\\Parts\\Garden_Water_Barrel.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.3400000035762787,
+          0.0,
+          -0.3400000035762787
+        ],
+        [
+          0.3400000035762787,
+          0.6200000047683716,
+          0.3400000035762787
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Density31Direction1": {
+      "first": 2883,
+      "count": 1,
+      "source": "VillageDensity\\Parts\\Garden_Water_Barrel.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.3400000035762787,
+          0.0,
+          -0.3400000035762787
+        ],
+        [
+          0.3400000035762787,
+          0.6200000047683716,
+          0.3400000035762787
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Density32Direction0": {
+      "first": 2884,
+      "count": 1,
+      "source": "VillageDensity\\Parts\\Garden_Watering_Can.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.18000000715255737,
+          0.0,
+          -0.18000000715255737
+        ],
+        [
+          0.40984800457954407,
+          0.4200000148266554,
+          0.18000000715255737
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Density32Direction1": {
+      "first": 2885,
+      "count": 1,
+      "source": "VillageDensity\\Parts\\Garden_Watering_Can.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.18000000715255737,
+          0.0,
+          -0.18000000715255737
+        ],
+        [
+          0.40984800457954407,
+          0.4200000148266554,
+          0.18000000715255737
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Density33Direction0": {
+      "first": 2886,
+      "count": 1,
+      "source": "VillageDensity\\Parts\\Garden_Compost_Bin.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.48499998822808266,
+          0.030000001192092896,
+          -0.48499998822808266
+        ],
+        [
+          0.48499998822808266,
+          0.5899999886751175,
+          0.48499998822808266
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Density33Direction1": {
+      "first": 2887,
+      "count": 1,
+      "source": "VillageDensity\\Parts\\Garden_Compost_Bin.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.48499998822808266,
+          0.030000001192092896,
+          -0.48499998822808266
+        ],
+        [
+          0.48499998822808266,
+          0.5899999886751175,
+          0.48499998822808266
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Density34Direction0": {
+      "first": 2888,
+      "count": 1,
+      "source": "VillageDensity\\Parts\\Garden_Tool_Rack.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.6499999761581421,
+          0.0,
+          -0.03999999910593033
+        ],
+        [
+          0.6499999761581421,
+          1.399999976158142,
+          0.2150000035762787
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Density34Direction1": {
+      "first": 2889,
+      "count": 1,
+      "source": "VillageDensity\\Parts\\Garden_Tool_Rack.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.6499999761581421,
+          0.0,
+          -0.03999999910593033
+        ],
+        [
+          0.6499999761581421,
+          1.399999976158142,
+          0.2150000035762787
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Density35Direction0": {
+      "first": 2890,
+      "count": 1,
+      "source": "VillageDensity\\Parts\\Alley_Low_Door_Steps.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.625,
+          0.0,
+          -0.6749999821186066
+        ],
+        [
+          0.625,
+          0.3799999952316284,
+          0.15000000596046448
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Density35Direction1": {
+      "first": 2891,
+      "count": 1,
+      "source": "VillageDensity\\Parts\\Alley_Low_Door_Steps.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.625,
+          0.0,
+          -0.6749999821186066
+        ],
+        [
+          0.625,
+          0.3799999952316284,
+          0.15000000596046448
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Density36Direction0": {
+      "first": 2892,
+      "count": 1,
+      "source": "VillageDensity\\Parts\\Alley_Small_Eave.glb",
+      "render_scale": 0.8459505318496457,
+      "bounds": [
+        [
+          -0.7622414231300354,
+          1.9672105312347412,
+          -0.5750000476837158
+        ],
+        [
+          0.7622414231300354,
+          2.3850000128149986,
+          0.5750000476837158
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Density36Direction1": {
+      "first": 2893,
+      "count": 1,
+      "source": "VillageDensity\\Parts\\Alley_Small_Eave.glb",
+      "render_scale": 0.8459504819917176,
+      "bounds": [
+        [
+          -0.7622414231300354,
+          1.9672105312347412,
+          -0.5750000476837158
+        ],
+        [
+          0.7622414231300354,
+          2.3850000128149986,
+          0.5750000476837158
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Density37Direction0": {
+      "first": 2894,
+      "count": 1,
+      "source": "VillageDensity\\Parts\\Alley_Storage_Jar.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.25,
+          0.0,
+          -0.25
+        ],
+        [
+          0.25,
+          0.6499999761581421,
+          0.25
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Density37Direction1": {
+      "first": 2895,
+      "count": 1,
+      "source": "VillageDensity\\Parts\\Alley_Storage_Jar.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.25,
+          0.0,
+          -0.25
+        ],
+        [
+          0.25,
+          0.6499999761581421,
+          0.25
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Density38Direction0": {
+      "first": 2896,
+      "count": 1,
+      "source": "VillageDensity\\Parts\\Alley_Woven_Basket.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.27876826003193855,
+          0.0,
+          -0.27876826375722885
+        ],
+        [
+          0.27876826003193855,
+          0.3820292204618454,
+          0.27876825630664825
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Density38Direction1": {
+      "first": 2897,
+      "count": 1,
+      "source": "VillageDensity\\Parts\\Alley_Woven_Basket.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.27876826003193855,
+          0.0,
+          -0.27876826375722885
+        ],
+        [
+          0.27876826003193855,
+          0.3820292204618454,
+          0.27876825630664825
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Density39Direction0": {
+      "first": 2898,
+      "count": 1,
+      "source": "VillageDensity\\Parts\\Alley_Wood_Barrel.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.2948716878890991,
+          0.0,
+          -0.29487168975174427
+        ],
+        [
+          0.2948716878890991,
+          0.6499999761581421,
+          0.29487168975174427
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Density39Direction1": {
+      "first": 2899,
+      "count": 1,
+      "source": "VillageDensity\\Parts\\Alley_Wood_Barrel.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.2948716878890991,
+          0.0,
+          -0.29487168975174427
+        ],
+        [
+          0.2948716878890991,
+          0.6499999761581421,
+          0.29487168975174427
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Density40Direction0": {
+      "first": 2900,
+      "count": 1,
+      "source": "VillageDensity\\Parts\\Alley_Leaning_Farm_Tools.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.29500000178813934,
+          0.01499999314546585,
+          -0.12154795601963997
+        ],
+        [
+          0.29500000178813934,
+          1.4044363498687744,
+          0.20250000804662704
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Density40Direction1": {
+      "first": 2901,
+      "count": 1,
+      "source": "VillageDensity\\Parts\\Alley_Leaning_Farm_Tools.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.29500000178813934,
+          0.01499999314546585,
+          -0.12154795601963997
+        ],
+        [
+          0.29500000178813934,
+          1.4044363498687744,
+          0.20250000804662704
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Density41Direction0": {
+      "first": 2902,
+      "count": 1,
+      "source": "VillageDensity\\Parts\\Alley_Broom.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.0911269448697567,
+          0.01761670410633087,
+          -0.1378881298005581
+        ],
+        [
+          0.0911269448697567,
+          1.2520060539245605,
+          0.04892300348728895
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Density41Direction1": {
+      "first": 2903,
+      "count": 1,
+      "source": "VillageDensity\\Parts\\Alley_Broom.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.0911269448697567,
+          0.01761670410633087,
+          -0.1378881298005581
+        ],
+        [
+          0.0911269448697567,
+          1.2520060539245605,
+          0.04892300348728895
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Density42Direction0": {
+      "first": 2904,
+      "count": 1,
+      "source": "VillageDensity\\Parts\\Alley_Drain_Channel.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.23000000044703484,
+          -0.0005000000819563866,
+          -0.800000011920929
+        ],
+        [
+          0.23000000044703484,
+          0.09000000357627869,
+          0.800000011920929
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Density42Direction1": {
+      "first": 2905,
+      "count": 1,
+      "source": "VillageDensity\\Parts\\Alley_Drain_Channel.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.23000000044703484,
+          -0.0005000000819563866,
+          -0.800000011920929
+        ],
+        [
+          0.23000000044703484,
+          0.09000000357627869,
+          0.800000011920929
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Density43Direction0": {
+      "first": 2906,
+      "count": 1,
+      "source": "VillageDensity\\Parts\\Alley_Drain_Crossing.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.25,
+          0.015000000596046448,
+          -0.3499999940395355
+        ],
+        [
+          0.25,
+          0.08500000089406967,
+          0.3499999940395355
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Density43Direction1": {
+      "first": 2907,
+      "count": 1,
+      "source": "VillageDensity\\Parts\\Alley_Drain_Crossing.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.25,
+          0.015000000596046448,
+          -0.3499999940395355
+        ],
+        [
+          0.25,
+          0.08500000089406967,
+          0.3499999940395355
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Density44Direction0": {
+      "first": 2908,
+      "count": 1,
+      "source": "VillageDensity\\Parts\\Alley_Laundry_Basket.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.30853815749287605,
+          0.0,
+          -0.30853817239403725
+        ],
+        [
+          0.30853815749287605,
+          0.3799999877810478,
+          0.30853813514113426
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Density44Direction1": {
+      "first": 2909,
+      "count": 1,
+      "source": "VillageDensity\\Parts\\Alley_Laundry_Basket.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.30853815749287605,
+          0.0,
+          -0.30853817239403725
+        ],
+        [
+          0.30853815749287605,
+          0.3799999877810478,
+          0.30853813514113426
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Density45Direction0": {
+      "first": 2910,
+      "count": 1,
+      "source": "VillageDensity\\Parts\\Alley_Small_Drying_Rack.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.3692982494831085,
+          -0.01589265465736389,
+          -0.4500000476837158
+        ],
+        [
+          0.3692982494831085,
+          0.8658926784992218,
+          0.4500000476837158
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Density45Direction1": {
+      "first": 2911,
+      "count": 1,
+      "source": "VillageDensity\\Parts\\Alley_Small_Drying_Rack.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.3692982494831085,
+          -0.01589265465736389,
+          -0.4500000476837158
+        ],
+        [
+          0.3692982494831085,
+          0.8658926784992218,
+          0.4500000476837158
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
     }
   },
   "animation": {
@@ -16859,7 +19527,7 @@
       2.0
     ]
   },
-  "fingerprint": "43904426bb397a7bdb4199c024919706e3f453667cbf8517a671386fbb9552c9",
+  "fingerprint": "16b78758f748402b2dd681f2217be6d1f9cb25366b9fe90c353e649e6d4811dd",
   "sha256": {
     "Characters\\Humanoid_TribalWarrior.glb": "16fab967c988114644985723bbd7f3925337fd3b003ecea2bc5986027050a14b",
     "Combat\\Player_Spear.glb": "14130c90a147705df027a7804b25b1f151ccda60c5e17e89d026576ee1246366",
@@ -17206,7 +19874,149 @@
     "FortressRewards\\Fortress_Reward_Chest_Collision.glb": "536e71fb0c675f83c2678c7239fb43533523bc1feb690f8df20267a95add2dba",
     "FortressRewards\\Fortress_Reward_Chest_Open.glb": "461b53b3c5b48c8cff08fb0a2c4e1725c3e4ef2cc60e6f3a83ea60c698da432c",
     "FortressRewards\\placement.json": "9fa4f1171991da7deca35686e53c03af834f91a831064081ec2482dceae49321",
-    "FortressRewards\\validation_report.json": "7cc4b7132de20966ab15b0d90268107cf8636b7430a570d23a316d57b5a5ed63"
+    "FortressRewards\\validation_report.json": "7cc4b7132de20966ab15b0d90268107cf8636b7430a570d23a316d57b5a5ed63",
+    "VillageDensity\\assembly_placement.json": "d6f94266ae414075e4ceac05558fb85f4a215f0cf3c67d30b8cf999a59375b6d",
+    "VillageDensity\\parts_catalog.json": "908b096642ed880ba97d79173becb9bc37d4024229ebe90472fbfbb0cec90221",
+    "VillageDensity\\validation_report.json": "fa8ec0b3e0cd58f245fea44da095a50ef6c20537f1447e9b707eb92765af0650",
+    "VillageDensity\\Village_Alley_Life_Kit.glb": "545cb328e03a29f2f1112cdcee8448c5180c9ba6e142c7885bb77193e2d2d165",
+    "VillageDensity\\Village_Density_Assembly.glb": "84934ed9fc10df1a71019dd9791072ffc2db960eb1409444f23b308ef67d79a0",
+    "VillageDensity\\Village_House_Annex.glb": "ebf03e9cad1aa2a9595c5c51ea48ad21b41f8ec837d2178c49df197f1228af77",
+    "VillageDensity\\Village_House_Annex_Collision.glb": "832befd4a51fb60021899afadb4ee8aa4e0d1dc6beebf1115f95d788db69da40",
+    "VillageDensity\\Village_Kitchen_Garden_Kit.glb": "9f37975f5726ed3767c63e9e4a39a2ff1f87873e60a25f3ba483492eddc61ab8",
+    "VillageDensity\\Village_Residential_Boundary_Kit.glb": "6d3d90b2eced3206c75ec73555aacfed59568b6828abc699188b8c81891b61c7",
+    "VillageDensity\\Village_Row_House.glb": "e088c309fdd8c634fad083d6d05a0e5001fac446ce3bcf8badea62a72b6e9639",
+    "VillageDensity\\Village_Row_House_Collision.glb": "454e0710cff7e70fbcf6dfd0f4a61f601c0b5c375734b9b76f7de8de15cab03b",
+    "VillageDensity\\Village_Small_House_A.glb": "1e095d2d9750fb5be8aeaa62d66de7a1a434031418aa6210ccbff9b570cf3fc7",
+    "VillageDensity\\Village_Small_House_A_Collision.glb": "d8bab133c464063042c419041c4d2dc380d1d7c2f787d27c493ff7d3454c5cf2",
+    "VillageDensity\\Village_Small_House_B.glb": "6e851a0d2de08679668a2d0130bbba6ffebfeb3ca90d5429f2d4f82fb07dd017",
+    "VillageDensity\\Village_Small_House_B_Collision.glb": "5abb507d70686ba4d5468363efae7f67e0c3494119b985628179fef107bd54b6",
+    "VillageDensity\\Parts\\Alley_Broom.glb": "35f8a56f41f2e9753960c1d1260cbda6fb7045cc5a46b7b7c36f56acea3b658a",
+    "VillageDensity\\Parts\\Alley_Drain_Channel.glb": "3d5d82e3647ebb3ad7e044be81b5608716b8fd14f3275e9410db8b462476e91b",
+    "VillageDensity\\Parts\\Alley_Drain_Crossing.glb": "a55147f79611d865318da480fde742202af37551db4e354677f4ae63958c49a2",
+    "VillageDensity\\Parts\\Alley_Laundry_Basket.glb": "271fcc158c383e0f528fa17c7b88accd25c190dbe4419fe3d7287d902aaeb4c9",
+    "VillageDensity\\Parts\\Alley_Leaning_Farm_Tools.glb": "ee89068467200b831a1b3a8c7897bf6f2610f36675fb3810dac0c5052a011178",
+    "VillageDensity\\Parts\\Alley_Low_Door_Steps.glb": "73eae76666817ab96a65136ae2a71823d833b3067e4e0634df8d550944b4e2aa",
+    "VillageDensity\\Parts\\Alley_Low_Door_Steps_Collision.glb": "76e75ea49e79ddfc003400bdcac66415487c701c965758d4cabab6f28659618f",
+    "VillageDensity\\Parts\\Alley_Small_Drying_Rack.glb": "b2b98da65a1073872120241c6be03f92b374e506ad80815c77f0e6198c85e1bd",
+    "VillageDensity\\Parts\\Alley_Small_Drying_Rack_Collision.glb": "9afb149694aacf76939ed02cc06a2cb7c09bbe3bec9a2dedb12c93de59ff98f1",
+    "VillageDensity\\Parts\\Alley_Small_Eave.glb": "52e1aa60cd0621b6713d3d09b90a179bf321fad82b57ba77a1920cf7b24146ca",
+    "VillageDensity\\Parts\\Alley_Storage_Jar.glb": "98e004e2325ac764c88848375d627cf5d859f746a7f93e9aeb09740750037650",
+    "VillageDensity\\Parts\\Alley_Storage_Jar_Collision.glb": "c5f97a8010b8d649bc6c94b0afbad8f1f03226fbc67a3300cee40b29217679ee",
+    "VillageDensity\\Parts\\Alley_Wood_Barrel.glb": "9d12a9c22ffb7100d6c25b992aaa06ae43377e1357301968b5c57a14aaaee5a0",
+    "VillageDensity\\Parts\\Alley_Wood_Barrel_Collision.glb": "6cb87d8aef700aeec44a2575c39cda83fe24fa6373bd8188cdcd97a57f9d8ef4",
+    "VillageDensity\\Parts\\Alley_Woven_Basket.glb": "721a6937148246f85e55e7c0d1ef6e6a098a6222b143671013c1ffdff0f8053b",
+    "VillageDensity\\Parts\\Alley_Woven_Basket_Collision.glb": "102b3f0cdc5a20613923743840511a1803e95e551c8600b71d22035921686cc0",
+    "VillageDensity\\Parts\\Boundary_Firewood_Pile.glb": "ffff7c399a6edde80831e0ce6365935399084020c77143ec704ae9899aed61bd",
+    "VillageDensity\\Parts\\Boundary_Firewood_Pile_Collision.glb": "af913f44516fa7c38dc6e1a240fe0480c5a0e2c23183284a793bd2e57760bf3a",
+    "VillageDensity\\Parts\\Boundary_Hedge_Corner.glb": "6bdb8548cc9b1fca59a48b8ddba4da15e8681ac104889da59efb8fdff3e84df5",
+    "VillageDensity\\Parts\\Boundary_Hedge_Corner_Collision.glb": "0d9e2f3d2d7b63f3116c0c5a0b87f2aa8c0297badd5364046319ccd544dfe0ad",
+    "VillageDensity\\Parts\\Boundary_Hedge_Straight.glb": "8f63871ac0396fd669d01d9716bc6cf9a9e12e36b011a191e2224bfcc7b48a22",
+    "VillageDensity\\Parts\\Boundary_Hedge_Straight_Collision.glb": "f7d604c46e30d6921ba80aa3eb60ae35c20a5dc8f3bd6004c5af4fa40ae5973b",
+    "VillageDensity\\Parts\\Boundary_Laundry_Line.glb": "95394ebf9741a1ea568affdcf5a9218623edf3a16726a15371047fbed2db6e06",
+    "VillageDensity\\Parts\\Boundary_Laundry_Line_Collision.glb": "f73a269948d0184d281f3656bd75edc7797ae73e3d27590009b6a3a445bbdf71",
+    "VillageDensity\\Parts\\Boundary_Open_Garden_Gate.glb": "a04f76026397818e8d2d7360075533392c4959f71fce30b94191512c221ffb19",
+    "VillageDensity\\Parts\\Boundary_Open_Garden_Gate_Collision.glb": "0dc928a48638f05a9b9474b2e125884b72aa7674d6d29d51702fae196981ad22",
+    "VillageDensity\\Parts\\Boundary_Stone_Corner.glb": "2741bdc642135069fdc1e7ad08e79c345597528922711142dd41c8c948b0ca84",
+    "VillageDensity\\Parts\\Boundary_Stone_Corner_Collision.glb": "54e0660fad366591b5c95beb27617c1bce28e7cceb4dc93f659356afd0b06cd2",
+    "VillageDensity\\Parts\\Boundary_Stone_End.glb": "a1f51330d1d0206efc6b977fa470c008f4c3837b32030061a9c72b148585aa2b",
+    "VillageDensity\\Parts\\Boundary_Stone_End_Collision.glb": "0a2eca001bb7110c9773af90b33c64b312e9c0f36fddd1cc509f913fe167d768",
+    "VillageDensity\\Parts\\Boundary_Stone_Straight.glb": "cfc8fb2cdbcc336a44a913ec3fb23686c78e008e5a24f459bda4016cf084cc6b",
+    "VillageDensity\\Parts\\Boundary_Stone_Straight_Collision.glb": "ab6d82c617bcf95f38b18e1068d534f443ff4cf0283511272394788a8c3f3bc6",
+    "VillageDensity\\Parts\\Boundary_Timber_Corner.glb": "e10b878a9536ff28ae58ed7efc9bb3ef3cb87f75a889a4f938a704f3349904de",
+    "VillageDensity\\Parts\\Boundary_Timber_Corner_Collision.glb": "69009ca066e70b5a2c0fe0e0b64fed56f6477de96788fae3be07eb4f2c988804",
+    "VillageDensity\\Parts\\Boundary_Timber_End.glb": "5e989936d3ffb71a8a8752c803cd8d61cc4a5e78c4c55b70344d12f289a2449f",
+    "VillageDensity\\Parts\\Boundary_Timber_End_Collision.glb": "21c7c370ff08643226d865f26a493acc010c24e3698c2a67b44cbbeb05efa8ca",
+    "VillageDensity\\Parts\\Boundary_Timber_Straight.glb": "ffc791c23e56edf3ea51016368b96c7762706178afd57b0bd1bbf4f8e19eb52c",
+    "VillageDensity\\Parts\\Boundary_Timber_Straight_Collision.glb": "517c4f1f556c9b212f5ec5592fa862086cdca38d8e2b4df245c67ad1e8214ebc",
+    "VillageDensity\\Parts\\Boundary_Yard_Bench.glb": "98dd7e53c2d6cb40803197c430ceef3f6adb5c43ebe0b243c4581b54398d0064",
+    "VillageDensity\\Parts\\Boundary_Yard_Bench_Collision.glb": "e29419535698f80a428dac744579419905b05c76d7a127bf6536333b62aaeff7",
+    "VillageDensity\\Parts\\Crop_Bean_Growing.glb": "6776c3285ed1e5ae221165ec33f07641c1509977b1fae167b099cb2421509380",
+    "VillageDensity\\Parts\\Crop_Bean_Harvested.glb": "51a5afb085c34932cca6f56d756542be61665e8a26c23932ee65c05d1cd79799",
+    "VillageDensity\\Parts\\Crop_Bean_Planted.glb": "08015a2ea53c6be19c1aca551f77d78985b5af12a4c1522d1db9f6b3c9e370c1",
+    "VillageDensity\\Parts\\Crop_Bean_Ripe.glb": "7c2be4f525cdf6e01dc28315287ef6e67fdd8406d3a75cac372be3720dc315e6",
+    "VillageDensity\\Parts\\Crop_Leaf_Growing.glb": "fcdcf393a1a1aa1c8eab590f4150aa3b3d793e9a280bdc4722ff0146c9272fc9",
+    "VillageDensity\\Parts\\Crop_Leaf_Harvested.glb": "971fcd0852a9842ba784fb3d02e229466034e14b2aada34d06d68c9175001107",
+    "VillageDensity\\Parts\\Crop_Leaf_Planted.glb": "8d18bd7718fd506295b6c98b96f5be9b421d67bfc4582eda53fbcd6ff969d00a",
+    "VillageDensity\\Parts\\Crop_Leaf_Ripe.glb": "0b6c5cee6829b4b830e2440728db7984e6baffc153b4dc6cf9ffcb1270636621",
+    "VillageDensity\\Parts\\Crop_Root_Growing.glb": "dbc6586340efcd123b12b2845e3e12343f7c9f8d127d4f35ce729486d7d9a0c9",
+    "VillageDensity\\Parts\\Crop_Root_Harvested.glb": "8391f174f4b63c5c5b4121ca66361196ef565d805e30ed926873f74c26fb09a7",
+    "VillageDensity\\Parts\\Crop_Root_Planted.glb": "e368bf1c8bf3419b3e7fad6b258c5d5e1793c1eedfdb27713d366ab34451e7be",
+    "VillageDensity\\Parts\\Crop_Root_Ripe.glb": "ffa966835752ffa6504f804555c317571fb37fa44167d2c3b54eca12177d6814",
+    "VillageDensity\\Parts\\Garden_Bean_Trellis.glb": "de80bc3812c6842317d2dba6e70395dfdb5152b0f3deea801c12ce543c12831e",
+    "VillageDensity\\Parts\\Garden_Bed_Long.glb": "a7fcea90e90a52362203196dff91b99c9640e0f09f0624081d4967b6dfa50271",
+    "VillageDensity\\Parts\\Garden_Bed_Square.glb": "ea84df405ffd9f64053b28d91e82bf564f4f04b77808abcf225e8541e6c2fb98",
+    "VillageDensity\\Parts\\Garden_Compost_Bin.glb": "0401e985dd50bc29acaf51e8067c5e1b7ba7478746e0993f68a3b5ddd09c2522",
+    "VillageDensity\\Parts\\Garden_Compost_Bin_Collision.glb": "76855abe46c113959d11ed5c02f10d8178d11653858c61ec6fce2f8021dfd910",
+    "VillageDensity\\Parts\\Garden_Tool_Rack.glb": "1582736e482083a74eeac5196a22029da07e4378e2b8b386ec713109cc63753b",
+    "VillageDensity\\Parts\\Garden_Tool_Rack_Collision.glb": "0de32a056ce847d7686ba3362e9c5d4774dbd0251f8bcfe65a6520185c4b1456",
+    "VillageDensity\\Parts\\Garden_Watering_Can.glb": "df1b809eea131569e852e7062a21ef23abaf6983e9b2394eb5145f1f167d3f77",
+    "VillageDensity\\Parts\\Garden_Water_Barrel.glb": "ef2d51d340d2060125398a87a9ac5f750dfce0f01ad5b3f4350102a6c183bfcc",
+    "VillageDensity\\Parts\\Garden_Water_Barrel_Collision.glb": "4aca419524b033da7131a118705382bfc8b9855ea35d671be997663b7fc4e50f",
+    "VillageDensity\\Parts\\Village_House_Annex_Door.glb": "e4bcc448225fbc717541de948b6183f91a30e677ca0a38bb4e9e4d11d0246922",
+    "VillageDensity\\Parts\\Village_House_Annex_Door_Collision.glb": "8e1fab309a0af0078ea15432c0057c1bd93f578af1ba3c2b23a5611afc464c88",
+    "VillageDensity\\Parts\\Village_House_Annex_Floor.glb": "187abfb2416f01d055079020134fd19dba19adf6ca84e09416c3ee130800d6d2",
+    "VillageDensity\\Parts\\Village_House_Annex_Foundation.glb": "97e338822d68f50b336e225e70cad47bc837c5512c916455bbd88df2c11fd947",
+    "VillageDensity\\Parts\\Village_House_Annex_Front_Wall.glb": "a391c2a8ce6646f413aaf1f7180530202db668c99250320f4c82919585671b26",
+    "VillageDensity\\Parts\\Village_House_Annex_Front_Wall_Collision.glb": "83c4ce348004e3c54c7f770ead63fecd8b5c1fd589c190b944f6615e066d7aeb",
+    "VillageDensity\\Parts\\Village_House_Annex_Left_Wall.glb": "76c29394cdb10558e455a1c154f9817db5154758e0c78547af8abd4eeb470655",
+    "VillageDensity\\Parts\\Village_House_Annex_Left_Wall_Collision.glb": "4184c31250cb769f773393f26c97606898ee499f00dbf2bd639526ae75895b9d",
+    "VillageDensity\\Parts\\Village_House_Annex_Posts.glb": "2f29ab95164f358fa8714fd8214ad00fd010eb532542ec18a5b5107f083bb685",
+    "VillageDensity\\Parts\\Village_House_Annex_Rear_Wall.glb": "c4ca26383a08cf0161a95cea4b4ba14ab50e2f5dbfbe85c0e54c48d3ae0c0d7b",
+    "VillageDensity\\Parts\\Village_House_Annex_Rear_Wall_Collision.glb": "6d17afbef090f4b24e8ad2a42f94f3cdf3458f4a564ab5b5450c972e9905ed2e",
+    "VillageDensity\\Parts\\Village_House_Annex_Right_Wall.glb": "57a060a6e435c6706218b19c8a80583877cd9f169ce154a0e5f077f48a3fbf00",
+    "VillageDensity\\Parts\\Village_House_Annex_Right_Wall_Collision.glb": "0e49939e31f425c8498998b5efa748ca05f161bf736e153d7cb2cffb66b3e97f",
+    "VillageDensity\\Parts\\Village_House_Annex_Roof.glb": "ace523c3228a41f9e1213e9d56c03f1b98c173d6772d46a9626ab6ba060d0db7",
+    "VillageDensity\\Parts\\Village_House_Annex_Window_L.glb": "62bcabcfceee7d91cc6a9d840ab5ff4da5e7deba2f438629b3b173224534c312",
+    "VillageDensity\\Parts\\Village_House_Annex_Window_R.glb": "8525a54423f55502f9f5c75ebed8c08ab64477efef2bbcc5525bad8877168388",
+    "VillageDensity\\Parts\\Village_Row_House_Door.glb": "6894cf48a30edb3976be42825925f2a206017f66a2069febeb403ea49d0a54f0",
+    "VillageDensity\\Parts\\Village_Row_House_Door_Collision.glb": "0b14769a7d18b2f81323702e0a9a92c42f8c201663c9838a1f19bb7854e0db48",
+    "VillageDensity\\Parts\\Village_Row_House_Floor.glb": "a26abd837bafc64fda6b4fc7ce579de4728e42b3d05eafd8c0dcacfc006a0b0e",
+    "VillageDensity\\Parts\\Village_Row_House_Foundation.glb": "d2b0e0ccbf77fbd25540fb670d5409b7c811d2630c357ce2a0c3f7eafebaba75",
+    "VillageDensity\\Parts\\Village_Row_House_Front_Wall.glb": "63e4166dad5965a3c90ffcad0f26fa52d2fd49cf7bc500d54ab88c66ff6c462a",
+    "VillageDensity\\Parts\\Village_Row_House_Front_Wall_Collision.glb": "fc0e9e6303932f396137070e7b4a3cdfd6525d0adbffeec9741d5b85a87d88bc",
+    "VillageDensity\\Parts\\Village_Row_House_Left_Wall.glb": "2fb8c184e30d3b01c6808ca003b4b6728fbe9a6fa5cf116fa0987117799ff8e8",
+    "VillageDensity\\Parts\\Village_Row_House_Left_Wall_Collision.glb": "4114fb26ed808f3966cebd72bb4d747573403cfacac1ae93f9148cd6f7b8bc52",
+    "VillageDensity\\Parts\\Village_Row_House_Posts.glb": "4bdfcfc9821b0152ea43e605503e34ac0c41810c3b0d0f07d1f1254f98a5098d",
+    "VillageDensity\\Parts\\Village_Row_House_Rear_Wall.glb": "02e75055854bff3430b2dd86e50dfabd2a727819b8d23fd6c24eef2eef714e57",
+    "VillageDensity\\Parts\\Village_Row_House_Rear_Wall_Collision.glb": "b033e10c23e1c3cf6410272f178574dc62e5cbeee3dc0bc443bde98a4768881f",
+    "VillageDensity\\Parts\\Village_Row_House_Right_Wall.glb": "773415c294992cf9953bd8052b980a246c253b854d66a5cc003397c7439fe326",
+    "VillageDensity\\Parts\\Village_Row_House_Right_Wall_Collision.glb": "786c850494286c603cfe9ac1ebf4fd7bc4e63eb9a674aa3829fa898e65bba8b1",
+    "VillageDensity\\Parts\\Village_Row_House_Roof.glb": "db84b6ab40cb03499e19b2c30705bf3083a0c4e02146ffbc8e627c3d1abf56a4",
+    "VillageDensity\\Parts\\Village_Row_House_Window_L.glb": "4415fb754b5e7af8b0c6d5a6d1973e6bf91383c4b5b06401323bf76c1e536c09",
+    "VillageDensity\\Parts\\Village_Row_House_Window_R.glb": "f73118943ed8d15ca500c091515dae70800ce403e0ed1f962477978063094569",
+    "VillageDensity\\Parts\\Village_Small_House_A_Door.glb": "2ea276c4ee4d32aa5f52382eaf6acdcf5011c7545d60a549be56ee870b130927",
+    "VillageDensity\\Parts\\Village_Small_House_A_Door_Collision.glb": "e9e520a7fb6d2d7156541573d88479d8cf9f400456993fc1c342335c8a4964f7",
+    "VillageDensity\\Parts\\Village_Small_House_A_Floor.glb": "6203af4c05ad7d1c0c46dd41815227829a31faba7a71ffc65212ff00ac196b07",
+    "VillageDensity\\Parts\\Village_Small_House_A_Foundation.glb": "94d7cddc3bd01ab6447715f724b8a10c5620ab818ce5a3853dc71e36b598e86c",
+    "VillageDensity\\Parts\\Village_Small_House_A_Front_Wall.glb": "659ceb37901f8f4663b1b421bdac9602d0ba6f3cb94573b227bb3f7d91f025ca",
+    "VillageDensity\\Parts\\Village_Small_House_A_Front_Wall_Collision.glb": "cf4536d5eaf519c8d53f49e376450c5f06eb16c3ec56f5bc8ce0b532b04722e9",
+    "VillageDensity\\Parts\\Village_Small_House_A_Left_Wall.glb": "7224d0382287b5b03ef202720288c5028deb69b690ebe70cf01099f46a24852d",
+    "VillageDensity\\Parts\\Village_Small_House_A_Left_Wall_Collision.glb": "d93d3329fa41eb9b298651acda50cf573e08f8622d285eab3742c2561ae3b3e8",
+    "VillageDensity\\Parts\\Village_Small_House_A_Posts.glb": "1accd22feefc81aa6a22fed11bcd7e8b73c49b52c2c978160e03bf0c7cb91358",
+    "VillageDensity\\Parts\\Village_Small_House_A_Rear_Wall.glb": "b095e30151a31952eb31c74749028b0753c1e82aee4feb7e6908c52fb24678ae",
+    "VillageDensity\\Parts\\Village_Small_House_A_Rear_Wall_Collision.glb": "a86e9138278363075ea79e0d69d1025e743323722e35ea0870b4740dfdb1b6d1",
+    "VillageDensity\\Parts\\Village_Small_House_A_Right_Wall.glb": "d1965fa0946c09f002eb38ec671e3e71ecdc5a4c7dbe049462663a586c5eb7cd",
+    "VillageDensity\\Parts\\Village_Small_House_A_Right_Wall_Collision.glb": "c8743f03e91b1814bae0190e7a58e918372b1ba836bf1ff503e88996488f3c8f",
+    "VillageDensity\\Parts\\Village_Small_House_A_Roof.glb": "db7ed734e1acb7edabfe77b11821fef51c64920b44418f4201fa01d9918f2900",
+    "VillageDensity\\Parts\\Village_Small_House_A_Window_L.glb": "f638830bd5858c80c3950335dba3cf79535cae3cd36363dc754ab22fc059375f",
+    "VillageDensity\\Parts\\Village_Small_House_A_Window_R.glb": "628cd4e8af57504caa9db4c50ef5d31f578910f9243c084d0e4ef54c19ea0e3f",
+    "VillageDensity\\Parts\\Village_Small_House_B_Door.glb": "2b2799c408f7b16ae3bb70379c56cac5d55a0af9792cc82229ada4bffa048df1",
+    "VillageDensity\\Parts\\Village_Small_House_B_Door_Collision.glb": "7d5f72ec31ea6a54c20c4f757cf9541176b418ea25c8bfeb8951bf672116a0f8",
+    "VillageDensity\\Parts\\Village_Small_House_B_Floor.glb": "9116556732ae2a42e8386758e3b0318fbcc7fd1466ba9a2354af2e1d450828a9",
+    "VillageDensity\\Parts\\Village_Small_House_B_Foundation.glb": "42307e72052314bd93ba9948ef5f71917c4bffb75c3c013031b39db250851ff2",
+    "VillageDensity\\Parts\\Village_Small_House_B_Front_Wall.glb": "fd3aa7e5c6af0a5a3810a63302eec47ecf221d294ccf3ed583958ea667ff54ee",
+    "VillageDensity\\Parts\\Village_Small_House_B_Front_Wall_Collision.glb": "208984e4e9fb866c5323374669c05c587fb1cb1e0122a5a86ed2356fa347ed8e",
+    "VillageDensity\\Parts\\Village_Small_House_B_Left_Wall.glb": "45943dd3fa44b60405169c42f9d5c9c39a3adaeb19dc139c9a181ef2b1f17149",
+    "VillageDensity\\Parts\\Village_Small_House_B_Left_Wall_Collision.glb": "e5b7c904486292df10501796a6a24cda12b06660b96d2c38de035deebf4ea5ed",
+    "VillageDensity\\Parts\\Village_Small_House_B_Porch.glb": "731d10f1a8a3282ea5f2168cec8bfeab6abb8126e592d6b6dd2c5f006a4b185a",
+    "VillageDensity\\Parts\\Village_Small_House_B_Posts.glb": "f9daaf2da13bdda2efefb75487a47bd8fc5c32100dffb3d0e935ec9c44ce9ea5",
+    "VillageDensity\\Parts\\Village_Small_House_B_Rear_Wall.glb": "82c898fdb744b5f530a3dc2333b5c8ab6ac7a727e41dcf036f74526afd58eeda",
+    "VillageDensity\\Parts\\Village_Small_House_B_Rear_Wall_Collision.glb": "daadc12ebd695fa160ae218036cdcd32c3bb38198ccd1d62fb676a64275cebe7",
+    "VillageDensity\\Parts\\Village_Small_House_B_Right_Wall.glb": "b83ce97524a58a55560789fcbe0853a131fdbdd3c9ba9c0c6aa415e713495fc1",
+    "VillageDensity\\Parts\\Village_Small_House_B_Right_Wall_Collision.glb": "cc72b666a8cd9b54d996c16a794af61f11c6eabb711c838a708af8a03f4fb384",
+    "VillageDensity\\Parts\\Village_Small_House_B_Roof.glb": "7727a065b8608908ea097911b201416fe79cbeab57f4892f1d471ee06531dcdc",
+    "VillageDensity\\Parts\\Village_Small_House_B_Window_L.glb": "1d21906cc7eadfebf960543a428d3ae5670897ba05503ca4e0c8560e7acec2af",
+    "VillageDensity\\Parts\\Village_Small_House_B_Window_R.glb": "27b58edc1af048d318908748a4d547f210995d4159a56b1ba9f0402b2d3fa73f"
   },
   "checkpoint": {
     "first": 903,
@@ -18245,5 +21055,521 @@
       ]
     ]
   },
-  "fortress_rewards_base_fingerprint": "a84ff85e3826591bedfa8bcc39002f19ba864119a020e3a217415ee1f0496728"
+  "fortress_rewards_base_fingerprint": "a84ff85e3826591bedfa8bcc39002f19ba864119a020e3a217415ee1f0496728",
+  "village_density": {
+    "first": 2820,
+    "assets": [
+      "Density0Direction0",
+      "Density0Direction1",
+      "Density1Direction0",
+      "Density1Direction1",
+      "Density2Direction0",
+      "Density2Direction1",
+      "Density3Direction0",
+      "Density3Direction1",
+      "Density4Direction0",
+      "Density4Direction1",
+      "Density5Direction0",
+      "Density5Direction1",
+      "Density6Direction0",
+      "Density6Direction1",
+      "Density7Direction0",
+      "Density7Direction1",
+      "Density8Direction0",
+      "Density8Direction1",
+      "Density9Direction0",
+      "Density9Direction1",
+      "Density10Direction0",
+      "Density10Direction1",
+      "Density11Direction0",
+      "Density11Direction1",
+      "Density12Direction0",
+      "Density12Direction1",
+      "Density13Direction0",
+      "Density13Direction1",
+      "Density14Direction0",
+      "Density14Direction1",
+      "Density15Direction0",
+      "Density15Direction1",
+      "Density16Direction0",
+      "Density16Direction1",
+      "Density17Direction0",
+      "Density17Direction1",
+      "Density18Direction0",
+      "Density18Direction1",
+      "Density19Direction0",
+      "Density19Direction1",
+      "Density20Direction0",
+      "Density20Direction1",
+      "Density21Direction0",
+      "Density21Direction1",
+      "Density22Direction0",
+      "Density22Direction1",
+      "Density23Direction0",
+      "Density23Direction1",
+      "Density24Direction0",
+      "Density24Direction1",
+      "Density25Direction0",
+      "Density25Direction1",
+      "Density26Direction0",
+      "Density26Direction1",
+      "Density27Direction0",
+      "Density27Direction1",
+      "Density28Direction0",
+      "Density28Direction1",
+      "Density29Direction0",
+      "Density29Direction1",
+      "Density30Direction0",
+      "Density30Direction1",
+      "Density31Direction0",
+      "Density31Direction1",
+      "Density32Direction0",
+      "Density32Direction1",
+      "Density33Direction0",
+      "Density33Direction1",
+      "Density34Direction0",
+      "Density34Direction1",
+      "Density35Direction0",
+      "Density35Direction1",
+      "Density36Direction0",
+      "Density36Direction1",
+      "Density37Direction0",
+      "Density37Direction1",
+      "Density38Direction0",
+      "Density38Direction1",
+      "Density39Direction0",
+      "Density39Direction1",
+      "Density40Direction0",
+      "Density40Direction1",
+      "Density41Direction0",
+      "Density41Direction1",
+      "Density42Direction0",
+      "Density42Direction1",
+      "Density43Direction0",
+      "Density43Direction1",
+      "Density44Direction0",
+      "Density44Direction1",
+      "Density45Direction0",
+      "Density45Direction1"
+    ],
+    "tiles": [
+      [
+        1280,
+        0
+      ],
+      [
+        1664,
+        0
+      ],
+      [
+        2048,
+        0
+      ],
+      [
+        2432,
+        0
+      ],
+      [
+        2816,
+        0
+      ],
+      [
+        3200,
+        0
+      ],
+      [
+        3584,
+        0
+      ],
+      [
+        3968,
+        0
+      ],
+      [
+        128,
+        128
+      ],
+      [
+        512,
+        128
+      ],
+      [
+        896,
+        128
+      ],
+      [
+        1280,
+        128
+      ],
+      [
+        1664,
+        128
+      ],
+      [
+        2048,
+        128
+      ],
+      [
+        2432,
+        128
+      ],
+      [
+        2816,
+        128
+      ],
+      [
+        3200,
+        128
+      ],
+      [
+        3584,
+        128
+      ],
+      [
+        3968,
+        128
+      ],
+      [
+        128,
+        256
+      ],
+      [
+        512,
+        256
+      ],
+      [
+        896,
+        256
+      ],
+      [
+        1280,
+        256
+      ],
+      [
+        2048,
+        256
+      ],
+      [
+        2432,
+        256
+      ],
+      [
+        2816,
+        256
+      ],
+      [
+        3200,
+        256
+      ],
+      [
+        3584,
+        256
+      ],
+      [
+        3968,
+        256
+      ],
+      [
+        128,
+        384
+      ],
+      [
+        512,
+        384
+      ],
+      [
+        896,
+        384
+      ],
+      [
+        1664,
+        384
+      ],
+      [
+        2048,
+        384
+      ],
+      [
+        2432,
+        384
+      ],
+      [
+        2816,
+        384
+      ],
+      [
+        3200,
+        384
+      ],
+      [
+        3584,
+        384
+      ],
+      [
+        3968,
+        384
+      ],
+      [
+        128,
+        512
+      ],
+      [
+        512,
+        512
+      ],
+      [
+        896,
+        512
+      ],
+      [
+        1664,
+        512
+      ],
+      [
+        2048,
+        512
+      ],
+      [
+        2432,
+        512
+      ],
+      [
+        2816,
+        512
+      ],
+      [
+        3200,
+        512
+      ],
+      [
+        3584,
+        512
+      ],
+      [
+        3968,
+        512
+      ],
+      [
+        128,
+        640
+      ],
+      [
+        512,
+        640
+      ],
+      [
+        896,
+        640
+      ],
+      [
+        1280,
+        640
+      ],
+      [
+        2816,
+        1408
+      ],
+      [
+        3200,
+        1408
+      ],
+      [
+        512,
+        1536
+      ],
+      [
+        896,
+        1536
+      ],
+      [
+        2048,
+        1536
+      ],
+      [
+        2432,
+        1536
+      ],
+      [
+        3968,
+        1536
+      ],
+      [
+        512,
+        1664
+      ],
+      [
+        896,
+        1664
+      ],
+      [
+        1664,
+        1664
+      ],
+      [
+        2048,
+        1664
+      ],
+      [
+        2432,
+        1664
+      ],
+      [
+        2816,
+        1664
+      ],
+      [
+        3968,
+        1664
+      ],
+      [
+        128,
+        1792
+      ],
+      [
+        512,
+        1792
+      ],
+      [
+        896,
+        1792
+      ],
+      [
+        1280,
+        1792
+      ],
+      [
+        1664,
+        1792
+      ],
+      [
+        2048,
+        1792
+      ],
+      [
+        2432,
+        1792
+      ],
+      [
+        2816,
+        1792
+      ],
+      [
+        3200,
+        1792
+      ],
+      [
+        3584,
+        1792
+      ],
+      [
+        3968,
+        1792
+      ],
+      [
+        128,
+        1920
+      ],
+      [
+        512,
+        1920
+      ],
+      [
+        896,
+        1920
+      ],
+      [
+        1280,
+        1920
+      ],
+      [
+        2048,
+        1920
+      ],
+      [
+        3200,
+        1920
+      ],
+      [
+        3584,
+        1920
+      ],
+      [
+        3968,
+        1920
+      ],
+      [
+        128,
+        2048
+      ],
+      [
+        512,
+        2048
+      ],
+      [
+        896,
+        2048
+      ],
+      [
+        1280,
+        2048
+      ],
+      [
+        2048,
+        2048
+      ],
+      [
+        3200,
+        2048
+      ]
+    ],
+    "sources": [
+      "Village_Small_House_A",
+      "Village_Small_House_B",
+      "Village_Row_House",
+      "Village_House_Annex",
+      "Boundary_Timber_Straight",
+      "Boundary_Timber_Corner",
+      "Boundary_Timber_End",
+      "Boundary_Stone_Straight",
+      "Boundary_Stone_Corner",
+      "Boundary_Stone_End",
+      "Boundary_Hedge_Straight",
+      "Boundary_Hedge_Corner",
+      "Boundary_Open_Garden_Gate",
+      "Boundary_Laundry_Line",
+      "Boundary_Firewood_Pile",
+      "Boundary_Yard_Bench",
+      "Garden_Bed_Square",
+      "Garden_Bed_Long",
+      "Crop_Leaf_Planted",
+      "Crop_Leaf_Growing",
+      "Crop_Leaf_Ripe",
+      "Crop_Leaf_Harvested",
+      "Crop_Root_Planted",
+      "Crop_Root_Growing",
+      "Crop_Root_Ripe",
+      "Crop_Root_Harvested",
+      "Crop_Bean_Planted",
+      "Crop_Bean_Growing",
+      "Crop_Bean_Ripe",
+      "Crop_Bean_Harvested",
+      "Garden_Bean_Trellis",
+      "Garden_Water_Barrel",
+      "Garden_Watering_Can",
+      "Garden_Compost_Bin",
+      "Garden_Tool_Rack",
+      "Alley_Low_Door_Steps",
+      "Alley_Small_Eave",
+      "Alley_Storage_Jar",
+      "Alley_Woven_Basket",
+      "Alley_Wood_Barrel",
+      "Alley_Leaning_Farm_Tools",
+      "Alley_Broom",
+      "Alley_Drain_Channel",
+      "Alley_Drain_Crossing",
+      "Alley_Laundry_Basket",
+      "Alley_Small_Drying_Rack"
+    ]
+  },
+  "village_density_base_fingerprint": "43904426bb397a7bdb4199c024919706e3f453667cbf8517a671386fbb9552c9"
 }

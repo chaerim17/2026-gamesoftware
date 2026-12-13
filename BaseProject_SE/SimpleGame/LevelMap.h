@@ -79,6 +79,17 @@ class LevelMap
         float elevation = 0;
     };
 
+    struct DensityProp
+    {
+        Point position, halfSize;
+        int asset, facing, village;
+    };
+
+    const std::vector<DensityProp>& DensityProps() const
+    {
+        return densityProps;
+    }
+
     struct LifeSpot
     {
         Point position;
@@ -145,6 +156,8 @@ class LevelMap
     std::vector<std::vector<int>> barrierCells;
     void BuildVillageLayouts();
     void ConnectVillagePaths();
+    void BuildVillageDensity();
+    std::vector<DensityProp> densityProps;
     std::vector<bool> structures;
     std::vector<bool> encounterBlocked;
     std::array<Tile, Count> cells{};

@@ -16,6 +16,7 @@
 #include "../Resource/Baked/FortressLayout.h"
 #include "../Resource/Baked/LeaderLayout.h"
 #include "../Resource/Baked/FortressRewardLayout.h"
+#include "../Resource/Baked/VillageDensityLayout.h"
 #include "GameStorage.h"
 #include "Platform.h"
 #include <fstream>
@@ -90,6 +91,17 @@ void Renderer::BanditCharacter(Point feet, int direction, int clip, float age, f
         1.f / BanditCampResources::ActorScales[direction],
         {1, 1, 1},
         flash > 0);
+}
+
+void Renderer::DensityProp(Point feet, int asset, int facing, float opacity)
+{
+    if (asset < 0 || asset >= VillageDensityResources::AssetCount)
+        return;
+    facing = (facing % 2 + 2) % 2;
+    ResourceQuad(VillageDensityResources::First[asset][facing],
+        feet,
+        1.f / VillageDensityResources::Scales[asset][facing],
+        {1, 1, 1, opacity});
 }
 
 void Renderer::FortressRewardProp(Point feet, int asset)

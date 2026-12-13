@@ -416,6 +416,7 @@ class Renderer
     void WildCave(Point feet);
     void BorderPostProp(Point feet, int asset);
     void BanditProp(Point feet, int asset);
+    void DensityProp(Point feet, int asset, int facing, float opacity = 1);
     void FortressRewardProp(Point feet, int asset);
     void LeaderCharacter(Point feet, int direction, int clip, float age, float gait, float flash);
     void BanditCharacter(Point feet, int direction, int clip, float age, float gait, float flash);
