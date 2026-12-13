@@ -191,6 +191,8 @@ void LevelOne::SnapshotHometown()
 void LevelOne::MoveHometownNpc(int index, Point target, float dt)
 {
     auto& n = npcs[index];
+    n.walking = false;
+    n.walkDiagonal = -1;
     if (n.health <= 0 || Distance(n.position, target) < .5f)
     {
         return;
@@ -210,18 +212,13 @@ void LevelOne::MoveHometownNpc(int index, Point target, float dt)
     }
     Point next = n.route[n.routeIndex];
     Point direction = Normalize({next.x - n.position.x, next.y - n.position.y});
-    float step = std::min(Distance(n.position, next), dt * (n.health < 70 ? 1.3f : 2.3f));
+    float step = std::min(Distance(n.position, next), NpcWalking::Step(direction.x, direction.y, dt));
     Point old = n.position, candidate = {old.x + direction.x * step, old.y + direction.y * step};
     if (map.CanOccupy(candidate))
     {
         n.position = candidate;
     }
-    float moved = Distance(old, n.position);
-    n.walking = moved > .001f;
-    n.gait += moved;
-    n.knowledgeTravel += moved;
-    float sx = direction.x - direction.y, sy = direction.x + direction.y;
-    n.direction = std::fabs(sx) > std::fabs(sy) ? (sx < 0 ? 1 : 2) : (sy < 0 ? 3 : 0);
+    RecordNpcMovement(n, old);
 }
 
 void LevelOne::HometownEvent(unsigned flag, int actor, int target, const std::string& text)
@@ -298,6 +295,7 @@ void LevelOne::UpdateHometown(float dt)
         int index = hometown.actors[actor];
         auto& n = npcs[index];
         n.walking = false;
+        n.walkDiagonal = -1;
         n.timer -= dt;
         n.cooldown = std::max(0.f, n.cooldown - dt);
         if (n.health <= 0)

@@ -453,7 +453,8 @@ void LevelOne::UpdateSettlementFinale(float dt)
             return;
         }
         Point direction = Normalize({next.x - old.x, next.y - old.y});
-        Point moved = MoveCombatActor(old, direction, std::min(distance, dt * .6667f), true);
+        Point moved = MoveCombatActor(
+            old, direction, std::min(distance, NpcWalking::Step(direction.x, direction.y, dt)), true);
         if (Distance(old, moved) < .0001f)
         {
             finale.paused = true;
@@ -461,7 +462,8 @@ void LevelOne::UpdateSettlementFinale(float dt)
             return;
         }
         communityScene.positions[0] = moved;
-        communityScene.gait[0] += Distance(old, moved);
+        communityScene.gait[0] += NpcWalking::ScreenDistance(moved.x - old.x, moved.y - old.y);
+        communityScene.diagonals[0] = Renderer::WalkingDiagonal({moved.x - old.x, moved.y - old.y});
         communityScene.clips[0] = 1;
         float x = direction.x - direction.y, y = direction.x + direction.y;
         communityScene.directions[0] = std::fabs(x) > std::fabs(y) ? (x < 0 ? 1 : 2) : (y < 0 ? 3 : 0);

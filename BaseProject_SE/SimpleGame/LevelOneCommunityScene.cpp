@@ -389,10 +389,13 @@ void LevelOne::UpdateCommunityScene(float dt)
         Point direction =
             Normalize({route[step].x - scene.positions[i].x, route[step].y - scene.positions[i].y});
         Point old = scene.positions[i];
-        scene.positions[i] =
-            MoveCombatActor(old, direction, std::min(Distance(old, route[step]), dt * .6667f), true);
+        scene.positions[i] = MoveCombatActor(old,
+            direction,
+            std::min(Distance(old, route[step]), NpcWalking::Step(direction.x, direction.y, dt)),
+            true);
         float moved = Distance(old, scene.positions[i]);
-        scene.gait[i] += moved;
+        scene.gait[i] +=
+            NpcWalking::ScreenDistance(scene.positions[i].x - old.x, scene.positions[i].y - old.y);
         scene.clips[i] = moved > .001f ? 1 : 0;
         scene.diagonals[i] = moved > .001f ? Renderer::WalkingDiagonal(
                                                  {scene.positions[i].x - old.x, scene.positions[i].y - old.y})

@@ -32,7 +32,8 @@ enum class Material
     Flame = 10,
     Resource = 11,
     ResourceFlash = 12,
-    PlayerDiagonal = 13
+    PlayerDiagonal = 13,
+    PlayerDiagonalFlash = 14
 };
 
 enum class ModelKind
@@ -406,13 +407,33 @@ class Renderer
     void Flame(Point base, float scale = 1);
     bool ToCanvas(int x, int y, Point& output) const;
     static int WalkingDiagonal(Point delta);
-    void Character(Point feet, int appearance, int direction, float frame, int motion = 1, int diagonal = -1);
-    void ArmedCharacter(
-        Point feet, int weapon, int direction, float steps, float attackAge, int motion, int diagonal = -1);
+    static int WalkingFacing(Point delta);
+    void Character(Point feet,
+        int appearance,
+        int direction,
+        float frame,
+        int motion = 1,
+        int diagonal = -1,
+        bool npc = true);
+    void ArmedCharacter(Point feet,
+        int weapon,
+        int direction,
+        float steps,
+        float attackAge,
+        int motion,
+        int diagonal = -1,
+        bool npc = false);
     void GuardCharacter(
         Point feet, int direction, float steps, float attackAge, bool walking, int diagonal = -1);
-    void CheckpointAsset(
-        Point feet, int asset, int direction, int clip = 0, float age = 0, bool flash = false);
+    void CheckpointAsset(Point feet,
+        int asset,
+        int direction,
+        int clip = 0,
+        float age = 0,
+        bool flash = false,
+        float gait = 0,
+        bool walking = false,
+        int diagonal = -1);
     void CommunityCharacter(
         Point feet, int asset, int direction, int clip, float age, float gait, int diagonal = -1);
     void CommunityProp(Point feet, int asset, int direction = 0);
@@ -423,20 +444,35 @@ class Renderer
     void BanditProp(Point feet, int asset);
     void DensityProp(Point feet, int asset, int facing, float opacity = 1);
     void FortressRewardProp(Point feet, int asset);
-    void LeaderCharacter(Point feet, int direction, int clip, float age, float gait, float flash);
-    void BanditCharacter(Point feet, int direction, int clip, float age, float gait, float flash);
+    void LeaderCharacter(Point feet,
+        int direction,
+        int clip,
+        float age,
+        float gait,
+        float flash,
+        int diagonal = -1,
+        bool walking = true);
+    void BanditCharacter(Point feet,
+        int direction,
+        int clip,
+        float age,
+        float gait,
+        float flash,
+        int diagonal = -1,
+        bool walking = true);
     void PatrolProp(Point feet, int asset, int direction = 0);
-    void FortressProp(Point feet,int asset,int direction);
+    void FortressProp(Point feet, int asset, int direction);
     void SettledProp(Point feet, int asset);
     void SettledAction(Point feet, int action, float age);
     void FinaleProp(Point feet, int asset, int fire, float age);
     void FinaleAction(Point feet, bool tend, float age);
     void ConvoyProp(Point feet, int asset, int facing = 0);
-    void ConvoyActor(Point feet, int kind, int facing, bool walking, float age, float gait);
+    void ConvoyActor(
+        Point feet, int kind, int facing, bool walking, float age, float gait, int diagonal = -1);
     void CouncilProp(Point feet, int asset);
     void PreparationProp(Point feet, int asset);
     void SurveyProp(Point feet, int asset);
-    void SurveyResident(Point feet, int facing, int clip, float age, float gait);
+    void SurveyResident(Point feet, int facing, int clip, float age, float gait, int diagonal = -1);
     void SurvivorCharacter(
         Point feet, int direction, float steps, bool walking, bool recovered, int diagonal = -1);
     void EquipmentIcon(int weapon, Point topLeft, float size);
@@ -464,7 +500,24 @@ class Renderer
 
     std::vector<ResourceSprite> resourceSprites;
     GLuint resourceAtlas = 0, terrainAtlas = 0;
-    bool DiagonalWalk(Point feet, unsigned asset, int diagonal, float cycle, Color color, float scale = 1);
+
+    // 인물별 클립 정보만 전달하고 프레임 계산과 출력은 이 경로로 모음.
+    struct CharacterClip
+    {
+        unsigned first, frames;
+        float phase;
+        bool loop;
+        float scale;
+        Color tint;
+        bool flash = false;
+        int walkAsset = -1, diagonal = -1;
+        bool endpointSamples = true;
+    };
+
+    static unsigned CharacterSample(float phase, unsigned frames, bool loop, bool endpointSamples = true);
+    void DrawCharacterClip(Point feet, const CharacterClip& clip);
+    bool DiagonalWalk(
+        Point feet, unsigned asset, int diagonal, float cycle, Color color, float scale, bool flash);
     GLuint playerDiagonalAtlas = 0;
     bool LoadResourceAssets();
     void ResourceQuad(unsigned index, Point base, float scale, Color tint, bool flash = false);

@@ -1,4 +1,4 @@
-#include "stdafx.h"
+﻿#include "stdafx.h"
 #include "Renderer.h"
 #include <cmath>
 #include <cstddef>
@@ -121,9 +121,10 @@ void main()
         vec4 s = texture(resourceAtlas,uv);
         c = kind == 12 ? vec4(mix(s.rgb,vec3(1),tint.r),s.a*tint.a) : s*tint;
     }
-    else if (kind == 13)
+    else if (kind == 13 || kind == 14)
     {
-        c = texture(playerDiagonalAtlas, uv) * tint;
+        vec4 s = texture(playerDiagonalAtlas, uv);
+        c = kind == 14 ? vec4(mix(s.rgb,vec3(1),tint.r),s.a*tint.a) : s*tint;
     }
     else if (kind == 9)
     {

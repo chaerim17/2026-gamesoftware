@@ -263,6 +263,19 @@ void LevelOne::UpdateCheckpoint(float dt)
     for (unsigned i = 0; i < checkpoint.guards.size(); ++i)
     {
         checkpoint.flash[i] = std::max(0.f, checkpoint.flash[i] - dt);
+        checkpoint.walking[i] = false;
+        checkpoint.walkDiagonals[i] = -1;
+        Point oldPosition = checkpoint.guards[i];
+        auto recordWalk = [&]()
+        {
+            Point delta = {checkpoint.guards[i].x - oldPosition.x, checkpoint.guards[i].y - oldPosition.y};
+            float moved = Distance(oldPosition, checkpoint.guards[i]);
+            checkpoint.gait[i] += NpcWalking::ScreenDistance(delta.x, delta.y);
+            checkpoint.walking[i] = moved > .001f;
+            checkpoint.walkDiagonals[i] = checkpoint.walking[i] ? Renderer::WalkingDiagonal(delta) : -1;
+            if (checkpoint.walking[i])
+                checkpoint.moveFacings[i] = Renderer::WalkingFacing(delta);
+        };
         if (checkpoint.health[i] <= 0)
         {
             continue;
@@ -275,8 +288,10 @@ void LevelOne::UpdateCheckpoint(float dt)
             Point direction = Normalize({home.x - checkpoint.guards[i].x, home.y - checkpoint.guards[i].y});
             checkpoint.guards[i] = MoveCombatActor(checkpoint.guards[i],
                 direction,
-                std::min(Distance(home, checkpoint.guards[i]), dt * 2.6f),
+                std::min(
+                    Distance(home, checkpoint.guards[i]), NpcWalking::Step(direction.x, direction.y, dt)),
                 true);
+            recordWalk();
             continue;
         }
         checkpoint.attackAge[i] += dt;
@@ -337,12 +352,14 @@ void LevelOne::UpdateCheckpoint(float dt)
             Point direction = Normalize({goal.x - checkpoint.guards[i].x, goal.y - checkpoint.guards[i].y});
             Point next = MoveCombatActor(checkpoint.guards[i],
                 direction,
-                std::min(Distance(goal, checkpoint.guards[i]), dt * 2.2f),
+                std::min(
+                    Distance(goal, checkpoint.guards[i]), NpcWalking::Step(direction.x, direction.y, dt)),
                 true);
             if (Distance(next, checkpoint.center) < 10)
             {
                 checkpoint.guards[i] = next;
             }
+            recordWalk();
         }
     }
 }
@@ -466,7 +483,17 @@ void LevelOne::DrawCheckpoint(Renderer& r, int index)
     Point aim = checkpoint.aims[guard];
     float x = aim.x - aim.y, y = aim.x + aim.y;
     direction = std::fabs(x) > std::fabs(y) ? (x < 0 ? 1 : 2) : (y < 0 ? 3 : 0);
-    r.CheckpointAsset(feet, static_cast<int>(guard), direction, clip, age, checkpoint.flash[guard] > 0);
+    if (checkpoint.walking[guard] && (clip == 0 || clip == 3 || clip == 4))
+        direction = checkpoint.moveFacings[guard];
+    r.CheckpointAsset(feet,
+        static_cast<int>(guard),
+        direction,
+        clip,
+        age,
+        checkpoint.flash[guard] > 0,
+        checkpoint.gait[guard],
+        checkpoint.walking[guard],
+        checkpoint.walkDiagonals[guard]);
     if (Distance(player, checkpoint.guards[guard]) < 14)
     {
         r.Text(feet.x - 45,

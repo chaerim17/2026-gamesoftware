@@ -384,8 +384,10 @@ void LevelOne::UpdateCaravan(float dt)
             Point target = caravan.cartRoute[caravan.cartStep];
             float remaining = Distance(caravan.cart, target);
             Point direction = Normalize({target.x - caravan.cart.x, target.y - caravan.cart.y});
-            Point next = {caravan.cart.x + direction.x * std::min(remaining, dt * 2.4f),
-                caravan.cart.y + direction.y * std::min(remaining, dt * 2.4f)};
+            Point next = {caravan.cart.x + direction.x * std::min(remaining,
+                                                             NpcWalking::Step(direction.x, direction.y, dt)),
+                caravan.cart.y +
+                    direction.y * std::min(remaining, NpcWalking::Step(direction.x, direction.y, dt))};
             if (map.CanOccupy(next))
             {
                 caravan.cart = next;
@@ -415,21 +417,14 @@ void LevelOne::UpdateCaravan(float dt)
         float remaining = Distance(merchant.position, target);
         Point direction = Normalize({target.x - merchant.position.x, target.y - merchant.position.y});
         Point old = merchant.position;
-        Point next = {old.x + direction.x * std::min(remaining, dt * 2.4f),
-            old.y + direction.y * std::min(remaining, dt * 2.4f)};
+        Point next = {
+            old.x + direction.x * std::min(remaining, NpcWalking::Step(direction.x, direction.y, dt)),
+            old.y + direction.y * std::min(remaining, NpcWalking::Step(direction.x, direction.y, dt))};
         if (map.CanOccupy(next))
         {
             merchant.position = next;
         }
-        float moved = Distance(old, merchant.position);
-        merchant.walking = moved > .001f;
-        merchant.gait += moved;
-        merchant.knowledgeTravel += moved;
-        Point actual = {merchant.position.x - old.x, merchant.position.y - old.y};
-        merchant.walkDiagonal = merchant.walking ? Renderer::WalkingDiagonal(actual) : -1;
-        float sx = actual.x - actual.y, sy = actual.x + actual.y;
-        if (merchant.walking)
-            merchant.direction = std::fabs(sx) > std::fabs(sy) ? (sx < 0 ? 1 : 2) : (sy < 0 ? 3 : 0);
+        RecordNpcMovement(merchant, old);
         if (Distance(merchant.position, target) < .1f)
         {
             ++caravan.routeStep;

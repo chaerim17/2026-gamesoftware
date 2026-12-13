@@ -649,12 +649,14 @@ void LevelOne::DrawWorld(Renderer& r)
             bool attack = camp.state == GuardState::Windup || camp.state == GuardState::Strike;
             r.ArmedCharacter(p,
                 0,
-                direction,
+                camp.walking && !attack ? camp.moveFacing : direction,
                 camp.gait,
                 camp.attackAge,
-                attack                                ? 2
-                : camp.state == GuardState::Returning ? 1
-                                                      : 0);
+                attack         ? 2
+                : camp.walking ? 1
+                               : 0,
+                camp.walkDiagonal,
+                true);
             if (camp.state == GuardState::Guarding || camp.state == GuardState::Windup)
             {
                 Point shield =
@@ -859,7 +861,8 @@ void LevelOne::DrawWorld(Renderer& r)
                     age < 1.2f    ? 2
                     : npc.walking ? 1
                                   : 0,
-                    npc.walkDiagonal);
+                    npc.walkDiagonal,
+                    true);
             }
             else
             {
@@ -1043,7 +1046,9 @@ void LevelOne::DrawPlayer(Renderer& r)
         attacking ? attackFacing : facing,
         walkPhase * ResourceAnimation::CombatWalkStride[weapon],
         progress.AttackAnimationAge(attackAge),
-        attacking ? 2 : moving ? 1 : 0,
+        attacking ? 2
+        : moving  ? 1
+                  : 0,
         walkDiagonal);
 }
 

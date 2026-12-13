@@ -161,7 +161,7 @@ void LevelOne::UpdateNpcAftermath(float dt)
         bandit.action = "캠프 경계에서 반환할 상대를 찾음";
         bandit.reason = "받은 식량에 대한 약속은 말이 아니라 실제 반환으로 보인다.";
         bool sees = near(gaar, taren, 12);
-        MoveStoryActor(2, sees ? NpcMeetingPoint(gaar, taren) : map.Camp(), 2.5f, dt);
+        MoveStoryActor(2, sees ? NpcMeetingPoint(gaar, taren) : map.Camp(), dt);
         if (near(gaar, taren) && npcs[taren].supplies < 100)
         {
             --bandit.supplies;

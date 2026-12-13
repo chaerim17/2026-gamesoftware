@@ -317,6 +317,19 @@ void LevelOne::HurtNpc(int target, int actor, int damage)
     }
 }
 
+// 실제 위치 변화로 보행 상태를 한 번에 갱신함. 고향·일반·스토리·상인이 공유함.
+void LevelOne::RecordNpcMovement(Npc& npc, Point previous)
+{
+    Point actual = {npc.position.x - previous.x, npc.position.y - previous.y};
+    float moved = Distance(previous, npc.position);
+    npc.walking = moved > .001f;
+    npc.gait += NpcWalking::ScreenDistance(actual.x, actual.y);
+    npc.knowledgeTravel += moved;
+    npc.walkDiagonal = npc.walking ? Renderer::WalkingDiagonal(actual) : -1;
+    if (npc.walking)
+        npc.direction = Renderer::WalkingFacing(actual);
+}
+
 void LevelOne::UpdateNpcs(float dt)
 {
     while (!moodEvents.empty() && clock - moodEvents.front().time > 60)
@@ -594,24 +607,15 @@ void LevelOne::UpdateNpcs(float dt)
                 ++n.routeIndex;
             Point next = n.routeIndex < n.route.size() ? n.route[n.routeIndex] : n.position;
             Point direction = Normalize({next.x - n.position.x, next.y - n.position.y});
-            float speed = n.action == "도주·안전 확보" ? 2.1f : n.communityRole >= 0 ? 2.4f : 1.2f;
             // 경유점 도착을 방해하는 역방향 밀어내기 없이 경로를 먼저 따라감.
-            float step = std::min(Distance(n.position, next), dt * speed);
+            float step = std::min(Distance(n.position, next), NpcWalking::Step(direction.x, direction.y, dt));
             Point old = n.position, x = {n.position.x + direction.x * step, n.position.y};
             if (map.CanOccupy(x))
                 n.position = x;
             Point y = {n.position.x, n.position.y + direction.y * step};
             if (map.CanOccupy(y))
                 n.position = y;
-            float moved = Distance(old, n.position);
-            n.walking = moved > .001f;
-            n.gait += moved;
-            n.knowledgeTravel += moved;
-            Point actual = {n.position.x - old.x, n.position.y - old.y};
-            n.walkDiagonal = n.walking ? Renderer::WalkingDiagonal(actual) : -1;
-            float sx = actual.x - actual.y, sy = actual.x + actual.y;
-            if (n.walking)
-                n.direction = std::fabs(sx) > std::fabs(sy) ? (sx < 0 ? 1 : 2) : (sy < 0 ? 3 : 0);
+            RecordNpcMovement(n, old);
         }
         if (n.cooldown <= 0 && n.action != "도주·안전 확보")
         {

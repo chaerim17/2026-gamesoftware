@@ -455,6 +455,7 @@ void LevelOne::UpdateSettlementSurvey(float dt)
             continue;
         }
         guide.age += dt;
+        guide.walkDiagonal = -1;
         if (guide.afraid)
         {
             guide.clip = 0;
@@ -473,10 +474,16 @@ void LevelOne::UpdateSettlementSurvey(float dt)
             Point point = guide.route[guide.step];
             Point direction = Normalize({point.x - guide.position.x, point.y - guide.position.y});
             Point old = guide.position;
-            guide.position =
-                MoveCombatActor(old, direction, std::min(Distance(old, point), dt * .6667f), true);
-            guide.gait += Distance(old, guide.position);
-            guide.clip = 1;
+            guide.position = MoveCombatActor(old,
+                direction,
+                std::min(Distance(old, point), NpcWalking::Step(direction.x, direction.y, dt)),
+                true);
+            float moved = Distance(old, guide.position);
+            guide.gait += NpcWalking::ScreenDistance(guide.position.x - old.x, guide.position.y - old.y);
+            guide.clip = moved > .001f ? 1 : 0;
+            guide.walkDiagonal = moved > .001f ? Renderer::WalkingDiagonal(
+                                                     {guide.position.x - old.x, guide.position.y - old.y})
+                                               : -1;
             float angle = std::atan2(direction.x, direction.y);
             guide.facing = (static_cast<int>(std::round(angle / 1.57079632679f)) + 4) % 4;
             continue;
@@ -540,7 +547,7 @@ void LevelOne::DrawSettlementSurvey(Renderer& r, int index)
     if (guide.placed && guide.health > 0)
     {
         Point feet = Project(guide.position);
-        r.SurveyResident(feet, guide.facing, guide.clip, guide.age, guide.gait);
+        r.SurveyResident(feet, guide.facing, guide.clip, guide.age, guide.gait, guide.walkDiagonal);
         if (Distance(player, guide.position) < 10)
         {
             r.Text(feet.x - 60,

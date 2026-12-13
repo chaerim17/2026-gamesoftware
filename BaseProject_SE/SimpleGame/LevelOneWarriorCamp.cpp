@@ -1,4 +1,4 @@
-#include "stdafx.h"
+﻿#include "stdafx.h"
 #include "LevelOne.h"
 #include <algorithm>
 #include <cmath>
@@ -123,6 +123,7 @@ void LevelOne::HurtCampGuard()
 void LevelOne::UpdateWarriorCamp(float dt)
 {
     auto& camp = warriorCamp;
+    camp.walkDiagonal = -1;
     if (!camp.placed)
     {
         return;
@@ -177,7 +178,7 @@ void LevelOne::UpdateWarriorCamp(float dt)
     {
         Point old = camp.guard;
         camp.guard = MoveCombatActor(camp.guard, camp.aim, dt * 3, true);
-        camp.gait += Distance(old, camp.guard);
+        camp.gait += NpcWalking::ScreenDistance(camp.guard.x - old.x, camp.guard.y - old.y);
         if (!camp.struck)
         {
             camp.struck = true;
@@ -255,10 +256,15 @@ void LevelOne::UpdateWarriorCamp(float dt)
         Point target = camp.route[camp.routeStep];
         Point old = camp.guard;
         float remaining = Distance(old, target);
+        Point direction = Normalize({target.x - old.x, target.y - old.y});
         camp.guard = MoveCombatActor(
-            old, Normalize({target.x - old.x, target.y - old.y}), std::min(remaining, dt * 2.f), true);
+            old, direction, std::min(remaining, NpcWalking::Step(direction.x, direction.y, dt)), true);
         camp.walking = Distance(old, camp.guard) > .001f;
-        camp.gait += Distance(old, camp.guard);
+        camp.walkDiagonal =
+            camp.walking ? Renderer::WalkingDiagonal({camp.guard.x - old.x, camp.guard.y - old.y}) : -1;
+        if (camp.walking)
+            camp.moveFacing = Renderer::WalkingFacing({camp.guard.x - old.x, camp.guard.y - old.y});
+        camp.gait += NpcWalking::ScreenDistance(camp.guard.x - old.x, camp.guard.y - old.y);
         if (Distance(camp.guard, target) < .15f)
         {
             ++camp.routeStep;

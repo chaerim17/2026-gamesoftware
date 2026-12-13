@@ -8,8 +8,10 @@
 
 ## NPC 대각선 보행
 
+- 일반 보행 속도·주기는 NpcWalking.h의 화면상 64px/s·64px/주기를 공통 사용한다. NPC gait는 실제 화면 이동 픽셀이고 플레이어 gait와 단위를 구분한다. 인물별 속도나 행렬 야외 배율을 다시 적용하지 않는다. 추격 달리기·공격 돌진은 별도다. 고향 전용 이동과 엔딩 불씨 담당자 접근도 대각선 갱신 대상이다.
 - 마을 주민·보초·본대·생존자는 실제 이동량으로 대각선 걷기를 선택하고 이동 거리로 프레임을 진행한다. 보초 장비와 전용 인물 외형을 보존한다. 상세는 NPC_대각선_보행.md를 따른다.
-- PlayerDiagonals 캐시는 두 열의 12개 그룹이다. PlayerDiagonalLayout.h와 player-diagonals.bin을 함께 재생성한다. NPC 시트 변환은 bake_npc_diagonals.py, 전체 변환은 bake_player_diagonals.py를 사용한다. 게임 빌드·실행·디버깅은 사용자가 담당한다.
+- 인물 렌더링은 CharacterClip → DrawCharacterClip으로 모으고 프레임 계산은 CharacterSample에서 처리한다. 외형별 함수는 데이터 어댑터로 유지한다. 길목 잔병·안내 주민·방패병·산적·대장·튜토리얼과 행렬 전용 인물도 포함한다. 공격 시점·피격 효과와 게임 판정은 유지한다.
+- PlayerDiagonals 캐시는 세 열의 24개 그룹이다. PlayerDiagonalLayout.h와 player-diagonals.bin을 함께 재생성한다. NPC 시트 변환은 bake_npc_diagonals.py, 전체 변환은 bake_player_diagonals.py를 사용한다. 게임 빌드·실행·디버깅은 사용자가 담당한다.
 
 ## 마을 내부 밀도 보강
 

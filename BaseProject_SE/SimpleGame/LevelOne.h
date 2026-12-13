@@ -2,6 +2,7 @@
 #include "LevelMap.h"
 #include "PlayerProgress.h"
 #include "Ui.h"
+#include "NpcWalking.h"
 #include <array>
 #include <random>
 #include <string>
@@ -114,6 +115,7 @@ class LevelOne
     void PlaceVillageGuards();
     bool PlanVillageGuard(int index, int hostile);
     void UpdateNpcs(float dt);
+    void RecordNpcMovement(Npc& npc, Point previous);
     void SetNpcRoutine(int npc);
     void InitializeNpcDaily();
     void SeparateNpcs(float dt);
@@ -399,9 +401,12 @@ class LevelOne
         std::array<Point, 2> aims{};
         std::array<int, 2> health = {100, 85};
         std::array<int, 2> attackState{};
-        std::array<float, 2> attackAge{}, flash{};
+        std::array<float, 2> attackAge{}, flash{}, gait{};
+        std::array<int, 2> walkDiagonals{{-1, -1}}, moveFacings{};
+        std::array<bool, 2> walking{};
         std::vector<Point> trail;
     } checkpoint;
+
     void BeginCheckpoint();
     Point CheckpointPoint(float x, float y) const;
     Point CheckpointLocal(Point position) const;
@@ -460,7 +465,7 @@ class LevelOne
     struct SurveyGuide
     {
         Point position = {}, target = {};
-        int health = 100, stop = 0, clip = 0, facing = 0;
+        int health = 100, stop = 0, clip = 0, facing = 0, walkDiagonal = -1;
         bool placed = false, afraid = false;
         float age = 0, gait = 0, wait = 4;
         std::vector<Point> route;
@@ -757,9 +762,9 @@ class LevelOne
     {
         Point position = {}, home = {}, returnPoint = {}, leashCenter = {};
         BanditState state = BanditState::Idle;
-        int health = 0, clip = 0, facing = 0;
+        int health = 0, clip = 0, facing = 0, walkDiagonal = -1;
         float age = 0, gait = 0, cooldown = 0, repath = 0, flash = 0, respawn = 0;
-        bool attackHit = false;
+        bool attackHit = false, walking = false;
         bool patrol = false;
         int patrolStop = 0, patrolHomeStop = 0, patrolDirection = 1;
         float patrolWait = 0;
@@ -919,7 +924,7 @@ class LevelOne
     bool IsStoryActor(int npc) const;
     void BeginNpcStory();
     void UpdateNpcStory(float dt);
-    void MoveStoryActor(int actor, Point target, float speed, float dt);
+    void MoveStoryActor(int actor, Point target, float dt);
     void RememberStory(int actor, int memory);
     void MarkStoryAttack(int actor, Point target);
     void SetSupplyPhase(SupplyPhase phase, const std::string& reason);
@@ -993,7 +998,7 @@ class LevelOne
         Point site = {}, guard = {}, aim = {1, 0};
         std::vector<Point> breadcrumbs, route;
         size_t routeStep = 0;
-        int health = 110;
+        int health = 110, walkDiagonal = -1, moveFacing = 0;
         float timer = 0, attackAge = 10, gait = 0, flash = 0, pathTimer = 0;
         GuardState state = GuardState::Guarding;
         bool struck = false;

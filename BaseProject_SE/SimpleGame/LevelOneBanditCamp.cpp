@@ -139,6 +139,7 @@ void LevelOne::SetBanditState(BanditActor& actor, BanditState state, int clip)
 
 void LevelOne::MoveBandit(BanditActor& actor, Point goal, float speed, float dt)
 {
+    Point oldPosition = actor.position;
     Point target = goal;
     actor.repath -= dt;
     if (!map.ClearLine(actor.position, goal))
@@ -155,7 +156,8 @@ void LevelOne::MoveBandit(BanditActor& actor, Point goal, float speed, float dt)
             target = actor.route[actor.step];
     }
     Point direction = Normalize({target.x - actor.position.x, target.y - actor.position.y});
-    float remaining = std::min(speed * dt, Distance(actor.position, target));
+    float remaining = std::min(actor.clip == 1 ? NpcWalking::Step(direction.x, direction.y, dt) : speed * dt,
+        Distance(actor.position, target));
     while (remaining > .0001f)
     {
         float step = std::min(.12f, remaining);
@@ -198,10 +200,15 @@ void LevelOne::MoveBandit(BanditActor& actor, Point goal, float speed, float dt)
         }
         Point movement = {next.x - actor.position.x, next.y - actor.position.y};
         actor.position = next;
-        actor.gait += step;
+        actor.gait += NpcWalking::ScreenDistance(movement.x, movement.y);
         remaining -= step;
         actor.facing = BanditFacing(movement);
     }
+    actor.walking = Distance(oldPosition, actor.position) > .001f;
+    actor.walkDiagonal =
+        actor.walking
+            ? Renderer::WalkingDiagonal({actor.position.x - oldPosition.x, actor.position.y - oldPosition.y})
+            : -1;
 }
 
 void LevelOne::UpdateBanditCamp(float dt)
@@ -219,6 +226,8 @@ void LevelOne::UpdateBanditCamp(float dt)
     for (auto& actor : camp.actors)
     {
         actor.age += dt;
+        actor.walking = false;
+        actor.walkDiagonal = -1;
         actor.cooldown = std::max(0.f, actor.cooldown - dt);
         actor.flash = std::max(0.f, actor.flash - dt);
         if (actor.health <= 0)
@@ -451,7 +460,8 @@ void LevelOne::DrawBanditCamp(Renderer& r, int index)
         return;
     const auto& actor = banditCamp.actors[index];
     Point p = Project(actor.position);
-    r.BanditCharacter(p, actor.facing, actor.clip, actor.age, actor.gait, actor.flash);
+    r.BanditCharacter(
+        p, actor.facing, actor.clip, actor.age, actor.gait, actor.flash, actor.walkDiagonal, actor.walking);
     if (actor.health > 0 && Distance(player, actor.position) < 12)
     {
         r.Text(p.x - 24, p.y - 86, "산적", {.9f, .75f, .65f}, 1.f);

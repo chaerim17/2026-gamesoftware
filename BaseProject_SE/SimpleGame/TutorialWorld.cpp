@@ -244,7 +244,8 @@ void Tutorial::DrawPerson(Renderer& r, Vec p, Color, bool isPlayer, float phase,
         isPlayer ? 0 : 1 + appearance % 5,
         direction,
         frame,
-        (isPlayer ? moving : npcs[appearance].walking) ? 1 : 0);
+        (isPlayer ? moving : npcs[appearance].walking) ? 1 : 0,
+        isPlayer ? -1 : npcs[appearance].walkDiagonal, !isPlayer);
 }
 
 void Tutorial::DrawFire(Renderer& r)

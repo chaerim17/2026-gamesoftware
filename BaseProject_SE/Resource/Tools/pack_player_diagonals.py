@@ -14,10 +14,10 @@ width, height = manifest['frame_size']
 frames = manifest['frames']
 anchor_x, anchor_y = manifest['anchor']
 assert (width, height, frames, anchor_x, anchor_y) == (192, 192, 8, 96, 144)
-# Each group occupies four rows in one of two columns. Directions are screen directions.
+# Each group occupies four rows in one of three columns. Directions are screen directions.
 directions = ('SW', 'SE', 'NE', 'NW')
-assets = ('PlayerSword', 'PlayerSpear', 'human', 'VillageGuard') + tuple('CommunityActor'+str(i) for i in range(7)) + ('InjuredSurvivor',)
-columns = 2
+assets = ('PlayerSword', 'PlayerSpear', 'human', 'VillageGuard') + tuple('CommunityActor'+str(i) for i in range(7)) + ('InjuredSurvivor','SurveyResident','BanditWalk','BanditRun','LeaderWalk','LeaderRun','CheckpointWarriorWalk','CheckpointWarriorCardinal','CheckpointSentryWalk','CheckpointSentryCardinal','ConvoyTransportWalk','ConvoyElderWalk','ConvoyInjuredWalk')
+columns = 3
 atlas = Image.new('RGBA', (width * frames * columns, height * 4 * ((len(assets)+columns-1)//columns)))
 digest = hashlib.sha256((OUT / 'manifest.json').read_bytes())
 digest.update(Path(__file__).read_bytes())
@@ -46,7 +46,10 @@ constexpr unsigned AtlasWidth={atlas.width}, AtlasHeight={atlas.height}, Rows={4
 constexpr unsigned FrameSize={width}, Frames={frames}, AnchorX={anchor_x}, AnchorY={anchor_y};
 constexpr std::uint32_t Magic=0x{magic:08x}u, FingerprintLow=0x{identity & 0xffffffff:08x}u, FingerprintHigh=0x{identity >> 32:08x}u;
 constexpr unsigned Columns={columns}, Human=2, Guard=3, CommunityFirst=4, Survivor=11;
-// Groups: sword, spear, human, guard, community 0..6, survivor. Directions: SW, SE, NE, NW.
+constexpr unsigned Survey=12, BanditWalk=13, BanditRun=14, LeaderWalk=15, LeaderRun=16;
+constexpr unsigned CheckpointWarriorWalk=17, CheckpointWarriorCardinal=18, CheckpointSentryWalk=19, CheckpointSentryCardinal=20, ConvoyFirst=21;
+// Groups: player/base, community/survivor, survey, bandit/leader walks and runs, remnants, convoy.
+// Direction rows: SW, SE, NE, NW; remnant Cardinal groups: front, left, right, back.
 }}
 ''', encoding='utf-8')
 print('PLAYER_DIAGONALS_PACKED', len(payload), f'{identity:016x}')

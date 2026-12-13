@@ -68,6 +68,7 @@ bool LevelOne::LeaderThreatNear(Point point) const
 void LevelOne::MoveBanditLeader(Point goal, float speed, float dt)
 {
     auto& actor = banditLeader.actor;
+    Point oldPosition = actor.position;
     actor.repath -= dt;
     Point target = goal;
     if (!map.ClearLine(actor.position, goal))
@@ -85,7 +86,8 @@ void LevelOne::MoveBanditLeader(Point goal, float speed, float dt)
         target = actor.route[actor.step];
     }
     Point direction = Normalize({target.x - actor.position.x, target.y - actor.position.y});
-    float remaining = std::min(speed * dt, Distance(actor.position, target));
+    float remaining = std::min(actor.clip == 1 ? NpcWalking::Step(direction.x, direction.y, dt) : speed * dt,
+        Distance(actor.position, target));
     while (remaining > .0001f)
     {
         float step = std::min(.12f, remaining);
@@ -95,10 +97,15 @@ void LevelOne::MoveBanditLeader(Point goal, float speed, float dt)
             !BanditCanOccupy(next, false) || (health > 0 && Distance(next, player) < .7f))
             break;
         actor.position = next;
-        actor.gait += step;
+        actor.gait += NpcWalking::ScreenDistance(direction.x * step, direction.y * step);
         actor.facing = BanditFacing(direction);
         remaining -= step;
     }
+    actor.walking = Distance(oldPosition, actor.position) > .001f;
+    actor.walkDiagonal =
+        actor.walking
+            ? Renderer::WalkingDiagonal({actor.position.x - oldPosition.x, actor.position.y - oldPosition.y})
+            : -1;
 }
 
 void LevelOne::DiscoverBanditLeader()
@@ -118,6 +125,8 @@ void LevelOne::UpdateBanditLeader(float dt)
     auto& leader = banditLeader;
     auto& actor = leader.actor;
     actor.age += dt;
+    actor.walking = false;
+    actor.walkDiagonal = -1;
     actor.flash = std::max(0.f, actor.flash - dt);
     actor.cooldown = std::max(0.f, actor.cooldown - dt);
     if (actor.health <= 0)
@@ -288,7 +297,8 @@ void LevelOne::DrawBanditLeader(Renderer& r)
         return;
     const auto& actor = banditLeader.actor;
     Point p = Project(actor.position);
-    r.LeaderCharacter(p, actor.facing, actor.clip, actor.age, actor.gait, actor.flash);
+    r.LeaderCharacter(
+        p, actor.facing, actor.clip, actor.age, actor.gait, actor.flash, actor.walkDiagonal, actor.walking);
     if (actor.health <= 0 || Distance(player, actor.position) > 14)
         return;
     r.Text(p.x - 34, p.y - 100, "산적 대장", {1, .7f, .35f}, 1.f);

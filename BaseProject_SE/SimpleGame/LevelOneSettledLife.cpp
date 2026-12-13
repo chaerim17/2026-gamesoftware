@@ -392,13 +392,15 @@ void LevelOne::UpdateSettledLife(float dt)
         {
             Point old = communityScene.positions[actor], target = routine.route[routine.step];
             Point direction = Normalize({target.x - old.x, target.y - old.y});
-            Point next = MoveCombatActor(
-                old, direction, std::min(Distance(old, target), dt * (actor == 3 ? .4f : .6667f)), true);
+            Point next = MoveCombatActor(old,
+                direction,
+                std::min(Distance(old, target), NpcWalking::Step(direction.x, direction.y, dt)),
+                true);
             float moved = Distance(old, next);
             communityScene.positions[actor] = next;
             communityScene.diagonals[actor] =
                 moved > .0001f ? Renderer::WalkingDiagonal({next.x - old.x, next.y - old.y}) : -1;
-            communityScene.gait[actor] += moved;
+            communityScene.gait[actor] += NpcWalking::ScreenDistance(next.x - old.x, next.y - old.y);
             routine.walking = moved > .0001f;
             communityScene.clips[actor] = routine.walking ? 1 : 0;
             routine.stalled = routine.walking ? 0 : routine.stalled + dt;
@@ -534,7 +536,8 @@ bool LevelOne::DrawSettledMember(Renderer& r, int actor)
             routine.facing,
             routine.walking,
             communityScene.ages[actor],
-            communityScene.gait[actor]);
+            communityScene.gait[actor],
+            communityScene.diagonals[actor]);
         return true;
     }
     return false;

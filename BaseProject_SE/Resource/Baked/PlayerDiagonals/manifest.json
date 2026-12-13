@@ -348,6 +348,346 @@
           "yaw_radians": 4.71238898038469
         }
       }
+    },
+    "SurveyResident": {
+      "source": "SettlementSurvey\\Settlement_Survey_Resident.glb",
+      "clip": "COMM_Walk",
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "render_scale": 1.0,
+      "sheets": {
+        "SW": {
+          "file": "SurveyResident_Walk_SW.png",
+          "yaw_radians": 0
+        },
+        "SE": {
+          "file": "SurveyResident_Walk_SE.png",
+          "yaw_radians": 1.5707963267948966
+        },
+        "NE": {
+          "file": "SurveyResident_Walk_NE.png",
+          "yaw_radians": 3.141592653589793
+        },
+        "NW": {
+          "file": "SurveyResident_Walk_NW.png",
+          "yaw_radians": 4.71238898038469
+        }
+      }
+    },
+    "BanditWalk": {
+      "source": "BanditCamp\\Common_Bandit.glb",
+      "clip": "BANDIT_Walk",
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "render_scale": 1.0,
+      "sheets": {
+        "SW": {
+          "file": "BanditWalk_Walk_SW.png",
+          "yaw_radians": 0
+        },
+        "SE": {
+          "file": "BanditWalk_Walk_SE.png",
+          "yaw_radians": 1.5707963267948966
+        },
+        "NE": {
+          "file": "BanditWalk_Walk_NE.png",
+          "yaw_radians": 3.141592653589793
+        },
+        "NW": {
+          "file": "BanditWalk_Walk_NW.png",
+          "yaw_radians": 4.71238898038469
+        }
+      }
+    },
+    "BanditRun": {
+      "source": "BanditCamp\\Common_Bandit.glb",
+      "clip": "BANDIT_Run",
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "render_scale": 1.0,
+      "sheets": {
+        "SW": {
+          "file": "BanditRun_Walk_SW.png",
+          "yaw_radians": 0
+        },
+        "SE": {
+          "file": "BanditRun_Walk_SE.png",
+          "yaw_radians": 1.5707963267948966
+        },
+        "NE": {
+          "file": "BanditRun_Walk_NE.png",
+          "yaw_radians": 3.141592653589793
+        },
+        "NW": {
+          "file": "BanditRun_Walk_NW.png",
+          "yaw_radians": 4.71238898038469
+        }
+      }
+    },
+    "LeaderWalk": {
+      "source": "BanditLeader\\Bandit_Leader.glb",
+      "clip": "LEADER_Walk",
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "render_scale": 1.0,
+      "sheets": {
+        "SW": {
+          "file": "LeaderWalk_Walk_SW.png",
+          "yaw_radians": 0
+        },
+        "SE": {
+          "file": "LeaderWalk_Walk_SE.png",
+          "yaw_radians": 1.5707963267948966
+        },
+        "NE": {
+          "file": "LeaderWalk_Walk_NE.png",
+          "yaw_radians": 3.141592653589793
+        },
+        "NW": {
+          "file": "LeaderWalk_Walk_NW.png",
+          "yaw_radians": 4.71238898038469
+        }
+      }
+    },
+    "LeaderRun": {
+      "source": "BanditLeader\\Bandit_Leader.glb",
+      "clip": "LEADER_Run",
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "render_scale": 1.0,
+      "sheets": {
+        "SW": {
+          "file": "LeaderRun_Walk_SW.png",
+          "yaw_radians": 0
+        },
+        "SE": {
+          "file": "LeaderRun_Walk_SE.png",
+          "yaw_radians": 1.5707963267948966
+        },
+        "NE": {
+          "file": "LeaderRun_Walk_NE.png",
+          "yaw_radians": 3.141592653589793
+        },
+        "NW": {
+          "file": "LeaderRun_Walk_NW.png",
+          "yaw_radians": 4.71238898038469
+        }
+      }
+    },
+    "CheckpointWarriorWalk": {
+      "source": "Checkpoint\\Remnant_Toll_Warrior.glb",
+      "clip": "Unified_Walk",
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "render_scale": 0.9252957449012656,
+      "sheets": {
+        "SW": {
+          "file": "CheckpointWarriorWalk_Walk_SW.png",
+          "yaw_radians": 0
+        },
+        "SE": {
+          "file": "CheckpointWarriorWalk_Walk_SE.png",
+          "yaw_radians": 1.5707963267948966
+        },
+        "NE": {
+          "file": "CheckpointWarriorWalk_Walk_NE.png",
+          "yaw_radians": 3.141592653589793
+        },
+        "NW": {
+          "file": "CheckpointWarriorWalk_Walk_NW.png",
+          "yaw_radians": 4.71238898038469
+        }
+      },
+      "animation_source": "Player_Sword/Sword_Walk"
+    },
+    "CheckpointWarriorCardinal": {
+      "source": "Checkpoint\\Remnant_Toll_Warrior.glb",
+      "clip": "Unified_Walk",
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "render_scale": 0.9252957449012656,
+      "sheets": {
+        "SW": {
+          "file": "CheckpointWarriorCardinal_Walk_SW.png",
+          "yaw_radians": 0.7853981633974483
+        },
+        "SE": {
+          "file": "CheckpointWarriorCardinal_Walk_SE.png",
+          "yaw_radians": -0.7853981633974483
+        },
+        "NE": {
+          "file": "CheckpointWarriorCardinal_Walk_NE.png",
+          "yaw_radians": 2.356194490192345
+        },
+        "NW": {
+          "file": "CheckpointWarriorCardinal_Walk_NW.png",
+          "yaw_radians": 3.9269908169872414
+        }
+      },
+      "animation_source": "Player_Sword/Sword_Walk"
+    },
+    "CheckpointSentryWalk": {
+      "source": "Checkpoint\\Remnant_Sentry.glb",
+      "clip": "Unified_Walk",
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "render_scale": 0.6818905830166665,
+      "sheets": {
+        "SW": {
+          "file": "CheckpointSentryWalk_Walk_SW.png",
+          "yaw_radians": 0
+        },
+        "SE": {
+          "file": "CheckpointSentryWalk_Walk_SE.png",
+          "yaw_radians": 1.5707963267948966
+        },
+        "NE": {
+          "file": "CheckpointSentryWalk_Walk_NE.png",
+          "yaw_radians": 3.141592653589793
+        },
+        "NW": {
+          "file": "CheckpointSentryWalk_Walk_NW.png",
+          "yaw_radians": 4.71238898038469
+        }
+      },
+      "animation_source": "Player_Spear/Spear_Walk"
+    },
+    "CheckpointSentryCardinal": {
+      "source": "Checkpoint\\Remnant_Sentry.glb",
+      "clip": "Unified_Walk",
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "render_scale": 0.6818905830166665,
+      "sheets": {
+        "SW": {
+          "file": "CheckpointSentryCardinal_Walk_SW.png",
+          "yaw_radians": 0.7853981633974483
+        },
+        "SE": {
+          "file": "CheckpointSentryCardinal_Walk_SE.png",
+          "yaw_radians": -0.7853981633974483
+        },
+        "NE": {
+          "file": "CheckpointSentryCardinal_Walk_NE.png",
+          "yaw_radians": 2.356194490192345
+        },
+        "NW": {
+          "file": "CheckpointSentryCardinal_Walk_NW.png",
+          "yaw_radians": 3.9269908169872414
+        }
+      },
+      "animation_source": "Player_Spear/Spear_Walk"
+    },
+    "ConvoyTransportWalk": {
+      "source": "ConvoyArrival\\Stretcher_Transport_Walk.glb",
+      "clip": "STRETCHER_Transport_Walk",
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "render_scale": 0.8483143727972058,
+      "sheets": {
+        "SW": {
+          "file": "ConvoyTransportWalk_Walk_SW.png",
+          "yaw_radians": 0
+        },
+        "SE": {
+          "file": "ConvoyTransportWalk_Walk_SE.png",
+          "yaw_radians": 1.5707963267948966
+        },
+        "NE": {
+          "file": "ConvoyTransportWalk_Walk_NE.png",
+          "yaw_radians": 3.141592653589793
+        },
+        "NW": {
+          "file": "ConvoyTransportWalk_Walk_NW.png",
+          "yaw_radians": 4.71238898038469
+        }
+      }
+    },
+    "ConvoyElderWalk": {
+      "source": "ConvoyArrival\\Refugee_Elder_Travel.glb",
+      "clip": "ELDER_Slow_Walk",
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "render_scale": 1.0,
+      "sheets": {
+        "SW": {
+          "file": "ConvoyElderWalk_Walk_SW.png",
+          "yaw_radians": 0
+        },
+        "SE": {
+          "file": "ConvoyElderWalk_Walk_SE.png",
+          "yaw_radians": 1.5707963267948966
+        },
+        "NE": {
+          "file": "ConvoyElderWalk_Walk_NE.png",
+          "yaw_radians": 3.141592653589793
+        },
+        "NW": {
+          "file": "ConvoyElderWalk_Walk_NW.png",
+          "yaw_radians": 4.71238898038469
+        }
+      }
+    },
+    "ConvoyInjuredWalk": {
+      "source": "ConvoyArrival\\Refugee_Injured_Travel.glb",
+      "clip": "SURV_Injured_Limp",
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "render_scale": 1.0,
+      "sheets": {
+        "SW": {
+          "file": "ConvoyInjuredWalk_Walk_SW.png",
+          "yaw_radians": 0
+        },
+        "SE": {
+          "file": "ConvoyInjuredWalk_Walk_SE.png",
+          "yaw_radians": 1.5707963267948966
+        },
+        "NE": {
+          "file": "ConvoyInjuredWalk_Walk_NE.png",
+          "yaw_radians": 3.141592653589793
+        },
+        "NW": {
+          "file": "ConvoyInjuredWalk_Walk_NW.png",
+          "yaw_radians": 4.71238898038469
+        }
+      }
     }
   }
 }

@@ -226,7 +226,7 @@ void LevelOne::SnapshotNpcStory()
     data[47] = supplyStory.reserved;
 }
 
-void LevelOne::MoveStoryActor(int actor, Point target, float speed, float dt)
+void LevelOne::MoveStoryActor(int actor, Point target, float dt)
 {
     auto& npc = npcs[supplyStory.actors[actor]];
     if (npc.health <= 0 || Distance(npc.position, target) < .4f)
@@ -248,22 +248,14 @@ void LevelOne::MoveStoryActor(int actor, Point target, float speed, float dt)
     }
     Point next = npc.route[npc.routeIndex];
     Point direction = Normalize({next.x - npc.position.x, next.y - npc.position.y});
-    float step = std::min(Distance(npc.position, next), speed * dt);
+    float step = std::min(Distance(npc.position, next), NpcWalking::Step(direction.x, direction.y, dt));
     Point old = npc.position;
     Point candidate = {old.x + direction.x * step, old.y + direction.y * step};
     if (map.CanOccupy(candidate))
     {
         npc.position = candidate;
     }
-    float moved = Distance(old, npc.position);
-    npc.walking = moved > .001f;
-    npc.gait += moved;
-    npc.knowledgeTravel += moved;
-    Point actual = {npc.position.x - old.x, npc.position.y - old.y};
-    npc.walkDiagonal = npc.walking ? Renderer::WalkingDiagonal(actual) : -1;
-    float sx = actual.x - actual.y, sy = actual.x + actual.y;
-    if (npc.walking)
-        npc.direction = std::fabs(sx) > std::fabs(sy) ? (sx < 0 ? 1 : 2) : (sy < 0 ? 3 : 0);
+    RecordNpcMovement(npc, old);
 }
 
 void LevelOne::SetSupplyPhase(SupplyPhase phase, const std::string& reason)
@@ -406,7 +398,7 @@ void LevelOne::UpdateNpcStory(float dt)
                 Point meeting = Distance(taren.position, map.Villages()[2].center) < 10
                                     ? maro.position
                                     : map.Villages()[2].center;
-                MoveStoryActor(1, meeting, 3.2f, dt);
+                MoveStoryActor(1, meeting, dt);
             }
             if (taren.health > 0 && Distance(taren.position, maro.position) < 2.2f &&
                 map.ClearLine(taren.position, maro.position))
@@ -456,7 +448,7 @@ void LevelOne::UpdateNpcStory(float dt)
             else if (story.banditState != 2 || Distance(gaar.position, maro.position) > 3)
             {
                 story.riskWait = 0;
-                MoveStoryActor(0, map.Camp(), 2.7f, dt);
+                MoveStoryActor(0, map.Camp(), dt);
             }
             else
             {
@@ -485,7 +477,7 @@ void LevelOne::UpdateNpcStory(float dt)
                 {
                     escort = maro.position;
                 }
-                MoveStoryActor(1, escort, 3.4f, dt);
+                MoveStoryActor(1, escort, dt);
             }
             bool nearPlayer =
                 health > 0 && Distance(player, maro.position) < 8 && map.ClearLine(player, maro.position);
@@ -549,14 +541,13 @@ void LevelOne::UpdateNpcStory(float dt)
                 story.delivered ? "판매를 마치고 교역마을로 귀환" : "보급 계획을 접고 안전한 마을로 후퇴";
             maro.reason = story.delivered ? "이익을 지키고 다음 거래를 준비하려 함"
                                           : "부상과 위험 때문에 목표를 수정함";
-            MoveStoryActor(0, map.Villages()[2].center, 3.f, dt);
+            MoveStoryActor(0, map.Villages()[2].center, dt);
             if (taren.health > 0)
             {
                 MoveStoryActor(1,
                     story.delivered || Distance(taren.position, maro.position) > 12
                         ? map.Camp()
                         : map.Villages()[2].center,
-                    3.2f,
                     dt);
             }
             if (Distance(maro.position, map.Villages()[2].center) < 3)
@@ -594,7 +585,7 @@ void LevelOne::UpdateNpcStory(float dt)
             gaar.action = "확보한 식량을 챙기거나 다쳐서 은신처로 복귀";
             gaar.reason =
                 story.appeased ? "물자를 나눠 받은 약속을 지키기로 함" : "죽음의 위험이 약탈 이익보다 큼";
-            MoveStoryActor(2, story.hideout, 3.3f, dt);
+            MoveStoryActor(2, story.hideout, dt);
         }
         else if (story.phase == SupplyPhase::Travelling && seesMerchant && story.cargo > 0)
         {
@@ -629,7 +620,7 @@ void LevelOne::UpdateNpcStory(float dt)
                 story.banditState = 2;
                 gaar.action = "약한 행렬에 식량 약탈 시도";
                 gaar.reason = "호위 전력보다 굶주림이 더 절박하다고 판단";
-                MoveStoryActor(2, maro.position, 3.2f, dt);
+                MoveStoryActor(2, maro.position, dt);
                 if (gaar.cooldown == 0 && Distance(gaar.position, maro.position) < 2 &&
                     map.ClearLine(gaar.position, maro.position))
                 {
@@ -655,7 +646,7 @@ void LevelOne::UpdateNpcStory(float dt)
         }
         else
         {
-            MoveStoryActor(2, supplyStory.ambush, 2.5f, dt);
+            MoveStoryActor(2, supplyStory.ambush, dt);
         }
     }
     if (taren.health > 0 && gaar.health > 0 && story.banditState == 2 &&
@@ -680,7 +671,7 @@ void LevelOne::UpdateNpcStory(float dt)
             maro.personalGoal = "마친 거래의 이익과 재고를 지키고 다음 손님을 찾는다.";
             maro.action = "교역마을에서 다음 거래를 준비";
             maro.reason = "완료·실패한 거래를 기억하며 재고와 몸 상태를 정비";
-            MoveStoryActor(0, map.Villages()[2].center, 2.5f, dt);
+            MoveStoryActor(0, map.Villages()[2].center, dt);
         }
         if (taren.health > 0)
         {
@@ -694,7 +685,7 @@ void LevelOne::UpdateNpcStory(float dt)
             const Point offsets[] = {{3, 0}, {0, 3}, {-3, 0}, {0, -3}};
             Point offset = offsets[static_cast<int>(clock / 8) % 4];
             Point target = {camp.x + offset.x, camp.y + offset.y};
-            MoveStoryActor(1, map.CanOccupy(target) ? target : camp, 2.8f, dt);
+            MoveStoryActor(1, map.CanOccupy(target) ? target : camp, dt);
         }
     }
     // Immediate, local self-defense follows actual attacks; strangers are not blamed by rumor alone.

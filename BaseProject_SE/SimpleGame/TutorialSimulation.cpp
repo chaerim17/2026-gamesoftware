@@ -334,16 +334,17 @@ void Tutorial::Route(Npc& n, Vec destination)
     n.path.push_back(start);
 }
 
-void Tutorial::MoveNpc(Npc& n, float dt, float speed)
+void Tutorial::MoveNpc(Npc& n, float dt)
 {
     n.walking = false;
+    n.walkDiagonal = -1;
     while (!n.path.empty() && Distance(n.pos, n.path.back()) < .1f)
         n.path.pop_back();
     if (n.path.empty())
         return;
     Vec target = n.path.back();
     float d = Distance(n.pos, target);
-    float amount = std::min(d, speed * dt);
+    float amount = std::min(d, NpcWalking::Step((target.x - n.pos.x) / d, (target.y - n.pos.y) / d, dt));
     Vec old = n.pos,
         next = {n.pos.x + (target.x - n.pos.x) / d * amount, n.pos.y + (target.y - n.pos.y) / d * amount};
     if (!Walkable(next))
@@ -353,8 +354,9 @@ void Tutorial::MoveNpc(Npc& n, float dt, float speed)
         return;
     }
     n.pos = next;
-    n.walking = true;
-    n.gait += amount * 3.5f;
+    n.walking = amount > .001f;
+    n.walkDiagonal = n.walking ? Renderer::WalkingDiagonal({next.x - old.x, next.y - old.y}) : -1;
+    n.gait += NpcWalking::ScreenDistance(next.x - old.x, next.y - old.y);
     float dx = (next.x - old.x) - (next.y - old.y), dy = (next.x - old.x) + (next.y - old.y);
     n.direction = std::fabs(dx) > std::fabs(dy) ? (dx < 0 ? 1 : 2) : (dy < 0 ? 3 : 0);
 }
@@ -490,7 +492,7 @@ void Tutorial::UpdateSimulation(float dt)
                 n.cooldown = 1.5f;
                 RecordEvent(n.pos, std::string(n.name) + "이 자신을 공격한 플레이어에게 보복");
             }
-            MoveNpc(n, dt, 2.f);
+            MoveNpc(n, dt);
             continue;
         }
         if (n.decision <= 0)
@@ -666,7 +668,7 @@ void Tutorial::UpdateSimulation(float dt)
                 }
             }
         }
-        MoveNpc(n, dt, n.action == "위험 회피·도주" ? 2.2f : 1.2f);
+        MoveNpc(n, dt);
         if (n.role == Role::Priest && playerHealth < 100 && Distance(n.pos, player) < 2.4f &&
             n.cooldown <= 0 && n.supplies > 0)
         {

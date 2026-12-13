@@ -1,4 +1,5 @@
 ﻿#include "stdafx.h"
+#include "NpcWalking.h"
 #include "Renderer.h"
 #include "../Resource/Baked/AnimationLayout.h"
 #include "../Resource/Baked/PlayerDiagonals/PlayerDiagonalLayout.h"
@@ -142,23 +143,30 @@ void Renderer::BanditProp(Point feet, int asset)
         BanditCampResources::PropFirst[asset], feet, 1.f / BanditCampResources::PropScales[asset], {1, 1, 1});
 }
 
-void Renderer::BanditCharacter(Point feet, int direction, int clip, float age, float gait, float flash)
+void Renderer::BanditCharacter(
+    Point feet, int direction, int clip, float age, float gait, float flash, int diagonal, bool walking)
 {
     if (direction < 0 || direction > 3 || clip < 0 || clip > 8)
         return;
-    const auto& animation = BanditCampResources::Clips[clip];
-    float phase =
-        animation.speed > 0 ? gait / (animation.speed * animation.seconds) : age / animation.seconds;
-    if (animation.loop)
-        phase -= std::floor(phase);
-    else
-        phase = std::min(1.f, std::max(0.f, phase));
-    unsigned frame = std::min(animation.frames - 1, static_cast<unsigned>(phase * animation.frames));
-    ResourceQuad(BanditCampResources::ActorFirst[direction] + animation.offset + frame,
-        feet,
-        1.f / BanditCampResources::ActorScales[direction],
-        {1, 1, 1},
-        flash > 0);
+    if (!walking && (clip == 1 || clip == 2))
+        clip = 0;
+    const auto& a = BanditCampResources::Clips[clip];
+    float phase = a.speed > 0 ? gait / (clip == 2 ? NpcWalking::RunStridePixels : NpcWalking::StridePixels)
+                              : age / a.seconds;
+    int asset = clip == 1   ? static_cast<int>(PlayerDiagonalAnimation::BanditWalk)
+                : clip == 2 ? static_cast<int>(PlayerDiagonalAnimation::BanditRun)
+                            : -1;
+    DrawCharacterClip(feet,
+        {BanditCampResources::ActorFirst[direction] + a.offset,
+            a.frames,
+            phase,
+            a.loop,
+            1.f / BanditCampResources::ActorScales[direction],
+            {1, 1, 1},
+            flash > 0,
+            asset,
+            diagonal,
+            false});
 }
 
 void Renderer::DensityProp(Point feet, int asset, int facing, float opacity)
@@ -180,24 +188,29 @@ void Renderer::FortressRewardProp(Point feet, int asset)
         FortressRewardResources::First[asset], feet, 1.f / FortressRewardResources::Scales[asset], {1, 1, 1});
 }
 
-void Renderer::LeaderCharacter(Point feet, int direction, int clip, float age, float gait, float flash)
+void Renderer::LeaderCharacter(
+    Point feet, int direction, int clip, float age, float gait, float flash, int diagonal, bool walking)
 {
     if (direction < 0 || direction > 3 || clip < 0 || clip > 11)
         return;
-    const auto& animation = LeaderResources::Clips[clip];
-    float phase =
-        animation.speed > 0 ? gait / (animation.speed * animation.seconds) : age / animation.seconds;
-    if (animation.loop)
-        phase -= std::floor(phase);
-    else
-        phase = std::min(1.f, std::max(0.f, phase));
-    unsigned frame = std::min(animation.frames - 1,
-        static_cast<unsigned>(phase * (animation.loop ? animation.frames : animation.frames - 1)));
-    ResourceQuad(LeaderResources::First[direction][clip] + frame,
-        feet,
-        1.f / LeaderResources::Scales[direction][clip],
-        {1, 1, 1},
-        flash > 0);
+    if (!walking && (clip == 1 || clip == 2))
+        clip = 0;
+    const auto& a = LeaderResources::Clips[clip];
+    float phase = a.speed > 0 ? gait / (clip == 2 ? NpcWalking::RunStridePixels : NpcWalking::StridePixels)
+                              : age / a.seconds;
+    int asset = clip == 1   ? static_cast<int>(PlayerDiagonalAnimation::LeaderWalk)
+                : clip == 2 ? static_cast<int>(PlayerDiagonalAnimation::LeaderRun)
+                            : -1;
+    DrawCharacterClip(feet,
+        {LeaderResources::First[direction][clip],
+            a.frames,
+            phase,
+            a.loop,
+            1.f / LeaderResources::Scales[direction][clip],
+            {1, 1, 1},
+            flash > 0,
+            asset,
+            diagonal});
 }
 
 void Renderer::PatrolProp(Point feet, int asset, int direction)
@@ -323,12 +336,51 @@ int Renderer::WalkingDiagonal(Point delta)
     return y > 0 ? (x < 0 ? 0 : 1) : (x > 0 ? 2 : 3);
 }
 
-bool Renderer::DiagonalWalk(Point feet, unsigned asset, int diagonal, float cycle, Color color, float scale)
+int Renderer::WalkingFacing(Point delta)
+{
+    float x = (delta.x - delta.y) * 28.f, y = (delta.x + delta.y) * 15.f;
+    return std::fabs(x) > std::fabs(y) ? (x < 0 ? 1 : 2) : (y < 0 ? 3 : 0);
+}
+
+unsigned Renderer::CharacterSample(float phase, unsigned frames, bool loop, bool endpointSamples)
+{
+    if (!frames)
+        return 0;
+    phase = std::max(0.f, phase);
+    if (loop)
+        phase -= std::floor(phase);
+    else
+        phase = std::min(phase, 1.f);
+    unsigned intervals = loop || !endpointSamples ? frames : frames - 1;
+    return std::min(frames - 1, static_cast<unsigned>(phase * intervals));
+}
+
+void Renderer::DrawCharacterClip(Point feet, const CharacterClip& clip)
+{
+    if (!clip.frames)
+        return;
+    if (clip.walkAsset >= 0 && DiagonalWalk(feet,
+                                   static_cast<unsigned>(clip.walkAsset),
+                                   clip.diagonal,
+                                   clip.phase,
+                                   clip.tint,
+                                   clip.scale,
+                                   clip.flash))
+        return;
+    ResourceQuad(clip.first + CharacterSample(clip.phase, clip.frames, clip.loop, clip.endpointSamples),
+        feet,
+        clip.scale,
+        clip.tint,
+        clip.flash);
+}
+
+bool Renderer::DiagonalWalk(
+    Point feet, unsigned asset, int diagonal, float cycle, Color color, float scale, bool flash)
 {
     using namespace PlayerDiagonalAnimation;
     if (diagonal < 0 || diagonal >= 4 || asset * 4 + 3 >= Rows)
         return false;
-    unsigned frame = static_cast<unsigned>(std::max(0.f, cycle) * Frames) % Frames;
+    unsigned frame = CharacterSample(cycle, Frames, true);
     unsigned row = (asset / Columns) * 4 + static_cast<unsigned>(diagonal);
     unsigned column = asset % Columns;
     float x = feet.x - AnchorX * scale, y = feet.y - AnchorY * scale, size = FrameSize * scale;
@@ -344,31 +396,38 @@ bool Renderer::DiagonalWalk(Point feet, unsigned asset, int diagonal, float cycl
         {u1, v0},
         {u1, v1},
         {u0, v1},
-        Material::PlayerDiagonal,
+        flash ? Material::PlayerDiagonalFlash : Material::PlayerDiagonal,
         color);
     return true;
 }
 
-void Renderer::Character(Point feet, int appearance, int direction, float frame, int motion, int diagonal)
+void Renderer::Character(
+    Point feet, int appearance, int direction, float frame, int motion, int diagonal, bool npc)
 {
-    unsigned offset = motion == 0   ? static_cast<unsigned>(clock / ResourceAnimation::IdleSeconds[0] * 2) % 2
-                      : motion == 2 ? 10 + static_cast<unsigned>(frame) % 4
-                      : motion == 3
-                          ? 14 + static_cast<unsigned>(frame / ResourceAnimation::RunStride[0] * 4) % 4
-                          : 2 + static_cast<unsigned>(frame / ResourceAnimation::WalkStride[0] * 8) % 8;
     static const Color colors[] = {{1.08f, 1.05f, .96f},
         {1, .9f, .8f},
         {.85f, .96f, 1},
         {.9f, 1, .86f},
         {1.12f, 1.08f, 1},
         {.92f, .8f, .78f}};
-    if (motion == 1 && DiagonalWalk(feet,
-                           PlayerDiagonalAnimation::Human,
-                           diagonal,
-                           frame / ResourceAnimation::WalkStride[0],
-                           colors[appearance % 6]))
-        return;
-    ResourceQuad((direction % 4) * 18 + offset, feet, 1, colors[appearance % 6]);
+    unsigned offset = motion == 0 ? 0 : motion == 2 ? 10 : motion == 3 ? 14 : 2;
+    unsigned count = motion == 0 ? 2 : motion == 1 ? 8 : 4;
+    float phase = motion == 0   ? clock / ResourceAnimation::IdleSeconds[0]
+                  : motion == 2 ? frame / 4.f
+                                : frame / (motion == 3 ? ResourceAnimation::RunStride[0]
+                                                       : ResourceAnimation::WalkStride[0]);
+    if (npc && (motion == 1 || motion == 3))
+        phase = frame / (motion == 3 ? NpcWalking::RunStridePixels : NpcWalking::StridePixels);
+    DrawCharacterClip(feet,
+        {(direction % 4) * 18 + offset,
+            count,
+            phase,
+            true,
+            1,
+            colors[appearance % 6],
+            false,
+            motion == 1 ? static_cast<int>(PlayerDiagonalAnimation::Human) : -1,
+            diagonal});
 }
 
 void Renderer::Model(ModelKind kind,
@@ -467,48 +526,48 @@ void Renderer::Model(ModelKind kind,
 }
 
 void Renderer::ArmedCharacter(
-    Point feet, int weapon, int direction, float steps, float attackAge, int motion, int diagonal)
+    Point feet, int weapon, int direction, float steps, float attackAge, int motion, int diagonal, bool npc)
 {
     if (weapon < 0 || weapon > 1)
     {
         return;
     }
-    if (motion == 1 && DiagonalWalk(feet,
-                           static_cast<unsigned>(weapon),
-                           diagonal,
-                           steps / ResourceAnimation::CombatWalkStride[weapon],
-                           {1.08f, 1.05f, .96f}))
-        return;
     unsigned offset = 0;
     if (motion == 2)
     {
-        float phase = std::max(0.f, std::min(1.f,
-            attackAge / ResourceAnimation::CombatAttackSeconds[weapon]));
+        float phase =
+            std::max(0.f, std::min(1.f, attackAge / ResourceAnimation::CombatAttackSeconds[weapon]));
         const auto& samples = ResourceAnimation::CombatAttackSamplePhases[weapon];
         unsigned frame = 0;
         while (frame < 7 && phase >= (samples[frame] + samples[frame + 1]) * .5f)
             ++frame;
         // Sword's authored impact sample starts on the gameplay hit, never early.
-        float hitPhase = ResourceAnimation::CombatHitSeconds[weapon] /
-                         ResourceAnimation::CombatAttackSeconds[weapon];
+        float hitPhase =
+            ResourceAnimation::CombatHitSeconds[weapon] / ResourceAnimation::CombatAttackSeconds[weapon];
         if (weapon == 0 && frame > 0 && phase < hitPhase && samples[frame] >= hitPhase)
             --frame;
         offset = 10 + frame;
     }
-    else if (motion == 3)
-    {
-        offset = 18 + static_cast<unsigned>(steps / ResourceAnimation::CombatRunStride[weapon] * 4) % 4;
-    }
-    else if (motion == 1)
-    {
-        offset = 2 + static_cast<unsigned>(steps / ResourceAnimation::CombatWalkStride[weapon] * 8) % 8;
-    }
-    else
-    {
-        offset = static_cast<unsigned>(clock / ResourceAnimation::CombatIdleSeconds[weapon] * 2) % 2;
-    }
     unsigned first = weapon == 0 ? ResourceAnimation::PlayerSword : ResourceAnimation::PlayerSpear;
-    ResourceQuad(first + (direction % 4) * 22 + offset, feet, 1, {1.08f, 1.05f, .96f});
+    unsigned count = motion == 2 ? 1 : motion == 3 ? 4 : motion == 1 ? 8 : 2;
+    if (motion != 2)
+        offset = motion == 3 ? 18 : motion == 1 ? 2 : 0;
+    float phase = motion == 2   ? 0
+                  : motion == 0 ? clock / ResourceAnimation::CombatIdleSeconds[weapon]
+                                : steps / (motion == 3 ? ResourceAnimation::CombatRunStride[weapon]
+                                                       : ResourceAnimation::CombatWalkStride[weapon]);
+    if (npc && (motion == 1 || motion == 3))
+        phase = steps / (motion == 3 ? NpcWalking::RunStridePixels : NpcWalking::StridePixels);
+    DrawCharacterClip(feet,
+        {first + (direction % 4) * 22 + offset,
+            count,
+            phase,
+            motion != 2,
+            1,
+            {1.08f, 1.05f, .96f},
+            false,
+            motion == 1 ? weapon : -1,
+            diagonal});
 }
 
 void Renderer::EquipmentIcon(int weapon, Point topLeft, float size)
@@ -526,123 +585,137 @@ void Renderer::EquipmentIcon(int weapon, Point topLeft, float size)
 void Renderer::ClimbingCharacter(Point feet, float ascentPixels)
 {
     float cyclePixels = ResourceAnimation::ClimbPixelsPerSecond * ResourceAnimation::ClimbSeconds;
-    unsigned frame = static_cast<unsigned>(ascentPixels / cyclePixels * 8) % 8;
-    ResourceQuad(ResourceAnimation::ClimbPlayer + frame,
-        feet,
-        1.f / ResourceAnimation::ClimbScale,
-        {1.08f, 1.05f, .96f});
+    DrawCharacterClip(feet,
+        {ResourceAnimation::ClimbPlayer,
+            8,
+            ascentPixels / cyclePixels,
+            true,
+            1.f / ResourceAnimation::ClimbScale,
+            {1.08f, 1.05f, .96f}});
 }
 
 void Renderer::GuardCharacter(
     Point feet, int direction, float steps, float attackAge, bool walking, int diagonal)
 {
-    if (walking && attackAge >= ResourceAnimation::CombatAttackSeconds[1] &&
-        DiagonalWalk(feet,
-            PlayerDiagonalAnimation::Guard,
-            diagonal,
-            steps / ResourceAnimation::CombatWalkStride[1],
+    bool attack = attackAge < ResourceAnimation::CombatAttackSeconds[1];
+    unsigned offset = attack ? 10 : walking ? 2 : 0;
+    float phase = attack    ? attackAge / ResourceAnimation::CombatAttackSeconds[1] + .5f / 7.f
+                  : walking ? steps / NpcWalking::StridePixels
+                            : clock / ResourceAnimation::CombatIdleSeconds[1];
+    DrawCharacterClip(feet,
+        {ResourceAnimation::VillageGuard + (direction % 4) * 22 + offset,
+            attack || walking ? 8u : 2u,
+            phase,
+            !attack,
+            1.f / ResourceAnimation::VillageGuardScale,
             {1, 1, 1},
-            1.f / ResourceAnimation::VillageGuardScale))
-        return;
-    unsigned frame = attackAge < ResourceAnimation::CombatAttackSeconds[1]
-                         ? 10 + std::min(7u,
-                                    static_cast<unsigned>(
-                                        attackAge / ResourceAnimation::CombatAttackSeconds[1] * 7.f + .5f))
-                     : walking
-                         ? 2 + static_cast<unsigned>(steps / ResourceAnimation::CombatWalkStride[1] * 8) % 8
-                         : static_cast<unsigned>(clock / ResourceAnimation::CombatIdleSeconds[1] * 2) % 2;
-    ResourceQuad(ResourceAnimation::VillageGuard + (direction % 4) * 22 + frame,
-        feet,
-        1.f / ResourceAnimation::VillageGuardScale,
-        {1, 1, 1});
+            false,
+            walking && !attack ? static_cast<int>(PlayerDiagonalAnimation::Guard) : -1,
+            diagonal});
 }
 
 void Renderer::SurvivorCharacter(
     Point feet, int direction, float steps, bool walking, bool recovered, int diagonal)
 {
-    if (walking && DiagonalWalk(feet,
-                       PlayerDiagonalAnimation::Survivor,
-                       diagonal,
-                       steps / ResourceAnimation::SurvivorWalkStride,
-                       {1, 1, 1},
-                       1.f / ResourceAnimation::SurvivorScale))
-        return;
-    unsigned offset =
-        recovered && !walking
-            ? 12 + static_cast<unsigned>(clock / ResourceAnimation::SurvivorRecoverySeconds * 4) % 4
-        : walking ? 4 + static_cast<unsigned>(steps / ResourceAnimation::SurvivorWalkStride * 8) % 8
-                  : static_cast<unsigned>(clock / ResourceAnimation::SurvivorIdleSeconds * 4) % 4;
-    ResourceQuad(ResourceAnimation::InjuredSurvivor + (direction % 4) * 16 + offset,
-        feet,
-        1.f / ResourceAnimation::SurvivorScale,
-        {1, 1, 1});
+    unsigned offset = walking ? 4 : recovered ? 12 : 0;
+    float phase = walking ? steps / NpcWalking::StridePixels
+                          : clock / (recovered ? ResourceAnimation::SurvivorRecoverySeconds
+                                               : ResourceAnimation::SurvivorIdleSeconds);
+    DrawCharacterClip(feet,
+        {ResourceAnimation::InjuredSurvivor + (direction % 4) * 16 + offset,
+            walking ? 8u : 4u,
+            phase,
+            true,
+            1.f / ResourceAnimation::SurvivorScale,
+            {1, 1, 1},
+            false,
+            walking ? static_cast<int>(PlayerDiagonalAnimation::Survivor) : -1,
+            diagonal});
 }
 
-void Renderer::CheckpointAsset(Point feet, int asset, int direction, int clip, float age, bool flash)
+void Renderer::CheckpointAsset(Point feet,
+    int asset,
+    int direction,
+    int clip,
+    float age,
+    bool flash,
+    float gait,
+    bool walking,
+    int diagonal)
 {
     if (asset < 0 || asset >= 6)
+        return;
+    direction = std::max(0, direction) % 4;
+    if (asset >= 2)
     {
+        ResourceQuad(CheckpointResources::First[asset] + direction,
+            feet,
+            1.f / CheckpointResources::Scales[asset],
+            {1, 1, 1},
+            flash);
         return;
     }
-    unsigned frame = static_cast<unsigned>(std::max(0, direction)) % 4;
-    if (asset < 2)
+    clip = std::max(0, std::min(clip, 5));
+    // 공격·협상·통행 허가 동작을 우선하고, 이동 중에는 실제 걷기 시트를 사용함.
+    if (walking && (clip == 0 || clip == 3 || clip == 4))
     {
-        clip = std::max(0, std::min(clip, 5));
-        float phase = std::max(0.f, age) / CheckpointResources::ClipSeconds[clip];
-        if (clip == 0 || clip == 4)
+        int walkAsset = asset == 0 ? PlayerDiagonalAnimation::CheckpointWarriorWalk
+                                   : PlayerDiagonalAnimation::CheckpointSentryWalk;
+        if (diagonal < 0)
         {
-            phase -= std::floor(phase);
+            walkAsset = asset == 0 ? PlayerDiagonalAnimation::CheckpointWarriorCardinal
+                                   : PlayerDiagonalAnimation::CheckpointSentryCardinal;
+            diagonal = direction;
         }
-        unsigned count = CheckpointResources::ClipFrames[clip];
-        unsigned sample = std::min(count - 1,
-            static_cast<unsigned>(std::min(phase, 1.f) * (clip == 0 || clip == 4 ? count : count - 1)));
-        frame = frame * 16 + CheckpointResources::ClipFirst[clip] + sample;
+        DrawCharacterClip(feet,
+            {0,
+                8,
+                gait / NpcWalking::StridePixels,
+                true,
+                1.f / CheckpointResources::Scales[asset],
+                {1, 1, 1},
+                flash,
+                walkAsset,
+                diagonal});
+        return;
     }
-    ResourceQuad(CheckpointResources::First[asset] + frame,
-        feet,
-        1.f / CheckpointResources::Scales[asset],
-        {1, 1, 1},
-        flash);
+    DrawCharacterClip(feet,
+        {CheckpointResources::First[asset] + direction * 16 + CheckpointResources::ClipFirst[clip],
+            CheckpointResources::ClipFrames[clip],
+            age / CheckpointResources::ClipSeconds[clip],
+            clip == 0 || clip == 4,
+            1.f / CheckpointResources::Scales[asset],
+            {1, 1, 1},
+            flash});
 }
 
 void Renderer::CommunityCharacter(
     Point feet, int asset, int direction, int clip, float age, float gait, int diagonal)
 {
     if (asset < 0 || asset >= 7)
-    {
-        return;
-    }
-    if (clip == 1 && DiagonalWalk(feet,
-                         PlayerDiagonalAnimation::CommunityFirst + asset,
-                         diagonal,
-                         gait / CommunityResources::WalkStride[asset],
-                         {1, 1, 1},
-                         1.f / CommunityResources::ActorScales[asset]))
         return;
     clip = std::max(0, std::min(clip, asset == 6 ? 6 : 4));
-    float phase = clip == 1 ? gait / CommunityResources::WalkStride[asset]
-                            : age / CommunityResources::ClipSeconds[asset][clip];
-    bool loop = clip != 2 && clip != 3;
-    phase = std::max(0.f, phase);
-    if (loop)
-    {
-        phase -= std::floor(phase);
-    }
-    unsigned count = CommunityResources::ClipFrames[clip];
-    unsigned sample =
-        std::min(count - 1, static_cast<unsigned>(std::min(phase, 1.f) * (loop ? count : count - 1)));
-    unsigned first = CommunityResources::ActorFirst[asset];
-    unsigned frame =
-        (static_cast<unsigned>(std::max(0, direction)) % 4) * CommunityResources::DirectionFrames[asset] +
-        CommunityResources::ClipFirst[clip] + sample;
+    unsigned first = CommunityResources::ActorFirst[asset] +
+                     (std::max(0, direction) % 4) * CommunityResources::DirectionFrames[asset] +
+                     CommunityResources::ClipFirst[clip];
     float scale = CommunityResources::ActorScales[asset];
     if (clip >= 5)
     {
-        first = CommunityResources::RestFirst[clip - 5];
-        frame = (static_cast<unsigned>(std::max(0, direction)) % 4) * 2 + sample;
+        first = CommunityResources::RestFirst[clip - 5] + (std::max(0, direction) % 4) * 2;
         scale = CommunityResources::RestScales[clip - 5];
     }
-    ResourceQuad(first + frame, feet, 1.f / scale, {1, 1, 1});
+    float phase =
+        clip == 1 ? gait / NpcWalking::StridePixels : age / CommunityResources::ClipSeconds[asset][clip];
+    DrawCharacterClip(feet,
+        {first,
+            CommunityResources::ClipFrames[clip],
+            phase,
+            clip != 2 && clip != 3,
+            1.f / scale,
+            {1, 1, 1},
+            false,
+            clip == 1 ? static_cast<int>(PlayerDiagonalAnimation::CommunityFirst) + asset : -1,
+            diagonal});
 }
 
 void Renderer::CommunityProp(Point feet, int asset, int direction)
@@ -683,8 +756,13 @@ void Renderer::SettledAction(Point feet, int action, float age)
     {
         ++sample;
     }
-    ResourceQuad(SettledResources::ActionFirst[action] + sample, feet,
-        1.f / SettledResources::ActionScales[action], {1, 1, 1});
+    DrawCharacterClip(feet,
+        {SettledResources::ActionFirst[action] + sample,
+            1,
+            0,
+            false,
+            1.f / SettledResources::ActionScales[action],
+            {1, 1, 1}});
 }
 
 void Renderer::FinaleProp(Point feet, int asset, int fire, float age)
@@ -718,8 +796,13 @@ void Renderer::FinaleAction(Point feet, bool tend, float age)
     {
         ++sample;
     }
-    ResourceQuad(FinaleResources::ExtraFirst[slot] + sample, feet,
-        1.f / FinaleResources::ExtraScales[slot], {1, 1, 1});
+    DrawCharacterClip(feet,
+        {FinaleResources::ExtraFirst[slot] + sample,
+            1,
+            0,
+            false,
+            1.f / FinaleResources::ExtraScales[slot],
+            {1, 1, 1}});
 }
 
 void Renderer::ConvoyProp(Point feet, int asset, int facing)
@@ -731,19 +814,23 @@ void Renderer::ConvoyProp(Point feet, int asset, int facing)
     }
 }
 
-void Renderer::ConvoyActor(Point feet, int kind, int facing, bool walking, float age, float gait)
+void Renderer::ConvoyActor(
+    Point feet, int kind, int facing, bool walking, float age, float gait, int diagonal)
 {
     kind = std::max(0, std::min(kind, 2));
     int asset = kind * 2 + (walking ? 1 : 0);
     unsigned frames = walking ? 4 : 2;
-    float stride = kind == 2 ? .512f : .666667f;
-    float seconds = kind == 0 ? 2.f : kind == 1 ? 4.f : 3.f;
-    float phase = walking ? gait / stride : age / seconds;
-    phase = std::max(0.f, phase);
-    phase -= std::floor(phase);
-    unsigned sample = std::min(frames - 1, static_cast<unsigned>(phase * frames));
-    ResourceQuad(ConvoyResources::ActorFirst[asset] + (std::max(0, facing) % 4) * frames + sample,
-        feet, 1.f / ConvoyResources::ActorScales[asset], {1, 1, 1});
+    float phase = walking ? gait / NpcWalking::StridePixels : age / (kind == 0 ? 2.f : kind == 1 ? 4.f : 3.f);
+    DrawCharacterClip(feet,
+        {ConvoyResources::ActorFirst[asset] + (std::max(0, facing) % 4) * frames,
+            frames,
+            phase,
+            true,
+            1.f / ConvoyResources::ActorScales[asset],
+            {1, 1, 1},
+            false,
+            walking ? static_cast<int>(PlayerDiagonalAnimation::ConvoyFirst) + kind : -1,
+            diagonal});
 }
 
 void Renderer::CouncilProp(Point feet, int asset)
@@ -773,20 +860,17 @@ void Renderer::SurveyProp(Point feet, int asset)
     }
 }
 
-void Renderer::SurveyResident(Point feet, int facing, int clip, float age, float gait)
+void Renderer::SurveyResident(Point feet, int facing, int clip, float age, float gait, int diagonal)
 {
     clip = std::max(0, std::min(clip, 5));
-    bool loop = clip < 2;
-    float phase = clip == 1 ? gait / SurveyResources::WalkStride : age / SurveyResources::ClipSeconds[clip];
-    phase = std::max(0.f, phase);
-    if (loop)
-    {
-        phase -= std::floor(phase);
-    }
-    unsigned frames = SurveyResources::ClipFrames[clip];
-    unsigned sample =
-        std::min(frames - 1, static_cast<unsigned>(std::min(phase, 1.f) * (loop ? frames : frames - 1)));
-    unsigned sprite = SurveyResources::Resident + (static_cast<unsigned>(std::max(0, facing)) % 4) * 20 +
-                      SurveyResources::ClipFirst[clip] + sample;
-    ResourceQuad(sprite, feet, 1.f / SurveyResources::ResidentScale, {1, 1, 1});
+    DrawCharacterClip(feet,
+        {SurveyResources::Resident + (std::max(0, facing) % 4) * 20 + SurveyResources::ClipFirst[clip],
+            SurveyResources::ClipFrames[clip],
+            clip == 1 ? gait / NpcWalking::StridePixels : age / SurveyResources::ClipSeconds[clip],
+            clip < 2,
+            1.f / SurveyResources::ResidentScale,
+            {1, 1, 1},
+            false,
+            clip == 1 ? static_cast<int>(PlayerDiagonalAnimation::Survey) : -1,
+            diagonal});
 }

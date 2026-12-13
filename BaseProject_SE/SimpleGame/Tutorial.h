@@ -1,5 +1,6 @@
 ﻿#pragma once
 #include "Renderer.h"
+#include "NpcWalking.h"
 #include <array>
 #include <vector>
 #include <string>
@@ -69,7 +70,7 @@ class Tutorial
         const char* line;
         Color color = {1.f, 1.f, 1.f};
         float gait = 0;
-        int direction = 0;
+        int direction = 0, walkDiagonal = -1;
         bool walking = false;
         Role role = Role::Artisan;
         const char* personality = "성실함";
@@ -142,7 +143,7 @@ class Tutorial
     void VillageAttack();
     void RecordEvent(Vec position, const std::string& text);
     void Route(Npc& npc, Vec destination);
-    void MoveNpc(Npc& npc, float dt, float speed);
+    void MoveNpc(Npc& npc, float dt);
     Vec SafePosition(Vec position) const;
     static const char* RoleName(Role role);
     void Reset();

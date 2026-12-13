@@ -550,9 +550,10 @@ void LevelOne::MoveLakeSurvivor(Point target, float dt)
     Point next = event.route[event.routeStep];
     Point direction = Normalize({next.x - event.survivor.x, next.y - event.survivor.y});
     Point old = event.survivor;
-    event.survivor = MoveCombatActor(old, direction, std::min(Distance(old, next), dt * .8f));
+    event.survivor = MoveCombatActor(
+        old, direction, std::min(Distance(old, next), NpcWalking::Step(direction.x, direction.y, dt)));
     float moved = Distance(old, event.survivor);
-    event.gait += moved;
+    event.gait += NpcWalking::ScreenDistance(event.survivor.x - old.x, event.survivor.y - old.y);
     event.walking = moved > .001f;
     event.walkDiagonal =
         event.walking ? Renderer::WalkingDiagonal({event.survivor.x - old.x, event.survivor.y - old.y}) : -1;

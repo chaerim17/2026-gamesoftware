@@ -51,7 +51,7 @@ namespace
 
 
     constexpr float GroundScreenX = 28.f, GroundScreenY = 15.f;
-    constexpr float PlayerScreenSpeed = 180.f;
+    constexpr float PlayerScreenSpeed = 140.f;
     // One full left/right walking cycle, in projected ground pixels.
     constexpr float PlayerWalkStridePixels = 128.f;
 
