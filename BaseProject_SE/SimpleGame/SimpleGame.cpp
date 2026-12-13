@@ -13,6 +13,7 @@ but WITHOUT ANY WARRANTY.
 #include "Tutorial.h"
 #include "LevelOne.h"
 #include "Monitor.h"
+#include "LoadingScreen.h"
 #include <memory>
 #include <iostream>
 #include <chrono>
@@ -201,7 +202,8 @@ int main(int argc, char** argv)
     }
     const auto loadingStarted = std::chrono::steady_clock::now();
     std::atomic<bool> cancelLoading{false};
-    auto showLoading = [&](const char* stage)
+    std::string lastLoadingStage;
+    auto showLoading = [&](const char* stage, float progress, bool ready = false)
     {
         glfwPollEvents();
         if (glfwWindowShouldClose(window))
@@ -214,17 +216,14 @@ int main(int argc, char** argv)
         if (w <= 0 || h <= 0)
             return;
         renderer->Resize(w, h);
-        renderer->Begin(0, false);
-        renderer->Rect(0, 0, Renderer::Width, Renderer::Height, {.035f, .055f, .055f});
-        renderer->FinishWorld();
-        renderer->Text(160, 280, "여행을 준비하고 있습니다", {.94f, .79f, .52f}, 2.5f);
-        renderer->Text(160, 354, stage, {.9f, .88f, .8f}, 1.6f);
-        auto elapsed = std::chrono::duration_cast<std::chrono::seconds>(
-            std::chrono::steady_clock::now() - loadingStarted)
-                           .count();
-        renderer->Text(160, 416, "준비 경과 " + std::to_string(elapsed) + "초", {.65f, .73f, .7f}, 1.1f);
-        renderer->Text(160, 484, "월드 준비가 끝나면 자동으로 시작합니다.", {.65f, .73f, .7f}, 1.1f);
-        renderer->End();
+        if (lastLoadingStage != stage)
+        {
+            lastLoadingStage = stage;
+            std::cout << "[loading] " << lastLoadingStage << '\n';
+        }
+        float elapsed = std::chrono::duration<float>(
+            std::chrono::steady_clock::now() - loadingStarted).count();
+        LoadingScreen::Draw(*renderer, elapsed, progress, ready);
         glfwSwapBuffers(window);
     };
     // TODO: 게임 완성 단계에서 튜토리얼 시작 분기와 옵션 복구.
@@ -232,34 +231,38 @@ int main(int argc, char** argv)
     // if(tutorialMode) tutorial=std::make_unique<Tutorial>(villageTest); else
     try
     {
-        showLoading("월드 준비 시작");
+        showLoading("월드 준비 시작", 0.f);
         std::mutex stageMutex;
         std::string stage = "월드 준비 시작";
+        float stageProgress = 0.f;
         // 월드 준비는 CPU 작업만 수행함. GLFW와 렌더러는 메인 스레드에 둠.
         auto pending = std::async(std::launch::async,
             [&]()
             {
                 return std::make_unique<LevelOne>(
-                    [&](const char* nextStage)
+                    [&](const char* nextStage, float progress)
                     {
                         if (cancelLoading.load())
                             throw LoadingCancelled{};
                         std::lock_guard<std::mutex> lock(stageMutex);
                         stage = nextStage;
+                        stageProgress = std::max(stageProgress, progress);
                     });
             });
         while (pending.wait_for(std::chrono::milliseconds(0)) != std::future_status::ready)
         {
             std::string currentStage;
+            float currentProgress = 0.f;
             {
                 std::lock_guard<std::mutex> lock(stageMutex);
                 currentStage = stage;
+                currentProgress = stageProgress;
             }
-            showLoading(currentStage.c_str());
+            showLoading(currentStage.c_str(), currentProgress);
             glfwWaitEventsTimeout(.016);
         }
         level = pending.get();
-        showLoading("준비 완료");
+        showLoading("준비 완료", 1.f, true);
     }
     catch (const LoadingCancelled&)
     {

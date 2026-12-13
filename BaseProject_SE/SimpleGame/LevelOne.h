@@ -13,7 +13,7 @@
 class LevelOne
 {
   public:
-    explicit LevelOne(const std::function<void(const char*)>& loading = {});
+    explicit LevelOne(const std::function<void(const char*, float)>& loading = {});
     ~LevelOne();
     void Update(float dt);
     void Render(Renderer& renderer);
@@ -1020,7 +1020,7 @@ class LevelOne
     Point JourneyTarget() const;
     std::string JourneyObjective() const;
     void OpenStory(const std::string& title, const std::string& text);
-    void RestartWorld(const std::function<void(const char*)>& loading = {});
+    void RestartWorld(const std::function<void(const char*, float)>& loading = {});
     void RestoreJourney();
     void StartAttack();
     void EquipWeapon(int slot);
