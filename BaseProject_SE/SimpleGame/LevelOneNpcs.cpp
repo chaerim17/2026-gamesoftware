@@ -607,8 +607,11 @@ void LevelOne::UpdateNpcs(float dt)
             n.walking = moved > .001f;
             n.gait += moved;
             n.knowledgeTravel += moved;
-            float sx = direction.x - direction.y, sy = direction.x + direction.y;
-            n.direction = std::fabs(sx) > std::fabs(sy) ? (sx < 0 ? 1 : 2) : (sy < 0 ? 3 : 0);
+            Point actual = {n.position.x - old.x, n.position.y - old.y};
+            n.walkDiagonal = n.walking ? Renderer::WalkingDiagonal(actual) : -1;
+            float sx = actual.x - actual.y, sy = actual.x + actual.y;
+            if (n.walking)
+                n.direction = std::fabs(sx) > std::fabs(sy) ? (sx < 0 ? 1 : 2) : (sy < 0 ? 3 : 0);
         }
         if (n.cooldown <= 0 && n.action != "도주·안전 확보")
         {

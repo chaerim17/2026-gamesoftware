@@ -396,6 +396,8 @@ void LevelOne::UpdateSettledLife(float dt)
                 old, direction, std::min(Distance(old, target), dt * (actor == 3 ? .4f : .6667f)), true);
             float moved = Distance(old, next);
             communityScene.positions[actor] = next;
+            communityScene.diagonals[actor] =
+                moved > .0001f ? Renderer::WalkingDiagonal({next.x - old.x, next.y - old.y}) : -1;
             communityScene.gait[actor] += moved;
             routine.walking = moved > .0001f;
             communityScene.clips[actor] = routine.walking ? 1 : 0;

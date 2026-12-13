@@ -53,7 +53,7 @@ class LevelOne
         float cooldown = 0, hunger = 0;
         int targetNpc = -2, targetEnemy = -1;
         std::map<int, int> relations;
-        int service = 0, direction = 0;
+        int service = 0, direction = 0, walkDiagonal = -1;
         int village = -1;
         int travelVillage = -1, journeyStep = 0;
         int courierPreviousVillage = -1;
@@ -428,6 +428,7 @@ class LevelOne
         Point center = {}, entrance = {};
         std::array<Point, 8> homes{}, positions{}, targets{};
         std::array<int, 8> health{}, clips{}, directions{}, stops{};
+        std::array<int, 8> diagonals{{-1, -1, -1, -1, -1, -1, -1, -1}};
         std::array<float, 8> ages{}, gait{}, waits{};
         std::array<bool, 8> recognized{}, afraid{};
         std::array<std::vector<Point>, 8> routes;
@@ -947,7 +948,7 @@ class LevelOne
         std::vector<Point> traces, route;
         size_t routeStep = 0;
         float routeTimer = 0, gait = 0;
-        int direction = 0, waiting = 0;
+        int direction = 0, waiting = 0, walkDiagonal = -1;
         bool walking = false, treated = false, settled = false;
         float care = 0, routineUntil = 0, newsTimer = 0;
         int routineStop = 0, newsId = 0, trust = 5;

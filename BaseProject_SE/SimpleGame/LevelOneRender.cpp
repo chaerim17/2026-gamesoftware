@@ -845,7 +845,8 @@ void LevelOne::DrawWorld(Renderer& r)
                                                                      : -1;
             if (npc.guardDuty)
             {
-                r.GuardCharacter(p, npc.direction, npc.gait, npc.guardAttackAge, npc.walking);
+                r.GuardCharacter(
+                    p, npc.direction, npc.gait, npc.guardAttackAge, npc.walking, npc.walkDiagonal);
             }
             else if (storyFighter >= 0)
             {
@@ -856,12 +857,14 @@ void LevelOne::DrawWorld(Renderer& r)
                     npc.gait,
                     age,
                     age < 1.2f    ? 2
-                    : npc.walking ? 3
-                                  : 0);
+                    : npc.walking ? 1
+                                  : 0,
+                    npc.walkDiagonal);
             }
             else
             {
-                r.Character(p, 1 + item.index % 5, npc.direction, npc.gait, npc.walking ? 1 : 0);
+                r.Character(
+                    p, 1 + item.index % 5, npc.direction, npc.gait, npc.walking ? 1 : 0, npc.walkDiagonal);
             }
             if ((item.index == hometown.laborHunter && hometown.foodCargo > 0) ||
                 (item.index == hometown.laborGatherer && hometown.timberCargo > 0))

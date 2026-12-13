@@ -259,8 +259,11 @@ void LevelOne::MoveStoryActor(int actor, Point target, float speed, float dt)
     npc.walking = moved > .001f;
     npc.gait += moved;
     npc.knowledgeTravel += moved;
-    float sx = direction.x - direction.y, sy = direction.x + direction.y;
-    npc.direction = std::fabs(sx) > std::fabs(sy) ? (sx < 0 ? 1 : 2) : (sy < 0 ? 3 : 0);
+    Point actual = {npc.position.x - old.x, npc.position.y - old.y};
+    npc.walkDiagonal = npc.walking ? Renderer::WalkingDiagonal(actual) : -1;
+    float sx = actual.x - actual.y, sy = actual.x + actual.y;
+    if (npc.walking)
+        npc.direction = std::fabs(sx) > std::fabs(sy) ? (sx < 0 ? 1 : 2) : (sy < 0 ? 3 : 0);
 }
 
 void LevelOne::SetSupplyPhase(SupplyPhase phase, const std::string& reason)

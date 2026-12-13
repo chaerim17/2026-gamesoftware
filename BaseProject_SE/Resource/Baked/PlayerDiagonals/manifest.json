@@ -96,6 +96,258 @@
           "yaw_radians": 4.71238898038469
         }
       }
+    },
+    "VillageGuard": {
+      "source": "Combat\\Player_Spear.glb",
+      "clip": "Spear_Walk",
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "render_scale": 1.0,
+      "sheets": {
+        "SW": {
+          "file": "VillageGuard_Walk_SW.png",
+          "yaw_radians": 0
+        },
+        "SE": {
+          "file": "VillageGuard_Walk_SE.png",
+          "yaw_radians": 1.5707963267948966
+        },
+        "NE": {
+          "file": "VillageGuard_Walk_NE.png",
+          "yaw_radians": 3.141592653589793
+        },
+        "NW": {
+          "file": "VillageGuard_Walk_NW.png",
+          "yaw_radians": 4.71238898038469
+        }
+      }
+    },
+    "CommunityActor0": {
+      "source": "RefugeeCommunity\\Community_Ember_Keeper.glb",
+      "clip": "EMBER_Carry_Walk",
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "render_scale": 1.0,
+      "sheets": {
+        "SW": {
+          "file": "CommunityActor0_Walk_SW.png",
+          "yaw_radians": 0
+        },
+        "SE": {
+          "file": "CommunityActor0_Walk_SE.png",
+          "yaw_radians": 1.5707963267948966
+        },
+        "NE": {
+          "file": "CommunityActor0_Walk_NE.png",
+          "yaw_radians": 3.141592653589793
+        },
+        "NW": {
+          "file": "CommunityActor0_Walk_NW.png",
+          "yaw_radians": 4.71238898038469
+        }
+      }
+    },
+    "CommunityActor1": {
+      "source": "RefugeeCommunity\\Community_Awaiting_Companion.glb",
+      "clip": "COMM_Walk",
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "render_scale": 1.0,
+      "sheets": {
+        "SW": {
+          "file": "CommunityActor1_Walk_SW.png",
+          "yaw_radians": 0
+        },
+        "SE": {
+          "file": "CommunityActor1_Walk_SE.png",
+          "yaw_radians": 1.5707963267948966
+        },
+        "NE": {
+          "file": "CommunityActor1_Walk_NE.png",
+          "yaw_radians": 3.141592653589793
+        },
+        "NW": {
+          "file": "CommunityActor1_Walk_NW.png",
+          "yaw_radians": 4.71238898038469
+        }
+      }
+    },
+    "CommunityActor2": {
+      "source": "RefugeeCommunity\\Community_Quartermaster.glb",
+      "clip": "COMM_Walk",
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "render_scale": 1.0,
+      "sheets": {
+        "SW": {
+          "file": "CommunityActor2_Walk_SW.png",
+          "yaw_radians": 0
+        },
+        "SE": {
+          "file": "CommunityActor2_Walk_SE.png",
+          "yaw_radians": 1.5707963267948966
+        },
+        "NE": {
+          "file": "CommunityActor2_Walk_NE.png",
+          "yaw_radians": 3.141592653589793
+        },
+        "NW": {
+          "file": "CommunityActor2_Walk_NW.png",
+          "yaw_radians": 4.71238898038469
+        }
+      }
+    },
+    "CommunityActor3": {
+      "source": "RefugeeCommunity\\Refugee_Elder.glb",
+      "clip": "COMM_Walk",
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "render_scale": 1.0,
+      "sheets": {
+        "SW": {
+          "file": "CommunityActor3_Walk_SW.png",
+          "yaw_radians": 0
+        },
+        "SE": {
+          "file": "CommunityActor3_Walk_SE.png",
+          "yaw_radians": 1.5707963267948966
+        },
+        "NE": {
+          "file": "CommunityActor3_Walk_NE.png",
+          "yaw_radians": 3.141592653589793
+        },
+        "NW": {
+          "file": "CommunityActor3_Walk_NW.png",
+          "yaw_radians": 4.71238898038469
+        }
+      }
+    },
+    "CommunityActor4": {
+      "source": "RefugeeCommunity\\Refugee_Porter.glb",
+      "clip": "COMM_Walk",
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "render_scale": 1.0,
+      "sheets": {
+        "SW": {
+          "file": "CommunityActor4_Walk_SW.png",
+          "yaw_radians": 0
+        },
+        "SE": {
+          "file": "CommunityActor4_Walk_SE.png",
+          "yaw_radians": 1.5707963267948966
+        },
+        "NE": {
+          "file": "CommunityActor4_Walk_NE.png",
+          "yaw_radians": 3.141592653589793
+        },
+        "NW": {
+          "file": "CommunityActor4_Walk_NW.png",
+          "yaw_radians": 4.71238898038469
+        }
+      }
+    },
+    "CommunityActor5": {
+      "source": "RefugeeCommunity\\Refugee_Young_Adult.glb",
+      "clip": "COMM_Walk",
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "render_scale": 1.0,
+      "sheets": {
+        "SW": {
+          "file": "CommunityActor5_Walk_SW.png",
+          "yaw_radians": 0
+        },
+        "SE": {
+          "file": "CommunityActor5_Walk_SE.png",
+          "yaw_radians": 1.5707963267948966
+        },
+        "NE": {
+          "file": "CommunityActor5_Walk_NE.png",
+          "yaw_radians": 3.141592653589793
+        },
+        "NW": {
+          "file": "CommunityActor5_Walk_NW.png",
+          "yaw_radians": 4.71238898038469
+        }
+      }
+    },
+    "CommunityActor6": {
+      "source": "RefugeeCommunity\\Refugee_Injured.glb",
+      "clip": "COMM_Walk",
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "render_scale": 1.0,
+      "sheets": {
+        "SW": {
+          "file": "CommunityActor6_Walk_SW.png",
+          "yaw_radians": 0
+        },
+        "SE": {
+          "file": "CommunityActor6_Walk_SE.png",
+          "yaw_radians": 1.5707963267948966
+        },
+        "NE": {
+          "file": "CommunityActor6_Walk_NE.png",
+          "yaw_radians": 3.141592653589793
+        },
+        "NW": {
+          "file": "CommunityActor6_Walk_NW.png",
+          "yaw_radians": 4.71238898038469
+        }
+      }
+    },
+    "InjuredSurvivor": {
+      "source": "Survivor\\Injured_Survivor.glb",
+      "clip": "SURV_Injured_Limp",
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "render_scale": 1.0,
+      "sheets": {
+        "SW": {
+          "file": "InjuredSurvivor_Walk_SW.png",
+          "yaw_radians": 0
+        },
+        "SE": {
+          "file": "InjuredSurvivor_Walk_SE.png",
+          "yaw_radians": 1.5707963267948966
+        },
+        "NE": {
+          "file": "InjuredSurvivor_Walk_NE.png",
+          "yaw_radians": 3.141592653589793
+        },
+        "NW": {
+          "file": "InjuredSurvivor_Walk_NW.png",
+          "yaw_radians": 4.71238898038469
+        }
+      }
     }
   }
 }

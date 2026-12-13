@@ -394,6 +394,9 @@ void LevelOne::UpdateCommunityScene(float dt)
         float moved = Distance(old, scene.positions[i]);
         scene.gait[i] += moved;
         scene.clips[i] = moved > .001f ? 1 : 0;
+        scene.diagonals[i] = moved > .001f ? Renderer::WalkingDiagonal(
+                                                 {scene.positions[i].x - old.x, scene.positions[i].y - old.y})
+                                           : -1;
         float x = direction.x - direction.y, y = direction.x + direction.y;
         scene.directions[i] = std::fabs(x) > std::fabs(y) ? (x < 0 ? 1 : 2) : (y < 0 ? 3 : 0);
     }
@@ -579,7 +582,8 @@ void LevelOne::DrawCommunityScene(Renderer& r, int index)
         scene.directions[actor],
         scene.clips[actor],
         scene.ages[actor],
-        scene.gait[actor]);
+        scene.gait[actor],
+        scene.diagonals[actor]);
     if (Distance(player, scene.positions[actor]) < 12)
     {
         std::string label =

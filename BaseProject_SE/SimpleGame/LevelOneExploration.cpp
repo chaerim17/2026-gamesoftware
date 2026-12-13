@@ -554,6 +554,8 @@ void LevelOne::MoveLakeSurvivor(Point target, float dt)
     float moved = Distance(old, event.survivor);
     event.gait += moved;
     event.walking = moved > .001f;
+    event.walkDiagonal =
+        event.walking ? Renderer::WalkingDiagonal({event.survivor.x - old.x, event.survivor.y - old.y}) : -1;
     float x = direction.x - direction.y, y = direction.x + direction.y;
     event.direction = std::fabs(x) > std::fabs(y) ? (x < 0 ? 1 : 2) : (y < 0 ? 3 : 0);
 }
@@ -575,7 +577,7 @@ void LevelOne::DrawLakeEncounter(Renderer& r, int part, int index)
     {
         Point p = Project(event.survivor);
         r.SoftShadow(p, 10, 5, 25, .8f);
-        r.SurvivorCharacter(p, event.direction, event.gait, event.walking, event.treated);
+        r.SurvivorCharacter(p, event.direction, event.gait, event.walking, event.treated, event.walkDiagonal);
         if (Distance(player, event.survivor) < 16)
         {
             std::string label =

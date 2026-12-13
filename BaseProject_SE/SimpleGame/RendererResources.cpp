@@ -314,7 +314,42 @@ void Renderer::ResourceQuad(unsigned index, Point base, float scale, Color color
         color);
 }
 
-void Renderer::Character(Point feet, int appearance, int direction, float frame, int motion)
+int Renderer::WalkingDiagonal(Point delta)
+{
+    float x = (delta.x - delta.y) * 28.f, y = (delta.x + delta.y) * 15.f;
+    float ax = std::fabs(x), ay = std::fabs(y);
+    if (std::max(ax, ay) < .00001f || std::min(ax, ay) < std::max(ax, ay) * .41421356f)
+        return -1;
+    return y > 0 ? (x < 0 ? 0 : 1) : (x > 0 ? 2 : 3);
+}
+
+bool Renderer::DiagonalWalk(Point feet, unsigned asset, int diagonal, float cycle, Color color, float scale)
+{
+    using namespace PlayerDiagonalAnimation;
+    if (diagonal < 0 || diagonal >= 4 || asset * 4 + 3 >= Rows)
+        return false;
+    unsigned frame = static_cast<unsigned>(std::max(0.f, cycle) * Frames) % Frames;
+    unsigned row = (asset / Columns) * 4 + static_cast<unsigned>(diagonal);
+    unsigned column = asset % Columns;
+    float x = feet.x - AnchorX * scale, y = feet.y - AnchorY * scale, size = FrameSize * scale;
+    float u0 = (column * Frames + frame) * FrameSize / static_cast<float>(AtlasWidth),
+          u1 = (column * Frames + frame + 1) * FrameSize / static_cast<float>(AtlasWidth);
+    float v0 = row * FrameSize / static_cast<float>(AtlasHeight),
+          v1 = (row + 1) * FrameSize / static_cast<float>(AtlasHeight);
+    SurfaceQuad({x, y},
+        {x + size, y},
+        {x + size, y + size},
+        {x, y + size},
+        {u0, v0},
+        {u1, v0},
+        {u1, v1},
+        {u0, v1},
+        Material::PlayerDiagonal,
+        color);
+    return true;
+}
+
+void Renderer::Character(Point feet, int appearance, int direction, float frame, int motion, int diagonal)
 {
     unsigned offset = motion == 0   ? static_cast<unsigned>(clock / ResourceAnimation::IdleSeconds[0] * 2) % 2
                       : motion == 2 ? 10 + static_cast<unsigned>(frame) % 4
@@ -327,6 +362,12 @@ void Renderer::Character(Point feet, int appearance, int direction, float frame,
         {.9f, 1, .86f},
         {1.12f, 1.08f, 1},
         {.92f, .8f, .78f}};
+    if (motion == 1 && DiagonalWalk(feet,
+                           PlayerDiagonalAnimation::Human,
+                           diagonal,
+                           frame / ResourceAnimation::WalkStride[0],
+                           colors[appearance % 6]))
+        return;
     ResourceQuad((direction % 4) * 18 + offset, feet, 1, colors[appearance % 6]);
 }
 
@@ -425,27 +466,19 @@ void Renderer::Model(ModelKind kind,
     ResourceQuad(sprite, base, scale, tint, flash > 0);
 }
 
-void Renderer::ArmedCharacter(Point feet, int weapon, int direction, float steps, float attackAge, int motion,
-    int diagonal)
+void Renderer::ArmedCharacter(
+    Point feet, int weapon, int direction, float steps, float attackAge, int motion, int diagonal)
 {
     if (weapon < 0 || weapon > 1)
     {
         return;
     }
-    if (motion == 1 && diagonal >= 0 && diagonal < 4)
-    {
-        using namespace PlayerDiagonalAnimation;
-        unsigned frame = static_cast<unsigned>(steps / ResourceAnimation::CombatWalkStride[weapon] * Frames) % Frames;
-        unsigned row = static_cast<unsigned>(weapon * 4 + diagonal);
-        float x = feet.x - AnchorX, y = feet.y - AnchorY;
-        float u0 = frame * FrameSize / static_cast<float>(AtlasWidth);
-        float u1 = (frame + 1) * FrameSize / static_cast<float>(AtlasWidth);
-        float v0 = row * FrameSize / static_cast<float>(AtlasHeight);
-        float v1 = (row + 1) * FrameSize / static_cast<float>(AtlasHeight);
-        SurfaceQuad({x, y}, {x + FrameSize, y}, {x + FrameSize, y + FrameSize}, {x, y + FrameSize},
-            {u0, v0}, {u1, v0}, {u1, v1}, {u0, v1}, Material::PlayerDiagonal, {1.08f, 1.05f, .96f});
+    if (motion == 1 && DiagonalWalk(feet,
+                           static_cast<unsigned>(weapon),
+                           diagonal,
+                           steps / ResourceAnimation::CombatWalkStride[weapon],
+                           {1.08f, 1.05f, .96f}))
         return;
-    }
     unsigned offset = 0;
     if (motion == 2)
     {
@@ -500,8 +533,17 @@ void Renderer::ClimbingCharacter(Point feet, float ascentPixels)
         {1.08f, 1.05f, .96f});
 }
 
-void Renderer::GuardCharacter(Point feet, int direction, float steps, float attackAge, bool walking)
+void Renderer::GuardCharacter(
+    Point feet, int direction, float steps, float attackAge, bool walking, int diagonal)
 {
+    if (walking && attackAge >= ResourceAnimation::CombatAttackSeconds[1] &&
+        DiagonalWalk(feet,
+            PlayerDiagonalAnimation::Guard,
+            diagonal,
+            steps / ResourceAnimation::CombatWalkStride[1],
+            {1, 1, 1},
+            1.f / ResourceAnimation::VillageGuardScale))
+        return;
     unsigned frame = attackAge < ResourceAnimation::CombatAttackSeconds[1]
                          ? 10 + std::min(7u,
                                     static_cast<unsigned>(
@@ -515,8 +557,16 @@ void Renderer::GuardCharacter(Point feet, int direction, float steps, float atta
         {1, 1, 1});
 }
 
-void Renderer::SurvivorCharacter(Point feet, int direction, float steps, bool walking, bool recovered)
+void Renderer::SurvivorCharacter(
+    Point feet, int direction, float steps, bool walking, bool recovered, int diagonal)
 {
+    if (walking && DiagonalWalk(feet,
+                       PlayerDiagonalAnimation::Survivor,
+                       diagonal,
+                       steps / ResourceAnimation::SurvivorWalkStride,
+                       {1, 1, 1},
+                       1.f / ResourceAnimation::SurvivorScale))
+        return;
     unsigned offset =
         recovered && !walking
             ? 12 + static_cast<unsigned>(clock / ResourceAnimation::SurvivorRecoverySeconds * 4) % 4
@@ -555,12 +605,20 @@ void Renderer::CheckpointAsset(Point feet, int asset, int direction, int clip, f
         flash);
 }
 
-void Renderer::CommunityCharacter(Point feet, int asset, int direction, int clip, float age, float gait)
+void Renderer::CommunityCharacter(
+    Point feet, int asset, int direction, int clip, float age, float gait, int diagonal)
 {
     if (asset < 0 || asset >= 7)
     {
         return;
     }
+    if (clip == 1 && DiagonalWalk(feet,
+                         PlayerDiagonalAnimation::CommunityFirst + asset,
+                         diagonal,
+                         gait / CommunityResources::WalkStride[asset],
+                         {1, 1, 1},
+                         1.f / CommunityResources::ActorScales[asset]))
+        return;
     clip = std::max(0, std::min(clip, asset == 6 ? 6 : 4));
     float phase = clip == 1 ? gait / CommunityResources::WalkStride[asset]
                             : age / CommunityResources::ClipSeconds[asset][clip];

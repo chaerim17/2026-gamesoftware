@@ -792,6 +792,8 @@ void LevelOne::UpdateConvoyJourney(float dt)
         }
         float moved = Distance(old, next);
         communityScene.positions[actor] = next;
+        communityScene.diagonals[actor] =
+            moved > .0001f ? Renderer::WalkingDiagonal({next.x - old.x, next.y - old.y}) : -1;
         communityScene.gait[actor] += moved;
         convoy.walking[actor] = moved > .0001f;
         communityScene.clips[actor] = convoy.walking[actor] ? 1 : 0;

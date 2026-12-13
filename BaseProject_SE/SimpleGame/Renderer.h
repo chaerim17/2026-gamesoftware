@@ -405,13 +405,16 @@ class Renderer
         int variant = 0);
     void Flame(Point base, float scale = 1);
     bool ToCanvas(int x, int y, Point& output) const;
-    void Character(Point feet, int appearance, int direction, float frame, int motion = 1);
-    void ArmedCharacter(Point feet, int weapon, int direction, float steps, float attackAge, int motion,
-        int diagonal = -1);
-    void GuardCharacter(Point feet, int direction, float steps, float attackAge, bool walking);
+    static int WalkingDiagonal(Point delta);
+    void Character(Point feet, int appearance, int direction, float frame, int motion = 1, int diagonal = -1);
+    void ArmedCharacter(
+        Point feet, int weapon, int direction, float steps, float attackAge, int motion, int diagonal = -1);
+    void GuardCharacter(
+        Point feet, int direction, float steps, float attackAge, bool walking, int diagonal = -1);
     void CheckpointAsset(
         Point feet, int asset, int direction, int clip = 0, float age = 0, bool flash = false);
-    void CommunityCharacter(Point feet, int asset, int direction, int clip, float age, float gait);
+    void CommunityCharacter(
+        Point feet, int asset, int direction, int clip, float age, float gait, int diagonal = -1);
     void CommunityProp(Point feet, int asset, int direction = 0);
     void WildAnimal(Point feet, int species, int clip, int facing, float age, float gait, float flash);
     void WildProp(Point feet, int asset);
@@ -434,7 +437,8 @@ class Renderer
     void PreparationProp(Point feet, int asset);
     void SurveyProp(Point feet, int asset);
     void SurveyResident(Point feet, int facing, int clip, float age, float gait);
-    void SurvivorCharacter(Point feet, int direction, float steps, bool walking, bool recovered);
+    void SurvivorCharacter(
+        Point feet, int direction, float steps, bool walking, bool recovered, int diagonal = -1);
     void EquipmentIcon(int weapon, Point topLeft, float size);
     void ClimbingCharacter(Point feet, float ascentPixels);
     void Text(
@@ -460,6 +464,7 @@ class Renderer
 
     std::vector<ResourceSprite> resourceSprites;
     GLuint resourceAtlas = 0, terrainAtlas = 0;
+    bool DiagonalWalk(Point feet, unsigned asset, int diagonal, float cycle, Color color, float scale = 1);
     GLuint playerDiagonalAtlas = 0;
     bool LoadResourceAssets();
     void ResourceQuad(unsigned index, Point base, float scale, Color tint, bool flash = false);
