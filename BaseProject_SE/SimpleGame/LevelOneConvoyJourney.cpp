@@ -157,7 +157,7 @@ void LevelOne::OpenConvoyConsent(int actor)
         "짐꾼과 함께 들것을 들 수 있어. 내가 떠날 때 남는 사람의 돌봄도 확인하자.",
         "지금은 천천히 절뚝이며 걸을 수 있어. 이동 중 힘들면 멈춰 쉬어야 해. 다 나았다는 뜻은 아니야.",
         "나는 걸을 수 없어. 짐꾼과 젊은 구성원이 모두 함께 들것을 들 때 이동하겠어."};
-    OpenStory(TravelRoles[actor],
+    OpenDialogue(TravelRoles[actor],
         std::string(burdens[actor]) +
             "\n\n1  이 행선지로 이번 이동에 참가하겠다는 답을 확인한다\n"
             "2  이번에는 대기터에 남겠다는 답을 확인한다\n\n"
@@ -921,7 +921,7 @@ bool LevelOne::InteractConvoyJourney()
             }
             else
             {
-                OpenStory(TravelRoles[actor],
+                OpenDialogue(TravelRoles[actor],
                     communityScene.afraid[actor] ? "공격한 사람과 지금 이동을 논의하지 않겠다."
                                                  : "이번 이동에는 참가하지 않고 기존 대기터에 남아 있다.");
             }

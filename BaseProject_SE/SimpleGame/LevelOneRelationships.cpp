@@ -221,23 +221,8 @@ bool LevelOne::InteractNpcAftermath(int index)
         NpcEvent("heal", index, -1, n.position, "엘라가 자기 약초로 플레이어를 치료했다.");
     }
     storyTitle = n.name + " · 사정과 인연";
-    storyText = std::string(n.personality) + "\n목표: " + n.personalGoal + "\n지금: " + n.action +
-                "\n이유: " + n.reason + "\n기억: " + n.personalMemory +
-                "\n당신에 대한 신뢰: " + std::to_string(n.relations[-1]);
-    int shown = 0;
-    for (int other : namedNpcs)
-    {
-        if (other < 0 || other == index)
-            continue;
-        auto relation = n.relations.find(other);
-        if (relation != n.relations.end() && relation->second != 0)
-        {
-            storyText += "\n" + npcs[other].name + "에 대한 신뢰: " + std::to_string(relation->second);
-            if (++shown == 3)
-                break;
-        }
-    }
-    journal.push_back(n.name + ": " + n.action + " / " + n.personalMemory);
+    storyText = NpcConversationText(index);
+    journal.push_back(n.name + ": " + NpcSpokenLine(index));
     choosingRoute = false;
     npcRelationshipPanel = true;
     panel = Panel::Story;

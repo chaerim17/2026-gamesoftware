@@ -31,7 +31,8 @@ enum class Material
     Font = 9,
     Flame = 10,
     Resource = 11,
-    ResourceFlash = 12
+    ResourceFlash = 12,
+    PlayerDiagonal = 13
 };
 
 enum class ModelKind
@@ -405,7 +406,8 @@ class Renderer
     void Flame(Point base, float scale = 1);
     bool ToCanvas(int x, int y, Point& output) const;
     void Character(Point feet, int appearance, int direction, float frame, int motion = 1);
-    void ArmedCharacter(Point feet, int weapon, int direction, float steps, float attackAge, int motion);
+    void ArmedCharacter(Point feet, int weapon, int direction, float steps, float attackAge, int motion,
+        int diagonal = -1);
     void GuardCharacter(Point feet, int direction, float steps, float attackAge, bool walking);
     void CheckpointAsset(
         Point feet, int asset, int direction, int clip = 0, float age = 0, bool flash = false);
@@ -438,6 +440,9 @@ class Renderer
     void Text(
         float x, float y, const std::string& utf8, Color color, float scale = 2.f, float maxWidth = 0.f);
     float TextWidth(const std::string& utf8, float scale = 2.f);
+    // Uses the same glyph advances and line spacing as Text(). Empty lines are preserved.
+    std::vector<std::string> WrapText(const std::string& utf8, float scale, float maxWidth);
+    static float TextLineHeight(float scale) { return scale * 17.f; }
     void DrawSolidRect(float x, float y, float z, float size, float r, float g, float b, float a);
     static constexpr float Width = 1280.f, Height = 800.f;
 
@@ -455,6 +460,7 @@ class Renderer
 
     std::vector<ResourceSprite> resourceSprites;
     GLuint resourceAtlas = 0, terrainAtlas = 0;
+    GLuint playerDiagonalAtlas = 0;
     bool LoadResourceAssets();
     void ResourceQuad(unsigned index, Point base, float scale, Color tint, bool flash = false);
     struct FontCache;

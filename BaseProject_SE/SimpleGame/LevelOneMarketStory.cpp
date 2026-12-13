@@ -288,38 +288,9 @@ bool LevelOne::InteractMarketStory(int index)
 
 std::string LevelOne::MarketStoryDescription() const
 {
-    if (marketStory.selected < 0)
+    if (marketStory.selected < 0 || marketStory.selected >= static_cast<int>(npcs.size()))
         return "";
-    const auto& n = npcs[marketStory.selected];
-    const char* orders[] = {"없음", "치료소 도구", "경비 장비"};
-    std::string text = n.name + "\n목표: " + n.personalGoal + "\n지금: " + n.action +
-                       "\n기억: " + n.personalMemory + "\n재료 창고: 금속 " +
-                       std::to_string(marketStory.metal) + " / 가죽 " + std::to_string(marketStory.leather) +
-                       " · 다음 우선: " + (marketStory.priority == 1 ? "캠프 치료소" : "길목 경비") +
-                       "\n치료소 납품: " + (marketStory.clinic ? "완료" : "대기") +
-                       " / 경비 납품: " + (marketStory.guard ? "완료" : "대기") +
-                       "\n제작 중: " + orders[marketStory.making] +
-                       " / 완성 대기: " + orders[marketStory.ready] +
-                       " / 운반 중: " + orders[marketStory.cargo];
-    text += "\n인연: ";
-    bool connected = false;
-    for (int actor : marketStory.actors)
-    {
-        if (actor < 0 || actor == marketStory.selected)
-            continue;
-        auto relation = n.relations.find(actor);
-        if (relation != n.relations.end() && relation->second != 0)
-        {
-            text += (connected ? " / " : "") + npcs[actor].name + " " + std::to_string(relation->second);
-            connected = true;
-        }
-    }
-    if (!connected)
-        text += "아직 함께 끝낸 주문이 없다.";
-    for (int actor : marketStory.actors)
-        if (actor >= 0 && npcs[actor].health <= 0)
-            text += "\n" + npcs[actor].name + " 사망 · 맡은 일이 중단됨";
-    return text;
+    return NpcConversationText(marketStory.selected);
 }
 
 void LevelOne::MarketStoryAction(int action)

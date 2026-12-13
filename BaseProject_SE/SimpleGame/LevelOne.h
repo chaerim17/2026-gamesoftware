@@ -1,6 +1,7 @@
 ﻿#pragma once
 #include "LevelMap.h"
 #include "PlayerProgress.h"
+#include "Ui.h"
 #include <array>
 #include <random>
 #include <string>
@@ -21,6 +22,9 @@ class LevelOne
     void ClearInput();
     std::string MonitorJson() const;
     void AttackAt(Point canvas);
+    bool UiClick(Point canvas);
+    void UiScroll(int direction);
+    void UiPointer(Point canvas) { uiPointer = canvas; }
     bool WantsQuit() const;
 
   private:
@@ -341,7 +345,8 @@ class LevelOne
         ValleyStory,
         VillageLinks,
         WorldMap,
-        Checkpoint
+        Checkpoint,
+        Records
     };
 
     enum class JourneyStage
@@ -921,6 +926,8 @@ class LevelOne
     bool InteractNpcStory(int npc);
     void NpcStoryAction(int action);
     std::string NpcStoryDescription(int actor) const;
+    std::string NpcSpokenLine(int index) const;
+    std::string NpcConversationText(int index) const;
 
     struct Landmark
     {
@@ -1013,7 +1020,6 @@ class LevelOne
     Point JourneyTarget() const;
     std::string JourneyObjective() const;
     void OpenStory(const std::string& title, const std::string& text);
-    void DrawJourney(Renderer& renderer);
     void RestartWorld(const std::function<void(const char*)>& loading = {});
     void RestoreJourney();
     void StartAttack();
@@ -1034,10 +1040,60 @@ class LevelOne
     static float Distance(Point a, Point b);
     static Point Normalize(Point value);
     void DrawWorld(Renderer& renderer);
+    void DrawPlayer(Renderer& renderer);
     void DrawHud(Renderer& renderer);
     void DrawMap(Renderer& renderer);
     void DrawWorldMap(Renderer& renderer);
     void DrawPanels(Renderer& renderer);
+
+    struct UiChoice { unsigned char key; std::string label, unavailable; };
+    struct UiConversation
+    {
+        std::string title, body;
+        std::vector<UiChoice> choices;
+        bool investigation = false;
+    };
+    struct UiQuest
+    {
+        int id;
+        std::string title, objective, detail;
+        Point target;
+        bool complete = false, hasTarget = true;
+    };
+    struct UiRecord { std::string title, text; };
+    struct UiHit { Ui::Bounds bounds; int command; };
+    struct UiSpeech { int actor; std::string text; float until; };
+    std::vector<UiSpeech> uiSpeech;
+    std::vector<UiRecord> uiRecords;
+    std::vector<UiHit> uiHits;
+    Point uiPointer = {-1, -1};
+    Ui::Bounds uiTrackerBounds = {-1, -1, 0, 0};
+    Ui::ListState uiQuestList, uiRecordList, uiItemList, uiChoiceList;
+    int uiPage = 0, uiPages = 1, uiDetailLine = 0, uiDetailMax = 0;
+    int uiResumePage = -1;
+    int uiCategory = 0, uiQuestFilter = 0, uiTrackedQuest = 0;
+    std::string uiSignature;
+    Panel uiLastPanel = Panel::None;
+    Panel uiRecordReturn = Panel::None;
+    bool uiSpokenStory = false, uiApplyingChoice = false;
+    std::string uiFeedback;
+    UiConversation UiDialogue() const;
+    std::vector<UiQuest> UiQuests(bool details = true) const;
+    bool UiConversationOpen() const;
+    bool HandleUiKey(unsigned char& key);
+    void UiCommand(int command);
+    void DrawUiChrome(Renderer& r, const std::string& title);
+    void DrawUiDialogue(Renderer& r);
+    void DrawUiJournal(Renderer& r);
+    void DrawUiInventory(Renderer& r);
+    void DrawUiStats(Renderer& r);
+    void DrawUiRecords(Renderer& r);
+    void DrawUiHelp(Renderer& r);
+    void DrawUiAmbient(Renderer& r);
+    void UiAmbientLine(int actor, const std::string& text);
+    void UiAddRecord(const std::string& title, const std::string& text);
+    void OpenDialogue(const std::string& speaker, const std::string& text);
+    bool UiTrackedTarget(Point& target) const;
 
     LevelMap map;
     PlayerProgress progress;
@@ -1053,10 +1109,12 @@ class LevelOne
     Panel mapReturnPanel = Panel::None;
     int health = 100;
     int facing = 0, attackFacing = 0;
+    int walkDiagonal = -1; // Screen directions: SW=0, SE=1, NE=2, NW=3; cardinal=-1.
     float clock = 0;
-    float steps = 0;
+    float walkPhase = 0;
     float attackAge = 10;
     float attackCooldown = 0;
+    float attackInputBuffer = 0;
     float immunity = 0;
     float pathTimer = 0;
     int flowTarget = -1;

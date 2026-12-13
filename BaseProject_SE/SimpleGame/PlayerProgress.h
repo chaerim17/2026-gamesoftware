@@ -42,6 +42,8 @@ class PlayerProgress
     float AttackReach() const;
     float AttackDuration() const;
     float AttackHitTime() const;
+    float AttackAnimationAge(float age) const;
+    float AttackVisualOffset(float age) const;
     bool Load();
     bool Save() const;
     int AddExperience(int amount);

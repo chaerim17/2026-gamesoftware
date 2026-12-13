@@ -34,6 +34,7 @@ uniform sampler2D spriteAtlas;
 uniform sampler2D fontAtlas;
 uniform sampler2D resourceAtlas;
 uniform sampler2D terrainAtlas;
+uniform sampler2D playerDiagonalAtlas;
 out vec4 pixel;
 
 float hash(vec2 p)
@@ -119,6 +120,10 @@ void main()
     {
         vec4 s = texture(resourceAtlas,uv);
         c = kind == 12 ? vec4(mix(s.rgb,vec3(1),tint.r),s.a*tint.a) : s*tint;
+    }
+    else if (kind == 13)
+    {
+        c = texture(playerDiagonalAtlas, uv) * tint;
     }
     else if (kind == 9)
     {
@@ -350,6 +355,7 @@ Renderer::Renderer(int w, int h)
     glUniform1i(glGetUniformLocation(program, "fontAtlas"), 2);
     glUniform1i(glGetUniformLocation(program, "resourceAtlas"), 3);
     glUniform1i(glGetUniformLocation(program, "terrainAtlas"), 4);
+    glUniform1i(glGetUniformLocation(program, "playerDiagonalAtlas"), 5);
     glUseProgram(post);
     glUniform1i(glGetUniformLocation(post, "source"), 0);
     glUniform1i(glGetUniformLocation(post, "extra"), 1);
@@ -458,6 +464,8 @@ void Renderer::Flush()
     glBindTexture(GL_TEXTURE_2D, resourceAtlas);
     glActiveTexture(GL_TEXTURE4);
     glBindTexture(GL_TEXTURE_2D, terrainAtlas);
+    glActiveTexture(GL_TEXTURE5);
+    glBindTexture(GL_TEXTURE_2D, playerDiagonalAtlas);
     glActiveTexture(GL_TEXTURE0);
     glBindVertexArray(vao);
     glBindBuffer(GL_ARRAY_BUFFER, vbo);

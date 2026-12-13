@@ -1,0 +1,101 @@
+{
+  "frame_size": [
+    192,
+    192
+  ],
+  "anchor": [
+    96,
+    144
+  ],
+  "frames": 8,
+  "loop": true,
+  "cycle_seconds": 1.0,
+  "playback_fps": 8,
+  "direction_space": "screen: N=up, E=right",
+  "assets": {
+    "human": {
+      "source": "Resource\\Blender\\Characters\\Humanoid_TribalWarrior.glb",
+      "clip": "Walk",
+      "origin": [
+        0.08669121958613318,
+        0.014001096779612365,
+        0.01849184779890234
+      ],
+      "render_scale": 1.0,
+      "sheets": {
+        "SW": {
+          "file": "human_Walk_SW.png",
+          "yaw_radians": 0
+        },
+        "SE": {
+          "file": "human_Walk_SE.png",
+          "yaw_radians": 1.5707963267948966
+        },
+        "NE": {
+          "file": "human_Walk_NE.png",
+          "yaw_radians": 3.141592653589793
+        },
+        "NW": {
+          "file": "human_Walk_NW.png",
+          "yaw_radians": 4.71238898038469
+        }
+      }
+    },
+    "PlayerSword": {
+      "source": "Resource\\Blender\\Combat\\Player_Sword.glb",
+      "clip": "Sword_Walk",
+      "origin": [
+        -0.02586486988289305,
+        0.014001179694165441,
+        -0.007311712303977758
+      ],
+      "render_scale": 1.0,
+      "sheets": {
+        "SW": {
+          "file": "PlayerSword_Walk_SW.png",
+          "yaw_radians": 0
+        },
+        "SE": {
+          "file": "PlayerSword_Walk_SE.png",
+          "yaw_radians": 1.5707963267948966
+        },
+        "NE": {
+          "file": "PlayerSword_Walk_NE.png",
+          "yaw_radians": 3.141592653589793
+        },
+        "NW": {
+          "file": "PlayerSword_Walk_NW.png",
+          "yaw_radians": 4.71238898038469
+        }
+      }
+    },
+    "PlayerSpear": {
+      "source": "Resource\\Blender\\Combat\\Player_Spear.glb",
+      "clip": "Spear_Walk",
+      "origin": [
+        -0.023398744274296307,
+        0.014001179694165441,
+        0.029377730793025136
+      ],
+      "render_scale": 1.0,
+      "sheets": {
+        "SW": {
+          "file": "PlayerSpear_Walk_SW.png",
+          "yaw_radians": 0
+        },
+        "SE": {
+          "file": "PlayerSpear_Walk_SE.png",
+          "yaw_radians": 1.5707963267948966
+        },
+        "NE": {
+          "file": "PlayerSpear_Walk_NE.png",
+          "yaw_radians": 3.141592653589793
+        },
+        "NW": {
+          "file": "PlayerSpear_Walk_NW.png",
+          "yaw_radians": 4.71238898038469
+        }
+      }
+    }
+  }
+}

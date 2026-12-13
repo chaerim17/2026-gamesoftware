@@ -306,36 +306,9 @@ bool LevelOne::InteractValleyStory(int index)
 
 std::string LevelOne::ValleyStoryDescription() const
 {
-    if (valleyStory.selected < 0)
+    if (valleyStory.selected < 0 || valleyStory.selected >= static_cast<int>(npcs.size()))
         return "";
-    const auto& n = npcs[valleyStory.selected];
-    std::string text = n.name + "\n목표: " + n.personalGoal + "\n지금: " + n.action +
-                       "\n기억: " + n.personalMemory + "\n물길: " + (valleyStory.water ? "복구" : "보수 전") +
-                       " / 쉼터: " + (valleyStory.shelter ? "복구" : "보수 전") + " / 보수 자재 " +
-                       std::to_string(valleyStory.materials) + " / 보관 자재 " +
-                       std::to_string(valleyStory.reserve) +
-                       "\n씨앗 대여: " + (valleyStory.loan ? "받음" : "대기") +
-                       " / 수확 상환: " + (valleyStory.repaid ? "완료" : "아직") +
-                       " / 이웃 인정: " + (valleyStory.welcomed ? "직접 확인" : "아직");
-    text += "\n인연: ";
-    bool connected = false;
-    for (int actor : valleyStory.actors)
-    {
-        if (actor < 0 || actor == valleyStory.selected)
-            continue;
-        auto it = n.relations.find(actor);
-        if (it != n.relations.end() && it->second != 0)
-        {
-            text += (connected ? " / " : "") + npcs[actor].name + " " + std::to_string(it->second);
-            connected = true;
-        }
-    }
-    if (!connected)
-        text += "아직 함께 이행한 약속이 없다.";
-    for (int actor : valleyStory.actors)
-        if (actor >= 0 && npcs[actor].health <= 0)
-            text += "\n" + npcs[actor].name + " 사망 · 맡은 일 중단";
-    return text;
+    return NpcConversationText(valleyStory.selected);
 }
 
 void LevelOne::ValleyStoryAction(int action)

@@ -552,31 +552,8 @@ bool LevelOne::InteractHometown(int npc)
 std::string LevelOne::HometownDescription() const
 {
     if (hometown.selected < 0 || hometown.selected >= static_cast<int>(npcs.size()))
-    {
         return "";
-    }
-    const auto& n = npcs[hometown.selected];
-    std::string text =
-        n.name + " · " + n.personality + "\n목표: " + n.personalGoal + "\n지금: " + n.action +
-        "\n기억: " + n.personalMemory +
-        "\n\n식량: " + ((hometown.flags & Food) ? "확보" : "사냥·직접 인계 대기") +
-        " / 재건터: " + ((hometown.flags & Repaired) ? "수리 완료" : "치료·식량·자재가 필요") +
-        "\n가족 전언: " +
-        ((hometown.flags & Letter) ? "보리가 레나에게 직접 전달" : "보리의 회복과 레나의 방문을 기다림");
-    text += "\n공동 식량 " + std::to_string(hometown.foodStock) + " / 재건 자재 " +
-            std::to_string(hometown.timberStock) + " / 남은 잔해 자재 " +
-            std::to_string(hometown.salvageRemaining) + "\n운반 중: 식량 " +
-            std::to_string(hometown.foodCargo) + " · 자재 " + std::to_string(hometown.timberCargo) +
-            "\n주택 수리 " + std::to_string(hometown.houseJobs) + "단계 / 배급 " +
-            std::to_string(hometown.mealsServed) + "회";
-    for (int index : hometown.actors)
-    {
-        if (index >= 0 && npcs[index].health <= 0)
-        {
-            text += "\n" + npcs[index].name + " 사망 · 이 사람이 맡은 일은 중단됨";
-        }
-    }
-    return text;
+    return NpcConversationText(hometown.selected);
 }
 
 void LevelOne::HometownAction(int action)

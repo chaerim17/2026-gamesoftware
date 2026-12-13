@@ -20,6 +20,8 @@ class Tutorial
     void KeyDown(unsigned char key);
     void KeyUp(unsigned char key);
     void ClearInput();
+    void UiClick(Point canvas);
+    void UiScroll(int direction);
     std::string MonitorJson() const;
 
     bool WantsQuit() const
@@ -185,4 +187,5 @@ class Tutorial
     std::string speaker;
     std::vector<std::string> dialogue;
     size_t page = 0;
+    int dialogueSubpage = 0, dialogueSubpages = 1;
 };

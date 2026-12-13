@@ -17,6 +17,61 @@ namespace
     constexpr size_t HometownOffset = CommunityOffset + 128 * sizeof(uint32_t);
     constexpr size_t WorldSaveBytes = HometownOffset + 96 * sizeof(uint32_t);
 
+    struct AttackMotion
+    {
+        float reach, duration, hitTime;
+    };
+
+    // Gameplay timing is independent of the baked clip's slower preview timing.
+    constexpr AttackMotion SwordMotion{2.2f, .56f, .16f};
+    constexpr AttackMotion SpearMotion{4.2f, .48f, .12f};
+
+    const AttackMotion& Motion(PlayerProgress::Weapon weapon)
+    {
+        return weapon == PlayerProgress::Weapon::Spear ? SpearMotion : SwordMotion;
+    }
+
+    float SmoothMotion(float t)
+    {
+        t = std::max(0.f, std::min(t, 1.f));
+        return t * t * (3.f - 2.f * t);
+    }
+
+    struct SpearPose
+    {
+        float clipPhase, forwardOffset;
+    };
+
+    SpearPose SampleSpearPose(float age)
+    {
+        constexpr float drawEnd = .045f;
+        constexpr float holdEnd = .155f;
+        constexpr float recoverEnd = .42f;
+        if (age <= 0 || age >= SpearMotion.duration)
+            return {age <= 0 ? 0.f : 1.f, 0.f};
+        if (age < drawEnd)
+        {
+            float t = SmoothMotion(age / drawEnd);
+            return {.22f * t, -.08f * t};
+        }
+        if (age < SpearMotion.hitTime)
+        {
+            // Accelerate into the thrust instead of playing the whole clip uniformly.
+            float t = (age - drawEnd) / (SpearMotion.hitTime - drawEnd);
+            t *= t;
+            return {.22f + .28f * t, -.08f + .46f * t};
+        }
+        if (age < holdEnd)
+            return {.5f, .38f};
+        if (age < recoverEnd)
+        {
+            float t = SmoothMotion((age - holdEnd) / (recoverEnd - holdEnd));
+            return {.5f + .46f * t, .38f * (1.f - t)};
+        }
+        float t = SmoothMotion((age - recoverEnd) / (SpearMotion.duration - recoverEnd));
+        return {.96f + .04f * t, 0.f};
+    }
+
     int Requirement(int level)
     {
         return 100 + 50 * (level - 1);
@@ -276,17 +331,54 @@ const char* PlayerProgress::WeaponName() const
 
 float PlayerProgress::AttackReach() const
 {
-    return equippedWeapon == Weapon::Sword ? 2.2f : 3.5f;
+    return Motion(equippedWeapon).reach;
 }
 
 float PlayerProgress::AttackDuration() const
 {
-    return ResourceAnimation::CombatAttackSeconds[static_cast<int>(equippedWeapon)];
+    return Motion(equippedWeapon).duration;
 }
 
 float PlayerProgress::AttackHitTime() const
 {
-    return ResourceAnimation::CombatHitSeconds[static_cast<int>(equippedWeapon)];
+    return Motion(equippedWeapon).hitTime;
+}
+
+float PlayerProgress::AttackAnimationAge(float age) const
+{
+    if (equippedWeapon == Weapon::Spear)
+        return SampleSpearPose(age).clipPhase * ResourceAnimation::CombatAttackSeconds[1];
+    const auto& motion = Motion(equippedWeapon);
+    int weapon = static_cast<int>(equippedWeapon);
+    float clipHit = ResourceAnimation::CombatHitSeconds[weapon];
+    float clipEnd = ResourceAnimation::CombatAttackSeconds[weapon];
+    age = std::max(0.f, std::min(age, motion.duration));
+    // Sword_Attack: chamber -> shoulder release -> impact -> follow-through -> recover.
+    // The manifest's Hit_Peak maps to the gameplay hit instead of scaling the clip uniformly.
+    constexpr float release = .09f, follow = .23f, recover = .28f;
+    float releaseClip = clipHit * (2.f / 3.f);
+    float followClip = clipHit + (clipEnd - clipHit) / 6.f;
+    float recoverClip = clipHit + (clipEnd - clipHit) * (5.f / 12.f);
+    if (age < release)
+        return SmoothMotion(age / release) * releaseClip;
+    if (age < motion.hitTime)
+    {
+        float t = (age - release) / (motion.hitTime - release);
+        return releaseClip + (clipHit - releaseClip) * t * t;
+    }
+    if (age < follow)
+    {
+        float t = (age - motion.hitTime) / (follow - motion.hitTime);
+        return clipHit + (followClip - clipHit) * (1.f - (1.f - t) * (1.f - t));
+    }
+    if (age < recover)
+        return followClip + (recoverClip - followClip) * SmoothMotion((age - follow) / (recover - follow));
+    return recoverClip + (clipEnd - recoverClip) * SmoothMotion((age - recover) / (motion.duration - recover));
+}
+
+float PlayerProgress::AttackVisualOffset(float age) const
+{
+    return equippedWeapon == Weapon::Spear ? SampleSpearPose(age).forwardOffset : 0.f;
 }
 
 int PlayerProgress::HerbHealing() const

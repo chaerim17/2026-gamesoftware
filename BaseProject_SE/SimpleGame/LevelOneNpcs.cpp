@@ -229,6 +229,8 @@ void LevelOne::NpcEvent(const char* type, int actor, int target, Point position,
         campStory.flags |= 4u;
     WorldEvent event = {nextWorldEvent++, actor, target, clock, type, text, position};
     worldEvents.push_back(event);
+    if (event.type == "inquiry" || event.type == "trade" || event.type == "heal")
+        UiAmbientLine(actor, text);
     int village = map.VillageAt(position);
     if (village >= 0)
         moodEvents.push_back({clock, village, type});
@@ -800,6 +802,7 @@ void LevelOne::ShareRumor(int carrier, int receiver)
     if (rumorDeliveries.size() > 64)
         rumorDeliveries.erase(rumorDeliveries.begin());
     ++source.rumorsDelivered;
+    UiAmbientLine(carrier, "전언: " + source.memory);
     target.knownEvent = source.knownEvent;
     target.knownEvents.push_back(source.knownEvent);
     if (target.knownEvents.size() > 256)

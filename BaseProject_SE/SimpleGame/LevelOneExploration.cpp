@@ -464,8 +464,8 @@ bool LevelOne::InteractLakeEncounter()
             lakeEncounter.found = true;
             journal.push_back("호숫가의 빈 야영지: 부상자를 찾았다. 고향 치료소로 함께 돌아갈 수 있다.");
         }
-        Notice(lakeEncounter.following ? "생존자: 가까이서 길을 안내해 주세요. 짐승이 보이면 멈출게요."
-                                       : "생존자: 여기서 기다릴게요. E로 다시 동행할 수 있어요.");
+        Notice(lakeEncounter.following ? "생존자: 너무 앞서가진 말아 줘요. 발소리를 놓치면 다시 혼자가 된 것 같아서요. [가까이서 길 안내]"
+                                       : "생존자: 여기 있을게요. 돌아오면 먼저 불러 줘요. [E로 동행 재개]");
         return true;
     }
     if (Distance(player, lakeEncounter.inspect) < 2.5f && map.ClearLine(player, lakeEncounter.inspect))
@@ -753,21 +753,12 @@ void LevelOne::UpdateLakeVillageLife(float dt)
 std::string LevelOne::LakeSurvivorDescription() const
 {
     const auto& event = lakeEncounter;
-    std::string state = event.trust <= 0         ? "치료사 공격을 목격해 경계 중"
-                        : !event.treated         ? "치료소에서 치료를 기다림"
-                        : event.routineStop == 0 ? "치료소 곁에서 휴식"
-                        : event.routineStop == 1 ? "재건터 자재 정리 돕기"
-                                                 : "공동 식사 자리에서 주민과 교류";
-    int healer = hometown.actors[1];
-    std::string care = healer < 0 || npcs[healer].health <= 0 ? "담당 치료사가 없어 치료 중단"
-                       : npcs[healer].supplies <= 0           ? "세라의 약초가 부족함"
-                                                              : "세라가 기존 부상자를 돌본 뒤 직접 치료";
-    return "호숫가에서 돌아온 생존자\n기억: " + event.memory + "\n지금: " + state +
-           "\n당신에 대한 신뢰: " + std::to_string(event.trust) +
-           "\n직접 이야기를 나눈 주민: " + std::to_string(event.informed.size()) +
-           (event.treated
-                   ? "\n세라의 치료를 받고 회복 중입니다. 완치된 상태는 아닙니다."
-                   : "\n치료: " + care + " · 진행 " + std::to_string(static_cast<int>(event.care)) + "/12초");
+    const char* words = event.trust <= 0
+        ? "가까이 오지 말아요. 치료하던 사람을 해치는 걸 보고 어떻게 안심하겠어요."
+        : !event.treated
+            ? "아직 물가 소리만 들으면 몸이 굳어요. 지금은 잠깐 눈을 감아도 되겠죠?"
+            : "조금씩 손을 쓰니 숨만 세고 있지는 않게 되네요. 다 나았다는 말은 아직 못 하겠어요.";
+    return std::string("“") + words + "”";
 }
 
 void LevelOne::LakeSurvivorAction(int action)
