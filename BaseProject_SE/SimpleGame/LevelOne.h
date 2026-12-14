@@ -163,6 +163,18 @@ class LevelOne
         bool ellaBriefed = false, seonBriefed = false, promised = false;
     } campStory;
 
+    struct CampGarden
+    {
+        enum class Stage { Dry, Growing, Harvested, Cooking, Shared };
+        Point workPoint{};
+        int crop = -1;
+        Stage stage = Stage::Dry;
+        float readyAt = 0;
+    } campGarden;
+    void BeginCampGarden();
+    bool InteractCampGarden();
+    void CampMealAction();
+    const char* CampGardenPrompt() const;
     void BeginCampStory();
     bool IsCampActor(int npc) const;
     bool PlanCampNpc(int npc);

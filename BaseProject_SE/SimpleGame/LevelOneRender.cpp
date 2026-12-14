@@ -3,6 +3,7 @@
 #include "StoryTrailSettings.h"
 #include "Ui.h"
 #include "../Resource/Baked/AnimationLayout.h"
+#include "../Resource/Baked/VillageDensityLayout.h"
 #include <algorithm>
 #include <cmath>
 #include <cstdio>
@@ -508,7 +509,23 @@ void LevelOne::DrawWorld(Renderer& r)
             Point p = Project(prop.position), hero = Project(player);
             bool covers = prop.asset < 4 && hero.y < p.y && hero.y > p.y - 155 &&
                           std::fabs(hero.x - p.x) < (prop.halfSize.x + prop.halfSize.y) * 16;
-            r.DensityProp(p, prop.asset, prop.facing, covers ? .4f : 1.f);
+            int asset = prop.asset;
+            if (item.index == campGarden.crop)
+            {
+                using Stage = CampGarden::Stage;
+                using namespace VillageDensityResources;
+                if (campGarden.stage == Stage::Growing)
+                    asset = clock < campGarden.readyAt ? Crop_Root_Growing : Crop_Root_Ripe;
+                else if (campGarden.stage != Stage::Dry)
+                    asset = Crop_Root_Harvested;
+                if (Distance(player, campGarden.workPoint) < 4.f &&
+                    map.ClearLine(player, campGarden.workPoint))
+                {
+                    Point work = Project(campGarden.workPoint);
+                    r.Text(work.x - 70.f, work.y - 35.f, CampGardenPrompt(), Gold, 1.f);
+                }
+            }
+            r.DensityProp(p, asset, prop.facing, covers ? .4f : 1.f);
             continue;
         }
         if (item.type == 41)

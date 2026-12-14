@@ -355,7 +355,14 @@ std::string LevelOne::CampStoryDescription() const
 {
     if (campStory.selected < 0 || campStory.selected >= static_cast<int>(npcs.size()))
         return "";
-    return NpcConversationText(campStory.selected);
+    std::string speech = NpcConversationText(campStory.selected);
+    int actor = campStory.selected;
+    auto trust = npcs[actor].relations.find(-1);
+    if (campGarden.stage == CampGarden::Stage::Shared &&
+        (trust == npcs[actor].relations.end() || trust->second >= -10))
+        speech += actor == campStory.actors[0] ? "\n\n“오늘 거둔 뿌리채소, 솥에 넣으니 향이 좋더군. 덕분에 다 같이 한 그릇씩 먹었소.”"
+                                             : "\n\n“오늘 텃밭에서 거둔 걸로 솥을 채웠다고 들었어요. 다음에 들르면 또 함께 먹어요.”";
+    return speech;
 }
 
 void LevelOne::CampStoryAction(int action)

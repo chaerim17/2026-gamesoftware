@@ -180,6 +180,14 @@ LevelOne::UiConversation LevelOne::UiDialogue() const
             add(4, "가죽 2개 → 공동 식량 2몫", need(progress.hides, 2));
             add(5, "다무와 동행 약속");
             add(6, "사정 기록 · 도움 결과 확인");
+            if (campStory.selected >= 0 && campStory.selected == campStory.actors[0])
+            {
+                using Stage = CampGarden::Stage;
+                if (campGarden.stage == Stage::Harvested)
+                    add(7, "수확한 작물로 공동 식사 준비");
+                else if (campGarden.stage == Stage::Cooking)
+                    add(7, "공동 식사에 합류", clock < campGarden.readyAt ? "아직 끓이는 중" : "");
+            }
             break;
         case Panel::MarketStory:
             d.title = "멈춘 대장간의 두 주문";

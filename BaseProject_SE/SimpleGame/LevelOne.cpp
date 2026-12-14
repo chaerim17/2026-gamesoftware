@@ -292,6 +292,7 @@ void LevelOne::RestartWorld(const std::function<void(const char*, float)>& loadi
     report(LoadingStep::DailyRoutines, "주민 생활 동선 준비");
     InitializeNpcDaily();
     BeginCampStory();
+    BeginCampGarden();
     BeginMarketStory();
     BeginSettlementStory();
     BeginValleyStory();
@@ -458,7 +459,9 @@ void LevelOne::KeyDown(unsigned char raw)
     }
     if (panel == Panel::CampStory)
     {
-        if (key >= '1' && key <= '6')
+        if (key == '7')
+            CampMealAction();
+        else if (key >= '1' && key <= '6')
             CampStoryAction(key - '0');
         else if (key == 27 || key == 'e')
         {
@@ -957,6 +960,8 @@ void LevelOne::Interact()
         return;
     }
 
+    if (InteractCampGarden())
+        return;
     if (InteractRoadsideParcel())
         return;
     if (InteractVillageFacility())
