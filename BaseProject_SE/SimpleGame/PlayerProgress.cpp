@@ -123,7 +123,7 @@ int PlayerProgress::MaxHealth() const
 
 int PlayerProgress::Attack() const
 {
-    constexpr int BaseSwordAttack = 14, BaseSpearAttack = 22;
+    constexpr int BaseSwordAttack = 8, BaseSpearAttack = 22;
     const int baseAttack = equippedWeapon == Weapon::Spear ? BaseSpearAttack : BaseSwordAttack;
     return baseAttack + (Level() - 1) * 4 + strength * 2 +
            (townStates[2] == 3 ? 3 : 0) + EquippedUpgrade() * RewardSettings::WeaponUpgradeAttack;
