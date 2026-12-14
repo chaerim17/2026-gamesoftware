@@ -142,6 +142,12 @@ LevelOne::UiConversation LevelOne::UiDialogue() const
                     progress.fieldPouches >= RewardSettings::FieldPouchLimit ? "보유 한도 도달" :
                     progress.hides < RewardSettings::FieldPouchHides || progress.herbs < RewardSettings::FieldPouchHerbs
                         ? "재료 부족" : "");
+            if (selectedVillage == 3)
+                add(4, "손질 도구 제작 · 가죽 " + std::to_string(RewardSettings::SkinningKitHides) +
+                        " · 고철 " + std::to_string(RewardSettings::SkinningKitSalvage),
+                    progress.ownsSkinningKit ? "이미 보유 중" :
+                    progress.hides < RewardSettings::SkinningKitHides || progress.salvage < RewardSettings::SkinningKitSalvage
+                        ? "재료 부족" : "");
             break;
         case Panel::NpcPlan:
             if (selectedStoryActor < 0 || selectedStoryActor >= 3)
@@ -534,9 +540,9 @@ void LevelOne::DrawUiJournal(Renderer& r)
 
 std::vector<int> LevelOne::InventoryItems() const
 {
-    const int counts[] = {progress.herbs, progress.hides, progress.salvage, progress.fieldPouches};
+    const int counts[] = {progress.herbs, progress.hides, progress.salvage, progress.fieldPouches, progress.ownsSkinningKit ? 1 : 0};
     std::vector<int> items;
-    for (int item = 0; item < 4; ++item)
+    for (int item = 0; item < 5; ++item)
     {
         bool usable = item == 0 || item == 3;
         if (counts[item] > 0 && (uiCategory == 0 || (uiCategory == 1 && usable) ||
@@ -576,8 +582,8 @@ void LevelOne::DrawUiInventory(Renderer& r)
         Ui::Label(r, b.x + 12, b.y + 10, categories[i], uiCategory == i ? Gold : Cream, 1.1f);
         uiHits.push_back({b, 610 + i});
     }
-    const char* names[] = {"약초", "가죽", "고철", "응급주머니"};
-    int counts[] = {progress.herbs, progress.hides, progress.salvage, progress.fieldPouches};
+    const char* names[] = {"약초", "가죽", "고철", "응급주머니", "손질 도구"};
+    int counts[] = {progress.herbs, progress.hides, progress.salvage, progress.fieldPouches, progress.ownsSkinningKit ? 1 : 0};
     auto items = InventoryItems();
     uiItemList.Normalize(static_cast<int>(items.size()), 12);
     Ui::Panel(r, {284, 188, 560, 541});
@@ -611,6 +617,11 @@ void LevelOne::DrawUiInventory(Renderer& r)
             r.Rect(b.x + 55, b.y + 35, 8, 28, Cream);
             r.Rect(b.x + 45, b.y + 45, 28, 8, Cream);
         }
+        else if (item == 4)
+        {
+            r.Line({b.x + 38, b.y + 65}, {b.x + 62, b.y + 40}, 7, {.52f, .35f, .22f});
+            r.Triangle({b.x + 59, b.y + 37}, {b.x + 84, b.y + 23}, {b.x + 67, b.y + 45}, Cream);
+        }
         else
             r.Quad({b.x + 24, b.y + 44},
                 {b.x + 58, b.y + 22},
@@ -639,9 +650,11 @@ void LevelOne::DrawUiInventory(Renderer& r)
         item == 0   ? "상처를 다스리는 약초.\n\n생명력 " + std::to_string(progress.HerbHealing()) + " 회복"
         : item == 1 ? "사냥으로 얻은 가죽.\n마을 거래와 의뢰의 재료로 쓰입니다."
         : item == 3 ? "가죽으로 감싼 야전 응급주머니.\n\n생명력 " + std::to_string(RewardSettings::FieldPouchHealing) + " 회복"
+        : item == 4 ? "가지고 있으면 일반 사냥 드롭에서 가죽 " +
+                        std::to_string(RewardSettings::SkinningKitBonus) + "개를 더 얻습니다."
                     : "수거한 금속 자재.\n마을 의뢰와 장비 보강에 쓰입니다.";
     Ui::LayoutText(r, description, 322, 1.6f).Draw(r, {882, 270, 322, 240});
-    Ui::Label(r, 882, 654, item == 3 ? "Enter 사용" : item == 0 ? "F 또는 Enter 사용" : "제출과 거래는 현장에서", Gold, 1.1f, 322);
+    Ui::Label(r, 882, 654, item == 3 ? "Enter 사용" : item == 0 ? "F 또는 Enter 사용" : item == 4 ? "소지 효과" : "제출과 거래는 현장에서", Gold, 1.1f, 322);
     if (item == 0)
         uiHits.push_back({{876, 640, 344, 50}, 620});
     else if (item == 3)
@@ -1389,7 +1402,9 @@ void LevelOne::DrawHud(Renderer& r)
     int landmark = NearbyLandmark(), facility = NearbyVillageFacility(), npc = NearestNpc();
     if (landmark >= 0)
         prompt = landmark == 0   ? (lookoutElevation > 0 ? "지름길 내려가기" : "감시탑 오르기")
-                 : landmark == 1 ? "휴식 거점 지정"
+                 : landmark == 1 ? (progress.restCampEnabled ? "쉼터에서 휴식" :
+                     "쉼터 수선 · 가죽 " + std::to_string(RewardSettings::ShelterRepairHides) +
+                     " · 고철 " + std::to_string(RewardSettings::ShelterRepairSalvage))
                                  : "약초 채집";
     else if (facility >= 0)
         prompt = VillageTitle(facility);
@@ -1591,10 +1606,13 @@ void LevelOne::DrawWorldMap(Renderer& r)
         site(parcel.clue, "길가의 짐", parcelStatus);
     if (parcel.metOwner)
         site(parcel.shelter, "운송인의 쉼터", parcelStatus);
-    for (const auto& landmark : landmarks)
-        if (landmark.placed && MapExplored(landmark.position))
+    if (landmarks[1].placed && (progress.discoveredLandmarks & (1u << 1)))
+        site(landmarks[1].position, "숲속 쉼터",
+            progress.restCampEnabled ? SiteStatus::Resolved : SiteStatus::Open);
+    for (size_t i = 0; i < landmarks.size(); ++i)
+        if (i != 1 && landmarks[i].placed && MapExplored(landmarks[i].position))
         {
-            Point p = position(landmark.position);
+            Point p = position(landmarks[i].position);
             r.Rect(p.x - 2, p.y - 2, 4, 4, violet);
         }
     if (siteNumber == 0)

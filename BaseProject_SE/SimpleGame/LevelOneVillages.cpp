@@ -258,6 +258,23 @@ void LevelOne::VillageAction(int action)
     {
         return;
     }
+    if (action == 4)
+    {
+        if (village != 3 || NearbyVillageFacility() != village || progress.ownsSkinningKit)
+            return;
+        if (progress.hides < RewardSettings::SkinningKitHides ||
+            progress.salvage < RewardSettings::SkinningKitSalvage)
+        {
+            Notice("손질 도구 제작에 필요한 가죽과 고철이 부족합니다.");
+            return;
+        }
+        progress.hides -= RewardSettings::SkinningKitHides;
+        progress.salvage -= RewardSettings::SkinningKitSalvage;
+        progress.ownsSkinningKit = true;
+        Notice("손질 도구 제작 완료 · 일반 사냥 드롭의 가죽이 늘어납니다.");
+        Save();
+        return;
+    }
     if (action == 3)
     {
         if (NearbyVillageFacility() != village)

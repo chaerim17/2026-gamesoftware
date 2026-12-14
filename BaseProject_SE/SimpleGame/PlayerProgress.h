@@ -27,6 +27,7 @@ class PlayerProgress
     int salvage = 0;
     std::array<int, 2> weaponUpgrades{};
     int fieldPouches = 0;
+    bool ownsSkinningKit = false;
     int EquippedUpgrade() const { return weaponUpgrades[equippedWeapon == Weapon::Spear ? 1 : 0]; }
     static constexpr int MapColumns = WorldSettings::Width / WorldSettings::ExplorationCellSize;
     static constexpr int MapRows = WorldSettings::Height / WorldSettings::ExplorationCellSize;

@@ -653,7 +653,11 @@ void LevelOne::DrawWorld(Renderer& r)
             Point p = Project(landmarks[1].position);
             r.Model(ModelKind::StoryTent, {p.x - 25, p.y - 12}, .6f);
             r.Model(ModelKind::Camp, p, .7f);
-            r.Flame(p, .5f);
+            if (progress.restCampEnabled)
+            {
+                r.Flame(p, .5f);
+                r.Model(ModelKind::StoryBaggage, {p.x + 20.f, p.y + 6.f}, .45f);
+            }
         }
         else if (item.type == 20)
         {

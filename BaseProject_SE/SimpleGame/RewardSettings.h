@@ -18,4 +18,6 @@ namespace RewardSettings
     constexpr int WeaponUpgradeHides = 2, WeaponUpgradeSalvage = 3;
     constexpr int FieldPouchHides = 3, FieldPouchHerbs = 2;
     constexpr int FieldPouchHealing = 80, FieldPouchLimit = 9;
+    constexpr int SkinningKitHides = 4, SkinningKitSalvage = 3, SkinningKitBonus = 1;
+    constexpr int ShelterRepairHides = 3, ShelterRepairSalvage = 2;
 }

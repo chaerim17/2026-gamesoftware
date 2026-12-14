@@ -340,9 +340,24 @@ bool LevelOne::InteractExploration()
     }
     if (landmark == 1)
     {
-        progress.restCampEnabled = true;
+        bool repaired = !progress.restCampEnabled;
+        if (repaired)
+        {
+            if (progress.hides < RewardSettings::ShelterRepairHides ||
+                progress.salvage < RewardSettings::ShelterRepairSalvage)
+            {
+                Notice("쉼터 수선에 가죽 " + std::to_string(RewardSettings::ShelterRepairHides) +
+                    "개와 고철 " + std::to_string(RewardSettings::ShelterRepairSalvage) + "개가 필요합니다.");
+                return true;
+            }
+            progress.hides -= RewardSettings::ShelterRepairHides;
+            progress.salvage -= RewardSettings::ShelterRepairSalvage;
+            progress.restCampEnabled = true;
+            journal.push_back("숲속 쉼터의 지붕과 화덕을 수선했다. 쉬거나 부활할 곳으로 쓸 수 있다.");
+        }
         health = progress.MaxHealth();
-        Notice("쉼터에서 회복했습니다. 다음 부활 위치를 이 야영지로 정했습니다.");
+        Notice(repaired ? "쉼터 수선 완료 · 생명력을 회복하고 부활 거점을 확보했습니다."
+                        : "쉼터에서 생명력을 회복했습니다.");
         Save();
         return true;
     }

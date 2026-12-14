@@ -507,7 +507,7 @@ void LevelOne::KeyDown(unsigned char raw)
 
     if (panel == Panel::Village)
     {
-        if (key == '1' || key == '2' || key == '3')
+        if (key >= '1' && key <= '4')
         {
             VillageAction(key - '0');
         }
@@ -715,6 +715,8 @@ void LevelOne::StartAttack()
 // 근처 드롭은 합치고, 미회수 항목이 많으면 같은 종류의 기존 묶음을 늘림.
 void LevelOne::DropHuntingLoot(Point position, int kind, int quantity)
 {
+    if (kind == 1 && quantity > 0 && progress.ownsSkinningKit)
+        quantity += RewardSettings::SkinningKitBonus;
     if (quantity <= 0)
         return;
     auto nearest = loot.end();
