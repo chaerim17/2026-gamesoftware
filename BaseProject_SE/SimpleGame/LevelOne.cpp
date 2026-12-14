@@ -328,6 +328,8 @@ void LevelOne::RestartWorld(const std::function<void(const char*, float)>& loadi
     report(LoadingStep::BanditLeader, "산성 대장 전투 준비");
     BeginBanditLeader();
     report(LoadingStep::Wildlife, "야생 동물과 곰의 굴 배치");
+    roadsideParcel = {};
+    BeginRoadsideParcel();
     BeginWildlife();
     BuildJourneyTrails();
     questApproachPath.clear();
@@ -955,6 +957,8 @@ void LevelOne::Interact()
         return;
     }
 
+    if (InteractRoadsideParcel())
+        return;
     if (InteractVillageFacility())
     {
         return;

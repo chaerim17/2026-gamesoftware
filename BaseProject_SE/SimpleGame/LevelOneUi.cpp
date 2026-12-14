@@ -310,6 +310,15 @@ std::vector<LevelOne::UiQuest> LevelOne::UiQuests(bool details) const
             map.Camp(),
             supplyStory.rewarded,
             true});
+    const auto& parcel = roadsideParcel;
+    if (parcel.placed && (parcel.inspected || parcel.metOwner))
+        result.push_back({16, "길가에 남겨진 짐",
+            parcel.delivered ? "교역마을에 짐을 인계했다."
+            : parcel.metOwner ? "교역마을 접수처에 짐을 인계하기"
+            : parcel.reported ? "제보 완료 · 원하면 쉼터를 더 조사할 수 있다."
+                              : "옆길의 쉼터 조사 또는 교역마을 접수처에 제보",
+            "", parcel.metOwner ? parcel.delivery : parcel.shelter,
+            parcel.delivered || (parcel.reported && !parcel.metOwner), true});
     return result;
 }
 
@@ -1481,6 +1490,18 @@ void LevelOne::DrawWorldMap(Renderer& r)
             Point p = position(landmarks[i].position);
             r.Rect(p.x - 2, p.y - 2, 4, 4, {.76f, .62f, .95f});
         }
+    if (roadsideParcel.inspected)
+    {
+        Point p = position(roadsideParcel.clue);
+        r.Ellipse(p.x, p.y, 4, 4, Gold, 8);
+        Ui::Label(r, p.x + 6, p.y, "길가의 짐", Cream, .85f);
+    }
+    if (roadsideParcel.metOwner)
+    {
+        Point p = position(roadsideParcel.shelter);
+        r.Ellipse(p.x, p.y, 4, 4, Gold, 8);
+        Ui::Label(r, p.x + 6, p.y, "운송인의 쉼터", Cream, .85f);
+    }
     Point hero = position(bearCave.inside ? bearCave.returnPoint : player);
     r.Ellipse(hero.x, hero.y, 5, 5, Cream, 10);
     Point target;

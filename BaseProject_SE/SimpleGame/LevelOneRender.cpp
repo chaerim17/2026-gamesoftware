@@ -479,6 +479,20 @@ void LevelOne::DrawWorld(Renderer& r)
         if (Visible(prop.position, 220))
             items.push_back({prop.position.x + prop.position.y, 42, i});
     }
+    if (roadsideParcel.placed)
+    {
+        const Point sites[] = {roadsideParcel.clue, roadsideParcel.shelter, roadsideParcel.delivery};
+        for (int i = 0; i < 3; ++i)
+            if (Visible(sites[i], 160))
+                items.push_back({sites[i].x + sites[i].y, 44, i});
+        if (roadsideParcel.inspected && !roadsideParcel.metOwner)
+            for (size_t i = 0; i < roadsideParcel.trail.size(); ++i)
+            {
+                Point point = roadsideParcel.trail[i];
+                if (Visible(point))
+                    items.push_back({point.x + point.y, 44, static_cast<int>(i) + 3});
+            }
+    }
     std::stable_sort(items.begin(),
         items.end(),
         [](const DrawItem& a, const DrawItem& b)
@@ -697,6 +711,10 @@ void LevelOne::DrawWorld(Renderer& r)
         else if (item.type == 16)
         {
             r.Model(ModelKind::GroundSword, Project(warriorCamp.breadcrumbs[item.index]), .45f);
+        }
+        else if (item.type == 44)
+        {
+            DrawRoadsideParcel(r, item.index);
         }
         else if (item.type == 43)
         {

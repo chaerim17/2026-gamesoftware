@@ -856,6 +856,15 @@ class LevelOne
     Point journeyTrailDestination = {};
     int journeyTrailStage = -1;
     float journeyTrailRefresh = 0;
+    struct RoadsideParcel
+    {
+        Point clue{}, shelter{}, delivery{};
+        std::vector<Point> trail;
+        bool placed = false, inspected = false, metOwner = false, reported = false, delivered = false;
+    } roadsideParcel;
+    void BeginRoadsideParcel();
+    bool InteractRoadsideParcel();
+    void DrawRoadsideParcel(Renderer& r, int item);
     void BuildJourneyTrails();
     void PrepareJourneyTrail(JourneyTrail& trail);
     void UpdateJourneyTrails(float dt);

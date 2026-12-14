@@ -22,6 +22,9 @@ namespace
 
 bool LevelOne::WildlifeHomeFits(Point point, int species) const
 {
+    if (roadsideParcel.placed && (Distance(point, roadsideParcel.clue) < 16 ||
+                                    Distance(point, roadsideParcel.shelter) < 20))
+        return false;
     if (NorthwestReserved(point, 8.f))
         return false;
     int cell = map.Index(point);
