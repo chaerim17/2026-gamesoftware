@@ -90,8 +90,11 @@ void LevelOne::BeginVillageActivities()
         auto& activity = villageActivities[village];
         Point center = map.Villages()[village].center;
         Point desired = map.Workplace(village);
-        const ModelKind facilityBuildings[] = {ModelKind::VillageClinic, ModelKind::VillageCarpenter,
-            ModelKind::VillageForge, ModelKind::VillageLeather, ModelKind::VillageGranary};
+        const ModelKind facilityBuildings[] = {ModelKind::VillageClinic,
+            ModelKind::VillageCarpenter,
+            ModelKind::VillageForge,
+            ModelKind::VillageLeather,
+            ModelKind::VillageGranary};
         float buildingDistance = 1000000.f;
         for (size_t i = 0; i < map.Buildings().size(); ++i)
         {
@@ -251,6 +254,114 @@ int LevelOne::NearbyVillageFacility() const
     return -1;
 }
 
+void LevelOne::BeginVillageBoards()
+{
+    placedVillageBoards = 0;
+    boardRequestStates = {};
+    for (int village = 0; village < 5; ++village)
+    {
+        if (!villageActivities[village].placed)
+            continue;
+        Point facility = villageActivities[village].facility;
+        for (int cell : map.NearbyOpenCells({facility.x + 5, facility.y + 3}, 7.f))
+        {
+            Point point = map.Center(cell);
+            if (map.VillageAt(point) != village || map.IsStructure(cell) || !map.CanOccupy(point) ||
+                Distance(point, facility) < 4.5f || !map.ClearLine(point, facility))
+                continue;
+            villageBoards[village] = point;
+            placedVillageBoards |= 1u << village;
+            break;
+        }
+    }
+}
+
+int LevelOne::NearbyVillageBoard() const
+{
+    if (bearCave.inside || health <= 0)
+        return -1;
+    for (int village = 0; village < 5; ++village)
+        if ((placedVillageBoards & (1u << village)) && Distance(player, villageBoards[village]) < 2.f &&
+            map.ClearLine(player, villageBoards[village]))
+            return village;
+    return -1;
+}
+
+bool LevelOne::InteractVillageBoard()
+{
+    int village = NearbyVillageBoard();
+    if (village < 0)
+        return false;
+    OpenStory("마을 의뢰 게시판", "");
+    selectedVillage = village;
+    panel = Panel::VillageBoard;
+    return true;
+}
+
+const LevelOne::BoardRequest& LevelOne::VillageBoardRequest(int village, int slot)
+{
+    static constexpr BoardRequest requests[5][2] = {
+        {{"공동 식탁의 약초", 2, 0, 0}, {"피난민 깔개 손질", 0, 2, 0}},
+        {{"재건 작업장의 못", 0, 0, 2}, {"사냥꾼의 손잡이 감개", 0, 2, 0}},
+        {{"운반용 가죽끈", 0, 3, 0}, {"대장간의 예비 철물", 0, 0, 3}},
+        {{"붕대에 쓸 약초", 3, 0, 0}, {"들것의 예비 부품", 0, 1, 2}},
+        {{"계곡 치료소의 비축분", 3, 0, 0}, {"물길 작업용 끈과 철물", 0, 2, 2}}};
+    return requests[village][slot];
+}
+
+void LevelOne::AcceptVillageCommission(int village)
+{
+    if (progress.townStates[village] != 0)
+        return;
+    progress.townStates[village] = 1;
+    journal.push_back(VillageTitle(village) + "의 의뢰를 받았다.");
+    SpawnVillageThreats(village);
+    UpdateVillageActivities();
+    Save();
+}
+
+void LevelOne::VillageBoardAction(int action)
+{
+    int village = NearbyVillageBoard();
+    if (panel != Panel::VillageBoard || village < 0 || village != selectedVillage)
+        return;
+    if (action == 1)
+    {
+        if (progress.townStates[village] == 0)
+        {
+            AcceptVillageCommission(village);
+            Notice("의뢰를 받았습니다. J에서 확인할 수 있습니다.");
+        }
+        return;
+    }
+    if (action < 2 || action > 3)
+        return;
+    int slot = action - 2;
+    int& state = boardRequestStates[village][slot];
+    const auto& request = VillageBoardRequest(village, slot);
+    if (state == 0)
+    {
+        state = 1;
+        journal.push_back(std::string(request.title) + " 의뢰를 받았다.");
+        Notice(std::string("의뢰 수락 · ") + request.title);
+        return;
+    }
+    if (state != 1 || progress.herbs < request.herbs || progress.hides < request.hides ||
+        progress.salvage < request.salvage)
+        return;
+    progress.herbs -= request.herbs;
+    progress.hides -= request.hides;
+    progress.salvage -= request.salvage;
+    state = 2;
+    int maximum = progress.MaxHealth();
+    progress.AddExperience(25);
+    health += progress.MaxHealth() - maximum;
+    journal.push_back(std::string(request.title) + " · 요청한 물품을 인계했다.");
+    if (uiTrackedQuest == 60 + village * 2 + slot)
+        uiTrackedQuest = -1;
+    Notice(std::string("물품 인계 완료 · ") + request.title + " · 경험치 25");
+}
+
 bool LevelOne::InteractVillageFacility()
 {
     int village = NearbyVillageFacility();
@@ -316,7 +427,8 @@ void LevelOne::VillageAction(int action)
         {
             if (progress.fieldPouches >= RewardSettings::FieldPouchLimit)
                 Notice("야전 응급주머니를 더 들 수 없습니다.");
-            else if (progress.hides < RewardSettings::FieldPouchHides || progress.herbs < RewardSettings::FieldPouchHerbs)
+            else if (progress.hides < RewardSettings::FieldPouchHides ||
+                     progress.herbs < RewardSettings::FieldPouchHerbs)
                 Notice("응급주머니 제작에 필요한 가죽과 약초가 부족합니다.");
             else
             {
@@ -391,11 +503,7 @@ void LevelOne::VillageAction(int action)
     }
     if (state == 0)
     {
-        state = 1;
-        journal.push_back(VillageTitle(village) + "의 의뢰를 받았다.");
-        SpawnVillageThreats(village);
-        UpdateVillageActivities();
-        Save();
+        AcceptVillageCommission(village);
         return;
     }
     bool ready = VillageQuestReady(village);

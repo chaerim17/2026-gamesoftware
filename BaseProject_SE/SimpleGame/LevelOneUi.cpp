@@ -22,6 +22,24 @@ namespace
         return result;
     }
 
+    std::string BoardMaterials(int herbs, int hides, int salvage)
+    {
+        std::string text;
+        auto append = [&](const char* name, int count)
+        {
+            if (count > 0)
+            {
+                if (!text.empty())
+                    text += " · ";
+                text += std::string(name) + " " + std::to_string(count) + "개";
+            }
+        };
+        append("약초", herbs);
+        append("가죽", hides);
+        append("고철", salvage);
+        return text;
+    }
+
     void Meter(Renderer& r, Ui::Bounds b, float fraction, Color color)
     {
         r.Rect(b.x, b.y, b.width, b.height, {.1f, .13f, .12f});
@@ -36,10 +54,10 @@ namespace
 
 bool LevelOne::UiConversationOpen() const
 {
-    return panel == Panel::Story || panel == Panel::Village || panel == Panel::NpcPlan ||
-           panel == Panel::Hometown || panel == Panel::CampStory || panel == Panel::MarketStory ||
-           panel == Panel::SettlementStory || panel == Panel::ValleyStory || panel == Panel::VillageLinks ||
-           panel == Panel::LakeSurvivor || panel == Panel::Checkpoint;
+    return panel == Panel::Story || panel == Panel::VillageBoard || panel == Panel::Village ||
+           panel == Panel::NpcPlan || panel == Panel::Hometown || panel == Panel::CampStory ||
+           panel == Panel::MarketStory || panel == Panel::SettlementStory || panel == Panel::ValleyStory ||
+           panel == Panel::VillageLinks || panel == Panel::LakeSurvivor || panel == Panel::Checkpoint;
 }
 
 void LevelOne::UiAddRecord(const std::string& title, const std::string& text)
@@ -105,6 +123,40 @@ LevelOne::UiConversation LevelOne::UiDialogue() const
                 d.body = prose;
             }
             d.investigation = !uiSpokenStory && !npcRelationshipPanel && d.choices.empty();
+            break;
+        }
+        case Panel::VillageBoard:
+        {
+            if (selectedVillage < 0 || selectedVillage >= 5)
+                break;
+            int village = selectedVillage;
+            d.title = "마을 의뢰 게시판";
+            d.body = "선택한 의뢰만 받습니다. 물품은 이 게시판에서 인계할 수 있습니다.";
+            int commission = progress.townStates[village];
+            const char* objectives[] = {
+                "약초 3개", "멧돼지 3마리", "고철 3개와 가죽 4개", "늑대 3마리", "포식자 우두머리 1마리"};
+            d.body += "\n시설 의뢰 · " + std::string(objectives[village]) + ". 시설에서 결과를 보고하세요.";
+            add(1,
+                VillageTitle(village) + " 의뢰 받기",
+                commission == 0   ? ""
+                : commission == 3 ? "완료"
+                                  : "진행 중 · 시설에서 보고");
+            for (int slot = 0; slot < 2; ++slot)
+            {
+                const auto& request = VillageBoardRequest(village, slot);
+                int state = boardRequestStates[village][slot];
+                bool ready = progress.herbs >= request.herbs && progress.hides >= request.hides &&
+                             progress.salvage >= request.salvage;
+                std::string label = std::string(request.title) + " · " +
+                                    BoardMaterials(request.herbs, request.hides, request.salvage);
+                add(2 + slot,
+                    label + (state == 0      ? " 받기"
+                                : state == 1 ? " 인계"
+                                             : ""),
+                    state == 2             ? "완료"
+                    : state == 1 && !ready ? "진행 중 · 물품 부족"
+                                           : "");
+            }
             break;
         }
         case Panel::Village:
@@ -285,6 +337,17 @@ LevelOne::UiConversation LevelOne::UiDialogue() const
 std::vector<LevelOne::UiQuest> LevelOne::UiQuests(bool details) const
 {
     std::vector<UiQuest> result;
+    const int localVillage = bearCave.inside ? -1 : map.VillageAt(player);
+    auto availableNpc = [&](int index)
+    {
+        if (index < 0 || index >= static_cast<int>(npcs.size()) || npcs[index].health <= 0)
+            return false;
+        const auto& relations = npcs[index].relations;
+        auto trust = relations.find(-1);
+        return trust == relations.end() || trust->second >= -10;
+    };
+    const int healer = hometown.actors[1];
+    const bool healerAvailable = availableNpc(healer);
     result.push_back({0,
         "불씨를 따라",
         GuidedJourneyObjective(),
@@ -293,31 +356,58 @@ std::vector<LevelOne::UiQuest> LevelOne::UiQuests(bool details) const
         journeyStage == JourneyStage::JourneyComplete,
         true});
     for (int i = 0; i < 5; ++i)
-        if (progress.townStates[i] > 0)
-            result.push_back({i + 1,
-                VillageTitle(i),
-                VillageQuestStatus(i),
-                details ? VillageDescription(i) : "",
-                villageActivities[i].placed ? villageActivities[i].facility : map.Villages()[i].center,
-                progress.townStates[i] == 3,
-                true});
+    {
+        if (progress.townStates[i] == 0)
+            continue;
+        const bool ready = VillageQuestReady(i);
+        Point target = villageActivities[i].facility;
+        std::string objective = VillageQuestStatus(i);
+        bool hasTarget = villageActivities[i].placed;
+        if (progress.townStates[i] != 3 && ready)
+            objective = VillageTitle(i) + "으로 돌아가 결과 보고";
+        else if (progress.townStates[i] != 3)
+        {
+            hasTarget = false;
+            float closest = 0.f;
+            for (const auto& enemy : enemies)
+            {
+                if (enemy.dead || enemy.villageThreat != i)
+                    continue;
+                float distance = Distance(player, enemy.position);
+                if (!hasTarget || distance < closest)
+                {
+                    closest = distance;
+                    target = enemy.position;
+                    hasTarget = true;
+                }
+            }
+        }
+        result.push_back({i + 1,
+            VillageTitle(i),
+            objective,
+            details ? VillageDescription(i) : "",
+            target,
+            progress.townStates[i] == 3,
+            hasTarget});
+    }
     if (lakeEncounter.discovered || lakeEncounter.found || lakeEncounter.completed)
         result.push_back({6,
             lakeEncounter.found || lakeEncounter.completed ? "호숫가의 생존자" : "호숫가에 남은 흔적",
             lakeEncounter.completed   ? "고향 치료사에게 인계함"
             : !lakeEncounter.found    ? "야영지 주변 흔적을 따라 남아 있는 사람이 있는지 확인"
-            : lakeEncounter.following ? "생존자와 고향 치료사에게 돌아가기"
+            : lakeEncounter.following ? (healerAvailable ? npcs[healer].name + "에게 생존자 인계하기"
+                                                         : "생존자를 인계할 치료사를 만날 수 없습니다.")
                                       : "생존자가 기다리는 곳으로 돌아가기",
             details ? lakeEncounter.completed ? lakeEncounter.memory
                       : lakeEncounter.found
                           ? "호숫가에서 다친 사람을 만났다. 안전한 곳까지 동행시킬 수 있다."
                           : "빈 야영지에 생활 흔적이 남아 있다. 누가 남았는지는 아직 확인하지 못했다."
                     : "",
-            lakeEncounter.completed || lakeEncounter.following ? lakeEncounter.destination
-            : !lakeEncounter.found                             ? lakeEncounter.inspect
-                                                               : lakeEncounter.survivor,
+            lakeEncounter.following && healerAvailable ? npcs[healer].position
+            : !lakeEncounter.found                     ? lakeEncounter.inspect
+                                                       : lakeEncounter.survivor,
             lakeEncounter.completed,
-            true});
+            !lakeEncounter.following || healerAvailable});
     if (NorthwestKnown(0) || NorthwestKnown(1) || NorthwestKnown(2) || banditCamp.patrolSeen ||
         banditCamp.bypassSeen)
     {
@@ -337,6 +427,22 @@ std::vector<LevelOne::UiQuest> LevelOne::UiQuests(bool details) const
         "돌아올 사람의 자리",
         "같은 물을 나누는 약속"};
     int villages[] = {1, 0, 2, 3, 4};
+    int contacts[] = {!(hometown.flags & 6u)    ? hometown.actors[1]
+                      : !(hometown.flags & 8u)  ? hometown.actors[0]
+                      : !(hometown.flags & 16u) ? hometown.actors[3]
+                                                : hometown.actors[0],
+        !(campStory.flags & 1u)   ? campStory.actors[0]
+        : !(campStory.flags & 2u) ? campStory.actors[2]
+        : !(campStory.flags & 8u) ? campStory.actors[3]
+                                  : campStory.actors[0],
+        marketStory.cargo != 0 ? marketStory.actors[2] : marketStory.actors[1],
+        !settlementStory.aided && !settlementStory.returned ? settlementStory.actors[0]
+        : !settlementStory.returned                         ? settlementStory.actors[1]
+        : !settlementStory.repaired                         ? settlementStory.actors[2]
+                                                            : settlementStory.actors[0],
+        !valleyStory.water || !valleyStory.shelter ? valleyStory.actors[2]
+        : !valleyStory.rested                      ? valleyStory.actors[3]
+                                                   : valleyStory.actors[0]};
     bool completed[] = {(hometown.flags & 128u) != 0,
         (campStory.flags & 64u) != 0,
         marketStory.rewarded,
@@ -348,24 +454,36 @@ std::vector<LevelOne::UiQuest> LevelOne::UiQuests(bool details) const
         for (const auto& line : journal)
             if (line.find(std::string(titles[i]) + ":") == 0)
                 known = line;
+        const int contact = contacts[i];
+        const bool canMeet = availableNpc(contact);
         if (!known.empty())
             result.push_back({10 + i,
                 titles[i],
-                completed[i] ? "도움 결과와 보상을 확인했습니다." : "현장에서 약속과 도움 결과를 확인하세요.",
+                completed[i] ? "도움 결과와 보상을 확인했습니다."
+                : canMeet    ? npcs[contact].name + "에게 마을 사정과 필요한 도움 묻기"
+                             : "현재 단계의 담당자를 만날 수 없습니다.",
                 details ? known : "",
-                map.Villages()[villages[i]].center,
+                canMeet ? npcs[contact].position : map.Villages()[villages[i]].center,
                 completed[i],
-                true});
+                canMeet});
     }
     if (supplyStory.known || supplyStory.promised)
+    {
+        int merchant = supplyStory.actors[0];
+        bool canMeet = availableNpc(merchant);
+        bool ended = supplyStory.phase == SupplyPhase::Failed || supplyStory.phase == SupplyPhase::Robbed;
         result.push_back({15,
             "보급 행렬의 약속",
             supplyStory.rewarded ? "행렬의 도움 결과를 확인했습니다."
-                                 : "약속한 행렬의 이동과 물자 전달을 확인하세요.",
+            : ended              ? "보급 행렬이 중단됐습니다."
+            : !canMeet           ? "현재 운송인을 만날 수 없습니다."
+                                 : npcs[merchant].name + (supplyStory.promised ? "의 보급 행렬에 합류하기"
+                                                                               : "에게 보급 행렬 이야기 듣기"),
             details ? NpcStoryDescription(0) : "",
-            map.Camp(),
-            supplyStory.rewarded,
-            true});
+            canMeet ? npcs[merchant].position : Point{},
+            supplyStory.rewarded || ended,
+            canMeet});
+    }
     const auto& parcel = roadsideParcel;
     if (parcel.placed && (parcel.inspected || parcel.metOwner))
         result.push_back({16,
@@ -382,16 +500,16 @@ std::vector<LevelOne::UiQuest> LevelOne::UiQuests(bool details) const
     {
         return npc >= 0 && npc < static_cast<int>(npcs.size()) && npcs[npc].health > 0;
     };
-    int trader = alive(namedNpcs[0]) ? namedNpcs[0] : -1;
-    int sponsor = trader >= 0 ? trader : alive(namedNpcs[2]) ? namedNpcs[2] : -1;
-    int campWitness = alive(campStory.actors[0])   ? campStory.actors[0]
-                      : alive(campStory.actors[1]) ? campStory.actors[1]
-                                                   : -1;
-    if (journeyStage == JourneyStage::Reunited && (lakeEncounter.completed || (campStory.flags & 64u)))
+    int trader = availableNpc(namedNpcs[0]) ? namedNpcs[0] : -1;
+    int sponsor = trader >= 0 ? trader : availableNpc(namedNpcs[2]) ? namedNpcs[2] : -1;
+    int campWitness = availableNpc(campStory.actors[0])   ? campStory.actors[0]
+                      : availableNpc(campStory.actors[1]) ? campStory.actors[1]
+                                                          : -1;
+    if (journeyStage == JourneyStage::Reunited && JourneyCampAid())
         result.push_back({30,
             "도움 뒤에 묻는 본대 소식",
             "캠프 배급지기·치료사에게 도움 경과와 본대 소식 묻기",
-            "실제 구조·캠프 도움을 마친 뒤 담당자를 만나면 본대가 떠난 방향을 확인할 수 있다.",
+            "실제 구조·공동 식사·캠프 도움을 마친 뒤 담당자를 만나면 본대가 떠난 방향을 확인할 수 있다.",
             campWitness >= 0 ? npcs[campWitness].position : map.Camp(),
             false,
             campWitness >= 0});
@@ -400,7 +518,7 @@ std::vector<LevelOne::UiQuest> LevelOne::UiQuests(bool details) const
         result.push_back({31,
             "운송의 보답 · 본대의 장부",
             "교역마을의 마로에게 물자·운송 도움을 전하고 방문 장부 확인",
-            "짐 인계·상인 도착·교역마을 의뢰·첫 보급 인계 중 실제 마친 일을 직접 전한다. 방문 장부와 거래 증언을 얻고 출입 기록을 대조하면 본대의 다음 행방으로 이어진다.",
+            "주문품 작업·짐 인계·상인 도착·교역마을 의뢰·첫 보급 인계 중 실제 마친 일을 직접 전한다. 방문 장부와 거래 증언을 얻고 출입 기록을 대조하면 본대의 다음 행방으로 이어진다.",
             trader >= 0 ? npcs[trader].position : storySites[6],
             marketRecordRead && (marketEvidence & 1u),
             trader >= 0});
@@ -488,10 +606,52 @@ std::vector<LevelOne::UiQuest> LevelOne::UiQuests(bool details) const
             result.push_back({20 + job,
                 workTitles[job],
                 work.finished ? "작업을 마쳤다." : workObjectives[job],
-                "",
+                details ? workObjectives[job] : "",
                 work.site,
                 work.finished,
                 true});
+    }
+    using GardenStage = CampGarden::Stage;
+    if (campGarden.crop >= 0 && campGarden.stage != GardenStage::Dry)
+    {
+        int cook = campStory.actors[0];
+        bool needsCook = campGarden.stage >= GardenStage::Harvested;
+        const char* objective =
+            campGarden.stage == GardenStage::Dry         ? "공동 텃밭에서 E로 물 주기"
+            : campGarden.stage == GardenStage::Growing   ? "자란 뿌리채소를 E로 수확하기"
+            : campGarden.stage == GardenStage::Harvested ? "로엔에게 채소를 가져가 식사 준비하기"
+            : campGarden.stage == GardenStage::Cooking   ? "요리가 끝나면 로엔과 공동 식사하기"
+                                                         : "주민과 함께 식사했다.";
+        result.push_back({55,
+            "텃밭에서 공동 식사까지",
+            objective,
+            details ? "텃밭과 공동 솥을 돕는 동안 캠프의 다른 의뢰도 진행할 수 있다." : "",
+            needsCook && availableNpc(cook) ? npcs[cook].position : campGarden.workPoint,
+            campGarden.stage == GardenStage::Shared,
+            !needsCook || availableNpc(cook)});
+    }
+    for (int village = 0; village < 5; ++village)
+        for (int slot = 0; slot < 2; ++slot)
+        {
+            int state = boardRequestStates[village][slot];
+            if (state == 0)
+                continue;
+            const auto& request = VillageBoardRequest(village, slot);
+            result.push_back({60 + village * 2 + slot,
+                request.title,
+                state == 2
+                    ? "물품을 인계했다."
+                    : BoardMaterials(request.herbs, request.hides, request.salvage) + "를 마을 게시판에 인계",
+                details ? "보상 경험치 25" : "",
+                villageBoards[village],
+                state == 2,
+                true});
+        }
+    if (details && localVillage >= 0 && !result[0].complete)
+    {
+        result[0].detail =
+            "마을 게시판을 읽거나 주민과 이야기하면 새 일거리를 알게 된다. 맡은 의뢰는 여러 개 함께 진행할 수 있다.\n\n" +
+            result[0].detail;
     }
     return result;
 }
@@ -1561,6 +1721,8 @@ void LevelOne::DrawHud(Renderer& r)
                                : "쉼터 수선 · 가죽 " + std::to_string(RewardSettings::ShelterRepairHides) +
                                      " · 고철 " + std::to_string(RewardSettings::ShelterRepairSalvage))
                      : "약초 채집";
+    else if (NearbyVillageBoard() >= 0)
+        prompt = "마을 게시판 읽기";
     else if (facility >= 0)
         prompt = VillageTitle(facility);
     else if (NearbyStorySite() >= 0)

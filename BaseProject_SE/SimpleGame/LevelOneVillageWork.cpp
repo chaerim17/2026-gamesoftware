@@ -75,7 +75,6 @@ void LevelOne::AcceptVillageWork(int job)
     if (!work.accepted)
         journal.push_back(std::string("마을 일거리 · ") + Titles[job] + "을 맡았다.");
     work.accepted = true;
-    uiTrackedQuest = 20 + job;
     OpenStory(Titles[job], Directions[job]);
 }
 

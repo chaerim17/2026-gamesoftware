@@ -180,7 +180,7 @@ void LevelOne::RestartWorld(const std::function<void(const char*, float)>& loadi
     uiRecordList = {};
     uiItemList = {};
     uiChoiceList = {};
-    uiTrackedQuest = 0;
+    uiTrackedQuest = -1;
     uiPage = 0;
     uiPages = 1;
     uiDetailLine = 0;
@@ -352,6 +352,7 @@ void LevelOne::RestartWorld(const std::function<void(const char*, float)>& loadi
     BeginWildlife();
     BeginVillageWork();
     BeginNorthwestTrade();
+    BeginVillageBoards();
     BeginJourneyStops();
     BuildJourneyTrails();
     questApproachPath.clear();
@@ -522,6 +523,18 @@ void LevelOne::KeyDown(unsigned char raw)
             panel = Panel::None;
             ClearInput();
         }
+        return;
+    }
+
+    if (panel == Panel::VillageBoard)
+    {
+        if (key == 27)
+        {
+            panel = Panel::None;
+            ClearInput();
+        }
+        else if (key >= '1' && key <= '3')
+            VillageBoardAction(key - '0');
         return;
     }
 
@@ -997,6 +1010,8 @@ void LevelOne::Interact()
     if (InteractRoadsideParcel())
         return;
     if (InteractJourneyAid())
+        return;
+    if (InteractVillageBoard())
         return;
     if (InteractVillageFacility())
     {

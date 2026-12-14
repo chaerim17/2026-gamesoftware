@@ -278,7 +278,7 @@ void LevelOne::DrawWorld(Renderer& r)
             items.push_back({bypassTrail[i].x + bypassTrail[i].y, 12, static_cast<int>(i)});
         }
     }
-    int activeTrail = ActiveJourneyTrail();
+    int activeTrail = uiTrackedQuest == 0 ? ActiveJourneyTrail() : -1;
     if (activeTrail >= 0)
     {
         const auto& points = journeyTrails[activeTrail].points;
@@ -537,6 +537,12 @@ void LevelOne::DrawWorld(Renderer& r)
         if (work.accepted && Visible(work.site))
             items.push_back({work.site.x + work.site.y, 45, job});
     }
+    for (int village = 0; village < 5; ++village)
+        if ((placedVillageBoards & (1u << village)) && Visible(villageBoards[village]))
+        {
+            Point p = villageBoards[village];
+            items.push_back({p.x + p.y, 48, village});
+        }
     std::stable_sort(items.begin(),
         items.end(),
         [](const DrawItem& a, const DrawItem& b)
@@ -798,6 +804,21 @@ void LevelOne::DrawWorld(Renderer& r)
             {
                 const char* labels[] = {"[E] 집 수리", "[E] 주문품 마무리", "[E] 들것 가죽끈 정비"};
                 r.Text(p.x - 65.f, p.y - 42.f, labels[item.index], Gold, 1.f);
+            }
+        }
+        else if (item.type == 48)
+        {
+            Point board = villageBoards[item.index];
+            Point p = Project(board);
+            r.Model(ModelKind::VillagePartCampMissingPersonsBoardFamilyMessageBoard, p, 1.15f);
+            if (map.VillageAt(player) == item.index)
+            {
+                const bool canRead = Distance(player, board) < 2.f && map.ClearLine(player, board);
+                const char* label = canRead ? "[E] 마을 의뢰 게시판" : "마을 의뢰 게시판";
+                float width = r.TextWidth(label, 1.15f);
+                r.Rect(p.x - width * .5f - 10, p.y - 109, width + 20, 26, {.06f, .08f, .06f, .93f});
+                r.Text(p.x - width * .5f, p.y - 106, label, Gold, 1.15f);
+                r.Triangle({p.x - 5, p.y - 80}, {p.x + 5, p.y - 80}, {p.x, p.y - 73}, Gold);
             }
         }
         else if (item.type == 47)
@@ -1124,7 +1145,7 @@ void LevelOne::DrawWorld(Renderer& r)
     Point goal{}, approachPoint{};
     const char* approachLabel = nullptr;
     bool hasApproach = UiTrackedTarget(goal) && QuestApproach(goal, approachPoint, approachLabel);
-    int guideTrail = ActiveJourneyTrail();
+    int guideTrail = uiTrackedQuest == 0 ? ActiveJourneyTrail() : -1;
     if (!hasApproach && guideTrail >= 0 && !journeyTrails[guideTrail].path.empty() &&
         Distance(player, JourneyDestination()) > StoryTrailSettings::DestinationDistance)
     {
@@ -1174,7 +1195,9 @@ void LevelOne::DrawWorld(Renderer& r)
     // Draw navigation beacons after scenery so trees and roofs cannot hide them.
     for (int i = 0; i < static_cast<int>(storySites.size()); ++i)
     {
-        if (!StorySiteActive(i) || !Visible(storySites[i], 220))
+        // 화면에 보이는 조사 지점은 추적 상태나 플레이어 거리와 관계없이 빛을 유지함.
+        const bool hometownClue = i < 3;
+        if (!Visible(storySites[i]) || (!hometownClue && !StorySiteActive(i)))
         {
             continue;
         }

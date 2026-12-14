@@ -97,6 +97,8 @@ void LevelOne::UpdateJourneyStops(float dt)
         questApproachRefresh = 0;
     }
     bool finishedTracked =
+        (uiTrackedQuest == 55 && campGarden.stage == CampGarden::Stage::Shared) ||
+        (uiTrackedQuest >= 20 && uiTrackedQuest < 23 && villageWork[uiTrackedQuest - 20].finished) ||
         (uiTrackedQuest == 30 && journeyStage != JourneyStage::Reunited) ||
         (uiTrackedQuest == 31 &&
             ((marketRecordRead && (marketEvidence & 1u)) || journeyStage > JourneyStage::MarketInquiry)) ||
@@ -114,28 +116,13 @@ void LevelOne::UpdateJourneyStops(float dt)
         finishedTracked = bearCaves[uiTrackedQuest - 40].claimed;
     if (finishedTracked)
     {
-        uiTrackedQuest =
-            journeyStage == JourneyStage::Reunited && (lakeEncounter.completed || (campStory.flags & 64u))
-                ? 30
-            : JourneyMarketAid() &&
-                    (journeyStage == JourneyStage::MarketTrail ||
-                        journeyStage == JourneyStage::MarketInquiry) &&
-                    (!marketRecordRead || !(marketEvidence & 1u))
-                ? 31
-            : JourneyMarketAid() && checkpoint.placed && journeyStage >= JourneyStage::RouteLead &&
-                    journeyStage < JourneyStage::CaravanReunion && !checkpoint.resolution &&
-                    !checkpoint.introduction
-                ? 32
-                : 0;
+        uiTrackedQuest = -1;
         questApproachRefresh = 0;
     }
     journeyStopRefresh = std::max(0.f, journeyStopRefresh - dt);
     int stage = static_cast<int>(journeyStage);
     if (journeyStopStage != stage)
     {
-        if (checkpoint.placed && journeyStage == JourneyStage::RouteLead && (journeyAidReports & 2u) &&
-            !checkpoint.introduction && !checkpoint.resolution)
-            uiTrackedQuest = 32;
         journeyStopStage = stage;
         journeyStop = -1;
         journeyStopCount = 0;
@@ -211,12 +198,41 @@ void LevelOne::UpdateJourneyStops(float dt)
     }
 }
 
+int LevelOne::JourneyConversationTarget() const
+{
+    auto canSpeak = [&](int index, int village)
+    {
+        if (index < 0 || index >= static_cast<int>(npcs.size()))
+            return false;
+        const auto& npc = npcs[index];
+        auto relation = npc.relations.find(-1);
+        return npc.health > 0 && map.VillageAt(npc.position) == village &&
+               (relation == npc.relations.end() || relation->second >= -10);
+    };
+    if (journeyStage == JourneyStage::Reunited)
+    {
+        for (int index : {campStory.actors[0], campStory.actors[1]})
+            if (canSpeak(index, 0))
+                return index;
+    }
+    if (journeyStage == JourneyStage::MarketInquiry)
+    {
+        int index = namedNpcs[(marketEvidence & 1u) ? 2 : 0];
+        if (canSpeak(index, 2))
+            return index;
+    }
+    return -1;
+}
+
 Point LevelOne::GuidedJourneyDestination() const
 {
     if (journeyStage == JourneyStage::Camp && routeChoice == 1)
         for (size_t i = 0; i < bypassTrail.size(); i += 3)
             if (!bypassTrailSeen[i] && map.CanOccupy(bypassTrail[i]))
                 return bypassTrail[i];
+    int speaker = JourneyConversationTarget();
+    if (speaker >= 0)
+        return npcs[speaker].position;
     return journeyStop >= 0 && journeyStopStage == static_cast<int>(journeyStage) && !bearCave.inside
                ? journeyStops[journeyStop].position
                : JourneyDestination();
@@ -224,6 +240,9 @@ Point LevelOne::GuidedJourneyDestination() const
 
 std::string LevelOne::GuidedJourneyObjective() const
 {
+    int speaker = JourneyConversationTarget();
+    if (speaker >= 0)
+        return npcs[speaker].name + "에게 E로 이야기 듣기";
     if (journeyStop < 0 || journeyStopStage != static_cast<int>(journeyStage))
         return JourneyObjective();
     const auto& stop = journeyStops[journeyStop];
@@ -237,16 +256,25 @@ std::string LevelOne::GuidedJourneyObjective() const
     return "가는 길: " + name + "\n이후 " + JourneyObjective();
 }
 
+bool LevelOne::JourneyCampAid() const
+{
+    return lakeEncounter.completed || (campStory.flags & 64u) ||
+           campGarden.stage == CampGarden::Stage::Shared;
+}
+
 bool LevelOne::JourneyMarketAid() const
 {
-    return roadsideParcel.delivered || marketStory.rewarded || progress.townStates[2] == 3 ||
-           (caravan.helped && caravan.stage == CaravanStage::Arrived) || northwestTrade.delivered > 0;
+    return villageWork[1].finished || roadsideParcel.delivered || marketStory.rewarded ||
+           progress.townStates[2] == 3 || (caravan.helped && caravan.stage == CaravanStage::Arrived) ||
+           northwestTrade.delivered > 0;
 }
 
 std::string LevelOne::JourneyAidSummary() const
 {
     if (roadsideParcel.delivered)
         return "운송인의 꾸러미를 접수처에 인계한 일";
+    if (villageWork[1].finished)
+        return "작업대에서 교역마을 주문품을 마무리한 일";
     if (marketStory.rewarded)
         return "대장간의 두 주문을 도운 일";
     if (progress.townStates[2] == 3)
@@ -281,15 +309,15 @@ bool LevelOne::InteractJourneyAid()
     auto relation = npc.relations.find(-1);
     if (relation != npc.relations.end() && relation->second < -10)
         return false;
-    if (!(journeyAidReports & 1u) && journeyStage == JourneyStage::Reunited &&
-        (lakeEncounter.completed || (campStory.flags & 64u)) &&
+    if (!(journeyAidReports & 1u) && journeyStage == JourneyStage::Reunited && JourneyCampAid() &&
         (witness == campStory.actors[0] || witness == campStory.actors[1]) &&
         map.VillageAt(npc.position) == 0)
     {
         journeyAidReports |= 1u;
-        uiTrackedQuest = 0;
+        if (uiTrackedQuest == 30)
+            uiTrackedQuest = -1;
         journal.push_back(
-            "길목의 도움과 여정: 구조·캠프 도움의 경과를 직접 전하고 본대의 출발 소식을 물었다.");
+            "길목의 도움과 여정: 구조나 공동 식사 등 캠프를 도운 경과를 직접 전하고 본대의 출발 소식을 물었다.");
         LearnCaravanDeparture(npc.name + "에게 도움 경과를 전한 뒤 들은 출발 증언");
         std::string requests = JourneyRequestText();
         if (!requests.empty())
@@ -327,7 +355,8 @@ bool LevelOne::InteractJourneyAid()
         (journeyStage == JourneyStage::MarketTrail || journeyStage == JourneyStage::MarketInquiry))
     {
         journeyAidReports |= 2u;
-        uiTrackedQuest = 0;
+        if (uiTrackedQuest == 31)
+            uiTrackedQuest = -1;
         npc.relations[-1] = std::max(8, npc.relations[-1]);
         marketRecordRead = true;
         if (journeyStage == JourneyStage::MarketTrail)
@@ -343,7 +372,7 @@ bool LevelOne::InteractJourneyAid()
         journeyStage < JourneyStage::CaravanReunion && !checkpoint.resolution && !checkpoint.introduction)
     {
         journeyAidReports |= 4u;
-        uiTrackedQuest = 32;
+
         checkpoint.introduction = true;
         npc.relations[-1] = std::max(8, npc.relations[-1]);
         npc.personalMemory = JourneyAidSummary() + "에 대한 직접 보고를 듣고 잔병에게 전할 소개를 건넸다.";

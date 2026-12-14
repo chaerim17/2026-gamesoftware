@@ -381,6 +381,7 @@ class LevelOne
         Journal,
         Story,
         Village,
+        VillageBoard,
         NpcPlan,
         Hometown,
         LakeSurvivor,
@@ -966,8 +967,10 @@ class LevelOne
     void BeginJourneyStops();
     void UpdateJourneyStops(float dt);
     bool JourneyStopFinished(const JourneyStop& stop) const;
+    int JourneyConversationTarget() const;
     Point GuidedJourneyDestination() const;
     std::string GuidedJourneyObjective() const;
+    bool JourneyCampAid() const;
     bool JourneyMarketAid() const;
     std::string JourneyAidSummary() const;
     std::string JourneyRequestText() const;
@@ -1024,6 +1027,22 @@ class LevelOne
     void SpawnVillageThreats(int village);
     void UpdateVillageActivities();
     int NearbyVillageFacility() const;
+    std::array<Point, 5> villageBoards{};
+    unsigned placedVillageBoards = 0;
+
+    struct BoardRequest
+    {
+        const char* title;
+        int herbs, hides, salvage;
+    };
+
+    static const BoardRequest& VillageBoardRequest(int village, int slot);
+    std::array<std::array<int, 2>, 5> boardRequestStates{};
+    void VillageBoardAction(int action);
+    void AcceptVillageCommission(int village);
+    void BeginVillageBoards();
+    int NearbyVillageBoard() const;
+    bool InteractVillageBoard();
     bool InteractVillageFacility();
     void VillageAction(int action);
     std::string VillageTitle(int village) const;
@@ -1238,7 +1257,7 @@ class LevelOne
     Ui::ListState uiQuestList, uiRecordList, uiItemList, uiChoiceList;
     int uiPage = 0, uiPages = 1, uiDetailLine = 0, uiDetailMax = 0;
     int uiResumePage = -1;
-    int uiCategory = 0, uiQuestFilter = 0, uiTrackedQuest = 0;
+    int uiCategory = 0, uiQuestFilter = 0, uiTrackedQuest = -1;
     std::string uiSignature;
     Panel uiLastPanel = Panel::None;
     Panel uiRecordReturn = Panel::None;
