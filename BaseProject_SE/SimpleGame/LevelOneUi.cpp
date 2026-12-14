@@ -115,7 +115,8 @@ LevelOne::UiConversation LevelOne::UiDialogue() const
             add(1,
                 progress.townStates[selectedVillage] == 0   ? "의뢰 받기"
                 : progress.townStates[selectedVillage] == 3 ? "완료한 의뢰 확인"
-                                                            : "조건 확인 · 재료 제출 · 보상 받기");
+                : VillageQuestReady(selectedVillage)        ? "보상 받기"
+                                                            : "의뢰 조건 확인");
             add(2,
                 selectedVillage == 0   ? "공동 보급 또는 약초로 회복"
                 : selectedVillage == 2 ? "가죽 1개 → 약초 1개"
@@ -1201,10 +1202,51 @@ void LevelOne::DrawHud(Renderer& r)
                         {center.x - arrow.x * 6 + arrow.y * 6, center.y - arrow.y * 6 - arrow.x * 6},
                         Gold);
                 }
+                std::string action;
+                if (nearby)
+                {
+                    if (q.id >= 1 && q.id <= 5)
+                    {
+                        int village = q.id - 1;
+                        if (NearbyVillageFacility() == village)
+                            action = VillageQuestReady(village) ? "E 시설 열기 → 1 보상 받기"
+                                                               : "E 시설에서 의뢰 확인";
+                    }
+                    else if (q.id == 0)
+                    {
+                        int site = NearbyStorySite();
+                        if (site >= 0 && Distance(storySites[site], q.target) < 1.f)
+                        {
+                            const char* actions[] = {"화덕 조사", "버려진 짐 조사", "피난 전언 조사",
+                                "전령의 짐 조사", "보급품 확인", "불씨 표식 확인", "행렬 장부 조사",
+                                "거래 명세 조사", "출입 기록 조사", "길목 조사"};
+                            action = std::string("E ") + actions[site];
+                        }
+                        else
+                        {
+                            int npc = NearestNpc();
+                            if (npc >= 0 && Distance(npcs[npc].position, q.target) < 1.f)
+                                action = "E " + npcs[npc].name + "에게 말 걸기";
+                        }
+                    }
+                    else if (q.id == 6)
+                    {
+                        if (!lakeEncounter.following && direct < 2.5f)
+                            action = "E 생존자와 동행 재개";
+                        else if (lakeEncounter.following)
+                            action = "생존자와 함께 치료소로 이동";
+                    }
+                }
+                if (!action.empty())
+                {
+                    status = action;
+                    distanceLabel.clear();
+                }
                 Ui::Label(r, 970, guideY, status, nearby ? Cream : Gold, 1.25f, 260);
-                Ui::Label(r, 970, guideY + 23,
-                    distanceLabel + std::to_string(static_cast<int>(std::ceil(remaining))) + "칸",
-                    Cream, 1.2f, 260);
+                if (!distanceLabel.empty())
+                    Ui::Label(r, 970, guideY + 23,
+                        distanceLabel + std::to_string(static_cast<int>(std::ceil(remaining))) + "칸",
+                        Cream, 1.2f, 260);
             }
             Ui::Label(r, 940, top + height - 26, "J  여정 보기", Muted, 1.2f);
             break;

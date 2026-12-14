@@ -912,6 +912,7 @@ class LevelOne
     void VillageAction(int action);
     std::string VillageTitle(int village) const;
     std::string VillageDescription(int village) const;
+    bool VillageQuestReady(int village) const;
     std::string VillageQuestStatus(int village) const;
 
     enum class SupplyPhase

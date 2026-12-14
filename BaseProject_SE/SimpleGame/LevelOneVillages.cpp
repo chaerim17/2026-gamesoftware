@@ -43,6 +43,15 @@ std::string LevelOne::VillageDescription(int village) const
            " · 가죽 " + std::to_string(items.hides) + " · 고철 " + std::to_string(items.salvage);
 }
 
+bool LevelOne::VillageQuestReady(int village) const
+{
+    if (HuntGoals[village] > 0)
+        return progress.townKills[village] >= HuntGoals[village];
+    if (village == 0)
+        return progress.herbs >= 3;
+    return progress.salvage >= 3 && progress.hides >= 4;
+}
+
 std::string LevelOne::VillageQuestStatus(int village) const
 {
     int state = progress.townStates[village];
@@ -56,16 +65,19 @@ std::string LevelOne::VillageQuestStatus(int village) const
     }
     if (HuntGoals[village] > 0)
     {
-        return "사냥 진행 " + std::to_string(progress.townKills[village]) + " / " +
+        const char* animals[] = {"", "멧돼지", "", "늑대", "포식자 우두머리"};
+        return std::string(animals[village]) + " " + std::to_string(progress.townKills[village]) + " / " +
                std::to_string(HuntGoals[village]) +
-               (state == 2 ? " · 1 보상 받기" : " · 마을 밖 중앙 황야 방향");
+               (VillageQuestReady(village) ? " · 보상 수령 가능" : " · 중앙 황야에서 사냥");
     }
     if (village == 0)
     {
-        return "약초 " + std::to_string(progress.herbs) + " / 3 · 1 지원하고 회복법 배우기";
+        return "약초 " + std::to_string(std::min(progress.herbs, 3)) + " / 3" +
+               (VillageQuestReady(village) ? " · 회복법 보상 수령 가능" : " · 약초 모으기");
     }
-    return "고철 " + std::to_string(progress.salvage) + " / 3 · 가죽 " + std::to_string(progress.hides) +
-           " / 4 · 1 재료를 내고 무기 강화";
+    return "고철 " + std::to_string(std::min(progress.salvage, 3)) + " / 3 · 가죽 " +
+           std::to_string(std::min(progress.hides, 4)) + " / 4" +
+           (VillageQuestReady(village) ? " · 무기 강화 보상 수령 가능" : " · 재료 모으기");
 }
 
 void LevelOne::BeginVillageActivities()
@@ -192,9 +204,7 @@ void LevelOne::UpdateVillageActivities()
         {
             continue;
         }
-        bool ready = HuntGoals[village] > 0 ? progress.townKills[village] >= HuntGoals[village]
-                     : village == 0         ? progress.herbs >= 3
-                                            : progress.salvage >= 3 && progress.hides >= 4;
+        bool ready = VillageQuestReady(village);
         int next = ready ? 2 : 1;
         if (next != state)
         {
@@ -315,9 +325,7 @@ void LevelOne::VillageAction(int action)
         Save();
         return;
     }
-    bool ready = HuntGoals[village] > 0 ? progress.townKills[village] >= HuntGoals[village]
-                 : village == 0         ? progress.herbs >= 3
-                                        : progress.salvage >= 3 && progress.hides >= 4;
+    bool ready = VillageQuestReady(village);
     if (!ready)
     {
         Notice(VillageQuestStatus(village));
