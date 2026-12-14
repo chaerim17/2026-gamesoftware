@@ -1508,56 +1508,81 @@ void LevelOne::DrawWorldMap(Renderer& r)
                 prop.halfSize.y * scale * 2,
                 {.73f, .57f, .37f});
         }
-    float row = 195;
-    Ui::Label(r, 900, 151, "발견한 장소", Gold, 1.45f);
     for (const auto& village : map.Villages())
         if (MapExplored(village.center))
         {
             Point p = position(village.center);
             r.Rect(p.x - 3, p.y - 3, 6, 6, Gold);
             Ui::Label(r, p.x + 6, p.y - 12, village.name, Cream, .85f);
-            Ui::LayoutText(r, village.name, 312, 1.1f).Draw(r, {900, row, 312, 43});
-            row += 47;
         }
-    for (int i = 0; i < 3; ++i)
-        if (NorthwestKnown(i))
-            DrawNorthwestMapMarker(r, position(northwestRegion.sites[i]), i, true);
+
+    enum class SiteStatus { Open, Resolved, Reward, Discovered };
+    const Color green{.49f, .87f, .54f}, violet{.76f, .62f, .95f};
+    float row = 188.f;
+    int siteNumber = 0;
+    Ui::Label(r, 900, 151, "발견한 탐험 장소", Gold, 1.45f);
+    auto site = [&](Point world, const std::string& name, SiteStatus status)
+    {
+        Color color = status == SiteStatus::Reward ? green : status == SiteStatus::Resolved ? Muted :
+                      status == SiteStatus::Discovered ? violet : Gold;
+        const char* state = status == SiteStatus::Reward ? "보상 남음" :
+                            status == SiteStatus::Resolved ? "해결" :
+                            status == SiteStatus::Discovered ? "발견" : "미해결";
+        Point p = position(world);
+        std::string number = std::to_string(++siteNumber);
+        r.Ellipse(p.x, p.y, 5, 5, color, 8);
+        Ui::Label(r, p.x + 7, p.y - 13, number, color, .9f);
+        Ui::Label(r, 900, row, number + "  " + name + " · " + state, color, 1.05f, 315);
+        row += 32.f;
+    };
+    if (NorthwestKnown(0))
+        site(northwestRegion.sites[0], "버려진 초소", SiteStatus::Discovered);
+    if (NorthwestKnown(1))
+        site(northwestRegion.sites[1], "산적 야영지", SiteStatus::Discovered);
+    if (NorthwestKnown(2))
+    {
+        auto state = NorthwestProgress();
+        site(northwestRegion.sites[2], "폐허 산성",
+            state == FortressProgress::Complete ? SiteStatus::Resolved :
+            state == FortressProgress::Reward ? SiteStatus::Reward : SiteStatus::Open);
+    }
     for (size_t i = 0; i < bearCaves.size(); ++i)
-        if (bearCaves[i].placed && bearCaves[i].discovered)
-        {
-            Point p = position(bearCaves[i].position);
-            r.Ellipse(p.x, p.y, 4, 4, bearCaves[i].cleared ? Muted : Gold, 8);
-        }
-    for (int i = 0; i < 3; ++i)
-        if (landmarks[i].placed && MapExplored(landmarks[i].position))
-        {
-            Point p = position(landmarks[i].position);
-            r.Rect(p.x - 2, p.y - 2, 4, 4, {.76f, .62f, .95f});
-        }
-    if (roadsideParcel.inspected)
     {
-        Point p = position(roadsideParcel.clue);
-        r.Ellipse(p.x, p.y, 4, 4, Gold, 8);
-        Ui::Label(r, p.x + 6, p.y, "길가의 짐", Cream, .85f);
+        const auto& cave = bearCave.inside && activeBearCave == static_cast<int>(i) ? bearCave : bearCaves[i];
+        if (cave.placed && cave.discovered)
+            site(cave.position, "곰의 굴 " + std::to_string(i + 1),
+                cave.claimed ? SiteStatus::Resolved : cave.cleared ? SiteStatus::Reward : SiteStatus::Open);
     }
-    if (roadsideParcel.metOwner)
-    {
-        Point p = position(roadsideParcel.shelter);
-        r.Ellipse(p.x, p.y, 4, 4, Gold, 8);
-        Ui::Label(r, p.x + 6, p.y, "운송인의 쉼터", Cream, .85f);
-    }
+    if (lakeEncounter.discovered)
+        site(lakeEncounter.camp, "호숫가 야영지",
+            lakeEncounter.completed ? SiteStatus::Resolved : SiteStatus::Open);
+    const auto& parcel = roadsideParcel;
+    SiteStatus parcelStatus = parcel.delivered || (parcel.reported && !parcel.metOwner) ?
+        SiteStatus::Resolved : SiteStatus::Open;
+    if (parcel.inspected)
+        site(parcel.clue, "길가의 짐", parcelStatus);
+    if (parcel.metOwner)
+        site(parcel.shelter, "운송인의 쉼터", parcelStatus);
+    for (const auto& landmark : landmarks)
+        if (landmark.placed && MapExplored(landmark.position))
+        {
+            Point p = position(landmark.position);
+            r.Rect(p.x - 2, p.y - 2, 4, 4, violet);
+        }
+    if (siteNumber == 0)
+        Ui::Label(r, 900, row, "아직 발견한 탐험 장소가 없습니다.", Muted, 1.05f);
     Point hero = position(bearCave.inside ? bearCave.returnPoint : player);
     r.Ellipse(hero.x, hero.y, 5, 5, Cream, 10);
     Point target;
     if (UiTrackedTarget(target) && MapExplored(target))
     {
         Point p = position(target);
-        r.Ellipse(p.x, p.y, 6, 6, Gold, 10);
-        Ui::Label(r, p.x + 7, p.y, "추적 목표", Gold, .9f);
+        r.Ellipse(p.x, p.y, 8, 8, Gold, 10);
+        Ui::Label(r, p.x + 10, p.y + 4, "추적 목표", Gold, .9f);
     }
     Ui::LayoutText(r,
-        "흰색: 현재 위치\n금색: 발견 장소 · 추적 목표\n보라색: 탐험 지점\n\n어두운 곳은 아직 탐험하지 않은 지역입니다.\n\n목표 추적은 여정 메뉴에서 선택합니다.",
+        "금색 · 미해결 / 추적 목표\n초록 · 보상 남음    회색 · 해결\n보라 · 발견    흰색 · 현재 위치\nJ 여정에서 추적 목표 선택",
         312,
-        1.25f)
-        .Draw(r, {900, 478, 312, 210});
+        1.05f)
+        .Draw(r, {900, 552, 312, 155});
 }
