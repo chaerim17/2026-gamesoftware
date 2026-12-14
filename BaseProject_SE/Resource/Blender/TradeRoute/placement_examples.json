@@ -1,0 +1,79 @@
+{
+  "units": "meters",
+  "axes": "Blender +Z up, -Y front",
+  "examples": [
+    {
+      "purpose": "cargo replacement",
+      "choose_one": [
+        "Parts/Cargo_Platform_Empty.glb",
+        "Parts/Cargo_Platform_Light.glb",
+        "Parts/Cargo_Platform_Full.glb"
+      ],
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "rotation_degrees": [
+        0,
+        0,
+        0
+      ],
+      "collision": "replace matching _Collision.glb at same transform"
+    },
+    {
+      "purpose": "route barrier replacement",
+      "choose_one": [
+        "Parts/Route_Barrier_Blocked.glb",
+        "Parts/Route_Barrier_Cleared.glb"
+      ],
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "rotation_degrees": [
+        0,
+        0,
+        0
+      ],
+      "path_example_width_m": 3,
+      "cleared_geometry_is_at_right_edge": true
+    },
+    {
+      "purpose": "sign repair replacement",
+      "choose_one": [
+        "Parts/Route_Sign_Fallen.glb",
+        "Parts/Route_Sign_Restored.glb"
+      ],
+      "position": [
+        -2,
+        1,
+        0
+      ],
+      "rotation_degrees": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "purpose": "roadside rest on east side of path",
+      "file": "Roadside_Rest_Stop.glb",
+      "position": [
+        4,
+        0,
+        0
+      ],
+      "rotation_degrees": [
+        0,
+        0,
+        0
+      ],
+      "path_region_x": [
+        -1.5,
+        1.5
+      ]
+    }
+  ]
+}

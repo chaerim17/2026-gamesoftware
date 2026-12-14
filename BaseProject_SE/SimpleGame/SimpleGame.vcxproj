@@ -53,6 +53,8 @@
     <ClCompile Include="LevelOneFortress.cpp" />
     <ClCompile Include="LevelOneNorthwestUi.cpp" />
     <ClCompile Include="LevelOneNorthwest.cpp" />
+    <ClCompile Include="LevelOneNorthwestTrade.cpp" />
+    <ClInclude Include="TradeRouteSettings.h" />
     <ClCompile Include="LevelOneWildlife.cpp" />
     <ClCompile Include="LevelOneSettledLife.cpp" />
     <ClCompile Include="LevelOneSettlementFinale.cpp" />

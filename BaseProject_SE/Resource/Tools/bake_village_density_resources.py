@@ -26,6 +26,8 @@ tool = Path(__file__).with_name('bake_resources.py')
 manifest = json.loads((args.output / 'manifest.json').read_text(encoding='utf-8'))
 if 'fortress_rewards' not in manifest:
     raise ValueError('Fortress reward base extension required; use full bake first')
+if 'trade_route' in manifest:
+    raise ValueError('Trade-route extension present; use the full baker or latest trade converter')
 raw = (args.output / 'world-atlas.bin').read_bytes()
 magic, width, height, count, identity = struct.unpack_from('<IIIIQ', raw)
 if magic != MAGIC or height != 8192 or width != 8192:

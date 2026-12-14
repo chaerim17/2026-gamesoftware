@@ -49,8 +49,6 @@ namespace
         return static_cast<float>(step) / static_cast<int>(LoadingStep::Count);
     }
 
-
-
     constexpr float GroundScreenX = 28.f, GroundScreenY = 15.f;
     constexpr float PlayerScreenSpeed = 140.f;
     // One full left/right walking cycle, in projected ground pixels.
@@ -67,7 +65,8 @@ namespace
 
 LevelOne::LevelOne(const std::function<void(const char*, float)>& loading)
 {
-    if (loading) loading("성장과 장비 준비", LoadingFraction(LoadingStep::Profile));
+    if (loading)
+        loading("성장과 장비 준비", LoadingFraction(LoadingStep::Profile));
     progress.Load();
     RestartWorld(loading);
     if (loading)
@@ -165,10 +164,21 @@ bool LevelOne::Visible(Point p, float margin) const
 
 void LevelOne::RestartWorld(const std::function<void(const char*, float)>& loading)
 {
-    uiRecords.clear(); uiSpeech.clear(); uiHits.clear(); uiSignature.clear();
-    uiQuestList = {}; uiRecordList = {}; uiItemList = {}; uiChoiceList = {};
-    uiTrackedQuest = 0; uiPage = 0; uiPages = 1; uiDetailLine = 0;
-    uiRecordReturn = Panel::None; uiLastPanel = Panel::None; uiSpokenStory = false;
+    uiRecords.clear();
+    uiSpeech.clear();
+    uiHits.clear();
+    uiSignature.clear();
+    uiQuestList = {};
+    uiRecordList = {};
+    uiItemList = {};
+    uiChoiceList = {};
+    uiTrackedQuest = 0;
+    uiPage = 0;
+    uiPages = 1;
+    uiDetailLine = 0;
+    uiRecordReturn = Panel::None;
+    uiLastPanel = Panel::None;
+    uiSpokenStory = false;
     auto report = [&](LoadingStep step, const char* stage)
     {
         if (loading)
@@ -334,6 +344,7 @@ void LevelOne::RestartWorld(const std::function<void(const char*, float)>& loadi
     BeginWildlife();
     BuildJourneyTrails();
     BeginVillageWork();
+    BeginNorthwestTrade();
     questApproachPath.clear();
     questApproachId = -1;
     questApproachRefresh = 0;
@@ -690,8 +701,7 @@ void LevelOne::AttackAt(Point canvas)
 
 void LevelOne::StartAttack()
 {
-    if (health <= 0 || panel != Panel::None || dodgeTime > 0 || lookoutElevation > 0 ||
-        lookoutDirection != 0)
+    if (health <= 0 || panel != Panel::None || dodgeTime > 0 || lookoutElevation > 0 || lookoutDirection != 0)
     {
         return;
     }
@@ -926,6 +936,8 @@ void LevelOne::Interact()
 {
     if (InteractBearCave())
         return;
+    if (InteractNorthwestTrade())
+        return;
     if (InteractFortressRewards())
         return;
     if (InteractNorthwestOutpost())
@@ -1069,14 +1081,16 @@ void LevelOne::Interact()
             }
             else
             {
-                Notice(npc.name + ": " + NpcSpokenLine(nearNpc) + " [가죽 2개 → 약초 1개 · 재고와 소지 여유 필요]");
+                Notice(npc.name + ": " + NpcSpokenLine(nearNpc) +
+                       " [가죽 2개 → 약초 1개 · 재고와 소지 여유 필요]");
             }
         }
         else if (npc.service == 1)
         {
             if (npc.supplies <= 0)
             {
-                Notice(npc.name + ": 빈 약초 주머니로는 상처를 돌볼 수가 없네요. 지금은 치료해 드릴 수 없어요.");
+                Notice(
+                    npc.name + ": 빈 약초 주머니로는 상처를 돌볼 수가 없네요. 지금은 치료해 드릴 수 없어요.");
                 return;
             }
             if (health >= progress.MaxHealth())
@@ -1201,8 +1215,8 @@ void LevelOne::Update(float dt)
     }
     else if (sx != 0 || sy != 0)
     {
-        Point direction = Normalize({sx / GroundScreenX + sy / GroundScreenY,
-            sy / GroundScreenY - sx / GroundScreenX});
+        Point direction =
+            Normalize({sx / GroundScreenX + sy / GroundScreenY, sy / GroundScreenY - sx / GroundScreenX});
         aim = direction;
         facing = std::fabs(sx) > std::fabs(sy) ? (sx < 0 ? 1 : 2) : (sy < 0 ? 3 : 0);
         if (sx != 0 && sy != 0)
@@ -1313,6 +1327,7 @@ void LevelOne::Update(float dt)
     UpdateVillageActivities();
     UpdateExploration(dt);
     UpdateNorthwestOutpost();
+    UpdateNorthwestTrade(dt);
     UpdateFortress();
     UpdateLakeEncounter(dt);
     UpdateBypassTrail();
@@ -1381,8 +1396,8 @@ bool LevelOne::RespawnEnemy(Enemy& enemy)
         {
             for (int actor = 0; actor < 8; ++actor)
             {
-                surveyArea = surveyArea || (ConvoyMember(actor) &&
-                    Distance(point, communityScene.positions[actor]) < 12);
+                surveyArea = surveyArea ||
+                             (ConvoyMember(actor) && Distance(point, communityScene.positions[actor]) < 12);
             }
         }
         for (const auto& site : settlementFinale.sites)
@@ -1392,7 +1407,7 @@ bool LevelOne::RespawnEnemy(Enemy& enemy)
         for (const auto& site : settledLife.sites)
         {
             surveyArea = surveyArea || (site.placed && (site.asset != 4 || settledLife.memorialActive) &&
-                Distance(point, site.position) < 7);
+                                           Distance(point, site.position) < 7);
         }
         if (surveyArea)
         {
@@ -1493,7 +1508,7 @@ void LevelOne::BeginJourney()
     storySites[0] = nearest({home.x - 3, home.y + 2});
     storySites[1] = nearest({home.x + 3, home.y + 2});
     storySites[2] = nearest({home.x, home.y - 3});
-    auto path = map.FindPath(player, map.Camp(),true);
+    auto path = map.FindPath(player, map.Camp(), true);
     storySites[3] = path.empty() ? storySites[2] : path[path.size() / 4];
     Point middle = path.empty() ? map.Camp() : path[path.size() / 2];
     Point direction = Normalize({map.Camp().x - home.x, map.Camp().y - home.y});
@@ -1519,8 +1534,7 @@ void LevelOne::BeginJourney()
     Point settlement = map.Villages()[3].center;
     Point approach = Normalize({market.x - settlement.x, market.y - settlement.y});
     float outskirts = map.Villages()[3].radius + 12.f;
-    storySites[9] = nearest({settlement.x + approach.x * outskirts,
-        settlement.y + approach.y * outskirts});
+    storySites[9] = nearest({settlement.x + approach.x * outskirts, settlement.y + approach.y * outskirts});
     journeyRoute.clear();
     bypassTrail.clear();
     bypassTrailDirections.clear();
@@ -1739,18 +1753,21 @@ void LevelOne::LearnCaravanDeparture(const std::string& source)
     journal.push_back("확인한 사실 · " + source + ": 캠프에는 일부가 남았고 본대는 교역마을로 먼저 떠났다.");
     if (!marketRecordRead)
     {
-        journal.push_back("다음 행동 · 물자와 길 소식을 구하러 간 본대의 흔적을 교역마을 행렬 장부에서 확인하자.");
+        journal.push_back(
+            "다음 행동 · 물자와 길 소식을 구하러 간 본대의 흔적을 교역마을 행렬 장부에서 확인하자.");
     }
     if (marketRecordRead)
     {
-        journal.push_back("앞서 발견한 교역마을 장부가 본대의 방문 기록임을 확인했다. 거래 내역과 출입 기록을 대조하자.");
+        journal.push_back(
+            "앞서 발견한 교역마을 장부가 본대의 방문 기록임을 확인했다. 거래 내역과 출입 기록을 대조하자.");
     }
     ResolveMarketInquiry();
     Save();
     OpenStory("먼저 떠난 사람들",
-        source + "\n\n캠프에는 부족 일부가 남아 다친 이들과 뒤따를 사람을 기다린다.\n"
-                 "불씨는 나누어 지키고 있다.\n"
-                 "본대는 계곡으로 갈 물자와 길 소식을 구하려 교역마을로 먼저 떠났다.\n\n" +
+        source +
+            "\n\n캠프에는 부족 일부가 남아 다친 이들과 뒤따를 사람을 기다린다.\n"
+            "불씨는 나누어 지키고 있다.\n"
+            "본대는 계곡으로 갈 물자와 길 소식을 구하려 교역마을로 먼저 떠났다.\n\n" +
             (marketRecordRead ? std::string("이미 살펴본 교역마을 장부가 그들의 흔적이다.\n")
                               : std::string("교역마을의 행렬 장부에서 그들이 들렀는지 확인하자.\n")) +
             (journeyStage >= JourneyStage::RouteLead
@@ -1768,8 +1785,10 @@ void LevelOne::ResolveMarketInquiry()
 
     journeyStage = JourneyStage::RouteLead;
     journeyRoute.clear();
-    journal.push_back("대조 결과 · 거래 내역과 출입 기록의 불씨 표식이 일치한다. 본대는 갈림길 정착지 외곽 대기터로 향했다.");
-    journal.push_back("길의 제보 · 돌아온 운송자는 무장한 잔병들이 옛길에서 식량을 통행 대가로 요구한다고 전했다. 본대의 현재 안전은 미확인이다.");
+    journal.push_back(
+        "대조 결과 · 거래 내역과 출입 기록의 불씨 표식이 일치한다. 본대는 갈림길 정착지 외곽 대기터로 향했다.");
+    journal.push_back(
+        "길의 제보 · 돌아온 운송자는 무장한 잔병들이 옛길에서 식량을 통행 대가로 요구한다고 전했다. 본대의 현재 안전은 미확인이다.");
     journal.push_back("다음 행동 · 정착지행 길목을 살피고, 본대가 기다리는 곳으로 갈 방법을 찾자.");
     AdvanceCheckpointJourney();
 }
@@ -1781,9 +1800,10 @@ void LevelOne::LearnMarketEvidence(unsigned evidence, const std::string& source)
         return;
     }
 
-    const char* information = evidence == 1u
-                                  ? "거래 당시 본대는 식량과 붕대를 구하며 갈림길 정착지 외곽 대기터에서 뒤따를 사람을 기다리겠다고 말했다. 지금도 있는지는 확인되지 않았다."
-                                  : "불씨 표식의 행렬은 정착지 방향으로 출발했다. 뒤에 돌아온 운송자는 옛길의 무장한 잔병들이 식량을 통행 대가로 요구한다고 전했다. 현재 현장 상황은 미확인이다.";
+    const char* information =
+        evidence == 1u
+            ? "거래 당시 본대는 식량과 붕대를 구하며 갈림길 정착지 외곽 대기터에서 뒤따를 사람을 기다리겠다고 말했다. 지금도 있는지는 확인되지 않았다."
+            : "불씨 표식의 행렬은 정착지 방향으로 출발했다. 뒤에 돌아온 운송자는 옛길의 무장한 잔병들이 식량을 통행 대가로 요구한다고 전했다. 현재 현장 상황은 미확인이다.";
     if (!(marketEvidence & evidence))
     {
         marketEvidence |= evidence;
@@ -1795,9 +1815,9 @@ void LevelOne::LearnMarketEvidence(unsigned evidence, const std::string& source)
         source + "\n\n" + information + "\n\n" +
             (journeyStage >= JourneyStage::RouteLead
                     ? "장부와 두 경로의 정보가 같은 행렬을 가리킨다.\n" + JourneyObjective()
-                    : journeyStage == JourneyStage::MarketInquiry
-                          ? JourneyObjective()
-                          : "먼저 발견한 정보로 기록했다. 캠프의 출발 소식과 행렬 장부를 확인하면 대조할 수 있다."));
+                : journeyStage == JourneyStage::MarketInquiry
+                    ? JourneyObjective()
+                    : "먼저 발견한 정보로 기록했다. 캠프의 출발 소식과 행렬 장부를 확인하면 대조할 수 있다."));
 }
 
 void LevelOne::ChooseJourneyRoute(int choice)
@@ -1919,7 +1939,8 @@ bool LevelOne::InteractJourney()
         }
         if (journeyStage != JourneyStage::Reunited)
         {
-            journal.push_back("첫 재회: 피난민 캠프에서 부족 일부의 생존을 확인했다. 본대의 소식을 확인하자.");
+            journal.push_back(
+                "첫 재회: 피난민 캠프에서 부족 일부의 생존을 확인했다. 본대의 소식을 확인하자.");
             journeyStage = JourneyStage::Reunited;
             if (!progress.reunionRewarded)
             {
@@ -1941,23 +1962,24 @@ bool LevelOne::InteractJourney()
             }
         }
         OpenStory("돌아온 사람 · 첫 여정 완료",
-            greeting +
-                "\n\n캠프에는 남아서 쉬거나 뒤따를 사람을 기다리는 이들이 있다.\n"
-                "부족 모두를 만난 것은 아니다. 본대의 소식을 더 확인하자.\n\n"
-                "첫 여정 보상: 경험치 100 · 생명력 회복\n"
-                "담당자 로엔·이샤에게 묻거나 같은 불씨 표식을 다시 조사하자.");
+            greeting + "\n\n캠프에는 남아서 쉬거나 뒤따를 사람을 기다리는 이들이 있다.\n"
+                       "부족 모두를 만난 것은 아니다. 본대의 소식을 더 확인하자.\n\n"
+                       "첫 여정 보상: 경험치 100 · 생명력 회복\n"
+                       "담당자 로엔·이샤에게 묻거나 같은 불씨 표식을 다시 조사하자.");
     }
     else if (site == 6)
     {
         if (!marketRecordRead)
         {
             marketRecordRead = true;
-            journal.push_back("교역마을 행렬 장부: 고향의 불씨 표식을 쓴 피난 행렬이 물자와 길 소식을 구하러 들렀다. 이후 행선지는 적혀 있지 않다.");
+            journal.push_back(
+                "교역마을 행렬 장부: 고향의 불씨 표식을 쓴 피난 행렬이 물자와 길 소식을 구하러 들렀다. 이후 행선지는 적혀 있지 않다.");
         }
         if (journeyStage == JourneyStage::MarketTrail)
         {
             journeyStage = JourneyStage::MarketInquiry;
-            journal.push_back("캠프의 출발 기록과 교역마을 장부가 이어진다. 본대의 다음 행방은 이곳에서 더 알아봐야 한다.");
+            journal.push_back(
+                "캠프의 출발 기록과 교역마을 장부가 이어진다. 본대의 다음 행방은 이곳에서 더 알아봐야 한다.");
         }
         ResolveMarketInquiry();
         Save();
@@ -2219,7 +2241,8 @@ void LevelOne::RestoreJourney()
     if (journeyStage >= JourneyStage::SettlementNegotiation)
     {
         journeyStage = JourneyStage::DepartureReady;
-        journal.push_back("이전 협의 단계 기록 · 후보와 조건별 출처가 없어 본대에서 협의안을 다시 대조해야 한다.");
+        journal.push_back(
+            "이전 협의 단계 기록 · 후보와 조건별 출처가 없어 본대에서 협의안을 다시 대조해야 한다.");
     }
     routeChoice = progress.savedRouteChoice;
     routeInvestigated = progress.savedRouteInvestigated;

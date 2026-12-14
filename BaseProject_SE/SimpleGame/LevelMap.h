@@ -125,6 +125,15 @@ class LevelMap
     void ClearTrailScenery(const std::vector<Point>& trail);
     void PlaceLandmarkObstacle(Point position);
     void PlaceStaticObstacle(Point center, Point half, float angle);
+
+    struct MutableBox
+    {
+        Point center, half;
+        float angle = 0;
+    };
+
+    int CreateMutableObstacle();
+    void SetMutableObstacle(int id, const std::vector<MutableBox>& boxes);
     bool Open(int index) const;
     bool CanOccupy(Point position) const;
     bool ClearLine(Point from, Point to) const;
@@ -160,6 +169,8 @@ class LevelMap
     std::vector<DensityProp> densityProps;
     std::vector<bool> structures;
     std::vector<bool> encounterBlocked;
+    std::vector<unsigned short> mutableBlocked;
+    std::vector<std::vector<int>> mutableObstacles;
     std::array<Tile, Count> cells{};
     std::vector<bool> dirtSurface;
     std::vector<int> openCells;

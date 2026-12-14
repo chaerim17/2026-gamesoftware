@@ -45,6 +45,8 @@ const char* LevelOne::NorthwestStatus() const
 
 const char* LevelOne::NorthwestHint() const
 {
+    if (northwestTrade.placed && banditLeader.defeated && northwestTrade.phase == 0)
+        return "캠프 보급 거점의 정찰자에게 E로 소식을 전하면 현장 확인과 보급 운송을 시작합니다.";
     switch (NorthwestProgress())
     {
         case FortressProgress::Found:
@@ -123,9 +125,11 @@ void LevelOne::DrawNorthwestHud(Renderer& r) const
         (!NorthwestKnown(0) && !NorthwestKnown(1) && !NorthwestKnown(2) && !banditCamp.patrolSeen &&
             !banditCamp.bypassSeen))
         return;
-    r.Rect(24, 365, 650, 76, {.055f, .085f, .085f, .95f});
+    r.Rect(24, 365, 650, 100, {.055f, .085f, .085f, .95f});
     r.Text(40, 373, std::string("북서 선택 탐험 · ") + NorthwestStatus(), {.94f, .69f, .34f}, 1.05f);
     r.Text(40, 400, NorthwestHint(), {.91f, .86f, .72f}, 1.f, 615);
+    if (northwestTrade.placed && northwestTrade.known)
+        r.Text(40, 441, std::string("길목 생활 변화 · ") + TradeStatus(), {.91f, .86f, .72f}, .85f, 615);
 }
 
 void LevelOne::DrawNorthwestJournal(Renderer& r) const
@@ -133,7 +137,7 @@ void LevelOne::DrawNorthwestJournal(Renderer& r) const
     if (!NorthwestKnown(0) && !NorthwestKnown(1) && !NorthwestKnown(2) && !banditCamp.patrolSeen &&
         !banditCamp.bypassSeen)
         return;
-    r.Rect(120, 660, 1040, 106, {.055f, .085f, .085f, .95f});
+    r.Rect(120, 660, 1040, 132, {.055f, .085f, .085f, .95f});
     std::string places = std::string("북서 선택 탐험 · 초소 ") + (NorthwestKnown(0) ? "발견" : "미발견") +
                          " / 야영지 " + (NorthwestKnown(1) ? "발견" : "미발견") + " / 산성 " +
                          (NorthwestKnown(2) ? "발견" : "미발견");
@@ -143,4 +147,6 @@ void LevelOne::DrawNorthwestJournal(Renderer& r) const
                            " / 숲 우회길 " + (banditCamp.bypassSeen ? "발견" : "미확인") + " / 산성 장부 " +
                            (fortressRewards.recordRead ? "조사" : "미조사 · 선택") + " · 메인 여정과 별개";
     r.Text(150, 738, observed, {.91f, .86f, .72f}, .95f, 970);
+    if (northwestTrade.placed && (northwestTrade.known || banditLeader.defeated))
+        r.Text(150, 765, std::string("북서 보급 · ") + TradeStatus(), {.91f, .86f, .72f}, .95f, 970);
 }

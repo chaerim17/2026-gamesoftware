@@ -448,6 +448,9 @@ void LevelOne::UpdateNpcs(float dt)
             else if (PlanHometownLabor(static_cast<int>(i)))
             {
             }
+            else if (PlanNorthwestTrade(static_cast<int>(i)))
+            {
+            }
             else if (PlanVillageLink(static_cast<int>(i)))
             {
             }
@@ -859,8 +862,8 @@ void LevelOne::BeginCommunity()
         std::memcpy(&hunger, &data[base + 6], 4);
         valid = valid && namedNpcs[role] >= 0 && data[base] <= 100 && data[base + 1] <= 100 &&
                 data[base + 2] <= 100000 && data[base + 5] <= 2 && std::isfinite(x) && std::isfinite(y) &&
-                std::fabs(x) < LevelMap::Width * .5f && std::fabs(y) < LevelMap::Height * .5f && std::isfinite(hunger) && hunger >= 0 &&
-                hunger <= 100;
+                std::fabs(x) < LevelMap::Width * .5f && std::fabs(y) < LevelMap::Height * .5f &&
+                std::isfinite(hunger) && hunger >= 0 && hunger <= 100;
         for (int j = 7; j < 18; ++j)
         {
             valid = valid && data[base + j] <= 200;
@@ -1508,11 +1511,12 @@ void LevelOne::SeparateNpcs(float dt)
                 n.timer = 0;
                 ++n.stalledRoutes;
                 SetNpcTarget(n, n.target);
-                if (n.stalledRoutes >= 3 && !n.guardDuty && n.communityRole < 0 &&
-                    !IsHometownActor(static_cast<int>(i)) && !IsCampActor(static_cast<int>(i)) &&
-                    !IsMarketActor(static_cast<int>(i)) && !IsSettlementActor(static_cast<int>(i)) &&
-                    !IsValleyActor(static_cast<int>(i)) && !IsVillageCourier(static_cast<int>(i)) &&
-                    static_cast<int>(i) != caravan.merchant)
+                if (n.stalledRoutes >= 3 && i != static_cast<size_t>(northwestTrade.scout) &&
+                    i != static_cast<size_t>(northwestTrade.merchant) && !n.guardDuty &&
+                    n.communityRole < 0 && !IsHometownActor(static_cast<int>(i)) &&
+                    !IsCampActor(static_cast<int>(i)) && !IsMarketActor(static_cast<int>(i)) &&
+                    !IsSettlementActor(static_cast<int>(i)) && !IsValleyActor(static_cast<int>(i)) &&
+                    !IsVillageCourier(static_cast<int>(i)) && static_cast<int>(i) != caravan.merchant)
                 {
                     if (n.targetNpc >= 0)
                         FinishNpcContact(static_cast<int>(i));
@@ -1531,7 +1535,8 @@ void LevelOne::SeparateNpcs(float dt)
             n.navigationSample = n.position;
         }
         // 걷는 사람을 밀어내지 않고 멈춘 일반 주민의 목적지를 빈 자리로 바꿈.
-        if (n.guardDuty || n.walking || !n.dailyReady || n.communityRole >= 0 ||
+        if (static_cast<int>(i) == northwestTrade.scout || static_cast<int>(i) == northwestTrade.merchant ||
+            n.guardDuty || n.walking || !n.dailyReady || n.communityRole >= 0 ||
             IsHometownActor(static_cast<int>(i)) || IsCampActor(static_cast<int>(i)) ||
             IsMarketActor(static_cast<int>(i)) || IsSettlementActor(static_cast<int>(i)) ||
             IsValleyActor(static_cast<int>(i)) || n.targetNpc >= 0 || n.targetEnemy >= 0 ||

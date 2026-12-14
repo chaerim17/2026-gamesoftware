@@ -26,7 +26,12 @@ class LevelOne
     void AttackAt(Point canvas);
     bool UiClick(Point canvas);
     void UiScroll(int direction);
-    void UiPointer(Point canvas) { uiPointer = canvas; }
+
+    void UiPointer(Point canvas)
+    {
+        uiPointer = canvas;
+    }
+
     bool WantsQuit() const;
 
   private:
@@ -165,21 +170,31 @@ class LevelOne
 
     struct CampGarden
     {
-        enum class Stage { Dry, Growing, Harvested, Cooking, Shared };
+        enum class Stage
+        {
+            Dry,
+            Growing,
+            Harvested,
+            Cooking,
+            Shared
+        };
         Point workPoint{};
         int crop = -1;
         Stage stage = Stage::Dry;
         float readyAt = 0;
     } campGarden;
+
     void BeginCampGarden();
     bool InteractCampGarden();
     void CampMealAction();
     const char* CampGardenPrompt() const;
+
     struct VillageWork
     {
         Point site{};
         bool placed = false, accepted = false, finished = false;
     };
+
     std::array<VillageWork, 3> villageWork{};
     void BeginVillageWork();
     bool InteractVillageWork();
@@ -417,6 +432,7 @@ class LevelOne
     void LearnCaravanDeparture(const std::string& source);
     void LearnMarketEvidence(unsigned evidence, const std::string& source);
     void ResolveMarketInquiry();
+
     struct Checkpoint
     {
         bool placed = false, discovered = false, hostile = false;
@@ -446,11 +462,13 @@ class LevelOne
     void ResolveCheckpoint(int result);
     void AdvanceCheckpointJourney();
     void DrawCheckpoint(Renderer& renderer, int index);
+
     struct SceneProp
     {
         Point position = {};
         int asset = 0, direction = 0;
     };
+
     struct CommunityScene
     {
         bool placed = false, discovered = false;
@@ -468,6 +486,7 @@ class LevelOne
         std::array<size_t, 8> routeSteps{};
         std::vector<SceneProp> props;
     } communityScene;
+
     std::vector<SceneProp> lakeScenery;
     void BeginCommunityScene();
     void BeginLakeScenery();
@@ -484,12 +503,14 @@ class LevelOne
     std::string CommunityReunionText(int actor) const;
     void OpenCommunityCouncil();
     void ChooseCommunitySurvey(int choice);
+
     struct SurveySite
     {
         bool placed = false;
         Point position = {}, inspect = {};
         int asset = 0;
     };
+
     struct SurveyGuide
     {
         Point position = {}, target = {};
@@ -499,6 +520,7 @@ class LevelOne
         std::vector<Point> route;
         size_t step = 0;
     };
+
     struct SettlementInvestigation
     {
         std::array<std::array<SurveySite, 5>, 2> sites{};
@@ -510,6 +532,7 @@ class LevelOne
         bool reportedDirect = false;
         bool reportKnown = false;
     } settlementSurvey;
+
     void BeginSettlementSurvey();
     void UpdateSettlementSurvey(float dt);
     void AdvanceSettlementSurvey();
@@ -523,6 +546,7 @@ class LevelOne
     void DrawSettlementSurvey(Renderer& renderer, int index);
     bool SurveyCanOccupy(Point position, bool ignoreActors) const;
     void HurtSurveyGuides();
+
     struct DeparturePreparation
     {
         std::array<SurveySite, 10> sites{};
@@ -533,6 +557,7 @@ class LevelOne
         bool reportedDirect = false, reportKnown = false;
         std::array<std::string, 3> sources{};
     } departurePreparation;
+
     void BeginDeparturePreparation();
     bool InteractDeparturePreparation();
     void ChooseDeparturePreparation(int action);
@@ -544,6 +569,7 @@ class LevelOne
     std::string DeparturePreparationObjective() const;
     Point DeparturePreparationTarget() const;
     void DrawDeparturePreparation(Renderer& renderer, int index);
+
     struct SettlementCouncil
     {
         std::array<SurveySite, 6> sites{};
@@ -554,6 +580,7 @@ class LevelOne
         std::array<std::array<std::string, 4>, 2> sources{};
         bool reportedDirect = false, reportKnown = false;
     } settlementCouncil;
+
     void BeginSettlementCouncil();
     bool InteractSettlementCouncil();
     void HearSettlementOpinion(int actor);
@@ -568,6 +595,7 @@ class LevelOne
     std::string SettlementCouncilObjective() const;
     Point SettlementCouncilTarget() const;
     void DrawSettlementCouncil(Renderer& renderer, int index);
+
     struct ConvoyJourney
     {
         std::array<SurveySite, 7> sites{};
@@ -585,6 +613,7 @@ class LevelOne
         std::array<bool, 8> walking{};
         std::string hostSource, pauseReason;
     } convoyJourney;
+
     void BeginConvoyJourney();
     void ResetConvoyPlan();
     bool InteractConvoyJourney();
@@ -608,6 +637,7 @@ class LevelOne
     std::string ConvoyJourneyText() const;
     std::string ConvoyJourneyObjective() const;
     Point ConvoyJourneyTarget() const;
+
     struct SettlementFinale
     {
         std::array<SurveySite, 10> sites{};
@@ -620,6 +650,7 @@ class LevelOne
         size_t step = 0;
         std::string hostSource, ending;
     } settlementFinale;
+
     void BeginSettlementFinale();
     bool InteractSettlementFinale();
     bool FinaleHostValid() const;
@@ -706,6 +737,7 @@ class LevelOne
         Point position = {}, inspect = {}, returnPoint = {};
         WildAnimal boss;
     } bearCave;
+
     std::vector<BearCave> bearCaves;
     int activeBearCave = -1;
 
@@ -727,6 +759,30 @@ class LevelOne
         std::vector<Point> approach;
         std::vector<std::vector<Point>> paths;
     } northwestRegion;
+
+    struct NorthwestTrade
+    {
+        bool placed = false, reportedSafe = false, opened = false, sampled = false, known = false;
+        int phase = 0, scout = -1, merchant = -1, stop = 0;
+        int depotStock = 3, cargo = 0, carried = 0, delivered = 0;
+        float work = 0, sample = 0, refresh = 0;
+        Point hub = {}, load = {};
+        std::array<Point, 2> posts{};
+        std::array<Point, 3> checks{};
+        std::vector<SceneProp> props;
+        std::vector<int> obstacles;
+        std::string report = "북서 길목의 새 소식을 기다리고 있다.";
+    } northwestTrade;
+
+    void BeginNorthwestTrade();
+    void UpdateNorthwestTrade(float dt);
+    bool PlanNorthwestTrade(int npc);
+    bool InteractNorthwestTrade();
+    bool NorthwestTradeCleared() const;
+    bool TradeThreat(Point point, float range = 10) const;
+    bool SetTradeProp(int slot, int asset);
+    void DrawTradeProp(Renderer& renderer, int slot);
+    const char* TradeStatus() const;
 
     void BeginNorthwestRegion();
     void BeginNorthwestOutpost();
@@ -880,12 +936,14 @@ class LevelOne
     Point journeyTrailDestination = {};
     int journeyTrailStage = -1;
     float journeyTrailRefresh = 0;
+
     struct RoadsideParcel
     {
         Point clue{}, shelter{}, delivery{};
         std::vector<Point> trail;
         bool placed = false, inspected = false, metOwner = false, reported = false, delivered = false;
     } roadsideParcel;
+
     void BeginRoadsideParcel();
     bool InteractRoadsideParcel();
     void DrawRoadsideParcel(Renderer& r, int item);
@@ -1109,13 +1167,19 @@ class LevelOne
     void DrawWorldMap(Renderer& renderer);
     void DrawPanels(Renderer& renderer);
 
-    struct UiChoice { unsigned char key; std::string label, unavailable; };
+    struct UiChoice
+    {
+        unsigned char key;
+        std::string label, unavailable;
+    };
+
     struct UiConversation
     {
         std::string title, body;
         std::vector<UiChoice> choices;
         bool investigation = false;
     };
+
     struct UiQuest
     {
         int id;
@@ -1123,9 +1187,25 @@ class LevelOne
         Point target;
         bool complete = false, hasTarget = true;
     };
-    struct UiRecord { std::string title, text; };
-    struct UiHit { Ui::Bounds bounds; int command; };
-    struct UiSpeech { int actor; std::string text; float until; };
+
+    struct UiRecord
+    {
+        std::string title, text;
+    };
+
+    struct UiHit
+    {
+        Ui::Bounds bounds;
+        int command;
+    };
+
+    struct UiSpeech
+    {
+        int actor;
+        std::string text;
+        float until;
+    };
+
     std::vector<UiSpeech> uiSpeech;
     std::vector<UiRecord> uiRecords;
     std::vector<UiHit> uiHits;

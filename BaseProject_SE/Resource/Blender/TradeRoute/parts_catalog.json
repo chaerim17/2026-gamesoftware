@@ -1,0 +1,688 @@
+{
+  "units": "meters",
+  "up": "Blender +Z",
+  "front": "Blender -Y",
+  "sets": [
+    {
+      "set": "Trade_Cargo_State_Kit",
+      "parts": [
+        {
+          "name": "Cargo_Platform_Empty",
+          "file": "Parts/Cargo_Platform_Empty.glb",
+          "origin": "module bottom / attachment center; see local bounds",
+          "forward": "Blender -Y",
+          "example_position": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "dimensions": [
+            1.8300000429153442,
+            1.25,
+            0.35999998450279236
+          ],
+          "bounds_local": [
+            [
+              -0.9150000214576721,
+              -0.625,
+              0.0
+            ],
+            [
+              0.9150000214576721,
+              0.625,
+              0.35999998450279236
+            ]
+          ],
+          "collision_file": "Parts/Cargo_Platform_Empty_Collision.glb",
+          "anchors": {
+            "Handoff_Point": [
+              0.0,
+              -1.2999999523162842,
+              0.8999999761581421
+            ],
+            "Inspect_Point": [
+              0.0,
+              -1.149999976158142,
+              0.0
+            ],
+            "Load_Work_Point": [
+              -1.2999999523162842,
+              0.0,
+              0.0
+            ]
+          },
+          "swap_group": "Cargo_Load"
+        },
+        {
+          "name": "Cargo_Platform_Light",
+          "file": "Parts/Cargo_Platform_Light.glb",
+          "origin": "module bottom / attachment center; see local bounds",
+          "forward": "Blender -Y",
+          "example_position": [
+            2.799999952316284,
+            0.0,
+            0.0
+          ],
+          "dimensions": [
+            1.8300000429153442,
+            1.25,
+            0.8920000195503235
+          ],
+          "bounds_local": [
+            [
+              -0.9150000810623169,
+              -0.625,
+              0.0
+            ],
+            [
+              0.9149999618530273,
+              0.625,
+              0.8920000195503235
+            ]
+          ],
+          "collision_file": "Parts/Cargo_Platform_Light_Collision.glb",
+          "anchors": {
+            "Handoff_Point.001": [
+              0.0,
+              -1.2999999523162842,
+              0.8999999761581421
+            ],
+            "Inspect_Point.001": [
+              0.0,
+              -1.149999976158142,
+              0.0
+            ],
+            "Load_Work_Point.001": [
+              -1.2999999523162842,
+              0.0,
+              0.0
+            ]
+          },
+          "swap_group": "Cargo_Load"
+        },
+        {
+          "name": "Cargo_Platform_Full",
+          "file": "Parts/Cargo_Platform_Full.glb",
+          "origin": "module bottom / attachment center; see local bounds",
+          "forward": "Blender -Y",
+          "example_position": [
+            5.599999904632568,
+            0.0,
+            0.0
+          ],
+          "dimensions": [
+            1.8299999237060547,
+            1.3136436343193054,
+            1.3791534900665283
+          ],
+          "bounds_local": [
+            [
+              -0.9149999618530273,
+              -0.6630504727363586,
+              0.0
+            ],
+            [
+              0.9149999618530273,
+              0.6505931615829468,
+              1.3791534900665283
+            ]
+          ],
+          "collision_file": "Parts/Cargo_Platform_Full_Collision.glb",
+          "anchors": {
+            "Handoff_Point.002": [
+              0.0,
+              -1.2999999523162842,
+              0.8999999761581421
+            ],
+            "Inspect_Point.002": [
+              0.0,
+              -1.149999976158142,
+              0.0
+            ],
+            "Load_Work_Point.002": [
+              -1.2999999523162842,
+              0.0,
+              0.0
+            ]
+          },
+          "swap_group": "Cargo_Load"
+        },
+        {
+          "name": "Cargo_Set_Down_Parcel",
+          "file": "Parts/Cargo_Set_Down_Parcel.glb",
+          "origin": "module bottom / attachment center; see local bounds",
+          "forward": "Blender -Y",
+          "example_position": [
+            0.0,
+            3.0,
+            0.0
+          ],
+          "dimensions": [
+            0.9130155444145203,
+            0.679999828338623,
+            0.5349999666213989
+          ],
+          "bounds_local": [
+            [
+              -0.45650777220726013,
+              -0.3399999141693115,
+              0.0
+            ],
+            [
+              0.45650777220726013,
+              0.3399999141693115,
+              0.5349999666213989
+            ]
+          ],
+          "collision_file": "Parts/Cargo_Set_Down_Parcel_Collision.glb",
+          "anchors": {
+            "Pickup_Point": [
+              0.0,
+              -0.800000011920929,
+              0.0
+            ]
+          },
+          "swap_group": null
+        }
+      ],
+      "anchors": {}
+    },
+    {
+      "set": "Route_Status_Props",
+      "parts": [
+        {
+          "name": "Route_Barrier_Blocked",
+          "file": "Parts/Route_Barrier_Blocked.glb",
+          "origin": "module bottom / attachment center; see local bounds",
+          "forward": "Blender -Y",
+          "example_position": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "dimensions": [
+            1.7999999523162842,
+            0.8197049498558044,
+            1.0764644742012024
+          ],
+          "bounds_local": [
+            [
+              -0.8999999761581421,
+              -0.40985244512557983,
+              -0.02323228120803833
+            ],
+            [
+              0.8999999761581421,
+              0.4098525047302246,
+              1.053232192993164
+            ]
+          ],
+          "collision_file": "Parts/Route_Barrier_Blocked_Collision.glb",
+          "anchors": {
+            "Inspect_Point": [
+              0.0,
+              -1.100000023841858,
+              0.0
+            ],
+            "Passage_Center": [
+              -0.4000000059604645,
+              0.0,
+              0.0
+            ]
+          },
+          "swap_group": "Barrier_Status"
+        },
+        {
+          "name": "Route_Barrier_Cleared",
+          "file": "Parts/Route_Barrier_Cleared.glb",
+          "origin": "module bottom / attachment center; see local bounds",
+          "forward": "Blender -Y",
+          "example_position": [
+            3.5,
+            0.0,
+            0.0
+          ],
+          "dimensions": [
+            0.8197054862976074,
+            1.7999999523162842,
+            1.0764644742012024
+          ],
+          "bounds_local": [
+            [
+              1.1401472091674805,
+              -0.8999999761581421,
+              -0.02323228120803833
+            ],
+            [
+              1.959852695465088,
+              0.8999999761581421,
+              1.053232192993164
+            ]
+          ],
+          "collision_file": "Parts/Route_Barrier_Cleared_Collision.glb",
+          "anchors": {
+            "Inspect_Point.001": [
+              0.0,
+              -1.100000023841858,
+              0.0
+            ],
+            "Passage_Center.001": [
+              -0.4000000059604645,
+              0.0,
+              0.0
+            ]
+          },
+          "swap_group": "Barrier_Status"
+        },
+        {
+          "name": "Route_Sign_Fallen",
+          "file": "Parts/Route_Sign_Fallen.glb",
+          "origin": "module bottom / attachment center; see local bounds",
+          "forward": "Blender -Y",
+          "example_position": [
+            0.0,
+            3.0,
+            0.0
+          ],
+          "dimensions": [
+            0.8500000238418579,
+            1.3542110919952393,
+            3.0920795500278473
+          ],
+          "bounds_local": [
+            [
+              -0.2850000262260437,
+              -0.7110285758972168,
+              -2.856501817703247
+            ],
+            [
+              0.5649999976158142,
+              0.6431825160980225,
+              0.23557773232460022
+            ]
+          ],
+          "collision_file": null,
+          "anchors": {
+            "Inspect_Point.002": [
+              0.0,
+              -0.8500000238418579,
+              0.0
+            ]
+          },
+          "swap_group": "Sign_Status"
+        },
+        {
+          "name": "Route_Sign_Restored",
+          "file": "Parts/Route_Sign_Restored.glb",
+          "origin": "module bottom / attachment center; see local bounds",
+          "forward": "Blender -Y",
+          "example_position": [
+            3.5,
+            3.0,
+            0.0
+          ],
+          "dimensions": [
+            0.8499999046325684,
+            0.4641537666320801,
+            1.3600000254809856
+          ],
+          "bounds_local": [
+            [
+              -0.2849998474121094,
+              -0.23207688331604004,
+              -0.010000001639127731
+            ],
+            [
+              0.565000057220459,
+              0.23207688331604004,
+              1.350000023841858
+            ]
+          ],
+          "collision_file": "Parts/Route_Sign_Restored_Collision.glb",
+          "anchors": {
+            "Inspect_Point.003": [
+              0.0,
+              -0.8500000238418579,
+              0.0
+            ]
+          },
+          "swap_group": "Sign_Status"
+        }
+      ],
+      "anchors": {}
+    },
+    {
+      "set": "Scout_Equipment_Kit",
+      "parts": [
+        {
+          "name": "Scout_Small_Backpack",
+          "file": "Parts/Scout_Small_Backpack.glb",
+          "origin": "module bottom / attachment center; see local bounds",
+          "forward": "Blender -Y",
+          "example_position": [
+            0.0,
+            0.0,
+            1.2000000476837158
+          ],
+          "dimensions": [
+            0.4184654653072357,
+            0.3320000022649765,
+            0.565000057220459
+          ],
+          "bounds_local": [
+            [
+              -0.20923273265361786,
+              -0.09200002253055573,
+              -0.5
+            ],
+            [
+              0.20923273265361786,
+              0.23999997973442078,
+              0.06500005722045898
+            ]
+          ],
+          "collision_file": null,
+          "anchors": {
+            "Attach_Back": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "swap_group": null
+        },
+        {
+          "name": "Scout_Short_Cloak",
+          "file": "Parts/Scout_Short_Cloak.glb",
+          "origin": "module bottom / attachment center; see local bounds",
+          "forward": "Blender -Y",
+          "example_position": [
+            1.5,
+            0.0,
+            1.5499999523162842
+          ],
+          "dimensions": [
+            0.7239999771118164,
+            0.29000000562518835,
+            0.6649999618530273
+          ],
+          "bounds_local": [
+            [
+              -0.3619999885559082,
+              -0.014999999664723873,
+              -0.6499999761581421
+            ],
+            [
+              0.3619999885559082,
+              0.2750000059604645,
+              0.014999985694885254
+            ]
+          ],
+          "collision_file": null,
+          "anchors": {
+            "Attach_Chest": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "swap_group": null
+        },
+        {
+          "name": "Scout_Scroll_Map",
+          "file": "Parts/Scout_Scroll_Map.glb",
+          "origin": "module bottom / attachment center; see local bounds",
+          "forward": "Blender -Y",
+          "example_position": [
+            3.0,
+            0.0,
+            0.699999988079071
+          ],
+          "dimensions": [
+            0.40000009536743164,
+            0.5120000243186951,
+            0.05200004577636719
+          ],
+          "bounds_local": [
+            [
+              -0.20000004768371582,
+              -0.25600001215934753,
+              -0.01100003719329834
+            ],
+            [
+              0.20000004768371582,
+              0.25600001215934753,
+              0.04100000858306885
+            ]
+          ],
+          "collision_file": null,
+          "anchors": {
+            "Grip_Point": [
+              0.0,
+              -0.20000000298023224,
+              0.0
+            ]
+          },
+          "swap_group": null
+        },
+        {
+          "name": "Scout_Report_Satchel",
+          "file": "Parts/Scout_Report_Satchel.glb",
+          "origin": "module bottom / attachment center; see local bounds",
+          "forward": "Blender -Y",
+          "example_position": [
+            4.5,
+            0.0,
+            0.800000011920929
+          ],
+          "dimensions": [
+            0.3423805236816406,
+            0.17099999636411667,
+            0.3920000195503235
+          ],
+          "bounds_local": [
+            [
+              -0.1711902618408203,
+              -0.10600000619888306,
+              -0.2900000214576721
+            ],
+            [
+              0.1711902618408203,
+              0.06499999016523361,
+              0.10199999809265137
+            ]
+          ],
+          "collision_file": null,
+          "anchors": {
+            "Grip_Point.001": [
+              0.0,
+              0.0,
+              0.09000000357627869
+            ]
+          },
+          "swap_group": null
+        }
+      ],
+      "anchors": {}
+    },
+    {
+      "set": "Roadside_Rest_Stop",
+      "parts": [
+        {
+          "name": "Rest_Stop_Canopy",
+          "file": "Parts/Rest_Stop_Canopy.glb",
+          "origin": "module bottom / attachment center; see local bounds",
+          "forward": "Blender -Y",
+          "example_position": [
+            0.0,
+            1.2000000476837158,
+            0.0
+          ],
+          "dimensions": [
+            3.0199999809265137,
+            2.2000001668930054,
+            2.255000114440918
+          ],
+          "bounds_local": [
+            [
+              -1.5099999904632568,
+              -1.100000023841858,
+              0.0
+            ],
+            [
+              1.5099999904632568,
+              1.1000001430511475,
+              2.255000114440918
+            ]
+          ],
+          "collision_file": "Parts/Rest_Stop_Canopy_Collision.glb",
+          "anchors": {},
+          "swap_group": null
+        },
+        {
+          "name": "Rest_Stop_Cargo_Trestle",
+          "file": "Parts/Rest_Stop_Cargo_Trestle.glb",
+          "origin": "module bottom / attachment center; see local bounds",
+          "forward": "Blender -Y",
+          "example_position": [
+            -1.600000023841858,
+            -1.0,
+            0.0
+          ],
+          "dimensions": [
+            1.2499998807907104,
+            0.7919999361038208,
+            0.6425000429153442
+          ],
+          "bounds_local": [
+            [
+              -0.6249998807907104,
+              -0.3959999084472656,
+              0.019999980926513672
+            ],
+            [
+              0.625,
+              0.3960000276565552,
+              0.6625000238418579
+            ]
+          ],
+          "collision_file": "Parts/Rest_Stop_Cargo_Trestle_Collision.glb",
+          "anchors": {
+            "Cargo_Place_Point": [
+              0.0,
+              0.0,
+              0.6800000071525574
+            ],
+            "Load_Work_Point": [
+              0.0,
+              -0.8999999761581421,
+              0.0
+            ]
+          },
+          "swap_group": null
+        },
+        {
+          "name": "Rest_Stop_Bench",
+          "file": "Parts/Rest_Stop_Bench.glb",
+          "origin": "module bottom / attachment center; see local bounds",
+          "forward": "Blender -Y",
+          "example_position": [
+            0.0,
+            1.649999976158142,
+            0.0
+          ],
+          "dimensions": [
+            1.899999976158142,
+            0.4100000858306885,
+            0.48249998688697815
+          ],
+          "bounds_local": [
+            [
+              -0.949999988079071,
+              -0.20500004291534424,
+              0.0
+            ],
+            [
+              0.949999988079071,
+              0.20500004291534424,
+              0.48249998688697815
+            ]
+          ],
+          "collision_file": "Parts/Rest_Stop_Bench_Collision.glb",
+          "anchors": {
+            "Sit_Point_L": [
+              -0.5,
+              -0.07999999821186066,
+              0.47999998927116394
+            ],
+            "Sit_Point_R": [
+              0.5,
+              -0.07999999821186066,
+              0.47999998927116394
+            ]
+          },
+          "swap_group": null
+        },
+        {
+          "name": "Rest_Stop_Cold_Hearth",
+          "file": "Parts/Rest_Stop_Cold_Hearth.glb",
+          "origin": "module bottom / attachment center; see local bounds",
+          "forward": "Blender -Y",
+          "example_position": [
+            1.7999999523162842,
+            -1.0,
+            0.0
+          ],
+          "dimensions": [
+            1.107275128364563,
+            1.1000000834465027,
+            0.22000000812113285
+          ],
+          "bounds_local": [
+            [
+              -0.5536376237869263,
+              -0.5500000715255737,
+              -0.009999999776482582
+            ],
+            [
+              0.5536375045776367,
+              0.550000011920929,
+              0.21000000834465027
+            ]
+          ],
+          "collision_file": null,
+          "anchors": {
+            "Inspect_Point": [
+              0.0,
+              -0.8500000238418579,
+              0.0
+            ]
+          },
+          "swap_group": null
+        }
+      ],
+      "anchors": {
+        "Entrance": [
+          0.0,
+          -2.799999952316284,
+          0.0
+        ],
+        "Wait_Point": [
+          0.0,
+          -0.5,
+          0.0
+        ],
+        "Exit_Point": [
+          0.0,
+          3.0,
+          0.0
+        ],
+        "Handoff_Point": [
+          -1.600000023841858,
+          -2.0,
+          0.8500000238418579
+        ]
+      }
+    }
+  ]
+}

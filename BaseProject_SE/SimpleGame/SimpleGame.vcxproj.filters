@@ -29,6 +29,8 @@
     <ClCompile Include="LevelOneFortress.cpp"><Filter>소스 파일</Filter></ClCompile>
     <ClCompile Include="LevelOneNorthwestUi.cpp"><Filter>소스 파일</Filter></ClCompile>
     <ClCompile Include="LevelOneNorthwest.cpp"><Filter>소스 파일</Filter></ClCompile>
+    <ClCompile Include="LevelOneNorthwestTrade.cpp"><Filter>소스 파일</Filter></ClCompile>
+    <ClInclude Include="TradeRouteSettings.h"><Filter>헤더 파일</Filter></ClInclude>
     <ClCompile Include="LevelOneWildlife.cpp"><Filter>소스 파일</Filter></ClCompile>
     <ClCompile Include="LevelOneSettledLife.cpp"><Filter>소스 파일</Filter></ClCompile>
     <ClCompile Include="LevelOneSettlementFinale.cpp"><Filter>소스 파일</Filter></ClCompile>

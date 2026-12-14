@@ -33,7 +33,8 @@ void LevelMap::PlaceStaticObstacle(Point center, Point half, float angle)
 bool LevelMap::Open(int index) const
 {
     return index >= 0 && index < Count && cells[index] != Tile::Water && cells[index] != Tile::Rock &&
-           (encounterBlocked.empty() || !encounterBlocked[index]);
+           (encounterBlocked.empty() || !encounterBlocked[index]) &&
+           (mutableBlocked.empty() || mutableBlocked[index] == 0);
 }
 
 int LevelMap::Index(Point p) const
@@ -331,6 +332,8 @@ bool LevelMap::IsConnected() const
 void LevelMap::LoadFixedWorld()
 {
     encounterBlocked.assign(Count, false);
+    mutableBlocked.assign(Count, 0);
+    mutableObstacles.clear();
     std::mt19937 random(LayoutSeed);
     cells.fill(Tile::Grass);
     dirtSurface.assign(Count, false);
@@ -714,7 +717,8 @@ void LevelMap::ClearTrailScenery(const std::vector<Point>& trail)
         auto reachable = Distances(Index(Camp()));
         for (int cell : opened)
         {
-            if (reachable[cell] < 0) cells[cell] = Tile::Rock;
+            if (reachable[cell] < 0)
+                cells[cell] = Tile::Rock;
         }
     }
     openCells.clear();
@@ -769,4 +773,46 @@ void LevelMap::AddBarrierCollision(Point center, Point half, float angle)
     for (int y = top; y <= bottom; ++y)
         for (int x = left; x <= right; ++x)
             barrierCells[y * Width + x].push_back(id);
+}
+
+int LevelMap::CreateMutableObstacle()
+{
+    mutableObstacles.emplace_back();
+    return static_cast<int>(mutableObstacles.size()) - 1;
+}
+
+void LevelMap::SetMutableObstacle(int id, const std::vector<MutableBox>& boxes)
+{
+    if (id < 0 || id >= static_cast<int>(mutableObstacles.size()))
+        return;
+    std::vector<int> next;
+    for (const auto& box : boxes)
+    {
+        float co = std::cos(box.angle), si = std::sin(box.angle);
+        float extent = std::hypot(box.half.x, box.half.y) + 1;
+        int first = Index({box.center.x - extent, box.center.y - extent});
+        int last = Index({box.center.x + extent, box.center.y + extent});
+        if (first < 0 || last < 0)
+            continue;
+        for (int y = first / Width; y <= last / Width; ++y)
+            for (int x = first % Width; x <= last % Width; ++x)
+            {
+                int cell = y * Width + x;
+                Point p = Center(cell);
+                float dx = p.x - box.center.x, dy = p.y - box.center.y;
+                // 셀과 회전 상자가 겹치는 범위까지 포함해 얇은 물체를 지나치지 않게 함.
+                float margin = .5f * (std::fabs(co) + std::fabs(si));
+                if (std::fabs(co * dx - si * dy) <= box.half.x + margin &&
+                    std::fabs(si * dx + co * dy) <= box.half.y + margin)
+                    next.push_back(cell);
+            }
+    }
+    std::sort(next.begin(), next.end());
+    next.erase(std::unique(next.begin(), next.end()), next.end());
+    for (int cell : mutableObstacles[id])
+        if (mutableBlocked[cell])
+            --mutableBlocked[cell];
+    for (int cell : next)
+        ++mutableBlocked[cell];
+    mutableObstacles[id] = std::move(next);
 }

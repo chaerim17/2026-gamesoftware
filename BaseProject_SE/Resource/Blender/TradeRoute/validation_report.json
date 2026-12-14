@@ -1,0 +1,13 @@
+{
+  "status": "passed",
+  "glb_files": 30,
+  "parts": 16,
+  "collision_files": 10,
+  "checks": [
+    "unit node scales",
+    "no preview/collision meshes in visual GLBs",
+    "state roots share zero origin and identity rotation",
+    "cleared barrier leaves center line free",
+    "four finite rigid bone attachment matrices"
+  ]
+}

@@ -317,8 +317,12 @@ void LevelOne::DrawWorld(Renderer& r)
     }
     if (checkpoint.placed)
     {
-        const Point positions[] = {checkpoint.center, checkpoint.center, checkpoint.camp,
-            checkpoint.sign, checkpoint.guards[0], checkpoint.guards[1]};
+        const Point positions[] = {checkpoint.center,
+            checkpoint.center,
+            checkpoint.camp,
+            checkpoint.sign,
+            checkpoint.guards[0],
+            checkpoint.guards[1]};
         for (int i = 0; i < 6; ++i)
         {
             if (Visible(positions[i], 300))
@@ -351,7 +355,8 @@ void LevelOne::DrawWorld(Renderer& r)
         Point record = communityScene.entrance;
         if (Visible(record))
         {
-            items.push_back({record.x + record.y, 26,
+            items.push_back({record.x + record.y,
+                26,
                 static_cast<int>(communityScene.props.size() + communityScene.positions.size())});
         }
         for (unsigned i = 0; i < communityScene.props.size(); ++i)
@@ -479,6 +484,21 @@ void LevelOne::DrawWorld(Renderer& r)
         const auto& prop = map.DensityProps()[i];
         if (Visible(prop.position, 220))
             items.push_back({prop.position.x + prop.position.y, 42, i});
+    }
+    if (northwestTrade.placed)
+    {
+        for (int i = 0; i < static_cast<int>(northwestTrade.props.size()); ++i)
+        {
+            Point p = northwestTrade.props[i].position;
+            if (Visible(p, 220))
+                items.push_back({p.x + p.y, 45, i});
+        }
+        if (northwestTrade.phase == 10 && northwestTrade.cargo > 0)
+        {
+            Point p = npcs[northwestTrade.merchant].position;
+            if (Visible(p))
+                items.push_back({p.x + p.y, 45, -1});
+        }
     }
     if (roadsideParcel.placed)
     {
@@ -691,10 +711,16 @@ void LevelOne::DrawWorld(Renderer& r)
             r.Text(p.x - 60, p.y - 90, VillageTitle(village), colors[village], 1.1f);
             if (Distance(player, villageActivities[village].facility) < 2.1f)
             {
-                const char* actions[] = {"[E] 약초소 이용", "[E] 사냥 의뢰",
-                    "[E] 무기 보강·거래", "[E] 가죽공방 이용", "[E] 수호 제단 의뢰"};
-                r.Text(p.x - r.TextWidth(actions[village], 1.1f) * .5f, p.y - 114,
-                    actions[village], Cream, 1.1f);
+                const char* actions[] = {"[E] 약초소 이용",
+                    "[E] 사냥 의뢰",
+                    "[E] 무기 보강·거래",
+                    "[E] 가죽공방 이용",
+                    "[E] 수호 제단 의뢰"};
+                r.Text(p.x - r.TextWidth(actions[village], 1.1f) * .5f,
+                    p.y - 114,
+                    actions[village],
+                    Cream,
+                    1.1f);
             }
         }
         else if (item.type == 13)
@@ -755,6 +781,17 @@ void LevelOne::DrawWorld(Renderer& r)
             {
                 const char* labels[] = {"[E] 집 수리", "[E] 주문품 마무리", "[E] 들것 가죽끈 정비"};
                 r.Text(p.x - 65.f, p.y - 42.f, labels[item.index], Gold, 1.f);
+            }
+        }
+        else if (item.type == 45)
+        {
+            if (item.index >= 0)
+                DrawTradeProp(r, item.index);
+            else
+            {
+                Point p = Project(npcs[northwestTrade.merchant].position);
+                r.TradeRouteProp(p, 3);
+                r.Text(p.x - 75, p.y - 45, "[E] 운송인이 남긴 짐", Gold, .9f);
             }
         }
         else if (item.type == 44)
@@ -914,15 +951,16 @@ void LevelOne::DrawWorld(Renderer& r)
                 coversHero ? .45f : 1.f,
                 0,
                 building.facing);
-            if (building.village >= 0 && building.village < 5 &&
-                villageActivities[building.village].placed &&
+            if (building.village >= 0 && building.village < 5 && villageActivities[building.village].placed &&
                 villageActivities[building.village].building == item.index)
             {
                 const ModelKind displays[][2] = {
                     {ModelKind::VillageHerbBench, ModelKind::VillagePartCampTriageStationBandageShelf},
                     {ModelKind::VillagePartHomeHuntersYardHideDryingFrame, ModelKind::VillageWoodpile},
-                    {ModelKind::VillagePartMarketSmithCourtyardSmithAnvil, ModelKind::VillagePartMarketSmithCourtyardMetalBlanks},
-                    {ModelKind::VillagePartSettlementLeatherYardHideDryingFrame, ModelKind::VillagePartSettlementLeatherYardTanningVat},
+                    {ModelKind::VillagePartMarketSmithCourtyardSmithAnvil,
+                        ModelKind::VillagePartMarketSmithCourtyardMetalBlanks},
+                    {ModelKind::VillagePartSettlementLeatherYardHideDryingFrame,
+                        ModelKind::VillagePartSettlementLeatherYardTanningVat},
                     {ModelKind::VillagePartValleyFirstFireShrineOfferingShelf, ModelKind::StoryBrazier}};
                 float front = building.facing == 0 ? 1.f : -1.f;
                 for (int side = 0; side < 2; ++side)
@@ -931,17 +969,21 @@ void LevelOne::DrawWorld(Renderer& r)
                         building.position.y + front * (building.halfSize.y + .25f)};
                     if (map.CanOccupy(display) &&
                         Distance(display, villageActivities[building.village].facility) >= 1.2f)
-                        r.Model(displays[building.village][side], Project(display), .58f, 1, 0, building.facing);
+                        r.Model(
+                            displays[building.village][side], Project(display), .58f, 1, 0, building.facing);
                 }
                 if (Distance(player, building.position) < 17.f)
                 {
                     const char* signs[] = {"약초소", "목공 작업장", "대장간", "가죽공방", "수호 제단"};
                     const char* sign = signs[building.village];
-                    Point frontPoint = {building.position.x,
-                        building.position.y + front * building.halfSize.y};
+                    Point frontPoint = {
+                        building.position.x, building.position.y + front * building.halfSize.y};
                     Point board = Project(frontPoint, 56.f);
                     float half = r.TextWidth(sign, 1.f) * .5f;
-                    r.Rect(board.x - half - 6.f, board.y - 4.f, half * 2.f + 12.f, 22.f,
+                    r.Rect(board.x - half - 6.f,
+                        board.y - 4.f,
+                        half * 2.f + 12.f,
+                        22.f,
                         {.21f, .13f, .08f, .92f});
                     r.Text(board.x - half, board.y, sign, Gold, 1.f);
                 }
@@ -961,7 +1003,11 @@ void LevelOne::DrawWorld(Renderer& r)
             int storyFighter = item.index == supplyStory.actors[1]   ? 1
                                : item.index == supplyStory.actors[2] ? 2
                                                                      : -1;
-            if (npc.guardDuty)
+            if (item.index == northwestTrade.scout && northwestTrade.placed)
+            {
+                r.TradeScout(p, npc.direction, npc.walkDiagonal, npc.gait, npc.walking);
+            }
+            else if (npc.guardDuty)
             {
                 r.GuardCharacter(
                     p, npc.direction, npc.gait, npc.guardAttackAge, npc.walking, npc.walkDiagonal);
@@ -985,6 +1031,8 @@ void LevelOne::DrawWorld(Renderer& r)
                 r.Character(
                     p, 1 + item.index % 5, npc.direction, npc.gait, npc.walking ? 1 : 0, npc.walkDiagonal);
             }
+            if (northwestTrade.placed && item.index == northwestTrade.merchant && northwestTrade.cargo > 0)
+                r.TradeRouteProp({p.x + 13, p.y - 5}, 3);
             if ((item.index == hometown.laborHunter && hometown.foodCargo > 0) ||
                 (item.index == hometown.laborGatherer && hometown.timberCargo > 0))
                 r.Model(ModelKind::StoryBaggage, {p.x + 12, p.y - 8}, .28f);
@@ -1059,8 +1107,8 @@ void LevelOne::DrawWorld(Renderer& r)
         if (Visible(next))
         {
             Point screen = Project(next);
-            r.Line({screen.x-8,screen.y-9},{screen.x,screen.y-3},2,Gold);
-            r.Line({screen.x,screen.y-3},{screen.x+8,screen.y-9},2,Gold);
+            r.Line({screen.x - 8, screen.y - 9}, {screen.x, screen.y - 3}, 2, Gold);
+            r.Line({screen.x, screen.y - 3}, {screen.x + 8, screen.y - 9}, 2, Gold);
         }
     }
 
@@ -1135,9 +1183,16 @@ void LevelOne::DrawWorld(Renderer& r)
             r.Ellipse(x, base.y - phase * height, 2, 3, {1.f, .9f, .5f, fade * (1 - phase) * .8f}, 8);
         }
 
-        const char* labels[] = {
-            "꺼진 화덕", "버려진 짐", "피난 전언", "전령의 짐", "행렬의 흔적", "고향의 불씨",
-            "교역마을 행렬 장부", "거래 명세", "출입 기록", "정착지행 길목"};
+        const char* labels[] = {"꺼진 화덕",
+            "버려진 짐",
+            "피난 전언",
+            "전령의 짐",
+            "행렬의 흔적",
+            "고향의 불씨",
+            "교역마을 행렬 장부",
+            "거래 명세",
+            "출입 기록",
+            "정착지행 길목"};
         r.Text(base.x - r.TextWidth(labels[i], 1.f) * .5f, base.y - height - 24, labels[i], Gold, 1.f);
         if (Distance(player, storySites[i]) < 2.2f && map.ClearLine(player, storySites[i]))
         {
@@ -1196,88 +1251,107 @@ void LevelOne::DrawPlayer(Renderer& r)
 
 void LevelOne::DrawMap(Renderer& r)
 {
-    Ui::Panel(r,{1040,24,216,214},true);
-    Ui::Label(r,1054,34,"주변 탐험 지도",Cream,1.45f,0,true);
-    const Ui::Bounds inner{1050,70,196,125};
-    auto pos=[&](Point p) { return Point{1148+(p.x-player.x-p.y+player.y)*2.1f,
-        132+(p.x-player.x+p.y-player.y)*1.15f}; };
-    auto inside=[&](Point p) { return p.x>=inner.x+5 && p.x<inner.x+inner.width-5 &&
-        p.y>=inner.y+5 && p.y<inner.y+inner.height-5; };
-    int cx=static_cast<int>(player.x)+LevelMap::Width/2;
-    int cy=static_cast<int>(player.y)+LevelMap::Height/2;
-    for(int y=std::max(0,cy-40);y<std::min(LevelMap::Height,cy+41);y+=2)
-        for(int x=std::max(0,cx-40);x<std::min(LevelMap::Width,cx+41);x+=2)
-        {
-            int cell=y*LevelMap::Width+x;
-            Point world=map.Center(cell), p=pos(world);
-            if(!inside(p)) continue;
-            auto ground=map.GroundAt(cell);
-            Color color=!MapExplored(world)?Color(.075f,.09f,.08f):
-                ground==LevelMap::Tile::Water?Color(.22f,.48f,.55f):
-                ground==LevelMap::Tile::Dirt?Color(.65f,.50f,.31f):
-                map.At(cell)==LevelMap::Tile::Rock?Color(.39f,.43f,.39f):Color(.40f,.49f,.29f);
-            r.Quad({p.x,p.y-2.3f},{p.x+4.2f,p.y},{p.x,p.y+2.3f},{p.x-4.2f,p.y},color);
-        }
-    for(const auto& village:map.Villages())
+    Ui::Panel(r, {1040, 24, 216, 214}, true);
+    Ui::Label(r, 1054, 34, "주변 탐험 지도", Cream, 1.45f, 0, true);
+    const Ui::Bounds inner{1050, 70, 196, 125};
+    auto pos = [&](Point p)
     {
-        Point p=pos(village.center);
-        if(inside(p)&&MapExplored(village.center)) r.Rect(p.x-3,p.y-3,6,6,Gold);
-    }
-    for(const auto& npc:npcs)
-    {
-        Point p=pos(npc.position);
-        if(npc.health>0&&inside(p)&&Distance(player,npc.position)<20&&map.ClearLine(player,npc.position))
-            r.Ellipse(p.x,p.y,2.5f,2.5f,{.45f,.80f,1.f},8);
-    }
-    for(const auto& enemy:enemies)
-    {
-        Point p=pos(enemy.position);
-        if(!enemy.dead&&inside(p)&&Distance(player,enemy.position)<12&&map.ClearLine(player,enemy.position))
-            r.Ellipse(p.x,p.y,2.5f,2.5f,{1.f,.34f,.22f},8);
-    }
-    for(const auto& animal:wildlife)
-    {
-        Point p=pos(animal.position);
-        if(animal.health>0&&inside(p)&&Distance(player,animal.position)<12&&map.ClearLine(player,animal.position))
-            r.Ellipse(p.x,p.y,2.5f,2.5f,{1.f,.48f,.25f},8);
-    }
-    for(const auto& cave:bearCaves)
-    {
-        Point p=pos(cave.position);
-        if(cave.placed&&cave.discovered&&inside(p)) r.Rect(p.x-3,p.y-3,6,6,{.75f,.67f,1.f});
-    }
-    for(int i=0;i<3;++i)
-    {
-        Point p=pos(landmarks[i].position);
-        if(landmarks[i].placed && (progress.discoveredLandmarks&(1u<<i)) && inside(p))
-            r.Rect(p.x-3,p.y-3,6,6,{.62f,.84f,1.f});
-        if(NorthwestKnown(i))
-        {
-            Point place=pos(northwestRegion.sites[i]);
-            if(inside(place)) DrawNorthwestMapMarker(r,place,i,true);
-        }
-    }
-    auto hostile=[&](Point world)
-    {
-        Point p=pos(world);
-        if(inside(p)&&Distance(player,world)<12&&map.ClearLine(player,world))
-            r.Ellipse(p.x,p.y,2.5f,2.5f,{1.f,.34f,.22f},8);
+        return Point{
+            1148 + (p.x - player.x - p.y + player.y) * 2.1f, 132 + (p.x - player.x + p.y - player.y) * 1.15f};
     };
-    for(const auto& actor:banditCamp.actors) if(actor.health>0) hostile(actor.position);
-    if(banditLeader.placed&&banditLeader.actor.health>0) hostile(banditLeader.actor.position);
-    Point target;
-    if(UiTrackedTarget(target)&&MapExplored(target))
+    auto inside = [&](Point p)
     {
-        Point p=pos(target);
-        if(inside(p)) r.Quad({p.x,p.y-5},{p.x+5,p.y},{p.x,p.y+5},{p.x-5,p.y},Gold);
+        return p.x >= inner.x + 5 && p.x < inner.x + inner.width - 5 && p.y >= inner.y + 5 &&
+               p.y < inner.y + inner.height - 5;
+    };
+    int cx = static_cast<int>(player.x) + LevelMap::Width / 2;
+    int cy = static_cast<int>(player.y) + LevelMap::Height / 2;
+    for (int y = std::max(0, cy - 40); y < std::min(LevelMap::Height, cy + 41); y += 2)
+        for (int x = std::max(0, cx - 40); x < std::min(LevelMap::Width, cx + 41); x += 2)
+        {
+            int cell = y * LevelMap::Width + x;
+            Point world = map.Center(cell), p = pos(world);
+            if (!inside(p))
+                continue;
+            auto ground = map.GroundAt(cell);
+            Color color = !MapExplored(world)                    ? Color(.075f, .09f, .08f)
+                          : ground == LevelMap::Tile::Water      ? Color(.22f, .48f, .55f)
+                          : ground == LevelMap::Tile::Dirt       ? Color(.65f, .50f, .31f)
+                          : map.At(cell) == LevelMap::Tile::Rock ? Color(.39f, .43f, .39f)
+                                                                 : Color(.40f, .49f, .29f);
+            r.Quad({p.x, p.y - 2.3f}, {p.x + 4.2f, p.y}, {p.x, p.y + 2.3f}, {p.x - 4.2f, p.y}, color);
+        }
+    for (const auto& village : map.Villages())
+    {
+        Point p = pos(village.center);
+        if (inside(p) && MapExplored(village.center))
+            r.Rect(p.x - 3, p.y - 3, 6, 6, Gold);
     }
-    Point facing=pos({player.x+aim.x*4,player.y+aim.y*4});
-    Point direction=Normalize({facing.x-1148,facing.y-132});
-    r.Ellipse(1148,132,6,6,{.02f,.025f,.02f},12);
-    r.Triangle({1148+direction.x*7,132+direction.y*7},
-        {1148-direction.x*4-direction.y*4,132-direction.y*4+direction.x*4},
-        {1148-direction.x*4+direction.y*4,132-direction.y*4-direction.x*4},Cream);
-    Ui::Label(r,1054,203,"M 전체 지도 · Tab 접기",Ui::Style::Muted,1.15f);
+    for (const auto& npc : npcs)
+    {
+        Point p = pos(npc.position);
+        if (npc.health > 0 && inside(p) && Distance(player, npc.position) < 20 &&
+            map.ClearLine(player, npc.position))
+            r.Ellipse(p.x, p.y, 2.5f, 2.5f, {.45f, .80f, 1.f}, 8);
+    }
+    for (const auto& enemy : enemies)
+    {
+        Point p = pos(enemy.position);
+        if (!enemy.dead && inside(p) && Distance(player, enemy.position) < 12 &&
+            map.ClearLine(player, enemy.position))
+            r.Ellipse(p.x, p.y, 2.5f, 2.5f, {1.f, .34f, .22f}, 8);
+    }
+    for (const auto& animal : wildlife)
+    {
+        Point p = pos(animal.position);
+        if (animal.health > 0 && inside(p) && Distance(player, animal.position) < 12 &&
+            map.ClearLine(player, animal.position))
+            r.Ellipse(p.x, p.y, 2.5f, 2.5f, {1.f, .48f, .25f}, 8);
+    }
+    for (const auto& cave : bearCaves)
+    {
+        Point p = pos(cave.position);
+        if (cave.placed && cave.discovered && inside(p))
+            r.Rect(p.x - 3, p.y - 3, 6, 6, {.75f, .67f, 1.f});
+    }
+    for (int i = 0; i < 3; ++i)
+    {
+        Point p = pos(landmarks[i].position);
+        if (landmarks[i].placed && (progress.discoveredLandmarks & (1u << i)) && inside(p))
+            r.Rect(p.x - 3, p.y - 3, 6, 6, {.62f, .84f, 1.f});
+        if (NorthwestKnown(i))
+        {
+            Point place = pos(northwestRegion.sites[i]);
+            if (inside(place))
+                DrawNorthwestMapMarker(r, place, i, true);
+        }
+    }
+    auto hostile = [&](Point world)
+    {
+        Point p = pos(world);
+        if (inside(p) && Distance(player, world) < 12 && map.ClearLine(player, world))
+            r.Ellipse(p.x, p.y, 2.5f, 2.5f, {1.f, .34f, .22f}, 8);
+    };
+    for (const auto& actor : banditCamp.actors)
+        if (actor.health > 0)
+            hostile(actor.position);
+    if (banditLeader.placed && banditLeader.actor.health > 0)
+        hostile(banditLeader.actor.position);
+    Point target;
+    if (UiTrackedTarget(target) && MapExplored(target))
+    {
+        Point p = pos(target);
+        if (inside(p))
+            r.Quad({p.x, p.y - 5}, {p.x + 5, p.y}, {p.x, p.y + 5}, {p.x - 5, p.y}, Gold);
+    }
+    Point facing = pos({player.x + aim.x * 4, player.y + aim.y * 4});
+    Point direction = Normalize({facing.x - 1148, facing.y - 132});
+    r.Ellipse(1148, 132, 6, 6, {.02f, .025f, .02f}, 12);
+    r.Triangle({1148 + direction.x * 7, 132 + direction.y * 7},
+        {1148 - direction.x * 4 - direction.y * 4, 132 - direction.y * 4 + direction.x * 4},
+        {1148 - direction.x * 4 + direction.y * 4, 132 - direction.y * 4 - direction.x * 4},
+        Cream);
+    Ui::Label(r, 1054, 203, "M 전체 지도 · Tab 접기", Ui::Style::Muted, 1.15f);
 }
 
 void LevelOne::Render(Renderer& r)
@@ -1296,4 +1370,3 @@ void LevelOne::Render(Renderer& r)
     DrawPanels(r);
     r.End();
 }
-

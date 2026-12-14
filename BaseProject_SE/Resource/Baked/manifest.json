@@ -19522,6 +19522,874 @@
         0.0,
         0.0
       ]
+    },
+    "TradeCargo_Platform_Empty": {
+      "first": 2912,
+      "count": 1,
+      "source": "TradeRoute\\Parts\\Cargo_Platform_Empty.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.9150000065565109,
+          0.0,
+          -0.625
+        ],
+        [
+          0.9150000065565109,
+          0.35999999195337296,
+          0.625
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "TradeCargo_Platform_Light": {
+      "first": 2913,
+      "count": 1,
+      "source": "TradeRoute\\Parts\\Cargo_Platform_Light.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.9150000065565109,
+          0.0,
+          -0.625
+        ],
+        [
+          0.9150000065565109,
+          0.8920000335201621,
+          0.625
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "TradeCargo_Platform_Full": {
+      "first": 2914,
+      "count": 1,
+      "source": "TradeRoute\\Parts\\Cargo_Platform_Full.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.9150000065565109,
+          0.0,
+          -0.6505931615829468
+        ],
+        [
+          0.9150000065565109,
+          1.379153549671173,
+          0.6630504578351974
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "TradeCargo_Set_Down_Parcel": {
+      "first": 2915,
+      "count": 1,
+      "source": "TradeRoute\\Parts\\Cargo_Set_Down_Parcel.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.45650777220726013,
+          0.0,
+          -0.3399999737739563
+        ],
+        [
+          0.45650777220726013,
+          0.5349999908357859,
+          0.3399999737739563
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "TradeRoute_Barrier_Blocked": {
+      "first": 2916,
+      "count": 1,
+      "source": "TradeRoute\\Parts\\Route_Barrier_Blocked.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.8999999761581421,
+          -0.02323228120803833,
+          -0.4098525047302246
+        ],
+        [
+          0.8999999761581421,
+          1.0532322525978088,
+          0.40985244512557983
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "TradeRoute_Barrier_Cleared": {
+      "first": 2917,
+      "count": 1,
+      "source": "TradeRoute\\Parts\\Route_Barrier_Cleared.glb",
+      "render_scale": 0.7507108645780676,
+      "bounds": [
+        [
+          1.1401474575072963,
+          -0.02323228120803833,
+          -0.8999999576087385
+        ],
+        [
+          1.9598523875206313,
+          1.0532322525978088,
+          0.8999999576087385
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "TradeRoute_Sign_Fallen": {
+      "first": 2918,
+      "count": 1,
+      "source": "TradeRoute\\Parts\\Route_Sign_Fallen.glb",
+      "render_scale": 0.1973772733859237,
+      "bounds": [
+        [
+          -0.2850000113248825,
+          -2.8565018659937356,
+          -0.6431826214690941
+        ],
+        [
+          0.5650000125169754,
+          0.23557761670797486,
+          0.7110284265034917
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "TradeRoute_Sign_Restored": {
+      "first": 2919,
+      "count": 1,
+      "source": "TradeRoute\\Parts\\Route_Sign_Restored.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.2850000113248825,
+          -0.010000001639127731,
+          -0.23207679390907288
+        ],
+        [
+          0.5650000125169754,
+          1.350000023841858,
+          0.23207679390907288
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "TradeRest_Stop_Canopy": {
+      "first": 2920,
+      "count": 1,
+      "source": "TradeRoute\\Parts\\Rest_Stop_Canopy.glb",
+      "render_scale": 0.6457388828033278,
+      "bounds": [
+        [
+          -1.5099999904632568,
+          0.0,
+          -1.100000023841858
+        ],
+        [
+          1.5099999904632568,
+          2.2550000473856926,
+          1.100000023841858
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "TradeRest_Stop_Cargo_Trestle": {
+      "first": 2921,
+      "count": 1,
+      "source": "TradeRoute\\Parts\\Rest_Stop_Cargo_Trestle.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.625,
+          0.019999980926513672,
+          -0.396000012755394
+        ],
+        [
+          0.625,
+          0.6624999940395355,
+          0.396000012755394
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "TradeRest_Stop_Bench": {
+      "first": 2922,
+      "count": 1,
+      "source": "TradeRoute\\Parts\\Rest_Stop_Bench.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.949999988079071,
+          0.0,
+          -0.20499999821186066
+        ],
+        [
+          0.949999988079071,
+          0.48249998688697815,
+          0.20499999821186066
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "TradeRest_Stop_Cold_Hearth": {
+      "first": 2923,
+      "count": 1,
+      "source": "TradeRoute\\Parts\\Rest_Stop_Cold_Hearth.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.5536375269293785,
+          -0.009999999776482582,
+          -0.5499999970197678
+        ],
+        [
+          0.5536375269293785,
+          0.21000000089406967,
+          0.5499999970197678
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "TradeScout0": {
+      "first": 2924,
+      "count": 10,
+      "source": "Characters\\Humanoid_TribalWarrior.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.40573545322989707,
+          0.014001096779612365,
+          -0.4299999848008156
+        ],
+        [
+          0.5581777643851036,
+          1.7880000944733656,
+          0.35927207522872456
+        ]
+      ],
+      "frames": [
+        {
+          "clip": "Idle",
+          "phase": 0.0
+        },
+        {
+          "clip": "Idle",
+          "phase": 0.5
+        },
+        {
+          "clip": "Walk",
+          "phase": 0.0
+        },
+        {
+          "clip": "Walk",
+          "phase": 0.125
+        },
+        {
+          "clip": "Walk",
+          "phase": 0.25
+        },
+        {
+          "clip": "Walk",
+          "phase": 0.375
+        },
+        {
+          "clip": "Walk",
+          "phase": 0.5
+        },
+        {
+          "clip": "Walk",
+          "phase": 0.625
+        },
+        {
+          "clip": "Walk",
+          "phase": 0.75
+        },
+        {
+          "clip": "Walk",
+          "phase": 0.875
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "TradeScout1": {
+      "first": 2934,
+      "count": 10,
+      "source": "Characters\\Humanoid_TribalWarrior.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.40573545322989707,
+          0.014001096779612365,
+          -0.4299999848008156
+        ],
+        [
+          0.5581777643851036,
+          1.7880000944733656,
+          0.35927207522872456
+        ]
+      ],
+      "frames": [
+        {
+          "clip": "Idle",
+          "phase": 0.0
+        },
+        {
+          "clip": "Idle",
+          "phase": 0.5
+        },
+        {
+          "clip": "Walk",
+          "phase": 0.0
+        },
+        {
+          "clip": "Walk",
+          "phase": 0.125
+        },
+        {
+          "clip": "Walk",
+          "phase": 0.25
+        },
+        {
+          "clip": "Walk",
+          "phase": 0.375
+        },
+        {
+          "clip": "Walk",
+          "phase": 0.5
+        },
+        {
+          "clip": "Walk",
+          "phase": 0.625
+        },
+        {
+          "clip": "Walk",
+          "phase": 0.75
+        },
+        {
+          "clip": "Walk",
+          "phase": 0.875
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "TradeScout2": {
+      "first": 2944,
+      "count": 10,
+      "source": "Characters\\Humanoid_TribalWarrior.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.40573545322989707,
+          0.014001096779612365,
+          -0.4299999848008156
+        ],
+        [
+          0.5581777643851036,
+          1.7880000944733656,
+          0.35927207522872456
+        ]
+      ],
+      "frames": [
+        {
+          "clip": "Idle",
+          "phase": 0.0
+        },
+        {
+          "clip": "Idle",
+          "phase": 0.5
+        },
+        {
+          "clip": "Walk",
+          "phase": 0.0
+        },
+        {
+          "clip": "Walk",
+          "phase": 0.125
+        },
+        {
+          "clip": "Walk",
+          "phase": 0.25
+        },
+        {
+          "clip": "Walk",
+          "phase": 0.375
+        },
+        {
+          "clip": "Walk",
+          "phase": 0.5
+        },
+        {
+          "clip": "Walk",
+          "phase": 0.625
+        },
+        {
+          "clip": "Walk",
+          "phase": 0.75
+        },
+        {
+          "clip": "Walk",
+          "phase": 0.875
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "TradeScout3": {
+      "first": 2954,
+      "count": 10,
+      "source": "Characters\\Humanoid_TribalWarrior.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.40573545322989707,
+          0.014001096779612365,
+          -0.4299999848008156
+        ],
+        [
+          0.5581777643851036,
+          1.7880000944733656,
+          0.35927207522872456
+        ]
+      ],
+      "frames": [
+        {
+          "clip": "Idle",
+          "phase": 0.0
+        },
+        {
+          "clip": "Idle",
+          "phase": 0.5
+        },
+        {
+          "clip": "Walk",
+          "phase": 0.0
+        },
+        {
+          "clip": "Walk",
+          "phase": 0.125
+        },
+        {
+          "clip": "Walk",
+          "phase": 0.25
+        },
+        {
+          "clip": "Walk",
+          "phase": 0.375
+        },
+        {
+          "clip": "Walk",
+          "phase": 0.5
+        },
+        {
+          "clip": "Walk",
+          "phase": 0.625
+        },
+        {
+          "clip": "Walk",
+          "phase": 0.75
+        },
+        {
+          "clip": "Walk",
+          "phase": 0.875
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "TradeScout4": {
+      "first": 2964,
+      "count": 10,
+      "source": "Characters\\Humanoid_TribalWarrior.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.40573545322989707,
+          0.014001096779612365,
+          -0.4299999848008156
+        ],
+        [
+          0.5581777643851036,
+          1.7880000944733656,
+          0.35927207522872456
+        ]
+      ],
+      "frames": [
+        {
+          "clip": "Idle",
+          "phase": 0.0
+        },
+        {
+          "clip": "Idle",
+          "phase": 0.5
+        },
+        {
+          "clip": "Walk",
+          "phase": 0.0
+        },
+        {
+          "clip": "Walk",
+          "phase": 0.125
+        },
+        {
+          "clip": "Walk",
+          "phase": 0.25
+        },
+        {
+          "clip": "Walk",
+          "phase": 0.375
+        },
+        {
+          "clip": "Walk",
+          "phase": 0.5
+        },
+        {
+          "clip": "Walk",
+          "phase": 0.625
+        },
+        {
+          "clip": "Walk",
+          "phase": 0.75
+        },
+        {
+          "clip": "Walk",
+          "phase": 0.875
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "TradeScout5": {
+      "first": 2974,
+      "count": 10,
+      "source": "Characters\\Humanoid_TribalWarrior.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.40573545322989707,
+          0.014001096779612365,
+          -0.4299999848008156
+        ],
+        [
+          0.5581777643851036,
+          1.7880000944733656,
+          0.35927207522872456
+        ]
+      ],
+      "frames": [
+        {
+          "clip": "Idle",
+          "phase": 0.0
+        },
+        {
+          "clip": "Idle",
+          "phase": 0.5
+        },
+        {
+          "clip": "Walk",
+          "phase": 0.0
+        },
+        {
+          "clip": "Walk",
+          "phase": 0.125
+        },
+        {
+          "clip": "Walk",
+          "phase": 0.25
+        },
+        {
+          "clip": "Walk",
+          "phase": 0.375
+        },
+        {
+          "clip": "Walk",
+          "phase": 0.5
+        },
+        {
+          "clip": "Walk",
+          "phase": 0.625
+        },
+        {
+          "clip": "Walk",
+          "phase": 0.75
+        },
+        {
+          "clip": "Walk",
+          "phase": 0.875
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "TradeScout6": {
+      "first": 2984,
+      "count": 10,
+      "source": "Characters\\Humanoid_TribalWarrior.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.40573545322989707,
+          0.014001096779612365,
+          -0.4299999848008156
+        ],
+        [
+          0.5581777643851036,
+          1.7880000944733656,
+          0.35927207522872456
+        ]
+      ],
+      "frames": [
+        {
+          "clip": "Idle",
+          "phase": 0.0
+        },
+        {
+          "clip": "Idle",
+          "phase": 0.5
+        },
+        {
+          "clip": "Walk",
+          "phase": 0.0
+        },
+        {
+          "clip": "Walk",
+          "phase": 0.125
+        },
+        {
+          "clip": "Walk",
+          "phase": 0.25
+        },
+        {
+          "clip": "Walk",
+          "phase": 0.375
+        },
+        {
+          "clip": "Walk",
+          "phase": 0.5
+        },
+        {
+          "clip": "Walk",
+          "phase": 0.625
+        },
+        {
+          "clip": "Walk",
+          "phase": 0.75
+        },
+        {
+          "clip": "Walk",
+          "phase": 0.875
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "TradeScout7": {
+      "first": 2994,
+      "count": 10,
+      "source": "Characters\\Humanoid_TribalWarrior.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.40573545322989707,
+          0.014001096779612365,
+          -0.4299999848008156
+        ],
+        [
+          0.5581777643851036,
+          1.7880000944733656,
+          0.35927207522872456
+        ]
+      ],
+      "frames": [
+        {
+          "clip": "Idle",
+          "phase": 0.0
+        },
+        {
+          "clip": "Idle",
+          "phase": 0.5
+        },
+        {
+          "clip": "Walk",
+          "phase": 0.0
+        },
+        {
+          "clip": "Walk",
+          "phase": 0.125
+        },
+        {
+          "clip": "Walk",
+          "phase": 0.25
+        },
+        {
+          "clip": "Walk",
+          "phase": 0.375
+        },
+        {
+          "clip": "Walk",
+          "phase": 0.5
+        },
+        {
+          "clip": "Walk",
+          "phase": 0.625
+        },
+        {
+          "clip": "Walk",
+          "phase": 0.75
+        },
+        {
+          "clip": "Walk",
+          "phase": 0.875
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
     }
   },
   "checkpoint": {
@@ -21082,7 +21950,7 @@
       2.0
     ]
   },
-  "fingerprint": "d1b9419242ffa696c7b7e597577228ccf1e9b9bc167828ab3da541fe0a47e610",
+  "fingerprint": "bd10e64785348bd8bcff14556b3f67e9160f0851f71fdb0a5c117b79b24d08eb",
   "sha256": {
     "BanditCamp\\Bandit_Camp_Boundary.glb": "ae705db2aee874bd789ae79fd15fc2ce7109afc41b28ab854a1b3e845e1d71c6",
     "BanditCamp\\Bandit_Camp_Boundary_Collision.glb": "67b347353a07aa0189c862ddbae073cf8b917a29407fbf4a81ddf72296e26659",
@@ -21573,6 +22441,189 @@
     "FortressRewards\\validation_report.json": "7cc4b7132de20966ab15b0d90268107cf8636b7430a570d23a316d57b5a5ed63",
     "VillageDensity\\assembly_placement.json": "d6f94266ae414075e4ceac05558fb85f4a215f0cf3c67d30b8cf999a59375b6d",
     "VillageDensity\\parts_catalog.json": "908b096642ed880ba97d79173becb9bc37d4024229ebe90472fbfbb0cec90221",
-    "VillageDensity\\validation_report.json": "fa8ec0b3e0cd58f245fea44da095a50ef6c20537f1447e9b707eb92765af0650"
-  }
+    "VillageDensity\\validation_report.json": "fa8ec0b3e0cd58f245fea44da095a50ef6c20537f1447e9b707eb92765af0650",
+    "TradeRoute\\attachment_points.json": "8b04bff2ef27c45a57a2f684a671f29e1c541e170afa53e9d99aba7102de60ca",
+    "TradeRoute\\attachment_validation.json": "3a94e6428de928ef3f89b4b09c8c0432a4bde3a05c4c53121fd8acad5761a5da",
+    "TradeRoute\\parts_catalog.json": "93c8050f4aabe8a400769940292067f9ddc52fa9a25f9309d59488c8e7a51e91",
+    "TradeRoute\\placement_examples.json": "20de90430969ed82d8b07c87021efd4ebf924fea063211baa445f1753c0e1e25",
+    "TradeRoute\\Roadside_Rest_Stop.glb": "7526bd3234c25ba82b16ad9fc2bfccc2b8636d6709ebafcec24afa88a3a1c144",
+    "TradeRoute\\Route_Status_Props.glb": "84dd03c165ada923a0444148dd62665dd81da0cd80a525b1c4922cc150af952d",
+    "TradeRoute\\Scout_Equipment_Kit.glb": "7c0435694f997b193a5dc5490c97c545311f8de8b9ff8e9a6fb93e501b3bd93e",
+    "TradeRoute\\Trade_Cargo_State_Kit.glb": "4a942c63713f91fadce70c6241a5b06b42485d1dbb6fda5a94bef7e27242ae69",
+    "TradeRoute\\validation_report.json": "b7ade5d34ccc177ab798bc8b6be665018210d03b0cccc66d7c03eed77e48eac8",
+    "TradeRoute\\Parts\\Cargo_Platform_Empty.glb": "2df83fd5391a0dbde7795d80caa4f8679927718359808f966e0adbd83d28df17",
+    "TradeRoute\\Parts\\Cargo_Platform_Empty_Collision.glb": "b6d348b09cfe16513594560ab47111c152548dd082e84b57e091ce5da8b4c1e7",
+    "TradeRoute\\Parts\\Cargo_Platform_Full.glb": "2eca5a4e0ae81d59d5888f1fdf0c36a41edf462b65b3139d43ffbb81c72fc27e",
+    "TradeRoute\\Parts\\Cargo_Platform_Full_Collision.glb": "95730d42bce5a4c3dbabad807ddd0639e403fe25660c82d9a8966de89f03f1cb",
+    "TradeRoute\\Parts\\Cargo_Platform_Light.glb": "7532879bd769cc22b7e877bdf743319db2e6cdbea5b46fee807cd04e32edbbac",
+    "TradeRoute\\Parts\\Cargo_Platform_Light_Collision.glb": "5f49cd8c2b21e80658995435ce0d0eee7b7d57890c0a9bf4422707f4aca70d55",
+    "TradeRoute\\Parts\\Cargo_Set_Down_Parcel.glb": "af9936632b8c49357d38ff08b934b9e8a8352b3844e18e4c57f5d65b47b0ca86",
+    "TradeRoute\\Parts\\Cargo_Set_Down_Parcel_Collision.glb": "a531de1b38eeb87a19740aaff946a0e5226d3605d6704ff0b712973de7ad5167",
+    "TradeRoute\\Parts\\Rest_Stop_Bench.glb": "f0ec4330befae9518ab67066e89b9501a1b0c105c142bb9d5c5768555284600d",
+    "TradeRoute\\Parts\\Rest_Stop_Bench_Collision.glb": "2613bf3525b043e9753a4275fb5b4e5d6e7fc659bf4140858ca68bc8934d326d",
+    "TradeRoute\\Parts\\Rest_Stop_Canopy.glb": "07b6a8f4c2c0df3421bae2b93e17dbca17253e2a45617db552f2a8908f6916b8",
+    "TradeRoute\\Parts\\Rest_Stop_Canopy_Collision.glb": "0eab6ace71424e5a75fc9606a320c0333e2215fd8daf6215e6262263d96d1e3d",
+    "TradeRoute\\Parts\\Rest_Stop_Cargo_Trestle.glb": "090ec9a696babfc919edc1d41c8401b953f68bfa97e8eace54147db35f868b01",
+    "TradeRoute\\Parts\\Rest_Stop_Cargo_Trestle_Collision.glb": "ee15ab8ea56bdce04f098e8e51e3ee93735a9e344fff604bb9029ab3025c1209",
+    "TradeRoute\\Parts\\Rest_Stop_Cold_Hearth.glb": "66067399f212599118b2d9b5404baa8940321248e56cc7f48657b242f818de00",
+    "TradeRoute\\Parts\\Route_Barrier_Blocked.glb": "d8c56e28c721ac97819d57ff001be6240f6857a94e3d6ca28108ade351977f46",
+    "TradeRoute\\Parts\\Route_Barrier_Blocked_Collision.glb": "352e1995daf570e83f7e24fd1746106196f20f3a74516b282aaa23a62a258fff",
+    "TradeRoute\\Parts\\Route_Barrier_Cleared.glb": "3be3fed9b6181a94635fc862b21345b4a129bb899e15c773fa4bfd6e82eff1e2",
+    "TradeRoute\\Parts\\Route_Barrier_Cleared_Collision.glb": "07ddfa06871ae96b57250df8c17bc16c06ef0f652f5f1d74950f9ca1132bb384",
+    "TradeRoute\\Parts\\Route_Sign_Fallen.glb": "c119d7f58f9072274f21347ae0ff071308d6d3498ce3d9ec674d4fc27b2e4afd",
+    "TradeRoute\\Parts\\Route_Sign_Restored.glb": "ba3b244a049011b302efa259d32f926547171cf656a55fdaab6671a97490b802",
+    "TradeRoute\\Parts\\Route_Sign_Restored_Collision.glb": "d30db1484490c6d66fd0db13555d8ee895901455acf7e4aa5c77466bcf4baa7d",
+    "TradeRoute\\Parts\\Scout_Report_Satchel.glb": "46ba89453c061c8d6f7a7704f9b8a9a0336162f882283f176ca283dd0cfa3e4c",
+    "TradeRoute\\Parts\\Scout_Scroll_Map.glb": "66b3e19bcd789bd8e0b621a11377afcc9db6acfc99d15a36f732e454f907613e",
+    "TradeRoute\\Parts\\Scout_Short_Cloak.glb": "63c27167c8ca8cc10ae3dbcfce6830b56aef1fc227de27a6cbe3f015cc3c0a58",
+    "TradeRoute\\Parts\\Scout_Small_Backpack.glb": "b1de138363208fedd2f61cc137acd852de508fa0b92eeca1813af693496851b0"
+  },
+  "trade_route": {
+    "first": 2912,
+    "assets": [
+      "TradeCargo_Platform_Empty",
+      "TradeCargo_Platform_Light",
+      "TradeCargo_Platform_Full",
+      "TradeCargo_Set_Down_Parcel",
+      "TradeRoute_Barrier_Blocked",
+      "TradeRoute_Barrier_Cleared",
+      "TradeRoute_Sign_Fallen",
+      "TradeRoute_Sign_Restored",
+      "TradeRest_Stop_Canopy",
+      "TradeRest_Stop_Cargo_Trestle",
+      "TradeRest_Stop_Bench",
+      "TradeRest_Stop_Cold_Hearth",
+      "TradeScout0",
+      "TradeScout1",
+      "TradeScout2",
+      "TradeScout3",
+      "TradeScout4",
+      "TradeScout5",
+      "TradeScout6",
+      "TradeScout7"
+    ],
+    "tiles": [
+      [
+        2432,
+        2048,
+        128,
+        128
+      ],
+      [
+        3200,
+        2048,
+        128,
+        128
+      ],
+      [
+        3584,
+        2048,
+        128,
+        128
+      ],
+      [
+        3968,
+        2048,
+        128,
+        128
+      ],
+      [
+        128,
+        2176,
+        128,
+        128
+      ],
+      [
+        512,
+        2176,
+        128,
+        128
+      ],
+      [
+        896,
+        2176,
+        128,
+        128
+      ],
+      [
+        1280,
+        2176,
+        128,
+        128
+      ],
+      [
+        1664,
+        2176,
+        128,
+        128
+      ],
+      [
+        2048,
+        2176,
+        128,
+        128
+      ],
+      [
+        2432,
+        2176,
+        128,
+        128
+      ],
+      [
+        2816,
+        2176,
+        128,
+        128
+      ],
+      [
+        0,
+        7936,
+        1280,
+        128
+      ],
+      [
+        1280,
+        7936,
+        1280,
+        128
+      ],
+      [
+        2560,
+        7936,
+        1280,
+        128
+      ],
+      [
+        0,
+        8064,
+        1280,
+        128
+      ],
+      [
+        1280,
+        8064,
+        1280,
+        128
+      ],
+      [
+        2560,
+        8064,
+        1280,
+        128
+      ],
+      [
+        5120,
+        8064,
+        1280,
+        128
+      ],
+      [
+        3968,
+        7296,
+        640,
+        256
+      ]
+    ]
+  },
+  "trade_route_base_fingerprint": "d1b9419242ffa696c7b7e597577228ccf1e9b9bc167828ab3da541fe0a47e610"
 }

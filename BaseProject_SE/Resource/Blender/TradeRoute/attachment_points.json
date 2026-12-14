@@ -1,0 +1,130 @@
+{
+  "source_skeleton": "Characters\\Humanoid_TribalWarrior.blend",
+  "attachments": [
+    {
+      "part": "Scout_Small_Backpack",
+      "bone": "chest",
+      "matrix_bone_local_row_major": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0000001192092896,
+          0.15000009536743164
+        ],
+        [
+          0.0,
+          -1.0,
+          0.0,
+          -0.1899999976158142
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "rule": "world = animated bone world matrix @ matrix_bone_local; Blender axes"
+    },
+    {
+      "part": "Scout_Short_Cloak",
+      "bone": "chest",
+      "matrix_bone_local_row_major": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0000001192092896,
+          0.18000006675720215
+        ],
+        [
+          0.0,
+          -1.0,
+          0.0,
+          -0.14000000059604645
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "rule": "world = animated bone world matrix @ matrix_bone_local; Blender axes"
+    },
+    {
+      "part": "Scout_Scroll_Map",
+      "bone": "hand.L",
+      "matrix_bone_local_row_major": [
+        [
+          1.0,
+          -1.1175870895385742e-08,
+          -2.60770320892334e-08,
+          -6.51925802230835e-09
+        ],
+        [
+          1.1175870895385742e-08,
+          1.0,
+          -1.1175870895385742e-08,
+          0.2550000846385956
+        ],
+        [
+          2.421438694000244e-08,
+          3.725290298461914e-09,
+          1.0,
+          1.862645149230957e-08
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "rule": "world = animated bone world matrix @ matrix_bone_local; Blender axes"
+    },
+    {
+      "part": "Scout_Report_Satchel",
+      "bone": "hand.R",
+      "matrix_bone_local_row_major": [
+        [
+          1.0,
+          1.1175870895385742e-08,
+          2.60770320892334e-08,
+          1.862645149230957e-08
+        ],
+        [
+          -1.1175870895385742e-08,
+          1.0,
+          -1.1175870895385742e-08,
+          0.05500005558133125
+        ],
+        [
+          -2.421438694000244e-08,
+          3.725290298461914e-09,
+          1.0,
+          -0.08999998867511749
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "rule": "world = animated bone world matrix @ matrix_bone_local; Blender axes"
+    }
+  ],
+  "cloak": "Rigid short accessory, follows chest. No cloth simulation or new animation."
+}

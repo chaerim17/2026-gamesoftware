@@ -1,4 +1,4 @@
-﻿"""Bake authored GLB meshes/materials/skin clips to the existing quarter-view renderer.
+"""Bake authored GLB meshes/materials/skin clips to the existing quarter-view renderer.
 Run with Python 3 + numpy + Pillow. Does not start or build the game.
 """
 import argparse, io, json, math, struct, hashlib
@@ -132,7 +132,7 @@ def draw(parts,origin,angle,scale,tint=(1,1,1)):
 
 def bake(name,source,select,scale,frames,angles,tint=(1,1,1),max_width=None,body_anchor=False,fixed_origin=None,modules=None,rotations=None,asset_override=None,tile_origin=None,tile_columns=None):
  # Density tiles may occupy transparent margins of old sword tiles; regenerate after the sword changes.
- if args.only_sword and name!='PlayerSword' and not name.startswith('Density'):
+ if args.only_sword and name!='PlayerSword' and not name.startswith(('Density','Trade')):
   item=previous['assets'][name]
   if item['first']!=len(records) or item['count']!=len(frames)*len(angles):
    raise RuntimeError('Sprite layout changed; run a full bake: '+name)
@@ -359,6 +359,8 @@ from fortress_reward_assets import bake_fortress_rewards
 bake_fortress_rewards(globals())
 from village_density_assets import bake_village_density
 bake_village_density(globals())
+from trade_route_assets import bake_trade_route
+bake_trade_route(globals())
 SIZE=192;ANCHOR=np.array([96,144])*SS
 combat_names.append('InjuredSurvivor')
 assert all(r[0]+r[2]<=ATLAS_W and r[1]+r[3]<=ATLAS_H for r in records)
@@ -366,8 +368,9 @@ input_files=list(args.source.rglob('*.glb'))+list((args.source/'Combat').glob('*
 input_files+=list((args.source/'BanditLeader').glob('*.json'))+list((args.source/'BanditLeader').glob('*.csv'))
 input_files+=list((args.source/'FortressRewards').glob('*.json'))
 input_files+=list((args.source/'VillageDensity').glob('*.json'))
+input_files+=list((args.source/'TradeRoute').rglob('*.json'))+list((args.source/'TradeRoute').rglob('*.csv'))
 source_hashes={str(f.relative_to(args.source)):hashlib.sha256(f.read_bytes()).hexdigest() for f in input_files}
-fingerprint=hashlib.sha256((json.dumps(source_hashes,sort_keys=True)+Path(__file__).read_text(encoding='utf-8-sig')+(Path(__file__).parent/'village_assets.json').read_text(encoding='utf-8')+(Path(__file__).parent/'atlas_codec.py').read_text(encoding='utf-8')+(Path(__file__).parent/'checkpoint_assets.py').read_text(encoding='utf-8')+(Path(__file__).parent/'community_assets.py').read_text(encoding='utf-8')+(Path(__file__).parent/'survey_assets.py').read_text(encoding='utf-8')+(Path(__file__).parent/'preparation_assets.py').read_text(encoding='utf-8')+(Path(__file__).parent/'council_assets.py').read_text(encoding='utf-8')+(Path(__file__).parent/'convoy_assets.py').read_text(encoding='utf-8')+(Path(__file__).parent/'finale_assets.py').read_text(encoding='utf-8')+(Path(__file__).parent/'settled_assets.py').read_text(encoding='utf-8')+(Path(__file__).parent/'wildlife_assets.py').read_text(encoding='utf-8')+(Path(__file__).parent/'border_post_assets.py').read_text(encoding='utf-8')+(Path(__file__).parent/'bandit_camp_assets.py').read_text(encoding='utf-8')+(Path(__file__).parent/'patrol_route_assets.py').read_text(encoding='utf-8')+(Path(__file__).parent/'fortress_assets.py').read_text(encoding='utf-8')+(Path(__file__).parent/'leader_assets.py').read_text(encoding='utf-8')+(Path(__file__).parent/'fortress_reward_assets.py').read_text(encoding='utf-8')+(Path(__file__).parent/'village_density_assets.py').read_text(encoding='utf-8')).encode()).hexdigest()
+fingerprint=hashlib.sha256((json.dumps(source_hashes,sort_keys=True)+Path(__file__).read_text(encoding='utf-8-sig')+(Path(__file__).parent/'village_assets.json').read_text(encoding='utf-8')+(Path(__file__).parent/'atlas_codec.py').read_text(encoding='utf-8')+(Path(__file__).parent/'checkpoint_assets.py').read_text(encoding='utf-8')+(Path(__file__).parent/'community_assets.py').read_text(encoding='utf-8')+(Path(__file__).parent/'survey_assets.py').read_text(encoding='utf-8')+(Path(__file__).parent/'preparation_assets.py').read_text(encoding='utf-8')+(Path(__file__).parent/'council_assets.py').read_text(encoding='utf-8')+(Path(__file__).parent/'convoy_assets.py').read_text(encoding='utf-8')+(Path(__file__).parent/'finale_assets.py').read_text(encoding='utf-8')+(Path(__file__).parent/'settled_assets.py').read_text(encoding='utf-8')+(Path(__file__).parent/'wildlife_assets.py').read_text(encoding='utf-8')+(Path(__file__).parent/'border_post_assets.py').read_text(encoding='utf-8')+(Path(__file__).parent/'bandit_camp_assets.py').read_text(encoding='utf-8')+(Path(__file__).parent/'patrol_route_assets.py').read_text(encoding='utf-8')+(Path(__file__).parent/'fortress_assets.py').read_text(encoding='utf-8')+(Path(__file__).parent/'leader_assets.py').read_text(encoding='utf-8')+(Path(__file__).parent/'fortress_reward_assets.py').read_text(encoding='utf-8')+(Path(__file__).parent/'village_density_assets.py').read_text(encoding='utf-8')+(Path(__file__).parent/'trade_route_assets.py').read_text(encoding='utf-8')).encode()).hexdigest()
 identity=int(fingerprint[:16],16)
 meta=json.loads((args.source/'Metadata/animation_manifest.json').read_text(encoding='utf-8-sig'))
 ids=['Humanoid_TribalWarrior','Feline_Wildcat','Canine_WildDog','Cervid_ForestDeer']

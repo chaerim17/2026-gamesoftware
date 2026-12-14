@@ -1,6 +1,7 @@
 ﻿#include "stdafx.h"
 #include "NpcWalking.h"
 #include "Renderer.h"
+#include "../Resource/Baked/TradeRouteLayout.h"
 #include "../Resource/Baked/AnimationLayout.h"
 #include "../Resource/Baked/PlayerDiagonals/PlayerDiagonalLayout.h"
 #include "../Resource/Baked/CheckpointLayout.h"
@@ -223,12 +224,15 @@ void Renderer::PatrolProp(Point feet, int asset, int direction)
         {1, 1, 1});
 }
 
-void Renderer::FortressProp(Point feet,int asset,int direction)
+void Renderer::FortressProp(Point feet, int asset, int direction)
 {
-    if (asset<0 || asset>=8) return;
-    direction=(direction%4+4)%4;
-    ResourceQuad(FortressResources::First[asset][direction],feet,
-        1.f/FortressResources::Scales[asset][direction],{1,1,1});
+    if (asset < 0 || asset >= 8)
+        return;
+    direction = (direction % 4 + 4) % 4;
+    ResourceQuad(FortressResources::First[asset][direction],
+        feet,
+        1.f / FortressResources::Scales[asset][direction],
+        {1, 1, 1});
 }
 
 bool Renderer::LoadResourceAssets()
@@ -735,8 +739,8 @@ void Renderer::SettledProp(Point feet, int asset)
 {
     if (asset >= 0 && asset < 8)
     {
-        ResourceQuad(SettledResources::PropFirst[asset], feet,
-            1.f / SettledResources::PropScales[asset], {1, 1, 1});
+        ResourceQuad(
+            SettledResources::PropFirst[asset], feet, 1.f / SettledResources::PropScales[asset], {1, 1, 1});
     }
 }
 
@@ -777,13 +781,15 @@ void Renderer::FinaleProp(Point feet, int asset, int fire, float age)
         float phase = std::max(0.f, age) / 2.f;
         phase -= std::floor(phase);
         unsigned sample = std::min(2u, static_cast<unsigned>(phase * 3));
-        ResourceQuad(FinaleResources::ExtraFirst[state] + sample, feet,
-            1.f / FinaleResources::ExtraScales[state], {1, 1, 1});
+        ResourceQuad(FinaleResources::ExtraFirst[state] + sample,
+            feet,
+            1.f / FinaleResources::ExtraScales[state],
+            {1, 1, 1});
     }
     else
     {
-        ResourceQuad(FinaleResources::PropFirst[asset], feet,
-            1.f / FinaleResources::PropScales[asset], {1, 1, 1});
+        ResourceQuad(
+            FinaleResources::PropFirst[asset], feet, 1.f / FinaleResources::PropScales[asset], {1, 1, 1});
     }
 }
 
@@ -810,7 +816,9 @@ void Renderer::ConvoyProp(Point feet, int asset, int facing)
     if (asset >= 0 && asset < 7)
     {
         ResourceQuad(ConvoyResources::PropFirst[asset] + static_cast<unsigned>(std::max(0, facing) % 4),
-            feet, 1.f / ConvoyResources::PropScales[asset], {1, 1, 1});
+            feet,
+            1.f / ConvoyResources::PropScales[asset],
+            {1, 1, 1});
     }
 }
 
@@ -837,8 +845,8 @@ void Renderer::CouncilProp(Point feet, int asset)
 {
     if (asset >= 0 && asset < 5)
     {
-        ResourceQuad(CouncilResources::PropFirst[asset], feet,
-            1.f / CouncilResources::PropScales[asset], {1, 1, 1});
+        ResourceQuad(
+            CouncilResources::PropFirst[asset], feet, 1.f / CouncilResources::PropScales[asset], {1, 1, 1});
     }
 }
 
@@ -846,8 +854,10 @@ void Renderer::PreparationProp(Point feet, int asset)
 {
     if (asset >= 0 && asset < 7)
     {
-        ResourceQuad(PreparationResources::PropFirst[asset], feet,
-            1.f / PreparationResources::PropScales[asset], {1, 1, 1});
+        ResourceQuad(PreparationResources::PropFirst[asset],
+            feet,
+            1.f / PreparationResources::PropScales[asset],
+            {1, 1, 1});
     }
 }
 
@@ -873,4 +883,24 @@ void Renderer::SurveyResident(Point feet, int facing, int clip, float age, float
             false,
             clip == 1 ? static_cast<int>(PlayerDiagonalAnimation::Survey) : -1,
             diagonal});
+}
+
+void Renderer::TradeRouteProp(Point feet, int asset)
+{
+    if (asset < 0 || asset >= 12)
+        return;
+    ResourceQuad(
+        TradeRouteResources::First[asset], feet, 1.f / TradeRouteResources::Scales[asset], {1, 1, 1});
+}
+
+void Renderer::TradeScout(Point feet, int direction, int diagonal, float gait, bool walking)
+{
+    int view = walking && diagonal >= 0 ? 4 + diagonal : direction % 4;
+    DrawCharacterClip(feet,
+        {TradeRouteResources::ScoutFirst[view] + (walking ? 2u : 0u),
+            walking ? 8u : 2u,
+            walking ? gait / NpcWalking::StridePixels : clock / ResourceAnimation::IdleSeconds[0],
+            true,
+            1.f / TradeRouteResources::ScoutScales[view],
+            {1, 1, 1}});
 }

@@ -475,6 +475,8 @@ class Renderer
     void SurveyResident(Point feet, int facing, int clip, float age, float gait, int diagonal = -1);
     void SurvivorCharacter(
         Point feet, int direction, float steps, bool walking, bool recovered, int diagonal = -1);
+    void TradeRouteProp(Point feet, int asset);
+    void TradeScout(Point feet, int direction, int diagonal, float gait, bool walking);
     void EquipmentIcon(int weapon, Point topLeft, float size);
     void ClimbingCharacter(Point feet, float ascentPixels);
     void Text(
@@ -482,7 +484,12 @@ class Renderer
     float TextWidth(const std::string& utf8, float scale = 2.f);
     // Uses the same glyph advances and line spacing as Text(). Empty lines are preserved.
     std::vector<std::string> WrapText(const std::string& utf8, float scale, float maxWidth);
-    static float TextLineHeight(float scale) { return scale * 17.f; }
+
+    static float TextLineHeight(float scale)
+    {
+        return scale * 17.f;
+    }
+
     void DrawSolidRect(float x, float y, float z, float size, float r, float g, float b, float a);
     static constexpr float Width = 1280.f, Height = 800.f;
 
