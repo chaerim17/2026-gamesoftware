@@ -107,8 +107,25 @@ void LevelOne::DrawRoadsideParcel(Renderer& r, int item)
     const auto& parcel = roadsideParcel;
     if (item >= 3)
     {
-        Point p = Project(parcel.trail[item - 3]);
-        r.Ellipse(p.x + (item % 2 ? -3.f : 3.f), p.y, 3.f, 1.5f, {.48f, .32f, .16f}, 8);
+        size_t index = static_cast<size_t>(item - 3);
+        Point point = parcel.trail[index];
+        bool endpoint = index == 0 || index + 1 == parcel.trail.size();
+        bool turn = false;
+        if (!endpoint)
+        {
+            Point before = parcel.trail[index - 1], after = parcel.trail[index + 1];
+            Point incoming = Normalize({point.x - before.x, point.y - before.y});
+            Point outgoing = Normalize({after.x - point.x, after.y - point.y});
+            turn = incoming.x * outgoing.x + incoming.y * outgoing.y < .75f &&
+                   Distance(point, after) > .01f;
+        }
+        if (!endpoint && !turn && index % 2 != 0)
+            return;
+        Point p = Project(point);
+        r.Ellipse(p.x - 3.f, p.y, 3.5f, 2.f, {.55f, .38f, .20f}, 8);
+        r.Ellipse(p.x + 3.f, p.y - 3.f, 3.5f, 2.f, {.55f, .38f, .20f}, 8);
+        if (endpoint || turn)
+            r.Ellipse(p.x, p.y, 8.f, 4.f, {.73f, .53f, .25f, .45f}, 10);
         return;
     }
     const Point sites[] = {parcel.clue, parcel.shelter, parcel.delivery};

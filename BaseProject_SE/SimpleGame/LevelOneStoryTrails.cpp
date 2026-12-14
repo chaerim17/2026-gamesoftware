@@ -217,32 +217,35 @@ void LevelOne::UpdateQuestApproach(float dt)
     questApproachGoal = goal;
     questApproachOrigin = player;
     questApproachPath.clear();
-    if (needsApproach)
+    if (needsApproach && !(uiTrackedQuest == 16 && roadsideParcel.inspected && !roadsideParcel.metOwner))
         questApproachPath = map.FindPath(player, goal, true);
 }
 
 bool LevelOne::QuestApproach(Point goal, Point& next, const char*& label) const
 {
-    if (questApproachId != uiTrackedQuest || Distance(goal, questApproachGoal) >= 1 ||
-        questApproachPath.empty() || map.ClearLine(player, goal))
+    bool followParcel = uiTrackedQuest == 16 && roadsideParcel.inspected && !roadsideParcel.metOwner &&
+                        Distance(goal, roadsideParcel.shelter) < 1.f;
+    const auto& path = followParcel ? roadsideParcel.trail : questApproachPath;
+    if (path.empty() || (!followParcel && (questApproachId != uiTrackedQuest ||
+        Distance(goal, questApproachGoal) >= 1 || map.ClearLine(player, goal))))
         return false;
     size_t nearest = 0;
     float best = StoryTrailSettings::RejoinDistance;
-    for (size_t i = 0; i < questApproachPath.size(); ++i)
+    for (size_t i = 0; i < path.size(); ++i)
     {
-        float distance = Distance(player, questApproachPath[i]);
-        if (distance <= best && map.ClearLine(player, questApproachPath[i]))
+        float distance = Distance(player, path[i]);
+        if (distance <= best && map.ClearLine(player, path[i]))
         {
             nearest = i;
             best = distance;
         }
     }
-    next = questApproachPath[nearest];
+    next = path[nearest];
     if (!map.ClearLine(player, next))
         return false;
-    for (size_t i = nearest + 1; i < questApproachPath.size(); ++i)
+    for (size_t i = nearest + 1; i < path.size(); ++i)
     {
-        Point candidate = questApproachPath[i];
+        Point candidate = path[i];
         if (!map.CanOccupy(candidate) || !map.ClearLine(player, candidate))
             break;
         next = candidate;
@@ -251,7 +254,7 @@ bool LevelOne::QuestApproach(Point goal, Point& next, const char*& label) const
     }
     if (Distance(player, next) < .15f)
         return false;
-    label = "진입로 방향";
+    label = followParcel ? "쉼터로 이어지는 발자국" : "진입로 방향";
     for (const auto& gate : map.Gates())
         if (Distance(gate.position, next) < 2.f)
         {
