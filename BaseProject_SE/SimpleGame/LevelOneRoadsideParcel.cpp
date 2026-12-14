@@ -32,7 +32,7 @@ void LevelOne::BeginRoadsideParcel()
 
     auto suitable = [&](Point point)
     {
-        return WildlifeHomeFits(point, 0) && std::none_of(storySites.begin(),
+        return WildlifeHomeFits(point) && std::none_of(storySites.begin(),
                                                  storySites.end(),
                                                  [&](Point site)
                                                  {

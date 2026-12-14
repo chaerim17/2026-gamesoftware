@@ -2,8 +2,9 @@
 
 namespace WildlifeSettings
 {
-    constexpr int Population[] = {840, 420, 84};
-    constexpr int GroupSize[] = {4, 3, 1};
+    constexpr int Population[] = {840, 420};
+    constexpr float HomeSpacing[] = {15.f, 19.f};
+    constexpr float MixedHomeSpacing = 11.f, HomeWander = 4.f;
     constexpr int DistributionColumns = 10, DistributionRows = 10;
     constexpr int Health[] = {28, 84, 160, 460};
     constexpr int Experience[] = {18, 45, 85, 300};
@@ -17,6 +18,8 @@ namespace WildlifeSettings
     constexpr float ChargeSeconds = 1.2f, SwipeReach = 2.3f, SlamReach = 2.8f;
     constexpr int CacheHerbs = 6, CacheSalvage = 10;
     constexpr int CaveCount = 4;
+    constexpr int BearsPerHabitat = 2;
+    constexpr float BearHabitatRadius = 55.f, BearHomeSpacing = 30.f;
     constexpr float CaveEntranceScale = .75f, DenBearTerritory = 28.f, DenBearWander = 3.f;
     constexpr float CaveSpacing = 100.f, CaveSearchRadius = 85.f;
 }

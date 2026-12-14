@@ -947,7 +947,7 @@ class LevelOne
     bool BanditThreatNear(Point point) const;
     void HurtBandits();
     void DrawBanditCamp(Renderer& renderer, int index);
-    bool WildlifeHomeFits(Point point, int species) const;
+    bool WildlifeHomeFits(Point point) const;
     bool WildlifeCanOccupy(Point point, bool ignoreAnimals) const;
     bool WildlifeThreatNear(Point point) const;
     void SetWildState(WildAnimal& animal, WildState state, int clip);

@@ -21,7 +21,7 @@ namespace
     }
 }
 
-bool LevelOne::WildlifeHomeFits(Point point, int species) const
+bool LevelOne::WildlifeHomeFits(Point point) const
 {
     if (roadsideParcel.placed &&
         (Distance(point, roadsideParcel.clue) < 16 || Distance(point, roadsideParcel.shelter) < 20))
@@ -93,16 +93,6 @@ bool LevelOne::WildlifeHomeFits(Point point, int species) const
         !clear(convoyJourney.sites) || !clear(settlementFinale.sites) || !clear(settledLife.sites))
     {
         return false;
-    }
-    if (species == 2)
-    {
-        for (const auto& other : wildlife)
-        {
-            if (other.species == 2 && Distance(point, other.home) < 30)
-            {
-                return false;
-            }
-        }
     }
     return true;
 }
@@ -179,7 +169,7 @@ void LevelOne::BeginWildlife()
             float distance = Distance(point, desired);
             if (slot == 1 && (point.x > -150 || point.y > -65))
                 continue;
-            if (distance >= best || !WildlifeHomeFits(point, 0))
+            if (distance >= best || !WildlifeHomeFits(point))
             {
                 continue;
             }
@@ -249,145 +239,133 @@ void LevelOne::BeginWildlife()
         if (cave.placed)
             bearCaves.push_back(std::move(cave));
     }
-    // 열린 셀을 한 번만 구역별로 나눠, 큰 무리가 한쪽에 몰리지 않게 순환 배치함.
+    // 같은 구역에는 한 순회에 같은 종을 한 마리만 배치함.
     constexpr int columns = WildlifeSettings::DistributionColumns, rows = WildlifeSettings::DistributionRows;
     constexpr int regionCount = columns * rows;
-    std::array<std::vector<int>, regionCount> candidates;
+    std::array<std::vector<Point>, regionCount> candidates;
     for (int cell : map.OpenCells())
     {
+        Point point = map.Center(cell);
         if (map.GroundAt(cell) != LevelMap::Tile::Grass)
             continue;
-        Point point = map.Center(cell);
         int x = std::clamp(
             static_cast<int>((point.x + LevelMap::Width * .5f) * columns / LevelMap::Width), 0, columns - 1);
         int y = std::clamp(
             static_cast<int>((point.y + LevelMap::Height * .5f) * rows / LevelMap::Height), 0, rows - 1);
-        candidates[y * columns + x].push_back(cell);
+        candidates[y * columns + x].push_back(point);
     }
     for (auto& region : candidates)
         std::shuffle(region.begin(), region.end(), ecology);
-    for (int species = 0; species < 3; ++species)
+
+    std::array<int, 2> population{};
+    std::array<std::array<size_t, regionCount>, 2> nextCandidate{};
+    std::array<bool, regionCount> placedTrace{};
+    bool placedAnimal = true;
+    while (placedAnimal)
     {
-        int groupSize = WildlifeSettings::GroupSize[species];
-        int groupCount = (WildlifeSettings::Population[species] + groupSize - 1) / groupSize;
-        for (int group = 0; group < groupCount; ++group)
+        placedAnimal = false;
+        int firstRegion = ecology() % regionCount;
+        for (int offset = 0; offset < regionCount; ++offset)
         {
-            Point home = {};
-            bool found = false;
-            int preferred = (group + species * 11) % regionCount;
-            for (int offset = 0; offset < regionCount && !found; ++offset)
+            int region = (firstRegion + offset) % regionCount;
+            for (int species = 1; species >= 0; --species)
             {
-                const auto& region = candidates[(preferred + offset) % regionCount];
-                if (region.empty())
+                if (population[species] >= WildlifeSettings::Population[species])
                     continue;
-                size_t first = ecology() % region.size();
-                size_t attempts = std::min<size_t>(256, region.size());
-                for (size_t attempt = 0; attempt < attempts; ++attempt)
+                const auto& points = candidates[region];
+                auto& next = nextCandidate[species][region];
+                while (next < points.size())
                 {
-                    Point point = map.Center(region[(first + attempt) % region.size()]);
-                    if (!WildlifeHomeFits(point, species))
+                    Point home = points[next++];
+                    if (!WildlifeHomeFits(home))
                         continue;
-                    bool separated = true;
-                    for (const auto& other : wildlife)
-                        if (other.species == species &&
-                            Distance(point, other.home) < (species == 2 ? 30 : 24))
+                    const bool nearEnemy = std::any_of(enemies.begin(), enemies.end(), [&](const Enemy& enemy)
+                    {
+                        return !enemy.dead && Distance(home, enemy.home) < WildlifeSettings::MixedHomeSpacing;
+                    });
+                    if (nearEnemy)
+                        continue;
+                    bool separated = std::none_of(wildlife.begin(), wildlife.end(),
+                        [&](const WildAnimal& other)
                         {
-                            separated = false;
-                            break;
-                        }
+                            float gap = other.species == species ? WildlifeSettings::HomeSpacing[species]
+                                                                 : WildlifeSettings::MixedHomeSpacing;
+                            float dx = home.x - other.home.x, dy = home.y - other.home.y;
+                            return dx * dx + dy * dy < gap * gap;
+                        });
                     if (!separated)
                         continue;
-                    home = point;
-                    found = true;
+
+                    WildAnimal animal;
+                    animal.species = species;
+                    animal.health = WildlifeSettings::Health[species];
+                    animal.home = animal.position = animal.target = home;
+                    animal.cooldown = 2.f + ecology() % 5;
+                    wildlife.push_back(animal);
+                    ++population[species];
+                    placedAnimal = true;
+                    if (species > 0 && !placedTrace[region])
+                    {
+                        Point trace = {home.x + 4, home.y};
+                        if (WildlifeHomeFits(trace))
+                        {
+                            size_t propCount = wildlifeProps.size();
+                            placeProp(trace, species);
+                            placedTrace[region] = wildlifeProps.size() != propCount;
+                        }
+                    }
                     break;
-                }
-            }
-            if (!found)
-            {
-                continue;
-            }
-            if (species > 0)
-            {
-                Point trace = {home.x + 4, home.y};
-                if (map.CanOccupy(trace) && map.VillageAt(trace) < 0)
-                {
-                    placeProp(trace, species);
-                }
-            }
-            int memberCount = std::min(groupSize, WildlifeSettings::Population[species] - group * groupSize);
-            for (int member = 0; member < memberCount; ++member)
-            {
-                bool placed = false;
-                for (int attempt = 0; attempt < 80; ++attempt)
-                {
-                    Point point = {home.x + (static_cast<int>(ecology() % 19) - 9) * .7f,
-                        home.y + (static_cast<int>(ecology() % 19) - 9) * .7f};
-                    if (!WildlifeHomeFits(point, 0))
-                    {
-                        continue;
-                    }
-                    bool free = true;
-                    for (const auto& other : wildlife)
-                    {
-                        free = free && Distance(point, other.position) > 2;
-                    }
-                    if (free)
-                    {
-                        WildAnimal animal;
-                        animal.species = species;
-                        animal.health = WildlifeSettings::Health[species];
-                        animal.home = home;
-                        animal.position = animal.target = point;
-                        animal.cooldown = 2.f + ecology() % 5;
-                        wildlife.push_back(animal);
-                        placed = true;
-                        break;
-                    }
-                }
-                if (!placed)
-                {
-                    continue;
                 }
             }
         }
     }
-    // 기존 야외 곰을 굴 앞 영역으로 옮김. 내부 보스나 보상을 복제하지 않음.
+    // 굴마다 입구를 지키는 곰과 바깥 영역에 흩어져 사는 곰을 배치함.
+    auto addBear = [&](Point point, int den)
+    {
+        WildAnimal bear;
+        bear.species = 2;
+        bear.health = WildlifeSettings::Health[2];
+        bear.home = bear.position = bear.target = point;
+        bear.denCave = den;
+        bear.cooldown = 3;
+        wildlife.push_back(bear);
+    };
     for (size_t caveIndex = 0; caveIndex < bearCaves.size(); ++caveIndex)
     {
         const auto& cave = bearCaves[caveIndex];
-        int chosen = -1;
-        float nearest = 1e9f;
-        for (int i = 0; i < static_cast<int>(wildlife.size()); ++i)
-            if (wildlife[i].species == 2 && wildlife[i].denCave < 0)
-            {
-                float distance = Distance(wildlife[i].position, cave.inspect);
-                if (distance < nearest)
-                {
-                    nearest = distance;
-                    chosen = i;
-                }
-            }
-        if (chosen < 0)
-            continue;
         Point desired = {cave.inspect.x, cave.inspect.y + 7};
         for (int cell : map.NearbyOpenCells(desired, 5))
         {
             Point point = map.Center(cell);
             if (!map.CanOccupy(point) || map.VillageAt(point) >= 0 || map.IsStructure(cell) ||
-                Distance(point, cave.inspect) < 4 || !map.ClearLine(cave.inspect, point))
+                Distance(point, cave.inspect) < 4 || !map.ClearLine(cave.inspect, point) ||
+                !WildlifeCanOccupy(point, false) || map.FindPath(cave.inspect, point).empty())
                 continue;
-            bool free = true;
-            for (int i = 0; i < static_cast<int>(wildlife.size()); ++i)
-                if (i != chosen && wildlife[i].health > 0 && Distance(point, wildlife[i].position) < 3)
-                    free = false;
-            if (!free || map.FindPath(cave.inspect, point).empty())
-                continue;
-            auto& animal = wildlife[chosen];
-            animal.home = animal.position = animal.target = point;
-            animal.denCave = static_cast<int>(caveIndex);
-            animal.cooldown = 3;
+            addBear(point, static_cast<int>(caveIndex));
             map.ClearTrailScenery({point});
             break;
+        }
+
+        auto habitat = map.NearbyOpenCells(cave.position, WildlifeSettings::BearHabitatRadius);
+        std::shuffle(habitat.begin(), habitat.end(), ecology);
+        int placed = 0;
+        for (int cell : habitat)
+        {
+            Point point = map.Center(cell);
+            if (!WildlifeHomeFits(point))
+                continue;
+            const bool crowded = std::any_of(wildlife.begin(), wildlife.end(), [&](const WildAnimal& other)
+            {
+                float gap = other.species == 2 ? WildlifeSettings::BearHomeSpacing
+                                               : WildlifeSettings::MixedHomeSpacing;
+                return Distance(point, other.home) < gap;
+            });
+            if (crowded)
+                continue;
+            addBear(point, -1);
+            placeProp({point.x + 4, point.y}, 2);
+            if (++placed == WildlifeSettings::BearsPerHabitat)
+                break;
         }
     }
 }
@@ -730,7 +708,7 @@ void LevelOne::TickWildAnimal(WildAnimal& animal, float dt)
     }
     else if (animal.cooldown == 0)
     {
-        float wander = animal.denCave >= 0 ? WildlifeSettings::DenBearWander : 8.f;
+        float wander = animal.denCave >= 0 ? WildlifeSettings::DenBearWander : WildlifeSettings::HomeWander;
         Point target = {animal.home.x + (static_cast<int>(random() % 17) - 8) * wander / 8.f,
             animal.home.y + (static_cast<int>(random() % 17) - 8) * wander / 8.f};
         if (map.CanOccupy(target) && map.VillageAt(target) < 0)
@@ -773,7 +751,7 @@ void LevelOne::UpdateWildlife(float dt)
                 continue;
             animal.respawn -= dt;
             if (animal.respawn <= 0 && Distance(player, animal.home) > 28 &&
-                WildlifeHomeFits(animal.home, 0) && WildlifeCanOccupy(animal.home, false))
+                WildlifeHomeFits(animal.home) && WildlifeCanOccupy(animal.home, false))
             {
                 animal.position = animal.home;
                 animal.health = WildlifeSettings::Health[animal.species];

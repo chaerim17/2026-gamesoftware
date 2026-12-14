@@ -1341,10 +1341,14 @@ void LevelOne::DrawMap(Renderer& r)
         return p.x >= inner.x + 5 && p.x < inner.x + inner.width - 5 && p.y >= inner.y + 5 &&
                p.y < inner.y + inner.height - 5;
     };
-    int cx = static_cast<int>(player.x) + LevelMap::Width / 2;
-    int cy = static_cast<int>(player.y) + LevelMap::Height / 2;
-    for (int y = std::max(0, cy - 40); y < std::min(LevelMap::Height, cy + 41); y += 2)
-        for (int x = std::max(0, cx - 40); x < std::min(LevelMap::Width, cx + 41); x += 2)
+    const int cx = static_cast<int>(std::floor(player.x)) + LevelMap::Width / 2;
+    const int cy = static_cast<int>(std::floor(player.y)) + LevelMap::Height / 2;
+    constexpr int sampleStep = 2;
+    const int startX = std::max(0, cx - 40) / sampleStep * sampleStep;
+    const int startY = std::max(0, cy - 40) / sampleStep * sampleStep;
+    // 플레이어가 타일 경계를 넘어도 같은 월드 타일을 샘플링함.
+    for (int y = startY; y < std::min(LevelMap::Height, cy + 41); y += sampleStep)
+        for (int x = startX; x < std::min(LevelMap::Width, cx + 41); x += sampleStep)
         {
             int cell = y * LevelMap::Width + x;
             Point world = map.Center(cell), p = pos(world);

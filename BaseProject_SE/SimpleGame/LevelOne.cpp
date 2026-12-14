@@ -399,38 +399,44 @@ void LevelOne::RestartWorld(const std::function<void(const char*, float)>& loadi
 
     report(LoadingStep::OutdoorActors, "야외 적과 주민 배치");
     monsterSpawns.clear();
-    for (const auto& link : LevelMap::SettlementLinks)
-    {
-        Point from = map.Villages()[link[0]].center, to = map.Villages()[link[1]].center;
-        Point direction = Normalize({to.x - from.x, to.y - from.y});
-        float distance = Distance(from, to);
-        for (int along = 11; along < static_cast<int>(distance) - 10; along += 3)
-            for (int side : {-12, -9, -6, -3, 3, 6, 9, 12})
-            {
-                Point point = {from.x + direction.x * along - direction.y * side,
-                    from.y + direction.y * along + direction.x * side};
-                if (map.VillageAt(point) < 0 && map.CanOccupy(point))
-                    monsterSpawns.push_back(point);
-            }
-    }
-    // 이동 축 밖의 야생 공간에도 후보를 두어 위험 지역이 선이나 고리로만 보이지 않게 함.
+    constexpr int spawnColumns = 10, spawnRows = 10;
+    std::array<std::vector<Point>, spawnColumns * spawnRows> outdoorSpawns;
     for (int sample = 0; sample < 2400; ++sample)
     {
-        Point point = map.Center(static_cast<int>(random() % LevelMap::Count));
-        if (map.VillageAt(point) >= 0 || !map.CanOccupy(point))
+        int cell = static_cast<int>(random() % LevelMap::Count);
+        Point point = map.Center(cell);
+        if (map.VillageAt(point) >= 0 || !map.CanOccupy(point) ||
+            map.GroundAt(cell) != LevelMap::Tile::Grass)
             continue;
-        bool clear = true;
-        for (const auto& village : map.Villages())
-            clear = clear && Distance(point, village.center) > village.radius + 6;
-        if (clear)
-            monsterSpawns.push_back(point);
+        bool clear = std::none_of(map.Villages().begin(), map.Villages().end(), [&](const auto& village)
+        {
+            return Distance(point, village.center) <= village.radius + 6;
+        });
+        if (!clear)
+            continue;
+        int column = (cell % LevelMap::Width) * spawnColumns / LevelMap::Width;
+        int row = (cell / LevelMap::Width) * spawnRows / LevelMap::Height;
+        outdoorSpawns[row * spawnColumns + column].push_back(point);
     }
-    std::shuffle(monsterSpawns.begin(), monsterSpawns.end(), random);
+    std::shuffle(outdoorSpawns.begin(), outdoorSpawns.end(), random);
+    // 첫 순회에서는 구역마다 한 곳씩 뽑음.
+    for (size_t pass = 0; ; ++pass)
+    {
+        bool added = false;
+        for (const auto& region : outdoorSpawns)
+            if (pass < region.size())
+            {
+                monsterSpawns.push_back(region[pass]);
+                added = true;
+            }
+        if (!added)
+            break;
+    }
     for (Point position : monsterSpawns)
     {
         bool occupied = false;
         for (const auto& enemy : enemies)
-            if (Distance(position, enemy.position) < 2.5f)
+            if (Distance(position, enemy.position) < 15.f)
                 occupied = true;
         if (occupied)
             continue;
@@ -1563,7 +1569,7 @@ bool LevelOne::RespawnEnemy(Enemy& enemy)
     for (size_t i = 0; i < monsterSpawns.size(); ++i)
     {
         Point point = monsterSpawns[(start + i) % monsterSpawns.size()];
-        if (NorthwestReserved(point, 2.f))
+        if (NorthwestReserved(point, 2.f) || !map.CanOccupy(point))
             continue;
         if (checkpoint.placed && Distance(point, checkpoint.center) < 19)
         {
@@ -1625,7 +1631,7 @@ bool LevelOne::RespawnEnemy(Enemy& enemy)
             continue;
         bool occupied = false;
         for (const auto& other : enemies)
-            if (!other.dead && Distance(point, other.position) < 2)
+            if (!other.dead && Distance(point, other.home) < 15.f)
                 occupied = true;
         for (const auto& npc : npcs)
             if (npc.health > 0 && Distance(point, npc.position) < 4)
