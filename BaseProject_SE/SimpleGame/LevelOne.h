@@ -949,6 +949,29 @@ class LevelOne
     bool InteractRoadsideParcel();
     void DrawRoadsideParcel(Renderer& r, int item);
     void BuildJourneyTrails();
+
+    struct JourneyStop
+    {
+        Point position;
+        std::string name;
+        int kind = 0, index = 0;
+        bool visited = false;
+    };
+
+    std::vector<JourneyStop> journeyStops;
+    int journeyStop = -1, journeyStopStage = -1, journeyStopCount = 0;
+    unsigned journeyAidReports = 0;
+    float journeyStopRefresh = 0;
+    bool journeyStopRouting = false;
+    void BeginJourneyStops();
+    void UpdateJourneyStops(float dt);
+    bool JourneyStopFinished(const JourneyStop& stop) const;
+    Point GuidedJourneyDestination() const;
+    std::string GuidedJourneyObjective() const;
+    bool JourneyMarketAid() const;
+    std::string JourneyAidSummary() const;
+    std::string JourneyRequestText() const;
+    bool InteractJourneyAid();
     void PrepareJourneyTrail(JourneyTrail& trail);
     void UpdateJourneyTrails(float dt);
     int ActiveJourneyTrail() const;

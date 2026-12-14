@@ -2,6 +2,7 @@
 #include "LevelOne.h"
 #include "WildlifeSettings.h"
 #include "../Resource/Baked/WildlifeLayout.h"
+#include "../Resource/Baked/CaveEntranceLayout.h"
 #include <algorithm>
 #include <cmath>
 #include <random>
@@ -138,6 +139,13 @@ void LevelOne::BeginWildlife()
                 {box.hx * scale, box.hy * scale},
                 box.angle);
         }
+        if (asset == 0)
+            for (const auto& box : CaveEntranceResources::RockBoxes)
+                map.PlaceStaticObstacle({point.x + box.x * WildlifeSettings::CaveEntranceScale,
+                                            point.y + box.y * WildlifeSettings::CaveEntranceScale},
+                    {box.hx * WildlifeSettings::CaveEntranceScale,
+                        box.hy * WildlifeSettings::CaveEntranceScale},
+                    0);
     };
     // 첫 굴은 교역마을과 계곡 사이, 나머지는 다른 마을 사이 야외로 분산함.
     const int links[][2] = {{2, 4}, {0, 3}, {1, 0}, {2, 3}};
@@ -155,7 +163,10 @@ void LevelOne::BeginWildlife()
                           : Point{-315.f, -175.f};
         BearCave cave;
         float best = WildlifeSettings::CaveSearchRadius;
-        auto bounds = WildlifeResources::PropBounds[0];
+        WildlifeResources::Bounds bounds = {CaveEntranceResources::MinX,
+            CaveEntranceResources::MinY,
+            CaveEntranceResources::MaxX,
+            CaveEntranceResources::MaxY};
         bounds.left *= WildlifeSettings::CaveEntranceScale;
         bounds.right *= WildlifeSettings::CaveEntranceScale;
         bounds.top *= WildlifeSettings::CaveEntranceScale;
@@ -689,7 +700,12 @@ void LevelOne::TickWildAnimal(WildAnimal& animal, float dt)
             }
             else
             {
-                MoveWildAnimal(animal, player, kind == 3 ? 1.8f : 2.1f, dt);
+                MoveWildAnimal(animal,
+                    player,
+                    kind == 3   ? 1.8f
+                    : kind == 2 ? WildlifeSettings::BearChaseSpeed
+                                : 2.1f,
+                    dt);
             }
             return;
         }

@@ -54,6 +54,7 @@
     <ClCompile Include="LevelOneNorthwestUi.cpp" />
     <ClCompile Include="LevelOneNorthwest.cpp" />
     <ClCompile Include="LevelOneNorthwestTrade.cpp" />
+    <ClCompile Include="LevelOneJourneyStops.cpp" />
     <ClCompile Include="LevelVillageOutskirts.cpp" />
     <ClInclude Include="TradeRouteSettings.h" />
     <ClCompile Include="LevelOneWildlife.cpp" />

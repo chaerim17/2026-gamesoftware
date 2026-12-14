@@ -27,6 +27,8 @@ tool = Path(__file__).with_name('bake_resources.py')
 manifest = json.loads((args.output / 'manifest.json').read_text(encoding='utf-8'))
 if 'outskirts' not in manifest:
     raise ValueError('Outskirts base extension required; use full bake first')
+if 'bear_appearance' in manifest:
+    raise ValueError('Bear appearance extension present; use latest bear converter or full bake')
 raw = (args.output / 'world-atlas.bin').read_bytes()
 magic, width, height, count, identity = struct.unpack_from('<IIIIQ', raw)
 if magic != MAGIC or height != 8192 or width != 8192:

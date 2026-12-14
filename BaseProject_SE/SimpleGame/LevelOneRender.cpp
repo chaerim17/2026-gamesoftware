@@ -835,6 +835,22 @@ void LevelOne::DrawWorld(Renderer& r)
                     ModelKind::StoryCampsite, ModelKind::StoryBaggage, ModelKind::StoryMarker};
                 r.Model(props[(index / 3) % 3], Project(position), .8f);
             }
+            // 피난 우회로를 선택한 구간에서만 발자국을 이어 표시함.
+            if (routeChoice == 1 &&
+                (journeyStage == JourneyStage::Camp || journeyStage == JourneyStage::Arrival))
+            {
+                Point direction = bypassTrailDirections[index];
+                for (int foot = 0; foot < 3; ++foot)
+                {
+                    float side = foot % 2 ? -.16f : .16f;
+                    Point ground = {position.x + direction.x * foot * .4f - direction.y * side,
+                        position.y + direction.y * foot * .4f + direction.x * side};
+                    if (!map.CanOccupy(ground) || !map.ClearLine(position, ground))
+                        continue;
+                    Point p = Project(ground);
+                    r.Ellipse(p.x, p.y, 2.7f, 1.6f, {.24f, .17f, .1f, .65f}, 8);
+                }
+            }
         }
         else if (item.type == 11)
         {

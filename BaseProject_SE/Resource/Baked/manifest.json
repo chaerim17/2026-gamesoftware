@@ -13270,12 +13270,12 @@
       "render_scale": 1.0,
       "bounds": [
         [
-          -0.5300000607967377,
-          1.0513948387586362e-07,
+          -0.5645000638253986,
+          1.0513948399888147e-07,
           -0.929999967190504
         ],
         [
-          0.5300000607967377,
+          0.5645000638253986,
           1.609999800785965,
           1.4299998753470207
         ]
@@ -13407,12 +13407,12 @@
       "render_scale": 1.0,
       "bounds": [
         [
-          -0.5300000607967377,
-          1.0513948387586362e-07,
+          -0.5645000638253986,
+          1.0513948399888145e-07,
           -0.929999967190504
         ],
         [
-          0.5300000607967377,
+          0.5645000638253986,
           1.609999800785965,
           1.4299998753470207
         ]
@@ -25499,17 +25499,17 @@
       "first": 3180,
       "count": 1,
       "source": "WildlifeCave\\Bear_Cave_Entrance.glb",
-      "render_scale": 0.7320261346651696,
+      "render_scale": 0.5632964035223398,
       "bounds": [
         [
-          -5.108399391174316,
-          -0.2999999523162842,
-          -1.5499999523162842
+          -5.462480901687108,
+          0.0,
+          -4.399652815886254
         ],
         [
-          5.108399391174316,
-          4.2200000286102295,
-          1.2499998807907104
+          5.382,
+          4.1,
+          1.795
         ]
       ],
       "frames": [
@@ -27083,7 +27083,7 @@
       2.0
     ]
   },
-  "fingerprint": "f146834e517831f134fdfbbec3e1fbe9fffd40c70e47f3eedeb6e900067da2ea",
+  "fingerprint": "2ace32aedc36fbd4c5bf05920860df4f1688bff5b66cf9dd725650d28981e3c7",
   "sha256": {
     "BanditCamp\\Bandit_Camp_Boundary.glb": "ae705db2aee874bd789ae79fd15fc2ce7109afc41b28ab854a1b3e845e1d71c6",
     "BanditCamp\\Bandit_Camp_Boundary_Collision.glb": "67b347353a07aa0189c862ddbae073cf8b917a29407fbf4a81ddf72296e26659",
@@ -29103,5 +29103,11 @@
       ]
     ]
   },
-  "cave_entrance_base_fingerprint": "5a818560b96922cd102b546e79d0270aa59406b659f249449f7a05a5fed3feb7"
+  "cave_entrance_base_fingerprint": "5a818560b96922cd102b546e79d0270aa59406b659f249449f7a05a5fed3feb7",
+  "bear_appearance": {
+    "first": 3181,
+    "assets": [],
+    "tiles": []
+  },
+  "bear_appearance_base_fingerprint": "f146834e517831f134fdfbbec3e1fbe9fffd40c70e47f3eedeb6e900067da2ea"
 }

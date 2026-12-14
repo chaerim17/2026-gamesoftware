@@ -4,6 +4,7 @@ import math
 
 
 def bake_wildlife(c):
+    from bear_appearance_assets import natural_bear
     bake, args, manifest, records = c['bake'], c['args'], c['manifest'], c['records']
     c['SIZE'] = 128
     c['ANCHOR'] = c['np'].array([64, 96]) * c['SS']
@@ -34,7 +35,7 @@ def bake_wildlife(c):
             offset += count
         name = 'Wildlife' + str(kind)
         bake(name, source, lambda n: True, 1, clips, [j * math.pi/2 for j in range(4)],
-             fixed_origin=[0,0,0], tile_origin=(7168,cursor), tile_columns=8)
+             fixed_origin=[0,0,0], tile_origin=(7168,cursor), tile_columns=8, asset_override=natural_bear(c,source) if kind>=2 else None)
         cursor += math.ceil(offset * 4 / 8) * 128
         assert cursor <= 8192
         names.append(name)

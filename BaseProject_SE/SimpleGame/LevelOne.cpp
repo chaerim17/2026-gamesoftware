@@ -350,9 +350,10 @@ void LevelOne::RestartWorld(const std::function<void(const char*, float)>& loadi
     roadsideParcel = {};
     BeginRoadsideParcel();
     BeginWildlife();
-    BuildJourneyTrails();
     BeginVillageWork();
     BeginNorthwestTrade();
+    BeginJourneyStops();
+    BuildJourneyTrails();
     questApproachPath.clear();
     questApproachId = -1;
     questApproachRefresh = 0;
@@ -995,6 +996,8 @@ void LevelOne::Interact()
         return;
     if (InteractRoadsideParcel())
         return;
+    if (InteractJourneyAid())
+        return;
     if (InteractVillageFacility())
     {
         return;
@@ -1339,6 +1342,7 @@ void LevelOne::Update(float dt)
     UpdateFortress();
     UpdateLakeEncounter(dt);
     UpdateBypassTrail();
+    UpdateJourneyStops(dt);
     UpdateJourneyTrails(dt);
     UpdateQuestApproach(dt);
     float blend = 1 - std::exp(-dt * 6);

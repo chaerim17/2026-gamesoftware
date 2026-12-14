@@ -73,29 +73,35 @@ void LevelOne::UpdateJourneyTrails(float dt)
     if (active >= 0 && active < 7)
         return;
     auto& trail = journeyTrails[7];
-    if (bearCave.inside || health <= 0 || journeyStage < JourneyStage::CommunityCouncil ||
+    if (bearCave.inside || health <= 0 ||
+        (!journeyStopRouting && journeyStage < JourneyStage::CommunityCouncil) ||
         journeyStage >= JourneyStage::JourneyComplete)
     {
         trail = {};
         journeyTrailStage = -1;
         return;
     }
-    Point goal = JourneyDestination();
-    if (Distance(player, goal) < StoryTrailSettings::LongJourneyDistance)
+    Point goal = GuidedJourneyDestination();
+    if (journeyStop < 0 && Distance(player, goal) < StoryTrailSettings::LongJourneyDistance)
     {
         trail = {};
         journeyTrailStage = -1;
         return;
     }
-    if (journeyTrailRefresh > 0)
+    bool changed =
+        journeyTrailStage != static_cast<int>(journeyStage) || Distance(goal, journeyTrailDestination) > 1;
+    if (journeyTrailRefresh > 0 && !changed)
         return;
     journeyTrailRefresh = StoryTrailSettings::RefreshSeconds;
-    bool changed =
-        journeyTrailStage != static_cast<int>(journeyStage) || Distance(goal, journeyTrailDestination) > 4;
     float nearby = std::numeric_limits<float>::max();
+    bool open = true;
     for (Point point : trail.path)
+    {
         nearby = std::min(nearby, Distance(player, point));
-    if (!changed && nearby <= StoryTrailSettings::RejoinDistance)
+        if (!map.CanOccupy(point))
+            open = false;
+    }
+    if (!changed && open && nearby <= StoryTrailSettings::RejoinDistance)
         return;
     trail.path = map.FindPath(player, goal, true);
     PrepareJourneyTrail(trail);
@@ -107,6 +113,11 @@ int LevelOne::ActiveJourneyTrail() const
 {
     if (bearCave.inside || health <= 0)
         return -1;
+    if (journeyStopRouting && journeyStopStage == static_cast<int>(journeyStage))
+        return journeyTrailStage == static_cast<int>(journeyStage) && !journeyTrails[7].path.empty() &&
+                       Distance(journeyTrailDestination, GuidedJourneyDestination()) <= 1
+                   ? 7
+                   : -1;
     switch (journeyStage)
     {
         case JourneyStage::Crossing:
@@ -124,7 +135,7 @@ int LevelOne::ActiveJourneyTrail() const
             return 6;
         default:
             return journeyTrailStage == static_cast<int>(journeyStage) && !journeyTrails[7].path.empty() &&
-                           Distance(journeyTrailDestination, JourneyDestination()) <= 4
+                           Distance(journeyTrailDestination, GuidedJourneyDestination()) <= 4
                        ? 7
                        : -1;
     }
@@ -132,7 +143,7 @@ int LevelOne::ActiveJourneyTrail() const
 
 Point LevelOne::JourneyTarget() const
 {
-    Point destination = JourneyDestination();
+    Point destination = GuidedJourneyDestination();
     int active = ActiveJourneyTrail();
     if (active < 0 || Distance(player, destination) < StoryTrailSettings::DestinationDistance)
         return destination;
@@ -198,6 +209,10 @@ void LevelOne::UpdateQuestApproach(float dt)
         return;
     questApproachRefresh = StoryTrailSettings::RefreshSeconds;
     Point goal{};
+    int mainTrail = uiTrackedQuest == 0 ? ActiveJourneyTrail() : -1;
+    if (mainTrail >= 0 && !journeyTrails[mainTrail].path.empty() &&
+        Distance(journeyTrails[mainTrail].path.back(), GuidedJourneyDestination()) < 1)
+        return;
     bool needsApproach =
         health > 0 && !bearCave.inside && UiTrackedTarget(goal) && !map.ClearLine(player, goal);
     if (needsApproach && questApproachId == uiTrackedQuest && Distance(goal, questApproachGoal) < 1 &&
@@ -215,10 +230,15 @@ bool LevelOne::QuestApproach(Point goal, Point& next, const char*& label) const
 {
     bool followParcel = uiTrackedQuest == 16 && roadsideParcel.inspected && !roadsideParcel.metOwner &&
                         Distance(goal, roadsideParcel.shelter) < 1.f;
-    const auto& path = followParcel ? roadsideParcel.trail : questApproachPath;
-    if (path.empty() ||
-        (!followParcel && (questApproachId != uiTrackedQuest || Distance(goal, questApproachGoal) >= 1 ||
-                              map.ClearLine(player, goal))))
+    int active = uiTrackedQuest == 0 ? ActiveJourneyTrail() : -1;
+    bool followJourney = active >= 0 && !journeyTrails[active].path.empty() &&
+                         Distance(journeyTrails[active].path.back(), goal) < 1;
+    const auto& path = followJourney  ? journeyTrails[active].path
+                       : followParcel ? roadsideParcel.trail
+                                      : questApproachPath;
+    if (path.empty() || (!followJourney && !followParcel &&
+                            (questApproachId != uiTrackedQuest || Distance(goal, questApproachGoal) >= 1 ||
+                                map.ClearLine(player, goal))))
         return false;
     size_t nearest = 0;
     float best = StoryTrailSettings::RejoinDistance;
@@ -245,7 +265,9 @@ bool LevelOne::QuestApproach(Point goal, Point& next, const char*& label) const
     }
     if (Distance(player, next) < .15f)
         return false;
-    label = followParcel ? "쉼터로 이어지는 발자국" : "진입로 방향";
+    label = followJourney && journeyStop >= 0 ? "길목 탐험으로 이어지는 길"
+            : followParcel                    ? "쉼터로 이어지는 발자국"
+                                              : "진입로 방향";
     for (const auto& gate : map.Gates())
         if (Distance(gate.position, next) < 2.f)
         {

@@ -287,9 +287,9 @@ std::vector<LevelOne::UiQuest> LevelOne::UiQuests(bool details) const
     std::vector<UiQuest> result;
     result.push_back({0,
         "불씨를 따라",
-        JourneyObjective(),
+        GuidedJourneyObjective(),
         details ? JoinLines(journal) : "",
-        JourneyDestination(),
+        GuidedJourneyDestination(),
         journeyStage == JourneyStage::JourneyComplete,
         true});
     for (int i = 0; i < 5; ++i)
@@ -301,14 +301,20 @@ std::vector<LevelOne::UiQuest> LevelOne::UiQuests(bool details) const
                 villageActivities[i].placed ? villageActivities[i].facility : map.Villages()[i].center,
                 progress.townStates[i] == 3,
                 true});
-    if (lakeEncounter.found || lakeEncounter.completed)
+    if (lakeEncounter.discovered || lakeEncounter.found || lakeEncounter.completed)
         result.push_back({6,
-            "호숫가의 생존자",
+            lakeEncounter.found || lakeEncounter.completed ? "호숫가의 생존자" : "호숫가에 남은 흔적",
             lakeEncounter.completed   ? "고향 치료사에게 인계함"
+            : !lakeEncounter.found    ? "야영지 주변 흔적을 따라 남아 있는 사람이 있는지 확인"
             : lakeEncounter.following ? "생존자와 고향 치료사에게 돌아가기"
                                       : "생존자가 기다리는 곳으로 돌아가기",
-            details ? lakeEncounter.memory : "",
+            details ? lakeEncounter.completed ? lakeEncounter.memory
+                      : lakeEncounter.found
+                          ? "호숫가에서 다친 사람을 만났다. 안전한 곳까지 동행시킬 수 있다."
+                          : "빈 야영지에 생활 흔적이 남아 있다. 누가 남았는지는 아직 확인하지 못했다."
+                    : "",
             lakeEncounter.completed || lakeEncounter.following ? lakeEncounter.destination
+            : !lakeEncounter.found                             ? lakeEncounter.inspect
                                                                : lakeEncounter.survivor,
             lakeEncounter.completed,
             true});
@@ -372,6 +378,105 @@ std::vector<LevelOne::UiQuest> LevelOne::UiQuests(bool details) const
             parcel.metOwner ? parcel.delivery : parcel.shelter,
             parcel.delivered || (parcel.reported && !parcel.metOwner),
             true});
+    auto alive = [&](int npc)
+    {
+        return npc >= 0 && npc < static_cast<int>(npcs.size()) && npcs[npc].health > 0;
+    };
+    int trader = alive(namedNpcs[0]) ? namedNpcs[0] : -1;
+    int sponsor = trader >= 0 ? trader : alive(namedNpcs[2]) ? namedNpcs[2] : -1;
+    int campWitness = alive(campStory.actors[0])   ? campStory.actors[0]
+                      : alive(campStory.actors[1]) ? campStory.actors[1]
+                                                   : -1;
+    if (journeyStage == JourneyStage::Reunited && (lakeEncounter.completed || (campStory.flags & 64u)))
+        result.push_back({30,
+            "도움 뒤에 묻는 본대 소식",
+            "캠프 배급지기·치료사에게 도움 경과와 본대 소식 묻기",
+            "실제 구조·캠프 도움을 마친 뒤 담당자를 만나면 본대가 떠난 방향을 확인할 수 있다.",
+            campWitness >= 0 ? npcs[campWitness].position : map.Camp(),
+            false,
+            campWitness >= 0});
+    if (JourneyMarketAid() && journeyStage >= JourneyStage::MarketTrail &&
+        journeyStage <= JourneyStage::MarketInquiry)
+        result.push_back({31,
+            "운송의 보답 · 본대의 장부",
+            "교역마을의 마로에게 물자·운송 도움을 전하고 방문 장부 확인",
+            "짐 인계·상인 도착·교역마을 의뢰·첫 보급 인계 중 실제 마친 일을 직접 전한다. 방문 장부와 거래 증언을 얻고 출입 기록을 대조하면 본대의 다음 행방으로 이어진다.",
+            trader >= 0 ? npcs[trader].position : storySites[6],
+            marketRecordRead && (marketEvidence & 1u),
+            trader >= 0});
+    if (JourneyMarketAid() && checkpoint.placed && journeyStage >= JourneyStage::RouteLead &&
+        journeyStage < JourneyStage::CaravanReunion)
+        result.push_back({32,
+            "도움이 여는 길목",
+            "마로·아델에게 소개를 받아 잔병 길목에서 협상하기",
+            "소개를 받았으면 길목에서 E로 대화하고 소개를 통한 협상을 고른다. 실제 통행 확보는 별도로 해야 한다.",
+            checkpoint.introduction ? checkpoint.entrance
+            : sponsor >= 0          ? npcs[sponsor].position
+                                    : storySites[8],
+            checkpoint.resolution != 0,
+            checkpoint.introduction || sponsor >= 0});
+    if ((journeyAidReports & 32u) && northwestTrade.placed && northwestRegion.outpostReady)
+        result.push_back({33,
+            "캠프의 부탁 · 끊긴 북서 보급길",
+            northwestTrade.delivered > 0 ? "보급품이 실제 도착했다. 마로에게 경과와 본대 장부를 물을 수 있다."
+            : banditLeader.defeated      ? "남은 위협 정리 · 캠프 정찰자 보고 · 실제 보급 운송 돕기"
+                                         : "북서 초소와 야영지·산성을 살펴 끊긴 보급길 확인",
+            "현장 탐험과 정찰·운송은 기존 북서 사건을 따른다. 보급품 실제 인계 후 교역마을에서 본대 소식으로 연결된다.",
+            northwestTrade.placed && banditLeader.defeated && northwestTrade.phase != 4 ? northwestTrade.hub
+            : northwestTrade.phase == 4                                                 ? banditCamp.entrance
+                                        : northwestRegion.entrance,
+            northwestTrade.delivered > 0,
+            true});
+    if ((journeyAidReports & 16u) && lakeEncounter.placed)
+        result.push_back({34,
+            "캠프의 부탁 · 호숫가 연락",
+            lakeEncounter.discovered ? "야영지 확인 · 주변 흔적 조사 의뢰로 이어짐"
+                                     : "호수 서안의 야영지에서 연락이 끊긴 사정 확인",
+            "캠프에서 직접 들은 부탁이다. 생존 여부와 현재 위험은 현장에서 확인해야 한다.",
+            lakeEncounter.inspect,
+            lakeEncounter.discovered,
+            true});
+    if (warriorCamp.discovered)
+        result.push_back({50,
+            "여정의 무기 · 전사 야영지",
+            progress.ownsSpear ? "창을 확보했다." : "전사 야영지에서 전투 후 창 회수",
+            "새 무기를 확보한 뒤 본래 여정으로 돌아갈 수 있다.",
+            warriorCamp.site,
+            progress.ownsSpear,
+            true});
+    const char* landmarkTitles[] = {"길을 읽는 감시탑", "돌아올 숲속 쉼터", "여행에 쓸 약초"};
+    const char* landmarkObjectives[] = {
+        "감시탑에서 주변을 조망하기", "쉼터를 귀환 거점으로 확보하기", "고목에서 약초를 채집하기"};
+    bool landmarkDone[] = {progress.lookoutShortcut, progress.restCampEnabled, progress.herbCacheHarvested};
+    for (int i = 0; i < 3; ++i)
+        if (landmarks[i].placed && (progress.discoveredLandmarks & (1u << i)))
+            result.push_back({51 + i,
+                landmarkTitles[i],
+                landmarkObjectives[i],
+                "탐험 결과는 기존 조망·귀환·채집 기능에 반영된다.",
+                landmarks[i].entrance,
+                landmarkDone[i],
+                true});
+    if (caravan.discovered && caravan.stage != CaravanStage::Absent)
+        result.push_back({54,
+            "길목의 운송인",
+            caravan.stage == CaravanStage::Failed ? "운송인을 구하지 못했다."
+                                                  : "늑대 위협을 정리하고 운송인의 교역마을 도착 돕기",
+            "실제 도움 뒤 운송인이 도착하면 마로에게 경과를 전하고 본대의 방문 장부를 물을 수 있다.",
+            alive(caravan.merchant) ? npcs[caravan.merchant].position : caravan.cart,
+            caravan.stage == CaravanStage::Arrived || caravan.stage == CaravanStage::Failed,
+            true});
+    for (int i = 0; i < static_cast<int>(bearCaves.size()); ++i)
+        if (bearCaves[i].placed && bearCaves[i].discovered)
+            result.push_back({40 + i,
+                "곰의 굴 " + std::to_string(i + 1),
+                bearCaves[i].claimed   ? "보관함 회수 완료"
+                : bearCaves[i].cleared ? "굴 안 보관함 회수"
+                                       : "입구에서 E로 진입 · 곰과 전투 또는 철수",
+                "여정 중 발견한 선택 탐험이다. 내부 보스 처치와 보관함 회수는 별개다.",
+                bearCaves[i].inspect,
+                bearCaves[i].claimed,
+                true});
     const char* workTitles[] = {"고향의 집 수리", "교역마을 주문품 마무리", "갈림길 들것 정비"};
     const char* workObjectives[] = {"고철 2개를 가져가 집 앞에서 E로 수리",
         "고철 2개와 가죽 1개를 가져가 작업대에서 E로 마무리",
@@ -1320,7 +1425,7 @@ void LevelOne::DrawHud(Renderer& r)
                                 remaining += Distance(path[i - 1], path[i]);
                         }
                         else
-                            status = "발자국 경로에 합류";
+                            status = "안내 경로에 합류";
                     }
                 }
                 const char* approach = nullptr;
