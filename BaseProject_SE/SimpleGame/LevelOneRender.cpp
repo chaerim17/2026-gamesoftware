@@ -966,6 +966,11 @@ void LevelOne::DrawWorld(Renderer& r)
             }
             if (Distance(player, enemy.position) < 7 || enemy.flash > 0)
             {
+                if (enemy.villageThreat < 0 && enemy.towerGuard < 0 && !enemy.caravanWolf && !enemy.lakeWolf &&
+                    !enemy.settlementWolf)
+                {
+                    r.Text(p.x - 35, p.y - 72, enemy.kind ? "황야들개" : "잿빛살쾡이", Cream, .85f);
+                }
                 Bar(r,
                     p.x - 21,
                     p.y - 52,

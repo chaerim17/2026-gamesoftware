@@ -10,6 +10,7 @@ namespace WildlifeSettings
     constexpr int Experience[] = {18, 45, 85, 300};
     constexpr int Hides[] = {2, 3, 5, 10};
     constexpr float RespawnSeconds[] = {60.f, 90.f, 120.f};
+    constexpr float HarvestedCorpseSeconds = 8.f, RespawnSearchRadius = 24.f;
     constexpr float WarningRange[] = {8.f, 6.f, 18.f, 12.f};
     constexpr float Territory[] = {20.f, 18.f, 32.f, 9.f};
     constexpr int Damage[] = {0, 18, 25, 28};

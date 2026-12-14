@@ -396,9 +396,10 @@ class LevelOne
         Point position;
         int kind = 0;
         int quantity = 1;
+        int wildlifeIndex = -1;
     };
 
-    void DropHuntingLoot(Point position, int kind, int quantity);
+    void DropHuntingLoot(Point position, int kind, int quantity, int wildlifeIndex = -1);
     std::string GrantQuestItems(RewardSettings::Items reward);
 
     struct Popup
@@ -767,6 +768,8 @@ class LevelOne
         WildState state = WildState::Idle;
         float age = 0, gait = 0, cooldown = 0, flash = 0, repath = 0, respawn = 0;
         bool provoked = false, hit = false;
+        Point spawnAnchor = {};
+        float harvestedAge = -1.f;
         std::vector<Point> route;
         size_t step = 0;
     };

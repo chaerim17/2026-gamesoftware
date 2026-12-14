@@ -300,6 +300,7 @@ void LevelOne::BeginWildlife()
                     animal.species = species;
                     animal.health = WildlifeSettings::Health[species];
                     animal.home = animal.position = animal.target = home;
+                    animal.spawnAnchor = home;
                     animal.cooldown = 2.f + ecology() % 5;
                     wildlife.push_back(animal);
                     ++population[species];
@@ -326,6 +327,7 @@ void LevelOne::BeginWildlife()
         bear.species = 2;
         bear.health = WildlifeSettings::Health[2];
         bear.home = bear.position = bear.target = point;
+        bear.spawnAnchor = point;
         bear.denCave = den;
         bear.cooldown = 3;
         wildlife.push_back(bear);
@@ -747,18 +749,42 @@ void LevelOne::UpdateWildlife(float dt)
         if (animal.health <= 0)
         {
             animal.age += dt;
-            if (animal.denCave >= 0)
+            if (animal.harvestedAge < 0)
+                continue;
+            animal.harvestedAge += dt;
+            if (animal.denCave >= 0 || animal.harvestedAge < WildlifeSettings::HarvestedCorpseSeconds)
                 continue;
             animal.respawn -= dt;
-            if (animal.respawn <= 0 && Distance(player, animal.home) > 28 &&
-                WildlifeHomeFits(animal.home) && WildlifeCanOccupy(animal.home, false))
+            if (animal.respawn > 0 || Distance(player, animal.home) <= 28)
+                continue;
+
+            auto cells = map.NearbyOpenCells(animal.spawnAnchor, WildlifeSettings::RespawnSearchRadius);
+            std::shuffle(cells.begin(), cells.end(), random);
+            for (int cell : cells)
             {
-                animal.position = animal.home;
+                Point point = map.Center(cell);
+                if (Distance(point, animal.home) < 10 || Distance(point, player) <= 28 ||
+                    !WildlifeHomeFits(point) || !WildlifeCanOccupy(point, false))
+                    continue;
+                if (animal.species == 2 && std::none_of(bearCaves.begin(), bearCaves.end(), [&](const BearCave& cave)
+                    { return Distance(point, cave.position) <= WildlifeSettings::BearHabitatRadius; }))
+                    continue;
+                const bool crowded = std::any_of(wildlife.begin(), wildlife.end(), [&](const WildAnimal& other)
+                {
+                    return &other != &animal && Distance(point, other.home) < WildlifeSettings::MixedHomeSpacing;
+                });
+                if (crowded)
+                    continue;
+                animal.position = animal.home = animal.target = point;
                 animal.health = WildlifeSettings::Health[animal.species];
                 animal.provoked = false;
                 animal.cooldown = 3;
+                animal.harvestedAge = -1.f;
                 SetWildState(animal, WildState::Idle, 0);
+                break;
             }
+            if (animal.health <= 0)
+                animal.respawn = 5.f;
             continue;
         }
         TickWildAnimal(animal, dt);
@@ -793,7 +819,8 @@ void LevelOne::DefeatWildlife(WildAnimal& animal)
     else
     {
         animal.respawn = WildlifeSettings::RespawnSeconds[animal.species];
-        DropHuntingLoot(animal.position, 1, WildlifeSettings::Hides[animal.species]);
+        DropHuntingLoot(animal.position, 1, WildlifeSettings::Hides[animal.species],
+            static_cast<int>(&animal - wildlife.data()));
     }
     ShowPopup(animal.position, "+" + std::to_string(amount) + " 경험치", {.95f, .75f, .32f});
     Save();
@@ -864,8 +891,11 @@ void LevelOne::DrawWildlife(Renderer& r, int index)
         return;
     }
     const auto& animal = wildlife[index];
+    if (animal.health <= 0 && animal.harvestedAge >= WildlifeSettings::HarvestedCorpseSeconds)
+        return;
     Point feet = Project(animal.position);
-    r.WildAnimal(feet, animal.species, animal.clip, animal.facing, animal.age, animal.gait, animal.flash);
+    const float flash = animal.health <= 0 ? (animal.harvestedAge >= 0 ? 1.f : 0.f) : animal.flash;
+    r.WildAnimal(feet, animal.species, animal.clip, animal.facing, animal.age, animal.gait, flash);
     if (animal.health > 0 && Distance(player, animal.position) < 10)
     {
         r.Text(feet.x - 40, feet.y - 70, Species[animal.species], {.91f, .86f, .72f}, .85f);

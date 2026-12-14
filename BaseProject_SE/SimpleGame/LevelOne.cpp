@@ -922,7 +922,7 @@ void LevelOne::StartAttack()
 }
 
 // 근처 드롭은 합치고, 미회수 항목이 많으면 같은 종류의 기존 묶음을 늘림.
-void LevelOne::DropHuntingLoot(Point position, int kind, int quantity)
+void LevelOne::DropHuntingLoot(Point position, int kind, int quantity, int wildlifeIndex)
 {
     if (kind == 1 && quantity > 0 && progress.ownsSkinningKit)
         quantity += RewardSettings::SkinningKitBonus;
@@ -932,7 +932,7 @@ void LevelOne::DropHuntingLoot(Point position, int kind, int quantity)
     float best = 1000000000.f;
     for (auto it = loot.begin(); it != loot.end(); ++it)
     {
-        if (it->kind != kind)
+        if (it->kind != kind || it->wildlifeIndex != wildlifeIndex)
             continue;
         float distance = Distance(position, it->position);
         if (distance < best)
@@ -944,7 +944,7 @@ void LevelOne::DropHuntingLoot(Point position, int kind, int quantity)
     if (nearest != loot.end() && (best < 3.f || loot.size() >= 100))
         nearest->quantity = std::min(999999, nearest->quantity + quantity);
     else
-        loot.push_back({position, kind, quantity});
+        loot.push_back({position, kind, quantity, wildlifeIndex});
 }
 
 void LevelOne::Defeat(Enemy& enemy)
@@ -1233,6 +1233,8 @@ void LevelOne::Interact()
 
         if (item->quantity == 0)
         {
+            if (item->wildlifeIndex >= 0 && static_cast<size_t>(item->wildlifeIndex) < wildlife.size())
+                wildlife[item->wildlifeIndex].harvestedAge = 0.f;
             item = loot.erase(item);
         }
         else
