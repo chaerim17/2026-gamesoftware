@@ -227,33 +227,54 @@ void LevelOne::BeginWildlife()
         if (cave.placed)
             bearCaves.push_back(std::move(cave));
     }
+    // 열린 셀을 한 번만 구역별로 나눠, 큰 무리가 한쪽에 몰리지 않게 순환 배치함.
+    constexpr int columns = WildlifeSettings::DistributionColumns, rows = WildlifeSettings::DistributionRows;
+    constexpr int regionCount = columns * rows;
+    std::array<std::vector<int>, regionCount> candidates;
+    for (int cell : map.OpenCells())
+    {
+        if (map.GroundAt(cell) != LevelMap::Tile::Grass)
+            continue;
+        Point point = map.Center(cell);
+        int x = std::clamp(
+            static_cast<int>((point.x + LevelMap::Width * .5f) * columns / LevelMap::Width), 0, columns - 1);
+        int y = std::clamp(
+            static_cast<int>((point.y + LevelMap::Height * .5f) * rows / LevelMap::Height), 0, rows - 1);
+        candidates[y * columns + x].push_back(cell);
+    }
+    for (auto& region : candidates)
+        std::shuffle(region.begin(), region.end(), ecology);
     for (int species = 0; species < 3; ++species)
     {
-        int groupSize = species == 0 ? 8 : species == 1 ? 4 : 1;
-        for (int group = 0; group < WildlifeSettings::Population[species] / groupSize; ++group)
+        int groupSize = WildlifeSettings::GroupSize[species];
+        int groupCount = (WildlifeSettings::Population[species] + groupSize - 1) / groupSize;
+        for (int group = 0; group < groupCount; ++group)
         {
             Point home = {};
             bool found = false;
-            size_t first = ecology() % map.OpenCells().size();
-            // 마을과 사건 장소를 피한 야외에 무리별 서식지를 나눠 둠.
-            for (size_t step = 0; step < map.OpenCells().size(); step += 37)
+            int preferred = (group + species * 11) % regionCount;
+            for (int offset = 0; offset < regionCount && !found; ++offset)
             {
-                Point point = map.Center(map.OpenCells()[(first + step) % map.OpenCells().size()]);
-                if (!WildlifeHomeFits(point, species))
-                {
+                const auto& region = candidates[(preferred + offset) % regionCount];
+                if (region.empty())
                     continue;
-                }
-                bool separated = true;
-                for (const auto& other : wildlife)
+                size_t first = ecology() % region.size();
+                size_t attempts = std::min<size_t>(256, region.size());
+                for (size_t attempt = 0; attempt < attempts; ++attempt)
                 {
-                    if (other.species == species && Distance(point, other.home) < (species == 2 ? 30 : 24))
-                    {
-                        separated = false;
-                        break;
-                    }
-                }
-                if (separated)
-                {
+                    Point point = map.Center(region[(first + attempt) % region.size()]);
+                    if (!WildlifeHomeFits(point, species))
+                        continue;
+                    bool separated = true;
+                    for (const auto& other : wildlife)
+                        if (other.species == species &&
+                            Distance(point, other.home) < (species == 2 ? 30 : 24))
+                        {
+                            separated = false;
+                            break;
+                        }
+                    if (!separated)
+                        continue;
                     home = point;
                     found = true;
                     break;
@@ -271,7 +292,8 @@ void LevelOne::BeginWildlife()
                     placeProp(trace, species);
                 }
             }
-            for (int member = 0; member < groupSize; ++member)
+            int memberCount = std::min(groupSize, WildlifeSettings::Population[species] - group * groupSize);
+            for (int member = 0; member < memberCount; ++member)
             {
                 bool placed = false;
                 for (int attempt = 0; attempt < 80; ++attempt)
@@ -722,20 +744,7 @@ void LevelOne::DefeatWildlife(WildAnimal& animal)
     else
     {
         animal.respawn = WildlifeSettings::RespawnSeconds[animal.species];
-        auto item = std::find_if(loot.begin(),
-            loot.end(),
-            [&](const Loot& x)
-            {
-                return x.kind == 1 && Distance(x.position, animal.position) < 3;
-            });
-        if (item != loot.end())
-        {
-            item->quantity = std::min(999999, item->quantity + WildlifeSettings::Hides[animal.species]);
-        }
-        else if (loot.size() < 100)
-        {
-            loot.push_back({animal.position, 1, WildlifeSettings::Hides[animal.species]});
-        }
+        DropHuntingLoot(animal.position, 1, WildlifeSettings::Hides[animal.species]);
     }
     ShowPopup(animal.position, "+" + std::to_string(amount) + " 경험치", {.95f, .75f, .32f});
     Save();
@@ -911,11 +920,11 @@ bool LevelOne::InteractBearCave()
             else
             {
                 bearCave.claimed = true;
-                progress.herbs = std::min(999, progress.herbs + WildlifeSettings::CacheHerbs);
-                progress.salvage = std::min(999, progress.salvage + WildlifeSettings::CacheSalvage);
+                std::string items =
+                    GrantQuestItems({WildlifeSettings::CacheHerbs, 0, WildlifeSettings::CacheSalvage});
                 journal.push_back(
                     "곰의 굴 " + std::to_string(activeBearCave + 1) + " 보관함에서 약초와 고철을 회수했다.");
-                Notice("보관함 회수 · 약초 +3 · 고철 +5");
+                Notice("보관함 회수 · " + items);
                 Save();
             }
         }

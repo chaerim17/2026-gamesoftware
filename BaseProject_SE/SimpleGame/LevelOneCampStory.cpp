@@ -416,8 +416,9 @@ void LevelOne::CampStoryAction(int action)
             (FoodReturned | ClinicDelivery | Helped))
         {
             campStory.flags |= Rewarded;
+            std::string items = GrantQuestItems(RewardSettings::Camp);
             progress.AddExperience(60);
-            Notice("한 솥의 몫: 캠프를 도운 일로 경험치 60을 얻었다. 보상은 한 번만 받는다.");
+            Notice("한 솥의 몫: 캠프를 도운 일로 경험치 60을 얻었다. 보상은 한 번만 받는다. · " + items);
         }
         else
             Notice("직접 들은 캠프 사정을 J에 기록했다.");

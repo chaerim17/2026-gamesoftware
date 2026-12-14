@@ -7,6 +7,20 @@ namespace
     constexpr int HuntGoals[] = {0, 3, 0, 3, 1};
 }
 
+std::string LevelOne::GrantQuestItems(RewardSettings::Items reward)
+{
+    int herbs = std::max(0, std::min(reward.herbs, 999 - progress.herbs));
+    int hides = std::max(0, std::min(reward.hides, 999999 - progress.hides));
+    int salvage = std::max(0, std::min(reward.salvage, 999 - progress.salvage));
+    progress.herbs += herbs;
+    progress.hides += hides;
+    progress.salvage += salvage;
+    std::string summary = "약초 +" + std::to_string(herbs) + " · 가죽 +" + std::to_string(hides) +
+                          " · 고철 +" + std::to_string(salvage);
+    journal.push_back("보급품 획득 · " + summary);
+    return summary;
+}
+
 std::string LevelOne::VillageTitle(int village) const
 {
     const char* titles[] = {
@@ -18,11 +32,15 @@ std::string LevelOne::VillageDescription(int village) const
 {
     const char* descriptions[] = {
         "약초 3개를 지원하면 약초 사용 회복량이 35에서 50으로 증가합니다.\n전용 치료: 약초 1개로 생명력 완전 회복.",
-        "마을 밖 중앙 황야의 멧돼지 3마리를 사냥하세요.\n보상: 사냥 부적(맹수 피해 +2), 고철 3개. 고철은 교역 대장간에서 사용합니다.",
+        "마을 밖 중앙 황야의 멧돼지 3마리를 사냥하세요.\n보상: 사냥 부적(맹수 피해 +2)과 추가 보급품. 고철은 교역 대장간에서 사용합니다.",
         "고철 3개와 가죽 4개로 무기를 보강합니다.\n보상: 검과 창 공격력 영구 +3. 전용 교환은 가죽 1개당 약초 1개입니다.",
         "정착지 외곽 중앙 황야의 늑대 3마리를 물리치세요.\n보상: 보강 가죽옷(방어 +3). 가죽 3개를 고철 1개로 바꿀 수도 있습니다.",
         "계곡 밖 중앙 황야의 포식자 우두머리를 사냥하세요.\n보상: 수호 매듭(최대 생명력 +40). 붉은 돌진 예고를 피하고 빈틈을 노리세요."};
-    return village >= 0 && village < 5 ? descriptions[village] : "";
+    if (village < 0 || village >= 5)
+        return "";
+    const auto& items = RewardSettings::Village[village];
+    return std::string(descriptions[village]) + "\n추가 보급: 약초 " + std::to_string(items.herbs) +
+           " · 가죽 " + std::to_string(items.hides) + " · 고철 " + std::to_string(items.salvage);
 }
 
 std::string LevelOne::VillageQuestStatus(int village) const
@@ -317,10 +335,7 @@ void LevelOne::VillageAction(int action)
     }
     int maximum = progress.MaxHealth();
     state = 3;
-    if (village == 1)
-    {
-        progress.salvage = std::min(999, progress.salvage + 3);
-    }
+    std::string items = GrantQuestItems(RewardSettings::Village[village]);
     const int experience[] = {60, 80, 100, 100, 180};
     progress.AddExperience(experience[village]);
     health += progress.MaxHealth() - maximum;
@@ -331,5 +346,5 @@ void LevelOne::VillageAction(int action)
         villageActivities[village].facility,
         "플레이어가 " + VillageTitle(village) + "의 의뢰를 완료");
     Save();
-    Notice(VillageTitle(village) + ": 전용 보상 획득! 효과는 재실행 후에도 유지됩니다.");
+    Notice(VillageTitle(village) + ": 전용 보상 획득! · " + items);
 }

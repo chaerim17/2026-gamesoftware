@@ -343,8 +343,9 @@ void LevelOne::VillageLinkAction(int action)
         if (complete && villageLinksHelped && !villageLinksRewarded)
         {
             villageLinksRewarded = true;
+            std::string items = GrantQuestItems(RewardSettings::VillageLinks);
             progress.AddExperience(100);
-            Notice("다섯 마을의 약속을 이어 경험치 100을 받았다. 보상은 한 번만 지급한다.");
+            Notice("다섯 마을의 약속을 이어 경험치 100을 받았다. 보상은 한 번만 지급한다. · " + items);
         }
         else
             Notice("이 전령에게 직접 들은 운송 경위를 J에 기록했다.");

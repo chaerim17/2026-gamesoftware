@@ -695,6 +695,30 @@ void LevelOne::StartAttack()
     hitPending = true;
 }
 
+// 근처 드롭은 합치고, 미회수 항목이 많으면 같은 종류의 기존 묶음을 늘림.
+void LevelOne::DropHuntingLoot(Point position, int kind, int quantity)
+{
+    if (quantity <= 0)
+        return;
+    auto nearest = loot.end();
+    float best = 1000000000.f;
+    for (auto it = loot.begin(); it != loot.end(); ++it)
+    {
+        if (it->kind != kind)
+            continue;
+        float distance = Distance(position, it->position);
+        if (distance < best)
+        {
+            best = distance;
+            nearest = it;
+        }
+    }
+    if (nearest != loot.end() && (best < 3.f || loot.size() >= 100))
+        nearest->quantity = std::min(999999, nearest->quantity + quantity);
+    else
+        loot.push_back({position, kind, quantity});
+}
+
 void LevelOne::Defeat(Enemy& enemy)
 {
     if (enemy.settlementWolf)
@@ -717,23 +741,10 @@ void LevelOne::Defeat(Enemy& enemy)
     health += progress.MaxHealth() - previousMaximum;
     progress.kills = std::min(999999, progress.kills + 1);
 
-    // Bound uncollected drops by stacking rewards of the same item type.
-    int kind = random() % 3 == 0 ? 0 : 1;
-    if (loot.size() < 100)
-        loot.push_back({enemy.position, kind, 1});
-    else
-    {
-        auto item = std::find_if(loot.begin(),
-            loot.end(),
-            [&](const Loot& entry)
-            {
-                return entry.kind == kind;
-            });
-        if (item != loot.end())
-            item->quantity = std::min(999999, item->quantity + 1);
-        else
-            loot.push_back({enemy.position, kind, 1});
-    }
+    int species = std::max(0, std::min(enemy.kind, 1));
+    DropHuntingLoot(enemy.position, 1, RewardSettings::LegacyHides[species]);
+    if (random() % 3 == 0)
+        DropHuntingLoot(enemy.position, 0, RewardSettings::LegacyHerbs);
     ShowPopup(enemy.position, "+" + std::to_string(amount) + " 경험치", {.95f, .75f, .32f});
 
     if (gainedLevels > 0)
@@ -1874,6 +1885,7 @@ bool LevelOne::InteractJourney()
             {
                 progress.AddExperience(100);
                 progress.reunionRewarded = true;
+                Notice("첫 재회 보급품 · " + GrantQuestItems(RewardSettings::Reunion));
             }
             health = progress.MaxHealth();
             Save();

@@ -3,6 +3,7 @@
 #include "PlayerProgress.h"
 #include "Ui.h"
 #include "NpcWalking.h"
+#include "RewardSettings.h"
 #include <array>
 #include <random>
 #include <string>
@@ -318,6 +319,9 @@ class LevelOne
         int kind = 0;
         int quantity = 1;
     };
+
+    void DropHuntingLoot(Point position, int kind, int quantity);
+    std::string GrantQuestItems(RewardSettings::Items reward);
 
     struct Popup
     {

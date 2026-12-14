@@ -448,8 +448,10 @@ void LevelOne::SettlementStoryAction(int action)
             settlementStory.helped && !settlementStory.rewarded)
         {
             settlementStory.rewarded = true;
+            std::string items = GrantQuestItems(RewardSettings::Settlement);
             progress.AddExperience(80);
-            Notice("돌아올 사람의 자리를 도와 경험치 80을 받았다. 같은 보상은 반복 지급하지 않는다.");
+            Notice(
+                "돌아올 사람의 자리를 도와 경험치 80을 받았다. 같은 보상은 반복 지급하지 않는다. · " + items);
         }
         else
             Notice("직접 들은 정착지 사정을 J에 기록했다.");

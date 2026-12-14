@@ -520,6 +520,7 @@ void LevelOne::UpdateNpcStory(float dt)
                 if (story.helped && !story.rewarded && maro.relations[-1] >= -10)
                 {
                     story.rewarded = true;
+                    Notice("보급 행렬 지원 보상 · " + GrantQuestItems(RewardSettings::SupplyConvoy));
                     maro.relations[-1] += 15;
                     taren.relations[-1] += 15;
                     RememberStory(0, 1);

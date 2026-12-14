@@ -627,9 +627,11 @@ void LevelOne::HometownAction(int action)
             (Food | Repaired | Letter | Helped))
         {
             hometown.flags |= Rewarded;
+            std::string items = GrantQuestItems(RewardSettings::Hometown);
             progress.AddExperience(60);
             health = progress.MaxHealth();
-            Notice("함께한 저녁: 경험치 60을 얻고 생명력을 회복했다. 도움을 준 일은 마을에 남는다.");
+            Notice(
+                "함께한 저녁: 경험치 60을 얻고 생명력을 회복했다. 도움을 준 일은 마을에 남는다. · " + items);
         }
         else
         {

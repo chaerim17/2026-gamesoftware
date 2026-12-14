@@ -353,17 +353,18 @@ void LevelOne::UpdateCaravan(float dt)
             merchant.memory = "플레이어가 교역로의 늑대 무리를 물리쳐 주었다.";
             if (!progress.caravanRewarded)
             {
-                journal.push_back("짐수레 구조: 상인이 교역마을로 출발했다. 약초 2개와 경험치 80을 받았다.");
+                journal.push_back("짐수레 구조: 상인이 교역마을로 출발했다. 보급품 묶음과 경험치 80을 받았다.");
                 int maximum = progress.MaxHealth();
                 progress.AddExperience(80);
                 if (health > 0)
                 {
                     health += progress.MaxHealth() - maximum;
                 }
-                progress.herbs = std::min(999, progress.herbs + 2);
+                std::string items = GrantQuestItems(RewardSettings::Caravan);
                 progress.caravanRewarded = true;
                 Save();
-                Notice("상인: 덕분에 살았소! 약초를 챙기시오. 교역마을에서 봅시다. / 경험치 +80 · 약초 +2");
+                Notice(
+                    "상인: 덕분에 살았소! 보급품을 챙기시오. 교역마을에서 봅시다. / 경험치 +80 · " + items);
             }
             else
             {
