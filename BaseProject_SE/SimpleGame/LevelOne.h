@@ -119,6 +119,15 @@ class LevelOne
     bool RespawnEnemy(Enemy& enemy);
     void PlaceNpcs();
     void PlaceVillageGuards();
+
+    struct VillageGuardAlert
+    {
+        Point lastSeen{};
+        float until = 0;
+    };
+
+    std::array<VillageGuardAlert, 5> villageGuardAlerts{};
+    void AlertVillageGuards(int village, Point incident);
     bool PlanVillageGuard(int index, int hostile);
     void UpdateNpcs(float dt);
 
@@ -961,6 +970,13 @@ class LevelOne
 
     struct RoadsideParcel
     {
+        int ownerHealth = 55;
+
+        Point OwnerPosition() const
+        {
+            return {shelter.x + .4f, shelter.y - .4f};
+        }
+
         Point clue{}, shelter{}, delivery{};
         std::vector<Point> trail;
         bool placed = false, inspected = false, metOwner = false, reported = false, delivered = false;
@@ -968,6 +984,7 @@ class LevelOne
 
     void BeginRoadsideParcel();
     bool InteractRoadsideParcel();
+    void HurtRoadsideOwner();
     void DrawRoadsideParcel(Renderer& r, int item);
     void BuildJourneyTrails();
 
@@ -1124,6 +1141,7 @@ class LevelOne
 
     struct LakeEncounter
     {
+        int health = 60;
         bool placed = false, discovered = false, found = false, following = false, completed = false;
         Point camp = {}, survivor = {}, destination = {}, inspect = {};
         std::vector<Point> traces, route;
@@ -1141,6 +1159,7 @@ class LevelOne
     void BeginLakeEncounter();
     void UpdateLakeEncounter(float dt);
     bool InteractLakeEncounter();
+    void HurtLakeSurvivor();
     void DrawLakeEncounter(Renderer& renderer, int part, int index = 0);
     void MoveLakeSurvivor(Point target, float dt);
     void UpdateLakeVillageLife(float dt);
@@ -1207,6 +1226,7 @@ class LevelOne
     void StartAttack();
     void EquipWeapon(int slot);
     bool WeaponHits(Point target) const;
+    bool WeaponHitsPerson(Point target) const;
     void ResolveAttack();
     void UpdateEnemies(float dt);
     void Defeat(Enemy& enemy);

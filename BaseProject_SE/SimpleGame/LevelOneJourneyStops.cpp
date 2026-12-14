@@ -109,7 +109,8 @@ void LevelOne::UpdateJourneyStops(float dt)
         (uiTrackedQuest == 53 && progress.herbCacheHarvested) ||
         (uiTrackedQuest == 54 &&
             (caravan.stage == CaravanStage::Arrived || caravan.stage == CaravanStage::Failed)) ||
-        (uiTrackedQuest == 6 && lakeEncounter.completed) ||
+        (uiTrackedQuest == 6 &&
+            (lakeEncounter.completed || lakeEncounter.health <= 0 || lakeEncounter.trust == 0)) ||
         (uiTrackedQuest == 16 &&
             (roadsideParcel.delivered || (roadsideParcel.reported && !roadsideParcel.metOwner)));
     if (uiTrackedQuest >= 40 && uiTrackedQuest < 40 + static_cast<int>(bearCaves.size()))

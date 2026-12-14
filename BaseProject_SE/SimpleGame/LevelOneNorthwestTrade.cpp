@@ -1,4 +1,4 @@
-﻿#include "stdafx.h"
+#include "stdafx.h"
 #include "LevelOne.h"
 #include "TradeRouteSettings.h"
 #include "../Resource/Baked/TradeRouteLayout.h"
@@ -62,7 +62,7 @@ bool LevelOne::SetTradeProp(int slot, int asset)
         for (const auto& n : npcs)
             if (n.health > 0 && overlaps(n.position))
                 return false;
-        if (lakeEncounter.placed && overlaps(lakeEncounter.survivor))
+        if (lakeEncounter.placed && lakeEncounter.health > 0 && overlaps(lakeEncounter.survivor))
             return false;
         for (const auto& actor : banditCamp.actors)
             if (actor.health > 0 && overlaps(actor.position))

@@ -1,4 +1,4 @@
-﻿#include "stdafx.h"
+#include "stdafx.h"
 #include "LevelOne.h"
 #include "../Resource/Baked/AnimationLayout.h"
 #include <algorithm>
@@ -347,7 +347,8 @@ bool LevelOne::InteractExploration()
                 progress.salvage < RewardSettings::ShelterRepairSalvage)
             {
                 Notice("쉼터 수선에 가죽 " + std::to_string(RewardSettings::ShelterRepairHides) +
-                    "개와 고철 " + std::to_string(RewardSettings::ShelterRepairSalvage) + "개가 필요합니다.");
+                       "개와 고철 " + std::to_string(RewardSettings::ShelterRepairSalvage) +
+                       "개가 필요합니다.");
                 return true;
             }
             progress.hides -= RewardSettings::ShelterRepairHides;
@@ -455,12 +456,47 @@ void LevelOne::BeginLakeEncounter()
     }
 }
 
+void LevelOne::HurtLakeSurvivor()
+{
+    auto& event = lakeEncounter;
+    if (!event.placed || event.health <= 0 || !WeaponHitsPerson(event.survivor))
+        return;
+    const int damage = std::min(event.health, progress.Attack());
+    event.health -= damage;
+    event.found = event.discovered = true;
+    event.following = event.walking = false;
+    event.trust = 0;
+    event.care = 0;
+    event.route.clear();
+    ShowPopup(event.survivor, std::to_string(damage), {1, .4f, .3f});
+    if (event.health == 0)
+    {
+        journal.push_back("호숫가 생존자가 플레이어의 공격으로 사망했다.");
+        Notice("호숫가 생존자 사망");
+    }
+    else
+    {
+        event.memory = "저를 공격한 사람과는 함께 갈 수 없어요.";
+    }
+    NpcEvent("survivor_harm",
+        -1,
+        -2,
+        event.survivor,
+        event.health > 0 ? "생존자가 공격당해 동행을 중단했다." : "공격당한 생존자가 사망했다.");
+}
+
 bool LevelOne::InteractLakeEncounter()
 {
     if (!lakeEncounter.placed)
         return false;
     if (Distance(player, lakeEncounter.survivor) < 2.5f && map.ClearLine(player, lakeEncounter.survivor))
     {
+        if (lakeEncounter.health <= 0 || lakeEncounter.trust == 0)
+        {
+            Notice(
+                lakeEncounter.health <= 0 ? "생존자는 이미 숨을 거뒀다." : "생존자: 더 가까이 오지 마세요.");
+            return true;
+        }
         if (lakeEncounter.completed)
         {
             int nearby = NearestNpc();
@@ -479,8 +515,10 @@ bool LevelOne::InteractLakeEncounter()
             lakeEncounter.found = true;
             journal.push_back("호숫가의 빈 야영지: 부상자를 찾았다. 고향 치료소로 함께 돌아갈 수 있다.");
         }
-        Notice(lakeEncounter.following ? "생존자: 너무 앞서가진 말아 줘요. 발소리를 놓치면 다시 혼자가 된 것 같아서요. [가까이서 길 안내]"
-                                       : "생존자: 여기 있을게요. 돌아오면 먼저 불러 줘요. [E로 동행 재개]");
+        Notice(
+            lakeEncounter.following
+                ? "생존자: 너무 앞서가진 말아 줘요. 발소리를 놓치면 다시 혼자가 된 것 같아서요. [가까이서 길 안내]"
+                : "생존자: 여기 있을게요. 돌아오면 먼저 불러 줘요. [E로 동행 재개]");
         return true;
     }
     if (Distance(player, lakeEncounter.inspect) < 2.5f && map.ClearLine(player, lakeEncounter.inspect))
@@ -494,7 +532,7 @@ bool LevelOne::InteractLakeEncounter()
 
 void LevelOne::UpdateLakeEncounter(float dt)
 {
-    if (!lakeEncounter.placed)
+    if (!lakeEncounter.placed || lakeEncounter.health <= 0)
         return;
     auto& event = lakeEncounter;
     event.walking = false;
@@ -592,6 +630,11 @@ void LevelOne::DrawLakeEncounter(Renderer& r, int part, int index)
     else if (part == 23)
     {
         Point p = Project(event.survivor);
+        if (event.health <= 0)
+        {
+            r.Text(p.x - 32, p.y - 20, "생존자 사망", {.75f, .55f, .45f}, .8f);
+            return;
+        }
         r.SoftShadow(p, 10, 5, 25, .8f);
         r.SurvivorCharacter(p, event.direction, event.gait, event.walking, event.treated, event.walkDiagonal);
         if (Distance(player, event.survivor) < 16)
@@ -637,7 +680,7 @@ void LevelOne::DrawLakeEncounter(Renderer& r, int part, int index)
 bool LevelOne::CareLakeSurvivor(int index, float dt)
 {
     auto& event = lakeEncounter;
-    if (!event.completed || event.treated || !event.settled)
+    if (event.health <= 0 || !event.completed || event.treated || !event.settled)
         return false;
     auto& healer = npcs[index];
     if (healer.health <= 0 || healer.supplies <= 0 || healer.relations[-1] < -10)
@@ -771,8 +814,8 @@ void LevelOne::UpdateLakeVillageLife(float dt)
 std::string LevelOne::LakeSurvivorDescription() const
 {
     const auto& event = lakeEncounter;
-    const char* words = event.trust <= 0
-        ? "가까이 오지 말아요. 치료하던 사람을 해치는 걸 보고 어떻게 안심하겠어요."
+    const char* words =
+        event.trust <= 0 ? "가까이 오지 말아요. 치료하던 사람을 해치는 걸 보고 어떻게 안심하겠어요."
         : !event.treated
             ? "아직 물가 소리만 들으면 몸이 굳어요. 지금은 잠깐 눈을 감아도 되겠죠?"
             : "조금씩 손을 쓰니 숨만 세고 있지는 않게 되네요. 다 나았다는 말은 아직 못 하겠어요.";

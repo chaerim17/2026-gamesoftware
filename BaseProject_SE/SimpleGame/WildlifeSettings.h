@@ -2,7 +2,7 @@
 
 namespace WildlifeSettings
 {
-    constexpr int Population[] = {960, 480, 96};
+    constexpr int Population[] = {840, 420, 84};
     constexpr int GroupSize[] = {4, 3, 1};
     constexpr int DistributionColumns = 10, DistributionRows = 10;
     constexpr int Health[] = {28, 84, 160, 460};

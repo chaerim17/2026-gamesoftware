@@ -177,6 +177,7 @@ void LevelOne::RestartWorld(const std::function<void(const char*, float)>& loadi
     residentTalks = {};
     residentTalkTurn = 0;
     residentTalkLastSpoken.clear();
+    villageGuardAlerts = {};
     uiHits.clear();
     uiSignature.clear();
     uiQuestList = {};
@@ -822,6 +823,8 @@ void LevelOne::ResolveAttack()
     HurtCheckpoint();
     HurtCommunityScene();
     HurtSurveyGuides();
+    HurtLakeSurvivor();
+    HurtRoadsideOwner();
 
     for (Enemy& enemy : enemies)
     {
@@ -851,7 +854,7 @@ void LevelOne::ResolveAttack()
     for (size_t i = 0; i < npcs.size(); ++i)
     {
         const auto& npc = npcs[i];
-        if (npc.health <= 0 || !WeaponHits(npc.position) || !map.ClearLine(player, npc.position))
+        if (npc.health <= 0 || !WeaponHitsPerson(npc.position))
             continue;
         HurtNpc(static_cast<int>(i), -1, progress.Attack());
     }
@@ -2220,11 +2223,11 @@ void LevelOne::EquipWeapon(int slot)
 bool LevelOne::WeaponHits(Point target) const
 {
     Point delta = {target.x - player.x, target.y - player.y};
-    float distance = Distance(player, target);
-    if (distance > progress.AttackReach())
-    {
+    const float squaredDistance = delta.x * delta.x + delta.y * delta.y;
+    const float reach = progress.AttackReach();
+    if (squaredDistance > reach * reach)
         return false;
-    }
+    const float distance = std::sqrt(squaredDistance);
     float forward = delta.x * attackAim.x + delta.y * attackAim.y;
     if (progress.equippedWeapon == PlayerProgress::Weapon::Spear)
     {
@@ -2232,6 +2235,23 @@ bool LevelOne::WeaponHits(Point target) const
         return distance <= .5f || (forward >= 0 && side <= .65f);
     }
     return distance <= .4f || forward >= distance * .38f;
+}
+
+bool LevelOne::WeaponHitsPerson(Point target) const
+{
+    const float reach = progress.AttackReach() + .35f;
+    Point delta = {target.x - player.x, target.y - player.y};
+    if (delta.x * delta.x + delta.y * delta.y > reach * reach)
+        return false;
+    if (WeaponHits(target) && CombatClearLine(player, target))
+        return true;
+    for (Point offset : {Point{-.35f, 0}, Point{.35f, 0}, Point{0, -.35f}, Point{0, .35f}})
+    {
+        Point edge = {target.x + offset.x, target.y + offset.y};
+        if (WeaponHits(edge) && CombatClearLine(player, edge) && map.ClearLine(edge, target))
+            return true;
+    }
+    return false;
 }
 
 void LevelOne::RestoreJourney()

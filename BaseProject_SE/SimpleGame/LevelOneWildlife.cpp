@@ -831,14 +831,18 @@ void LevelOne::HurtWildlife()
         auto box = WildlifeResources::Bodies[animal.species];
         float angle = animal.facing * 1.57079632679f;
         float dx = player.x - animal.position.x, dy = player.y - animal.position.y;
-        float x = std::cos(angle) * dx - std::sin(angle) * dy;
-        float y = std::sin(angle) * dx + std::cos(angle) * dy;
+        const float extent = std::hypot(std::fabs(box.x) + box.hx, std::fabs(box.y) + box.hy);
+        const float reach = progress.AttackReach() + extent;
+        if (dx * dx + dy * dy > reach * reach)
+            return;
+        const float cosine = std::cos(angle), sine = std::sin(angle);
+        float x = cosine * dx - sine * dy;
+        float y = sine * dx + cosine * dy;
         x = std::max(box.x - box.hx, std::min(box.x + box.hx, x));
         y = std::max(box.y - box.hy, std::min(box.y + box.hy, y));
-        Point nearest = {animal.position.x + std::cos(angle) * x + std::sin(angle) * y,
-            animal.position.y - std::sin(angle) * x + std::cos(angle) * y};
-        bool line = bearCave.inside ? CaveClearLine(player, nearest) : CombatClearLine(player, nearest);
-        if ((!WeaponHits(animal.position) && !WeaponHits(nearest)) || !line)
+        Point nearest = {
+            animal.position.x + cosine * x + sine * y, animal.position.y - sine * x + cosine * y};
+        if ((!WeaponHits(animal.position) && !WeaponHits(nearest)) || !CombatClearLine(player, nearest))
         {
             return;
         }

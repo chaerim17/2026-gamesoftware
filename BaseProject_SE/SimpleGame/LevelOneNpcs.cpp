@@ -270,8 +270,8 @@ void LevelOne::NpcEvent(const char* type, int actor, int target, Point position,
         n.knowledgeTravel = 0;
         n.knowledgeVillage = map.VillageAt(n.position);
         bool protector = n.service == 2 || n.service == 4 || n.service == 8;
-        if (protector && event.type == "attack" && actor != static_cast<int>(i) && target >= 0 &&
-            npcs[target].service != 9)
+        if ((protector || (actor == -1 && n.village >= 0)) && event.type == "attack" &&
+            actor != static_cast<int>(i) && target >= 0 && npcs[target].service != 9)
         {
             n.relations[actor] -= 20;
             n.timer = 0;
@@ -326,6 +326,8 @@ void LevelOne::HurtNpc(int target, int actor, int damage)
     std::string attacker = actor == -1 ? "플레이어" : npcs[actor].name;
     ShowPopup(n.position, std::to_string(damage), {1, .5f, .3f});
     NpcEvent("attack", actor, target, n.position, attacker + "이 " + n.name + " 공격");
+    if (actor == -1 && n.guardDuty)
+        AlertVillageGuards(n.village, player);
     if (n.health == 0)
     {
         n.action = "사망";
@@ -1687,6 +1689,23 @@ void LevelOne::PlaceVillageGuards()
     }
 }
 
+void LevelOne::AlertVillageGuards(int village, Point incident)
+{
+    if (village < 0 || village >= static_cast<int>(villageGuardAlerts.size()))
+        return;
+    auto& alert = villageGuardAlerts[village];
+    bool firstCall = alert.until <= clock;
+    alert = {incident, clock + 22.f};
+    if (!firstCall)
+        return;
+    int responding = 0;
+    for (auto& guard : npcs)
+        if (guard.guardDuty && guard.village == village && guard.health >= 30)
+            guard.timer = .08f * responding++;
+    if (responding > 0)
+        Notice("경비가 공격당했다. 같은 마을의 경비들이 출동한다.");
+}
+
 bool LevelOne::PlanVillageGuard(int index, int hostile)
 {
     auto& n = npcs[index];
@@ -1703,6 +1722,30 @@ bool LevelOne::PlanVillageGuard(int index, int hostile)
         if (Distance(n.position, n.guardStation) < 1)
             n.health = std::min(45, n.health + 2);
         return true;
+    }
+    if (n.village >= 0 && n.village < static_cast<int>(villageGuardAlerts.size()))
+    {
+        auto& alert = villageGuardAlerts[n.village];
+        const auto& village = map.Villages()[n.village];
+        const float patrolLimit = village.radius + 22.f;
+        if (clock < alert.until &&
+            (map.VillageAt(n.position) == n.village || Distance(n.position, village.center) < patrolLimit))
+        {
+            const bool seesPlayer =
+                health > 0 && !PlayerOnLookout() &&
+                (map.VillageAt(player) == n.village || Distance(player, village.center) < patrolLimit) &&
+                Distance(n.position, player) < 16.f && map.ClearLine(n.position, player);
+            n.action = seesPlayer ? "공격자 추격" : "경비 피격 현장 수색";
+            n.reason = "같은 마을 경비의 지원 요청";
+            if (seesPlayer)
+            {
+                alert.lastSeen = player;
+                alert.until = clock + 22.f;
+                n.targetNpc = -1;
+            }
+            SetNpcTarget(n, alert.lastSeen);
+            return true;
+        }
     }
     if (hostile != -2)
     {

@@ -1,4 +1,4 @@
-﻿#include "stdafx.h"
+#include "stdafx.h"
 #include "LevelOne.h"
 #include <algorithm>
 #include <cmath>
@@ -86,7 +86,7 @@ void LevelOne::BeginWarriorCamp()
 void LevelOne::HurtCampGuard()
 {
     auto& camp = warriorCamp;
-    if (!camp.placed || camp.health <= 0 || !WeaponHits(camp.guard) || !CombatClearLine(player, camp.guard))
+    if (!camp.placed || camp.health <= 0 || !WeaponHitsPerson(camp.guard))
     {
         return;
     }

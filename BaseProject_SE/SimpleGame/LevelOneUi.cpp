@@ -393,11 +393,13 @@ std::vector<LevelOne::UiQuest> LevelOne::UiQuests(bool details) const
     if (lakeEncounter.discovered || lakeEncounter.found || lakeEncounter.completed)
         result.push_back({6,
             lakeEncounter.found || lakeEncounter.completed ? "호숫가의 생존자" : "호숫가에 남은 흔적",
-            lakeEncounter.completed   ? "고향 치료사에게 인계함"
-            : !lakeEncounter.found    ? "야영지 주변 흔적을 따라 남아 있는 사람이 있는지 확인"
-            : lakeEncounter.following ? (healerAvailable ? npcs[healer].name + "에게 생존자 인계하기"
-                                                         : "생존자를 인계할 치료사를 만날 수 없습니다.")
-                                      : "생존자가 기다리는 곳으로 돌아가기",
+            lakeEncounter.health <= 0  ? "생존자 사망"
+            : lakeEncounter.trust == 0 ? "생존자가 접근을 거부함"
+            : lakeEncounter.completed  ? "고향 치료사에게 인계함"
+            : !lakeEncounter.found     ? "야영지 주변 흔적을 따라 남아 있는 사람이 있는지 확인"
+            : lakeEncounter.following  ? (healerAvailable ? npcs[healer].name + "에게 생존자 인계하기"
+                                                          : "생존자를 인계할 치료사를 만날 수 없습니다.")
+                                       : "생존자가 기다리는 곳으로 돌아가기",
             details ? lakeEncounter.completed ? lakeEncounter.memory
                       : lakeEncounter.found
                           ? "호숫가에서 다친 사람을 만났다. 안전한 곳까지 동행시킬 수 있다."
@@ -406,8 +408,9 @@ std::vector<LevelOne::UiQuest> LevelOne::UiQuests(bool details) const
             lakeEncounter.following && healerAvailable ? npcs[healer].position
             : !lakeEncounter.found                     ? lakeEncounter.inspect
                                                        : lakeEncounter.survivor,
-            lakeEncounter.completed,
-            !lakeEncounter.following || healerAvailable});
+            lakeEncounter.completed || lakeEncounter.health <= 0,
+            lakeEncounter.health > 0 && lakeEncounter.trust > 0 &&
+                (!lakeEncounter.following || healerAvailable)});
     if (NorthwestKnown(0) || NorthwestKnown(1) || NorthwestKnown(2) || banditCamp.patrolSeen ||
         banditCamp.bypassSeen)
     {
@@ -488,12 +491,13 @@ std::vector<LevelOne::UiQuest> LevelOne::UiQuests(bool details) const
     if (parcel.placed && (parcel.inspected || parcel.metOwner))
         result.push_back({16,
             "길가에 남겨진 짐",
-            parcel.delivered  ? "교역마을에 짐을 인계했다."
-            : parcel.metOwner ? "교역마을 접수처에 짐을 인계하기"
-            : parcel.reported ? "제보 완료 · 원하면 쉼터를 더 조사할 수 있다."
-                              : "옆길의 쉼터 조사 또는 교역마을 접수처에 제보",
+            parcel.delivered          ? "교역마을에 짐을 인계했다."
+            : parcel.metOwner         ? "교역마을 접수처에 짐을 인계하기"
+            : parcel.reported         ? "제보 완료 · 원하면 쉼터를 더 조사할 수 있다."
+            : parcel.ownerHealth < 55 ? "교역마을 접수처에 짐 위치 제보"
+                                      : "옆길의 쉼터 조사 또는 교역마을 접수처에 제보",
             "",
-            parcel.metOwner ? parcel.delivery : parcel.shelter,
+            (parcel.metOwner || parcel.ownerHealth < 55) ? parcel.delivery : parcel.shelter,
             parcel.delivered || (parcel.reported && !parcel.metOwner),
             true});
     auto alive = [&](int npc)

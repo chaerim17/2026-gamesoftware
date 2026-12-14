@@ -1,4 +1,4 @@
-﻿#include "stdafx.h"
+#include "stdafx.h"
 #include "LevelOne.h"
 #include "../Resource/Baked/SurveyLayout.h"
 #include <algorithm>
@@ -432,8 +432,7 @@ void LevelOne::HurtSurveyGuides()
 {
     for (auto& guide : settlementSurvey.guides)
     {
-        if (guide.placed && guide.health > 0 && WeaponHits(guide.position) &&
-            CombatClearLine(player, guide.position))
+        if (guide.placed && guide.health > 0 && WeaponHitsPerson(guide.position))
         {
             guide.health = std::max(0, guide.health - progress.Attack());
             guide.afraid = true;

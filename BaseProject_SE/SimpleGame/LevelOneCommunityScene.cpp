@@ -1,4 +1,4 @@
-﻿#include "stdafx.h"
+#include "stdafx.h"
 #include "LevelOne.h"
 #include "../Resource/Baked/CommunityLayout.h"
 #include "../Resource/Baked/CommunityBounds.h"
@@ -479,8 +479,8 @@ bool LevelOne::InteractCommunityScene()
             ReportDeparturePreparation(true);
             return true;
         }
-        if (actor == 2 && (journeyStage == JourneyStage::SurveyReturn ||
-                             journeyStage == JourneyStage::JourneyPreparation))
+        if (actor == 2 &&
+            (journeyStage == JourneyStage::SurveyReturn || journeyStage == JourneyStage::JourneyPreparation))
         {
             ReportSettlementSurvey(true);
             return true;
@@ -511,8 +511,7 @@ void LevelOne::HurtCommunityScene()
     }
     for (unsigned i = 0; i < scene.positions.size(); ++i)
     {
-        if (scene.health[i] <= 0 || !WeaponHits(scene.positions[i]) ||
-            !CombatClearLine(player, scene.positions[i]))
+        if (scene.health[i] <= 0 || !WeaponHitsPerson(scene.positions[i]))
         {
             continue;
         }

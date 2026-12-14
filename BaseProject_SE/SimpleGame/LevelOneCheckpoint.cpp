@@ -1,4 +1,4 @@
-﻿#include "stdafx.h"
+#include "stdafx.h"
 #include "LevelOne.h"
 #include "../Resource/Baked/CheckpointLayout.h"
 #include <algorithm>
@@ -189,8 +189,7 @@ void LevelOne::HurtCheckpoint()
     bool hit = false;
     for (unsigned i = 0; i < checkpoint.guards.size(); ++i)
     {
-        if (checkpoint.health[i] <= 0 || !WeaponHits(checkpoint.guards[i]) ||
-            !CombatClearLine(player, checkpoint.guards[i]))
+        if (checkpoint.health[i] <= 0 || !WeaponHitsPerson(checkpoint.guards[i]))
         {
             continue;
         }
