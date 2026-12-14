@@ -229,9 +229,27 @@ void LevelOne::NpcEvent(const char* type, int actor, int target, Point position,
         campStory.flags |= 4u;
     WorldEvent event = {nextWorldEvent++, actor, target, clock, type, text, position};
     worldEvents.push_back(event);
-    if (event.type == "inquiry" || event.type == "trade" || event.type == "heal")
-        UiAmbientLine(actor, text);
     int village = map.VillageAt(position);
+    if (village >= 0 && actor >= 0 && target >= 0 && actor != target &&
+        actor < static_cast<int>(npcs.size()) && target < static_cast<int>(npcs.size()) &&
+        Distance(npcs[actor].position, npcs[target].position) < 12.f)
+    {
+        if (event.type == "trade")
+            StartResidentTalk(village, actor, target, "맡긴 물건은 여기 있소.", "잘 받았소. 고맙소.", true);
+        else if (event.type == "heal")
+            StartResidentTalk(
+                village, actor, target, "상처를 봤으니 오늘은 무리하지 마시오.", "덕분에 한결 낫소.", true);
+        else if (event.type == "inquiry")
+            StartResidentTalk(village,
+                actor,
+                target,
+                "혹시 지나가는 사람들 소식을 들었소?",
+                "새 소식이 들리면 전하겠소.",
+                true);
+        else if (event.type == "route_report")
+            StartResidentTalk(
+                village, actor, target, "길목을 돌아보고 왔소.", "어디까지 확인했는지 말해 주시오.", true);
+    }
     if (village >= 0)
         moodEvents.push_back({clock, village, type});
     if (worldEvents.size() > 64)
@@ -599,6 +617,13 @@ void LevelOne::UpdateNpcs(float dt)
                     }
                 }
             }
+        }
+        int talkPartner = ResidentTalkPartner(static_cast<int>(i));
+        if (talkPartner >= 0)
+        {
+            Point other = npcs[talkPartner].position;
+            n.direction = Renderer::WalkingFacing({other.x - n.position.x, other.y - n.position.y});
+            continue;
         }
         // Move along a field rebuilt at most once per decision interval.
         bool meeting = n.targetNpc >= 0 && n.relations[n.targetNpc] >= -10 &&
@@ -1501,6 +1526,8 @@ void LevelOne::SeparateNpcs(float dt)
         auto& n = npcs[i];
         if (n.health <= 0)
             continue;
+        if (ResidentTalkPartner(static_cast<int>(i)) >= 0)
+            continue;
         n.navigationAge += dt;
         if (n.navigationAge >= 4)
         {
@@ -1726,4 +1753,241 @@ bool LevelOne::PlanVillageGuard(int index, int hostile)
         SetNpcTarget(n, n.guardPatrol[n.guardStep]);
     }
     return true;
+}
+
+bool LevelOne::CanResidentsTalk(int speaker, int listener) const
+{
+    auto eligible = [&](int index)
+    {
+        return index >= 0 && index < static_cast<int>(npcs.size()) && npcs[index].health > 0 &&
+               npcs[index].service != 9 && npcs[index].targetEnemy < 0 && npcs[index].targetNpc != -1;
+    };
+    if (speaker == listener || !eligible(speaker) || !eligible(listener))
+        return false;
+    const auto& a = npcs[speaker];
+    const auto& b = npcs[listener];
+    auto hostile = [](const Npc& person, int other)
+    {
+        auto relation = person.relations.find(other);
+        return relation != person.relations.end() && relation->second < -10;
+    };
+    return !hostile(a, listener) && !hostile(b, speaker) && Distance(a.position, b.position) <= 3.5f &&
+           map.ClearLine(a.position, b.position);
+}
+
+int LevelOne::ResidentTalkPartner(int actor) const
+{
+    for (const auto& talk : residentTalks)
+    {
+        if (talk.listener < 0 || clock >= talk.nextAt || (actor != talk.speaker && actor != talk.listener))
+            continue;
+        if (CanResidentsTalk(talk.speaker, talk.listener))
+            return actor == talk.speaker ? talk.listener : talk.speaker;
+    }
+    return -1;
+}
+
+void LevelOne::StartResidentTalk(
+    int village, int speaker, int listener, const char* line, const char* reply, bool witnessedAction)
+{
+    auto& talk = residentTalks[village];
+    if (!CanResidentsTalk(speaker, listener) ||
+        (!witnessedAction && (talk.listener >= 0 || clock < talk.nextAt)))
+        return;
+    auto name = [&](int index)
+    {
+        const auto& full = npcs[index].name;
+        auto divider = full.find(" · ");
+        return divider == std::string::npos ? full : full.substr(divider + std::string(" · ").size());
+    };
+    residentTalkLastSpoken.resize(npcs.size(), -1000.f);
+    residentTalkLastSpoken[speaker] = residentTalkLastSpoken[listener] = clock;
+    talk = {speaker, listener, clock + 4.5f, clock + 10.5f, name(speaker) + ", " + reply};
+    UiAmbientLine(speaker, name(listener) + ", " + line, 4.5f, listener);
+}
+
+void LevelOne::UpdateResidentTalks()
+{
+    struct Exchange
+    {
+        const char* line;
+        const char* reply;
+    };
+
+    static constexpr Exchange lines[5][4] = {
+        {{"솥에 장작이 더 필요하겠소.", "마른 가지를 모아 두면 쓰기 좋겠소."},
+            {"텃밭 흙이 제법 말랐소.", "해가 기울면 물 주기 좋겠군."},
+            {"늦게 돌아올 사람 몫도 남겨 둡시다.", "저녁에 다시 솥을 살펴보겠소."},
+            {"천막 끈이 느슨해졌소.", "바람이 세지기 전에 묶어야겠군."}},
+        {{"새 들보는 어디에 올리는 게 좋겠소?", "옛집 문 쪽부터 받쳐 보면 어떻소?"},
+            {"비 오기 전에 판자를 들여놓읍시다.", "젖은 나무로는 일이 더디겠소."},
+            {"저녁 식사 때 다들 볼 수 있겠소?", "일이 끝난 사람부터 모이면 되겠소."},
+            {"이 집 문턱을 기억하오?", "그럼, 장화가 늘 거기에 걸렸지."}},
+        {{"고철과 가죽은 따로 쌓아 둡시다.", "주문이 들어오면 찾기 쉬울 거요."},
+            {"수레가 지나갈 자리를 비워 둡시다.", "짐은 가판대 옆에 두면 되겠소."},
+            {"대장간 불이 언제 잦아들겠소?", "남은 주문을 마치면 쉬지 않겠소?"},
+            {"이 끈은 한 번 더 매야겠소.", "길에서 풀리면 큰일이니 그럽시다."}},
+        {{"들것을 어디에 두는 게 좋겠소?", "문 가까이에 두면 바로 꺼낼 수 있소."},
+            {"밭두렁에 물이 고이더군.", "비가 오기 전에 배수로를 살펴봅시다."},
+            {"숲길에서 서로 떨어지지 맙시다.", "갈림길마다 뒤를 돌아보겠소."},
+            {"이쪽은 밤이면 바람이 세오.", "잠자리는 담 가까이 옮기는 게 좋겠군."}},
+        {{"개울 쪽 돌이 미끄럽소.", "짐이 무거우면 목교로 건넙시다."},
+            {"밭에 먼저 물을 댈까요?", "아랫집에도 흘러갈 몫을 남겨 둡시다."},
+            {"돌담 위에 놓인 돌이 흔들리오.", "아이들이 지나기 전에 살펴야겠소."},
+            {"아침에 징검돌을 건너봤소?", "물이 불면 큰 다리로 돌아가는 편이 좋소."}}};
+    static constexpr Exchange localExtra[5][4] = {
+        {{"빈 자루는 버리지 말고 접어 둡시다.", "다음 배급에 다시 쓸 수 있겠군."},
+            {"화덕 옆에 젖은 장작이 섞여 있소.", "마른 것만 골라 냅시다."},
+            {"빈 물통을 먼저 가져갈까요?", "치료소 옆 물통도 같이 챙깁시다."},
+            {"아이들이 천막 사이에서 놀더군.", "수레가 드나드는 쪽은 알려줘야겠소."}},
+        {{"톱날에 나무진이 붙었소.", "점심 전에 닦아 두면 일하기 좋겠군."},
+            {"창틀은 무슨 나무로 짤까요?", "뒤틀리지 않은 판자부터 골라봅시다."},
+            {"그루터기 옆에 새싹이 돋았더군.", "거기는 밟지 않게 돌을 놓아둡시다."},
+            {"오늘은 지붕보다 문짝을 손보겠소.", "문이 닫혀야 밤바람도 덜 들겠군."}},
+        {{"저울 추를 한 번 맞춰 봅시다.", "빈 접시부터 올려 보시오."},
+            {"짐마다 주인을 표시해 뒀소?", "마지막 꾸러미에만 끈을 매면 되오."},
+            {"빈 수레는 창고 뒤로 뺄까요?", "성문에서 돌아오는 수레가 지나가겠군."},
+            {"창고 바닥에 물이 들었소.", "가죽 더미부터 받침 위에 올립시다."}},
+        {{"공방에 바늘 하나 남았소?", "작은 바늘은 천 주머니에 두었소."},
+            {"밭 입구의 돌을 옮길까요?", "짐 나르는 데 걸리지 않게 한쪽으로 둡시다."},
+            {"물통 받침이 기울었소.", "밑에 납작한 돌을 받쳐야겠군."},
+            {"빈집 벽 틈으로 바람이 든다오.", "마른 풀을 모아 막아 봅시다."}},
+        {{"개울가 밧줄이 물에 닿겠소.", "낮은 말뚝에서 풀어 높이 매지요."},
+            {"밭으로 가는 물이 얕아졌소.", "위쪽 수로에 잎이 쌓였는지 보겠소."},
+            {"돌계단 첫 칸이 흔들리오.", "짐은 내려놓고 손부터 봅시다."},
+            {"다리 밑으로 나뭇가지가 걸렸소.", "물살이 잦아들 때 끌어냅시다."}}};
+    static constexpr Exchange guards[] = {
+        {"교대 전에 성문 바깥을 확인했소?", "다음 순찰도 같은 곳부터 살피겠소."},
+        {"숲쪽 길에는 혼자 내려가지 마시오.", "시야가 끊기는 곳은 둘이 살피겠소."},
+        {"수레가 들어올 때 보행자를 먼저 비켜 주시오.", "문 양쪽을 나눠 보겠소."},
+        {"교대가 늦으면 여기서 기다리시오.", "다음 보초가 올 때까지 자리를 지키겠소."},
+        {"밖에서 짐승을 보면 바로 알리시오.", "주민이 먼저 물러날 길부터 열겠소."},
+        {"문 앞에 쌓인 짐은 바깥으로 빼지 맙시다.", "통행을 막지 않는 안쪽에 두겠소."},
+        {"순찰에서 돌아오면 물 한 모금 마시오.", "당신이 문을 보는 동안만 쉬겠소."},
+        {"어두워지면 동료 목소리를 먼저 확인하시오.", "혼자 판단해서 문을 열지 않겠소."}};
+
+    struct NamedExchange
+    {
+        int speaker, listener;
+        Exchange exchange;
+    };
+
+    const NamedExchange special[5][3] = {
+        {{campStory.actors[0],
+             campStory.actors[1],
+             {"배급은 누가 먼저 필요하오?", "치료 중인 사람 몫부터 부탁하오."}},
+            {campStory.actors[1],
+                campStory.actors[3],
+                {"상처가 당기면 짐을 내려놓으시오.", "숨이 차기 전에 쉬어 가겠소."}},
+            {campStory.actors[2],
+                campStory.actors[0],
+                {"숲에 나갈 몫은 한 끼면 되오.", "돌아올 사람 몫도 계산해 두겠소."}}},
+        {{hometown.actors[0],
+             hometown.actors[1],
+             {"나무를 드는 일은 언제 다시 할 수 있겠소?", "붕대가 젖지 않는 가벼운 일부터 하시오."}},
+            {hometown.actors[2],
+                hometown.actors[0],
+                {"길가의 판자는 안쪽으로 옮길까요?", "문 오른쪽에 두면 내가 자를 수 있소."}},
+            {hometown.actors[1],
+                hometown.actors[3],
+                {"전언은 몸이 좀 나아지면 해도 되오.", "잊기 전에 누군가에게 말하고 싶소."}}},
+        {{marketStory.actors[0],
+             marketStory.actors[1],
+             {"어느 주문에 손부터 댈까요?", "받을 사람이 얼마나 기다렸는지 살펴봅시다."}},
+            {marketStory.actors[1],
+                marketStory.actors[2],
+                {"짐을 다 실었어도 끈부터 확인하시오.", "출발 전에 손으로 한 번 더 당겨 보겠소."}},
+            {marketStory.actors[2],
+                marketStory.actors[3],
+                {"짐이 늦으면 어디까지 마중 나오겠소?", "성문을 오래 비울 순 없으니 입구에서 기다리겠소."}}},
+        {{settlementStory.actors[0],
+             settlementStory.actors[2],
+             {"귀환로에서 쓸 들것을 챙길까요?", "끈을 확인하고 가져가시오."}},
+            {settlementStory.actors[3],
+                settlementStory.actors[0],
+                {"돌아오는 길을 어디서 기다리면 되오?", "문 밖으로 멀리 나가지는 마시오."}},
+            {settlementStory.actors[2],
+                settlementStory.actors[1],
+                {"들것은 다음에도 쓸 수 있게 남겨 둘 거요.",
+                    "나처럼 다친 사람이 오면 바로 찾을 수 있겠군."}}},
+        {{valleyStory.actors[2],
+             valleyStory.actors[3],
+             {"물길부터 살피러 갈까요?", "제 밭만 물을 받지 않게 살펴주시오."}},
+            {valleyStory.actors[0],
+                valleyStory.actors[2],
+                {"쉼터와 물길에 돌이 얼마나 들겠소?", "먼저 무너진 범위를 보고 말씀드리겠소."}},
+            {valleyStory.actors[3],
+                valleyStory.actors[0],
+                {"씨앗은 언제 나눠 받으면 되오?", "심을 흙과 물길부터 같이 살펴봅시다."}}}};
+    residentTalkLastSpoken.resize(npcs.size(), -1000.f);
+    for (auto& talk : residentTalks)
+        if (talk.listener >= 0)
+        {
+            if (clock >= talk.nextAt || !CanResidentsTalk(talk.speaker, talk.listener))
+                talk.listener = -1;
+            else if (!talk.reply.empty() && clock >= talk.replyAt)
+            {
+                UiAmbientLine(talk.listener, talk.reply, talk.nextAt - clock, talk.speaker);
+                talk.reply.clear();
+            }
+        }
+
+    const int playerVillage = map.VillageAt(player);
+    for (int village = 0; village < static_cast<int>(residentTalks.size()); ++village)
+    {
+        auto& talk = residentTalks[village];
+        if (talk.listener >= 0 || clock < talk.nextAt)
+            continue;
+
+        std::vector<int> residents;
+        for (int index = 0; index < static_cast<int>(npcs.size()); ++index)
+            if (npcs[index].health > 0 && map.VillageAt(npcs[index].position) == village)
+                residents.push_back(index);
+        const bool local = playerVillage == village;
+        const size_t turn = residentTalkTurn++;
+        int speaker = -1, listener = -1;
+        float best = -1e9f;
+        const Exchange* chosen = nullptr;
+        for (int a : residents)
+            for (int b : residents)
+            {
+                if (a == b || ResidentTalkPartner(a) >= 0 || ResidentTalkPartner(b) >= 0 ||
+                    !CanResidentsTalk(a, b))
+                    continue;
+                const Exchange* exchange = nullptr;
+                for (const auto& entry : special[village])
+                    if (a == entry.speaker && b == entry.listener)
+                    {
+                        exchange = &entry.exchange;
+                        break;
+                    }
+
+                // 최근 참여한 쌍은 순서를 양보하고, 화면에 보이는 쌍과 역할 대화에는 소폭 가점을 줌.
+                float score = -std::max(residentTalkLastSpoken[a], residentTalkLastSpoken[b]) -
+                              .25f * std::min(residentTalkLastSpoken[a], residentTalkLastSpoken[b]);
+                if (local && Visible(npcs[a].position, 0.f) && Visible(npcs[b].position, 0.f))
+                    score += 20.f;
+                if (exchange || (npcs[a].guardDuty && npcs[b].guardDuty))
+                    score += 8.f;
+                score -= Distance(npcs[a].position, npcs[b].position) * .2f;
+                if (score > best)
+                {
+                    best = score;
+                    speaker = a;
+                    listener = b;
+                    chosen = exchange;
+                }
+            }
+        if (speaker < 0)
+        {
+            talk.nextAt = clock + 1.f + village * .15f;
+            continue;
+        }
+        size_t topic = turn % 8;
+        if (!chosen)
+            chosen = npcs[speaker].guardDuty && npcs[listener].guardDuty ? &guards[topic]
+                     : topic < 4                                         ? &lines[village][topic]
+                                                                         : &localExtra[village][topic - 4];
+        StartResidentTalk(village, speaker, listener, chosen->line, chosen->reply);
+    }
 }

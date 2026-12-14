@@ -1,4 +1,4 @@
-﻿#include "stdafx.h"
+#include "stdafx.h"
 #include "LevelOne.h"
 #include <algorithm>
 #include <cmath>
@@ -105,8 +105,8 @@ void LevelOne::BeginHometown()
         int base = 12 + actor * 14;
         float x = ReadFloat(data[base + 3]), y = ReadFloat(data[base + 4]);
         valid = valid && hometown.actors[actor] >= 0 && data[base] <= 100 && data[base + 1] <= 100 &&
-                data[base + 2] <= 100000 && std::isfinite(x) && std::isfinite(y) && std::fabs(x) < LevelMap::Width * .5f &&
-                std::fabs(y) < LevelMap::Height * .5f;
+                data[base + 2] <= 100000 && std::isfinite(x) && std::isfinite(y) &&
+                std::fabs(x) < LevelMap::Width * .5f && std::fabs(y) < LevelMap::Height * .5f;
         for (int field = 6; field <= 12; ++field)
         {
             valid = valid && data[base + field] <= 200;
@@ -236,6 +236,22 @@ void LevelOne::HometownEvent(unsigned flag, int actor, int target, const std::st
         npcs[actor].relations[target] = std::min(100, npcs[actor].relations[target] + 8);
     }
     NpcEvent("cooperation", actor, target, npcs[actor].position, text);
+    if (flag == Food && target >= 0)
+        StartResidentTalk(1,
+            actor,
+            target,
+            "저녁에 보탤 식량을 가져왔소.",
+            "고맙소. 아직 못 먹은 사람들 몫부터 챙기겠소.",
+            true);
+    else if (flag == Letter && target >= 0)
+        StartResidentTalk(1, actor, target, "전할 소식이 있소.", "듣고 있소. 천천히 말해 주시오.", true);
+    else if ((flag == CourierWell || flag == BuilderWell) && target >= 0)
+        StartResidentTalk(1,
+            actor,
+            target,
+            "붕대를 갈았으니 오늘은 무리하지 마시오.",
+            "알겠소. 덕분에 한결 나아졌소.",
+            true);
     if (Distance(player, npcs[actor].position) < 15 && map.ClearLine(player, npcs[actor].position))
     {
         journal.push_back("남은 사람들의 저녁: " + text);

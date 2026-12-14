@@ -174,6 +174,9 @@ void LevelOne::RestartWorld(const std::function<void(const char*, float)>& loadi
 {
     uiRecords.clear();
     uiSpeech.clear();
+    residentTalks = {};
+    residentTalkTurn = 0;
+    residentTalkLastSpoken.clear();
     uiHits.clear();
     uiSignature.clear();
     uiQuestList = {};
@@ -1331,6 +1334,7 @@ void LevelOne::Update(float dt)
 
     UpdateEnemies(dt);
     UpdateNpcs(dt);
+    UpdateResidentTalks();
     UpdateHometown(dt);
     UpdateNpcStory(dt);
     UpdateCaravan(dt);

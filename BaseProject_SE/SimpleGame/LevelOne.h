@@ -121,6 +121,26 @@ class LevelOne
     void PlaceVillageGuards();
     bool PlanVillageGuard(int index, int hostile);
     void UpdateNpcs(float dt);
+
+    struct ResidentTalk
+    {
+        int speaker = -1, listener = -1;
+        float replyAt = 0, nextAt = 0;
+        std::string reply;
+    };
+
+    std::array<ResidentTalk, 5> residentTalks{};
+    size_t residentTalkTurn = 0;
+    std::vector<float> residentTalkLastSpoken;
+    bool CanResidentsTalk(int speaker, int listener) const;
+    int ResidentTalkPartner(int actor) const;
+    void StartResidentTalk(int village,
+        int speaker,
+        int listener,
+        const char* line,
+        const char* reply,
+        bool witnessedAction = false);
+    void UpdateResidentTalks();
     void RecordNpcMovement(Npc& npc, Point previous);
     void SetNpcRoutine(int npc);
     void InitializeNpcDaily();
@@ -1247,6 +1267,7 @@ class LevelOne
         int actor;
         std::string text;
         float until;
+        int partner;
     };
 
     std::vector<UiSpeech> uiSpeech;
@@ -1276,7 +1297,7 @@ class LevelOne
     void DrawUiRecords(Renderer& r);
     void DrawUiHelp(Renderer& r);
     void DrawUiAmbient(Renderer& r);
-    void UiAmbientLine(int actor, const std::string& text);
+    void UiAmbientLine(int actor, const std::string& text, float duration = 6.f, int partner = -1);
     void UiAddRecord(const std::string& title, const std::string& text);
     void OpenDialogue(const std::string& speaker, const std::string& text);
     bool UiTrackedTarget(Point& target) const;

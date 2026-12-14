@@ -1779,20 +1779,21 @@ void LevelOne::DrawHud(Renderer& r)
         Ui::Label(r, 350, 674, "진행 저장 실패 · 실행 폴더의 쓰기 권한을 확인하세요.", {1, .43f, .26f}, 1.1f);
 }
 
-void LevelOne::UiAmbientLine(int actor, const std::string& text)
+void LevelOne::UiAmbientLine(int actor, const std::string& text, float duration, int partner)
 {
-    if (actor < 0 || actor >= static_cast<int>(npcs.size()) || text.empty() || bearCave.inside)
+    if (actor < 0 || actor >= static_cast<int>(npcs.size()) || text.empty())
         return;
     const auto& n = npcs[actor];
-    if (n.health <= 0 || Distance(player, n.position) > 8 || !map.ClearLine(player, n.position))
+    if (n.health <= 0)
         return;
     for (const auto& line : uiSpeech)
         if (line.actor == actor && line.text == text && line.until > clock)
             return;
     if (uiSpeech.size() >= 32)
         uiSpeech.erase(uiSpeech.begin());
-    uiSpeech.push_back({actor, text, clock + 6});
-    UiAddRecord("주변에서 들은 말 · " + n.name, text);
+    uiSpeech.push_back({actor, text, clock + duration, partner});
+    if (!bearCave.inside && Distance(player, n.position) < 12 && map.ClearLine(player, n.position))
+        UiAddRecord("주변에서 들은 말 · " + n.name, text);
 }
 
 void LevelOne::DrawUiAmbient(Renderer& r)
@@ -1801,29 +1802,58 @@ void LevelOne::DrawUiAmbient(Renderer& r)
                        uiSpeech.end(),
                        [&](const UiSpeech& s)
                        {
-                           return s.until <= clock;
+                           return s.until <= clock ||
+                                  (s.partner >= 0 && ResidentTalkPartner(s.actor) != s.partner);
                        }),
         uiSpeech.end());
     std::vector<Ui::Bounds> occupied;
-    for (auto it = uiSpeech.rbegin(); it != uiSpeech.rend() && occupied.size() < 2; ++it)
+    for (auto it = uiSpeech.rbegin(); it != uiSpeech.rend() && occupied.size() < 3; ++it)
     {
         if (it->actor < 0 || it->actor >= static_cast<int>(npcs.size()))
             continue;
         const auto& n = npcs[it->actor];
-        if (n.health <= 0 || Distance(player, n.position) > 8 || !map.ClearLine(player, n.position))
+        if (n.health <= 0 || !Visible(n.position, 0.f))
+            continue;
+        if (it->partner >= 0 &&
+            (it->partner >= static_cast<int>(npcs.size()) || !Visible(npcs[it->partner].position, 0.f)))
             continue;
         Point p = Project(n.position, 97);
-        auto text = Ui::LayoutText(r, n.name + "\n" + it->text, 254, 1.f);
-        Ui::Bounds box{p.x - 139, p.y - 50, 278, std::min(95.f, text.Height() + 20)};
-        if (box.x < 320 || box.x + box.width > 900 || box.y < 215 || box.y + box.height > 570)
-            continue;
-        bool collision = false;
-        for (const auto& b : occupied)
-            collision = collision || Overlap(b, box);
-        if (collision)
-            continue;
-        Ui::Panel(r, box);
-        text.Draw(r, {box.x + 12, box.y + 8, 254, 76});
+        auto text = Ui::LayoutText(r, it->text, 218, 1.f);
+        float height = text.Height() + 16.f;
+        Ui::Bounds box{};
+        bool fits = false;
+        for (float offset : {0.f, -125.f, 125.f, -210.f, 210.f})
+        {
+            box = {std::clamp(p.x - 120.f + offset, 12.f, 1028.f),
+                std::clamp(p.y - height - 12.f, 108.f, 726.f - height),
+                240.f,
+                height};
+            if (std::fabs(p.x - (box.x + 120.f)) > 235.f || std::fabs(p.y - (box.y + box.height)) > 100.f ||
+                Overlap(box, uiTrackerBounds) || (showMap && Overlap(box, {1032.f, 24.f, 236.f, 214.f})))
+                continue;
+            fits = std::none_of(occupied.begin(),
+                occupied.end(),
+                [&](const Ui::Bounds& other)
+                {
+                    return Overlap(other, box);
+                });
+            if (fits)
+                break;
+        }
+        if (!fits)
+        {
+            if (!occupied.empty())
+                continue;
+            // 주변 대화가 HUD 뒤에서 통째로 사라지지 않도록 아래쪽에 띄움.
+            box = {std::clamp(p.x - 120.f, 12.f, 1028.f), 650.f - height, 240.f, height};
+            p.y = std::clamp(p.y, 612.f, 670.f);
+        }
+        const Color bubble{.07f, .10f, .08f, .95f};
+        const float tail = std::clamp(p.x, box.x + 10.f, box.x + box.width - 10.f);
+        const float bottom = box.y + box.height;
+        r.Triangle({tail - 6.f, bottom - 1.f}, {tail + 6.f, bottom - 1.f}, {p.x, p.y}, bubble);
+        r.Rect(box.x, box.y, box.width, box.height, bubble);
+        text.Draw(r, {box.x + 11.f, box.y + 8.f, 218.f, height - 12.f});
         occupied.push_back(box);
     }
 }

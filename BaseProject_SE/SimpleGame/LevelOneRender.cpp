@@ -50,6 +50,17 @@ void LevelOne::DrawWorld(Renderer& r)
     };
 
     std::vector<DrawItem> items;
+
+    struct NpcLabel
+    {
+        Point feet;
+        std::string text;
+        float distance;
+        bool major;
+    };
+
+    std::vector<NpcLabel> npcLabels;
+    std::vector<Ui::Bounds> labelBounds;
     auto groundProject = [&](Point p)
     {
         return Project(p, (map.GroundHeightAt(p) - map.WalkHeightAt(p)) * 40.f);
@@ -673,6 +684,7 @@ void LevelOne::DrawWorld(Renderer& r)
                 r.Model(ModelKind::StoryBaggage, {p.x + 27 + i * 12.f, p.y + 12}, .24f);
             if (Distance(player, hometown.worksite) < 10)
             {
+                labelBounds.push_back({p.x - 74, p.y - 130, 170, 42});
                 r.Text(p.x - 55,
                     p.y - 110,
                     (hometown.flags & 8) ? "함께 먹는 저녁 자리" : "무크의 공동 재건터",
@@ -1096,14 +1108,7 @@ void LevelOne::DrawWorld(Renderer& r)
                 size_t separator = label.find(" · ");
                 if (!major && separator != std::string::npos)
                     label = label.substr(separator + std::string(" · ").size());
-                r.Text(p.x - 35, p.y - 80, label, {.9f, .85f, .67f}, .9f);
-            }
-            if ((IsStoryActor(item.index) || IsHometownActor(item.index) || IsCampActor(item.index) ||
-                    IsMarketActor(item.index) || IsSettlementActor(item.index) || IsValleyActor(item.index) ||
-                    IsVillageCourier(item.index)) &&
-                Distance(player, npc.position) < 9)
-            {
-                r.Text(p.x - 70, p.y - 105, npc.action, {.96f, .78f, .48f}, .9f);
+                npcLabels.push_back({p, std::move(label), Distance(player, npc.position), major});
             }
             if (npc.health < 100)
                 Bar(r, p.x - 20, p.y - 56, 40, 4, npc.health / 100.f, {.85f, .3f, .2f});
@@ -1118,6 +1123,29 @@ void LevelOne::DrawWorld(Renderer& r)
             r.Model(ModelKind::Camp, p);
             r.Flame(p);
         }
+    }
+
+    std::stable_sort(npcLabels.begin(),
+        npcLabels.end(),
+        [](const NpcLabel& a, const NpcLabel& b)
+        {
+            return a.major != b.major ? a.major : a.distance < b.distance;
+        });
+    for (const auto& label : npcLabels)
+    {
+        float width = r.TextWidth(label.text, .9f);
+        Ui::Bounds box{label.feet.x - width * .5f - 4, label.feet.y - 84, width + 8, 19};
+        const bool overlaps = std::any_of(labelBounds.begin(),
+            labelBounds.end(),
+            [&](const Ui::Bounds& other)
+            {
+                return box.x < other.x + other.width && box.x + box.width > other.x &&
+                       box.y < other.y + other.height && box.y + box.height > other.y;
+            });
+        if (overlaps)
+            continue;
+        r.Text(box.x + 4, box.y + 4, label.text, {.9f, .85f, .67f}, .9f);
+        labelBounds.push_back(box);
     }
 
     for (const auto& village : map.Villages())
