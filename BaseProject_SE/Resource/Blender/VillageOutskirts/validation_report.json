@@ -1,0 +1,17 @@
+{
+  "status": "passed",
+  "sets": 5,
+  "parts": 44,
+  "visual_glbs": 51,
+  "blocking_glbs": 23,
+  "walkable_glbs": 12,
+  "checks": [
+    "unit scale and finite geometry",
+    "zero module origins",
+    "preview and collision excluded from visual files",
+    "blocking and walkable geometry separated",
+    "2m/4m connector heights",
+    "identical 2m/4m stream end sections",
+    "water/ground patches have no collision"
+  ]
+}

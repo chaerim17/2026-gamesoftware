@@ -1,4 +1,4 @@
-﻿#include "stdafx.h"
+#include "stdafx.h"
 #include "LevelOne.h"
 #include "StoryTrailSettings.h"
 #include <algorithm>
@@ -129,25 +129,33 @@ LevelOne::UiConversation LevelOne::UiDialogue() const
             {
                 int rank = progress.EquippedUpgrade();
                 int cost = RewardSettings::WeaponUpgradeSalvage + rank;
-                add(3, std::string(progress.WeaponName()) + " 보강 +" + std::to_string(rank) +
-                        " · 가죽 " + std::to_string(RewardSettings::WeaponUpgradeHides) +
-                        " · 고철 " + std::to_string(cost),
-                    rank >= RewardSettings::WeaponUpgradeLimit ? "최대 보강 단계" :
-                    progress.hides < RewardSettings::WeaponUpgradeHides || progress.salvage < cost
-                        ? "재료 부족" : "");
+                add(3,
+                    std::string(progress.WeaponName()) + " 보강 +" + std::to_string(rank) + " · 가죽 " +
+                        std::to_string(RewardSettings::WeaponUpgradeHides) + " · 고철 " +
+                        std::to_string(cost),
+                    rank >= RewardSettings::WeaponUpgradeLimit ? "최대 보강 단계"
+                    : progress.hides < RewardSettings::WeaponUpgradeHides || progress.salvage < cost
+                        ? "재료 부족"
+                        : "");
             }
             else if (selectedVillage == 3)
-                add(3, "야전 응급주머니 제작 · 가죽 " + std::to_string(RewardSettings::FieldPouchHides) +
+                add(3,
+                    "야전 응급주머니 제작 · 가죽 " + std::to_string(RewardSettings::FieldPouchHides) +
                         " · 약초 " + std::to_string(RewardSettings::FieldPouchHerbs),
-                    progress.fieldPouches >= RewardSettings::FieldPouchLimit ? "보유 한도 도달" :
-                    progress.hides < RewardSettings::FieldPouchHides || progress.herbs < RewardSettings::FieldPouchHerbs
-                        ? "재료 부족" : "");
+                    progress.fieldPouches >= RewardSettings::FieldPouchLimit ? "보유 한도 도달"
+                    : progress.hides < RewardSettings::FieldPouchHides ||
+                            progress.herbs < RewardSettings::FieldPouchHerbs
+                        ? "재료 부족"
+                        : "");
             if (selectedVillage == 3)
-                add(4, "손질 도구 제작 · 가죽 " + std::to_string(RewardSettings::SkinningKitHides) +
-                        " · 고철 " + std::to_string(RewardSettings::SkinningKitSalvage),
-                    progress.ownsSkinningKit ? "이미 보유 중" :
-                    progress.hides < RewardSettings::SkinningKitHides || progress.salvage < RewardSettings::SkinningKitSalvage
-                        ? "재료 부족" : "");
+                add(4,
+                    "손질 도구 제작 · 가죽 " + std::to_string(RewardSettings::SkinningKitHides) + " · 고철 " +
+                        std::to_string(RewardSettings::SkinningKitSalvage),
+                    progress.ownsSkinningKit ? "이미 보유 중"
+                    : progress.hides < RewardSettings::SkinningKitHides ||
+                            progress.salvage < RewardSettings::SkinningKitSalvage
+                        ? "재료 부족"
+                        : "");
             break;
         case Panel::NpcPlan:
             if (selectedStoryActor < 0 || selectedStoryActor >= 3)
@@ -176,8 +184,7 @@ LevelOne::UiConversation LevelOne::UiDialogue() const
             add(4, "무크에게 고철 2개 지원", need(progress.salvage, 2));
             add(5, "가죽 2개를 공동 식량으로 교환", need(progress.hides, 2));
             add(6, "사정 기록 · 공동 저녁 확인");
-            if (hometown.selected == VillageWorkNpc(0) && villageWork[0].placed &&
-                !villageWork[0].finished)
+            if (hometown.selected == VillageWorkNpc(0) && villageWork[0].placed && !villageWork[0].finished)
                 add(7, villageWork[0].accepted ? "작업 위치 다시 확인" : "집 수리 돕기");
             break;
         case Panel::CampStory:
@@ -235,9 +242,11 @@ LevelOne::UiConversation LevelOne::UiDialogue() const
             add(6, "사정 기록 · 도움 결과 확인");
             break;
         case Panel::VillageLinks:
-            d.title = selectedVillageLink >= 0 && selectedVillageLink < static_cast<int>(villageLinks.size()) &&
-                villageLinks[selectedVillageLink].courier >= 0
-                ? npcs[villageLinks[selectedVillageLink].courier].name : "전령";
+            d.title = selectedVillageLink >= 0 &&
+                              selectedVillageLink < static_cast<int>(villageLinks.size()) &&
+                              villageLinks[selectedVillageLink].courier >= 0
+                          ? npcs[villageLinks[selectedVillageLink].courier].name
+                          : "전령";
             d.body = VillageLinkDescription();
             add(1, "직접 들은 경위 기록 · 회신 보상 확인");
             add(2, "전령의 운반에 동행 약속");
@@ -299,7 +308,8 @@ std::vector<LevelOne::UiQuest> LevelOne::UiQuests(bool details) const
             : lakeEncounter.following ? "생존자와 고향 치료사에게 돌아가기"
                                       : "생존자가 기다리는 곳으로 돌아가기",
             details ? lakeEncounter.memory : "",
-            lakeEncounter.completed || lakeEncounter.following ? lakeEncounter.destination : lakeEncounter.survivor,
+            lakeEncounter.completed || lakeEncounter.following ? lakeEncounter.destination
+                                                               : lakeEncounter.survivor,
             lakeEncounter.completed,
             true});
     if (NorthwestKnown(0) || NorthwestKnown(1) || NorthwestKnown(2) || banditCamp.patrolSeen ||
@@ -352,13 +362,16 @@ std::vector<LevelOne::UiQuest> LevelOne::UiQuests(bool details) const
             true});
     const auto& parcel = roadsideParcel;
     if (parcel.placed && (parcel.inspected || parcel.metOwner))
-        result.push_back({16, "길가에 남겨진 짐",
-            parcel.delivered ? "교역마을에 짐을 인계했다."
+        result.push_back({16,
+            "길가에 남겨진 짐",
+            parcel.delivered  ? "교역마을에 짐을 인계했다."
             : parcel.metOwner ? "교역마을 접수처에 짐을 인계하기"
             : parcel.reported ? "제보 완료 · 원하면 쉼터를 더 조사할 수 있다."
                               : "옆길의 쉼터 조사 또는 교역마을 접수처에 제보",
-            "", parcel.metOwner ? parcel.delivery : parcel.shelter,
-            parcel.delivered || (parcel.reported && !parcel.metOwner), true});
+            "",
+            parcel.metOwner ? parcel.delivery : parcel.shelter,
+            parcel.delivered || (parcel.reported && !parcel.metOwner),
+            true});
     const char* workTitles[] = {"고향의 집 수리", "교역마을 주문품 마무리", "갈림길 들것 정비"};
     const char* workObjectives[] = {"고철 2개를 가져가 집 앞에서 E로 수리",
         "고철 2개와 가죽 1개를 가져가 작업대에서 E로 마무리",
@@ -367,8 +380,13 @@ std::vector<LevelOne::UiQuest> LevelOne::UiQuests(bool details) const
     {
         const auto& work = villageWork[job];
         if (work.accepted)
-            result.push_back({20 + job, workTitles[job],
-                work.finished ? "작업을 마쳤다." : workObjectives[job], "", work.site, work.finished, true});
+            result.push_back({20 + job,
+                workTitles[job],
+                work.finished ? "작업을 마쳤다." : workObjectives[job],
+                "",
+                work.site,
+                work.finished,
+                true});
     }
     return result;
 }
@@ -540,13 +558,17 @@ void LevelOne::DrawUiJournal(Renderer& r)
 
 std::vector<int> LevelOne::InventoryItems() const
 {
-    const int counts[] = {progress.herbs, progress.hides, progress.salvage, progress.fieldPouches, progress.ownsSkinningKit ? 1 : 0};
+    const int counts[] = {progress.herbs,
+        progress.hides,
+        progress.salvage,
+        progress.fieldPouches,
+        progress.ownsSkinningKit ? 1 : 0};
     std::vector<int> items;
     for (int item = 0; item < 5; ++item)
     {
         bool usable = item == 0 || item == 3;
-        if (counts[item] > 0 && (uiCategory == 0 || (uiCategory == 1 && usable) ||
-                                                   (uiCategory == 2 && !usable)))
+        if (counts[item] > 0 &&
+            (uiCategory == 0 || (uiCategory == 1 && usable) || (uiCategory == 2 && !usable)))
             items.push_back(item);
     }
     return items;
@@ -583,7 +605,11 @@ void LevelOne::DrawUiInventory(Renderer& r)
         uiHits.push_back({b, 610 + i});
     }
     const char* names[] = {"약초", "가죽", "고철", "응급주머니", "손질 도구"};
-    int counts[] = {progress.herbs, progress.hides, progress.salvage, progress.fieldPouches, progress.ownsSkinningKit ? 1 : 0};
+    int counts[] = {progress.herbs,
+        progress.hides,
+        progress.salvage,
+        progress.fieldPouches,
+        progress.ownsSkinningKit ? 1 : 0};
     auto items = InventoryItems();
     uiItemList.Normalize(static_cast<int>(items.size()), 12);
     Ui::Panel(r, {284, 188, 560, 541});
@@ -649,12 +675,22 @@ void LevelOne::DrawUiInventory(Renderer& r)
     std::string description =
         item == 0   ? "상처를 다스리는 약초.\n\n생명력 " + std::to_string(progress.HerbHealing()) + " 회복"
         : item == 1 ? "사냥으로 얻은 가죽.\n마을 거래와 의뢰의 재료로 쓰입니다."
-        : item == 3 ? "가죽으로 감싼 야전 응급주머니.\n\n생명력 " + std::to_string(RewardSettings::FieldPouchHealing) + " 회복"
+        : item == 3 ? "가죽으로 감싼 야전 응급주머니.\n\n생명력 " +
+                          std::to_string(RewardSettings::FieldPouchHealing) + " 회복"
         : item == 4 ? "가지고 있으면 일반 사냥 드롭에서 가죽 " +
-                        std::to_string(RewardSettings::SkinningKitBonus) + "개를 더 얻습니다."
+                          std::to_string(RewardSettings::SkinningKitBonus) + "개를 더 얻습니다."
                     : "수거한 금속 자재.\n마을 의뢰와 장비 보강에 쓰입니다.";
     Ui::LayoutText(r, description, 322, 1.6f).Draw(r, {882, 270, 322, 240});
-    Ui::Label(r, 882, 654, item == 3 ? "Enter 사용" : item == 0 ? "F 또는 Enter 사용" : item == 4 ? "소지 효과" : "제출과 거래는 현장에서", Gold, 1.1f, 322);
+    Ui::Label(r,
+        882,
+        654,
+        item == 3   ? "Enter 사용"
+        : item == 0 ? "F 또는 Enter 사용"
+        : item == 4 ? "소지 효과"
+                    : "제출과 거래는 현장에서",
+        Gold,
+        1.1f,
+        322);
     if (item == 0)
         uiHits.push_back({{876, 640, 344, 50}, 620});
     else if (item == 3)
@@ -1250,8 +1286,8 @@ void LevelOne::DrawHud(Renderer& r)
             else
             {
                 float direct = Distance(player, q.target);
-                bool nearby = direct <= StoryTrailSettings::DestinationDistance &&
-                              map.ClearLine(player, q.target);
+                bool nearby =
+                    direct <= StoryTrailSettings::DestinationDistance && map.ClearLine(player, q.target);
                 Point next = q.target;
                 std::string status = nearby ? "목적지 근처" : "목적지 방향";
                 std::string distanceLabel = "직선 거리 ";
@@ -1260,7 +1296,8 @@ void LevelOne::DrawHud(Renderer& r)
                 if (!nearby && active >= 0)
                 {
                     const auto& path = journeyTrails[active].path;
-                    if (!path.empty() && Distance(path.back(), q.target) <= StoryTrailSettings::DestinationDistance)
+                    if (!path.empty() &&
+                        Distance(path.back(), q.target) <= StoryTrailSettings::DestinationDistance)
                     {
                         float nearest = StoryTrailSettings::RejoinDistance;
                         size_t join = path.size();
@@ -1307,16 +1344,23 @@ void LevelOne::DrawHud(Renderer& r)
                         int village = q.id - 1;
                         if (NearbyVillageFacility() == village)
                             action = VillageQuestReady(village) ? "E 시설 열기 → 1 보상 받기"
-                                                               : "E 시설에서 의뢰 확인";
+                                                                : "E 시설에서 의뢰 확인";
                     }
                     else if (q.id == 0)
                     {
                         int site = NearbyStorySite();
                         if (site >= 0 && Distance(storySites[site], q.target) < 1.f)
                         {
-                            const char* actions[] = {"화덕 조사", "버려진 짐 조사", "피난 전언 조사",
-                                "전령의 짐 조사", "보급품 확인", "불씨 표식 확인", "행렬 장부 조사",
-                                "거래 명세 조사", "출입 기록 조사", "길목 조사"};
+                            const char* actions[] = {"화덕 조사",
+                                "버려진 짐 조사",
+                                "피난 전언 조사",
+                                "전령의 짐 조사",
+                                "보급품 확인",
+                                "불씨 표식 확인",
+                                "행렬 장부 조사",
+                                "거래 명세 조사",
+                                "출입 기록 조사",
+                                "길목 조사"};
                             action = std::string("E ") + actions[site];
                         }
                         else
@@ -1341,9 +1385,13 @@ void LevelOne::DrawHud(Renderer& r)
                 }
                 Ui::Label(r, 970, guideY, status, nearby ? Cream : Gold, 1.25f, 260);
                 if (!distanceLabel.empty())
-                    Ui::Label(r, 970, guideY + 23,
+                    Ui::Label(r,
+                        970,
+                        guideY + 23,
                         distanceLabel + std::to_string(static_cast<int>(std::ceil(remaining))) + "칸",
-                        Cream, 1.2f, 260);
+                        Cream,
+                        1.2f,
+                        260);
             }
             Ui::Label(r, 940, top + height - 26, "J  여정 보기", Muted, 1.2f);
             break;
@@ -1401,11 +1449,13 @@ void LevelOne::DrawHud(Renderer& r)
             lootNear = true;
     int landmark = NearbyLandmark(), facility = NearbyVillageFacility(), npc = NearestNpc();
     if (landmark >= 0)
-        prompt = landmark == 0   ? (lookoutElevation > 0 ? "지름길 내려가기" : "감시탑 오르기")
-                 : landmark == 1 ? (progress.restCampEnabled ? "쉼터에서 휴식" :
-                     "쉼터 수선 · 가죽 " + std::to_string(RewardSettings::ShelterRepairHides) +
-                     " · 고철 " + std::to_string(RewardSettings::ShelterRepairSalvage))
-                                 : "약초 채집";
+        prompt = landmark == 0 ? (lookoutElevation > 0 ? "지름길 내려가기" : "감시탑 오르기")
+                 : landmark == 1
+                     ? (progress.restCampEnabled
+                               ? "쉼터에서 휴식"
+                               : "쉼터 수선 · 가죽 " + std::to_string(RewardSettings::ShelterRepairHides) +
+                                     " · 고철 " + std::to_string(RewardSettings::ShelterRepairSalvage))
+                     : "약초 채집";
     else if (facility >= 0)
         prompt = VillageTitle(facility);
     else if (NearbyStorySite() >= 0)
@@ -1559,18 +1609,39 @@ void LevelOne::DrawWorldMap(Renderer& r)
             Ui::Label(r, p.x + 6, p.y - 12, village.name, Cream, .85f);
         }
 
-    enum class SiteStatus { Open, Resolved, Reward, Discovered };
+    std::array<bool, 5> shownOutskirts{};
+    const char* outskirtsNames[] = {
+        "피난 숲길", "벌목·재건 작업장", "교역 운반로", "밭두렁·둔덕", "개울 횡단 구간"};
+    for (const auto& prop : map.OutskirtsProps())
+        if (!shownOutskirts[prop.village] && MapExplored(prop.position))
+        {
+            shownOutskirts[prop.village] = true;
+            Point p = position(prop.position);
+            r.Rect(p.x - 2, p.y - 2, 4, 4, {.63f, .78f, .56f});
+            Ui::Label(r, p.x + 5, p.y + 3, outskirtsNames[prop.village], {.63f, .78f, .56f}, .75f);
+        }
+
+    enum class SiteStatus
+    {
+        Open,
+        Resolved,
+        Reward,
+        Discovered
+    };
     const Color green{.49f, .87f, .54f}, violet{.76f, .62f, .95f};
     float row = 188.f;
     int siteNumber = 0;
     Ui::Label(r, 900, 151, "발견한 탐험 장소", Gold, 1.45f);
     auto site = [&](Point world, const std::string& name, SiteStatus status)
     {
-        Color color = status == SiteStatus::Reward ? green : status == SiteStatus::Resolved ? Muted :
-                      status == SiteStatus::Discovered ? violet : Gold;
-        const char* state = status == SiteStatus::Reward ? "보상 남음" :
-                            status == SiteStatus::Resolved ? "해결" :
-                            status == SiteStatus::Discovered ? "발견" : "미해결";
+        Color color = status == SiteStatus::Reward       ? green
+                      : status == SiteStatus::Resolved   ? Muted
+                      : status == SiteStatus::Discovered ? violet
+                                                         : Gold;
+        const char* state = status == SiteStatus::Reward       ? "보상 남음"
+                            : status == SiteStatus::Resolved   ? "해결"
+                            : status == SiteStatus::Discovered ? "발견"
+                                                               : "미해결";
         Point p = position(world);
         std::string number = std::to_string(++siteNumber);
         r.Ellipse(p.x, p.y, 5, 5, color, 8);
@@ -1585,29 +1656,36 @@ void LevelOne::DrawWorldMap(Renderer& r)
     if (NorthwestKnown(2))
     {
         auto state = NorthwestProgress();
-        site(northwestRegion.sites[2], "폐허 산성",
-            state == FortressProgress::Complete ? SiteStatus::Resolved :
-            state == FortressProgress::Reward ? SiteStatus::Reward : SiteStatus::Open);
+        site(northwestRegion.sites[2],
+            "폐허 산성",
+            state == FortressProgress::Complete ? SiteStatus::Resolved
+            : state == FortressProgress::Reward ? SiteStatus::Reward
+                                                : SiteStatus::Open);
     }
     for (size_t i = 0; i < bearCaves.size(); ++i)
     {
         const auto& cave = bearCave.inside && activeBearCave == static_cast<int>(i) ? bearCave : bearCaves[i];
         if (cave.placed && cave.discovered)
-            site(cave.position, "곰의 굴 " + std::to_string(i + 1),
-                cave.claimed ? SiteStatus::Resolved : cave.cleared ? SiteStatus::Reward : SiteStatus::Open);
+            site(cave.position,
+                "곰의 굴 " + std::to_string(i + 1),
+                cave.claimed   ? SiteStatus::Resolved
+                : cave.cleared ? SiteStatus::Reward
+                               : SiteStatus::Open);
     }
     if (lakeEncounter.discovered)
-        site(lakeEncounter.camp, "호숫가 야영지",
+        site(lakeEncounter.camp,
+            "호숫가 야영지",
             lakeEncounter.completed ? SiteStatus::Resolved : SiteStatus::Open);
     const auto& parcel = roadsideParcel;
-    SiteStatus parcelStatus = parcel.delivered || (parcel.reported && !parcel.metOwner) ?
-        SiteStatus::Resolved : SiteStatus::Open;
+    SiteStatus parcelStatus =
+        parcel.delivered || (parcel.reported && !parcel.metOwner) ? SiteStatus::Resolved : SiteStatus::Open;
     if (parcel.inspected)
         site(parcel.clue, "길가의 짐", parcelStatus);
     if (parcel.metOwner)
         site(parcel.shelter, "운송인의 쉼터", parcelStatus);
     if (landmarks[1].placed && (progress.discoveredLandmarks & (1u << 1)))
-        site(landmarks[1].position, "숲속 쉼터",
+        site(landmarks[1].position,
+            "숲속 쉼터",
             progress.restCampEnabled ? SiteStatus::Resolved : SiteStatus::Open);
     for (size_t i = 0; i < landmarks.size(); ++i)
         if (i != 1 && landmarks[i].placed && MapExplored(landmarks[i].position))

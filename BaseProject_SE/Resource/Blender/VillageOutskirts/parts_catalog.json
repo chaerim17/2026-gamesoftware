@@ -1,0 +1,2259 @@
+{
+  "units": "meters",
+  "up": "Blender +Z",
+  "front": "Blender -Y",
+  "sets": [
+    {
+      "set": "Home_Logging_Rebuild_Kit",
+      "parts": [
+        {
+          "name": "Home_Stump_1",
+          "file": "Parts/Home_Stump_1.glb",
+          "origin": "module local reference at zero; ground z=0, water/bed negative z, see bounds",
+          "forward": "Blender -Y",
+          "example_position": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "dimensions": [
+            0.8065769672393799,
+            0.7094525396823883,
+            0.28817588835954666
+          ],
+          "bounds_local": [
+            [
+              -0.40328848361968994,
+              -0.35472625494003296,
+              0.003824107348918915
+            ],
+            [
+              0.40328848361968994,
+              0.35472628474235535,
+              0.2919999957084656
+            ]
+          ],
+          "collision_file": "Parts/Home_Stump_1_Collision.glb",
+          "anchors": {
+            "Home_Stump_1__Work_Point": [
+              0.0,
+              -0.75,
+              0.0
+            ]
+          },
+          "swap_group": null,
+          "walkable_file": null,
+          "connector_spec": {
+            "module_name": "Home_Stump_1",
+            "variant": "common",
+            "kind": "prop"
+          }
+        },
+        {
+          "name": "Home_Stump_2",
+          "file": "Parts/Home_Stump_2.glb",
+          "origin": "module local reference at zero; ground z=0, water/bed negative z, see bounds",
+          "forward": "Blender -Y",
+          "example_position": [
+            1.600000023841858,
+            0.0,
+            0.0
+          ],
+          "dimensions": [
+            1.130173921585083,
+            0.991319864988327,
+            0.47987475991249084
+          ],
+          "bounds_local": [
+            [
+              -0.5650869607925415,
+              -0.4956599175930023,
+              0.0021252334117889404
+            ],
+            [
+              0.5650869607925415,
+              0.4956599473953247,
+              0.4819999933242798
+            ]
+          ],
+          "collision_file": "Parts/Home_Stump_2_Collision.glb",
+          "anchors": {
+            "Home_Stump_2__Work_Point": [
+              0.0,
+              -0.75,
+              0.0
+            ]
+          },
+          "swap_group": null,
+          "walkable_file": null,
+          "connector_spec": {
+            "module_name": "Home_Stump_2",
+            "variant": "common",
+            "kind": "prop"
+          }
+        },
+        {
+          "name": "Home_Stump_3",
+          "file": "Parts/Home_Stump_3.glb",
+          "origin": "module local reference at zero; ground z=0, water/bed negative z, see bounds",
+          "forward": "Blender -Y",
+          "example_position": [
+            3.200000047683716,
+            0.0,
+            0.0
+          ],
+          "dimensions": [
+            0.6897845268249512,
+            0.6074935793876648,
+            0.6270805150270462
+          ],
+          "bounds_local": [
+            [
+              -0.3448922634124756,
+              -0.3037467896938324,
+              0.004919573664665222
+            ],
+            [
+              0.3448922634124756,
+              0.3037467896938324,
+              0.6320000886917114
+            ]
+          ],
+          "collision_file": "Parts/Home_Stump_3_Collision.glb",
+          "anchors": {
+            "Home_Stump_3__Work_Point": [
+              0.0,
+              -0.75,
+              0.0
+            ]
+          },
+          "swap_group": null,
+          "walkable_file": null,
+          "connector_spec": {
+            "module_name": "Home_Stump_3",
+            "variant": "common",
+            "kind": "prop"
+          }
+        },
+        {
+          "name": "Home_Felled_Tree",
+          "file": "Parts/Home_Felled_Tree.glb",
+          "origin": "module local reference at zero; ground z=0, water/bed negative z, see bounds",
+          "forward": "Blender -Y",
+          "example_position": [
+            1.0,
+            2.5999999046325684,
+            0.0
+          ],
+          "dimensions": [
+            4.026000022888184,
+            0.9841856956481934,
+            0.4779994133859873
+          ],
+          "bounds_local": [
+            [
+              -2.013000011444092,
+              -0.4920928478240967,
+              0.0010003205388784409
+            ],
+            [
+              2.013000011444092,
+              0.4920928478240967,
+              0.4789997339248657
+            ]
+          ],
+          "collision_file": "Parts/Home_Felled_Tree_Collision.glb",
+          "anchors": {
+            "Home_Felled_Tree__Connect_End": [
+              2.0,
+              0.0,
+              0.0
+            ],
+            "Home_Felled_Tree__Connect_Start": [
+              -2.0,
+              0.0,
+              0.0
+            ],
+            "Home_Felled_Tree__Passage_Entrance": [
+              -2.5999999046325684,
+              -0.800000011920929,
+              0.0
+            ]
+          },
+          "swap_group": null,
+          "walkable_file": null,
+          "connector_spec": {
+            "module_name": "Home_Felled_Tree",
+            "variant": "common",
+            "kind": "prop",
+            "length_m": 4,
+            "connection_axis": "X",
+            "connection_height_m": 0
+          }
+        },
+        {
+          "name": "Home_Stacked_Logs",
+          "file": "Parts/Home_Stacked_Logs.glb",
+          "origin": "module local reference at zero; ground z=0, water/bed negative z, see bounds",
+          "forward": "Blender -Y",
+          "example_position": [
+            1.0,
+            5.0,
+            0.0
+          ],
+          "dimensions": [
+            2.426000103354454,
+            1.4579987525939941,
+            0.9989995360374451
+          ],
+          "bounds_local": [
+            [
+              -1.2130000442266464,
+              -0.7289996147155762,
+              0.0
+            ],
+            [
+              1.2130000591278076,
+              0.728999137878418,
+              0.9989995360374451
+            ]
+          ],
+          "collision_file": "Parts/Home_Stacked_Logs_Collision.glb",
+          "anchors": {
+            "Home_Stacked_Logs__Pickup_Point": [
+              0.0,
+              -1.2000000476837158,
+              0.0
+            ]
+          },
+          "swap_group": null,
+          "walkable_file": null,
+          "connector_spec": {
+            "module_name": "Home_Stacked_Logs",
+            "variant": "common",
+            "kind": "prop"
+          }
+        },
+        {
+          "name": "Home_Sawing_Trestle",
+          "file": "Parts/Home_Sawing_Trestle.glb",
+          "origin": "module local reference at zero; ground z=0, water/bed negative z, see bounds",
+          "forward": "Blender -Y",
+          "example_position": [
+            5.0,
+            0.0,
+            0.0
+          ],
+          "dimensions": [
+            2.0260000228881836,
+            0.8561573624610901,
+            1.1667103469371796
+          ],
+          "bounds_local": [
+            [
+              -1.0130000114440918,
+              -0.4280787408351898,
+              -0.02671036124229431
+            ],
+            [
+              1.0130000114440918,
+              0.42807862162590027,
+              1.1399999856948853
+            ]
+          ],
+          "collision_file": "Parts/Home_Sawing_Trestle_Collision.glb",
+          "anchors": {
+            "Home_Sawing_Trestle__Work_Point": [
+              0.0,
+              -1.0,
+              0.0
+            ]
+          },
+          "swap_group": null,
+          "walkable_file": null,
+          "connector_spec": {
+            "module_name": "Home_Sawing_Trestle",
+            "variant": "common",
+            "kind": "prop"
+          }
+        },
+        {
+          "name": "Home_Rebuild_Foundation",
+          "file": "Parts/Home_Rebuild_Foundation.glb",
+          "origin": "module local reference at zero; ground z=0, water/bed negative z, see bounds",
+          "forward": "Blender -Y",
+          "example_position": [
+            5.0,
+            3.5,
+            0.0
+          ],
+          "dimensions": [
+            3.3804233074188232,
+            3.3999998569488525,
+            0.2799999862909317
+          ],
+          "bounds_local": [
+            [
+              -1.690211534500122,
+              -1.7000000476837158,
+              -0.01000000536441803
+            ],
+            [
+              1.6902117729187012,
+              1.6999998092651367,
+              0.26999998092651367
+            ]
+          ],
+          "collision_file": "Parts/Home_Rebuild_Foundation_Collision.glb",
+          "anchors": {
+            "Home_Rebuild_Foundation__Entrance": [
+              0.0,
+              -1.7999999523162842,
+              0.0
+            ]
+          },
+          "swap_group": null,
+          "walkable_file": null,
+          "connector_spec": {
+            "module_name": "Home_Rebuild_Foundation",
+            "variant": "common",
+            "kind": "prop"
+          }
+        },
+        {
+          "name": "Home_Rebuild_Timber_Frame",
+          "file": "Parts/Home_Rebuild_Timber_Frame.glb",
+          "origin": "module local reference at zero; ground z=0, water/bed negative z, see bounds",
+          "forward": "Blender -Y",
+          "example_position": [
+            9.0,
+            3.5,
+            0.0
+          ],
+          "dimensions": [
+            3.258138656616211,
+            3.3999996185302734,
+            3.070000171661377
+          ],
+          "bounds_local": [
+            [
+              -1.6290693283081055,
+              -1.6999998092651367,
+              0.0
+            ],
+            [
+              1.6290693283081055,
+              1.6999998092651367,
+              3.070000171661377
+            ]
+          ],
+          "collision_file": "Parts/Home_Rebuild_Timber_Frame_Collision.glb",
+          "anchors": {
+            "Home_Rebuild_Timber_Frame__Entrance": [
+              0.0,
+              -1.7999999523162842,
+              0.0
+            ],
+            "Home_Rebuild_Timber_Frame__Work_Point": [
+              0.0,
+              -2.299999952316284,
+              0.0
+            ]
+          },
+          "swap_group": null,
+          "walkable_file": null,
+          "connector_spec": {
+            "module_name": "Home_Rebuild_Timber_Frame",
+            "variant": "common",
+            "kind": "prop"
+          }
+        }
+      ],
+      "anchors": {}
+    },
+    {
+      "set": "Valley_Water_Terrain_Kit",
+      "parts": [
+        {
+          "name": "Valley_Retaining_Straight_2m",
+          "file": "Parts/Valley_Retaining_Straight_2m.glb",
+          "origin": "module local reference at zero; ground z=0, water/bed negative z, see bounds",
+          "forward": "Blender -Y",
+          "example_position": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "dimensions": [
+            1.9879999160766602,
+            0.41999998688697815,
+            0.7899999544024467
+          ],
+          "bounds_local": [
+            [
+              -0.9939999580383301,
+              -0.20999999344348907,
+              0.005000002682209015
+            ],
+            [
+              0.9939999580383301,
+              0.20999999344348907,
+              0.7949999570846558
+            ]
+          ],
+          "collision_file": "Parts/Valley_Retaining_Straight_2m_Collision.glb",
+          "anchors": {
+            "Valley_Retaining_Straight_2m__Connect_End": [
+              1.0,
+              0.0,
+              0.800000011920929
+            ],
+            "Valley_Retaining_Straight_2m__Connect_Start": [
+              -1.0,
+              0.0,
+              0.800000011920929
+            ]
+          },
+          "swap_group": null,
+          "walkable_file": null,
+          "connector_spec": {
+            "module_name": "Valley_Retaining_Straight_2m",
+            "variant": "common",
+            "kind": "terrain",
+            "length_m": 2,
+            "connection_axis": "X",
+            "connection_height_m": 0.8
+          }
+        },
+        {
+          "name": "Valley_Retaining_Curve_2m",
+          "file": "Parts/Valley_Retaining_Curve_2m.glb",
+          "origin": "module local reference at zero; ground z=0, water/bed negative z, see bounds",
+          "forward": "Blender -Y",
+          "example_position": [
+            5.0,
+            0.0,
+            0.0
+          ],
+          "dimensions": [
+            1.493307113647461,
+            1.4933070540428162,
+            0.7899999544024467
+          ],
+          "bounds_local": [
+            [
+              -0.008839607238769531,
+              -0.21122807264328003,
+              0.005000002682209015
+            ],
+            [
+              1.4844675064086914,
+              1.2820789813995361,
+              0.7949999570846558
+            ]
+          ],
+          "collision_file": "Parts/Valley_Retaining_Curve_2m_Collision.glb",
+          "anchors": {
+            "Valley_Retaining_Curve_2m__Connect_End": [
+              1.2732394933700562,
+              1.2732394933700562,
+              0.800000011920929
+            ],
+            "Valley_Retaining_Curve_2m__Connect_Start": [
+              0.0,
+              0.0,
+              0.800000011920929
+            ]
+          },
+          "swap_group": null,
+          "walkable_file": null,
+          "connector_spec": {
+            "module_name": "Valley_Retaining_Curve_2m",
+            "variant": "common",
+            "kind": "terrain",
+            "arc_length_m": 2,
+            "turn_degrees": 90
+          }
+        },
+        {
+          "name": "Valley_Retaining_End_2m",
+          "file": "Parts/Valley_Retaining_End_2m.glb",
+          "origin": "module local reference at zero; ground z=0, water/bed negative z, see bounds",
+          "forward": "Blender -Y",
+          "example_position": [
+            10.0,
+            0.0,
+            0.0
+          ],
+          "dimensions": [
+            1.9866657257080078,
+            0.41999998688697815,
+            0.7899999544024467
+          ],
+          "bounds_local": [
+            [
+              -0.9933328628540039,
+              -0.20999999344348907,
+              0.005000002682209015
+            ],
+            [
+              0.9933328628540039,
+              0.20999999344348907,
+              0.7949999570846558
+            ]
+          ],
+          "collision_file": "Parts/Valley_Retaining_End_2m_Collision.glb",
+          "anchors": {
+            "Valley_Retaining_End_2m__Connect_End": [
+              1.0,
+              0.0,
+              0.800000011920929
+            ],
+            "Valley_Retaining_End_2m__Connect_Start": [
+              -1.0,
+              0.0,
+              0.800000011920929
+            ]
+          },
+          "swap_group": null,
+          "walkable_file": null,
+          "connector_spec": {
+            "module_name": "Valley_Retaining_End_2m",
+            "variant": "common",
+            "kind": "terrain",
+            "length_m": 2,
+            "connection_axis": "X",
+            "connection_height_m": 0.8
+          }
+        },
+        {
+          "name": "Valley_Low_Cliff_2m",
+          "file": "Parts/Valley_Low_Cliff_2m.glb",
+          "origin": "module local reference at zero; ground z=0, water/bed negative z, see bounds",
+          "forward": "Blender -Y",
+          "example_position": [
+            0.0,
+            2.4000000953674316,
+            0.0
+          ],
+          "dimensions": [
+            2.0,
+            1.5500000715255737,
+            1.2000000476837158
+          ],
+          "bounds_local": [
+            [
+              -1.0,
+              -0.6499999761581421,
+              0.0
+            ],
+            [
+              1.0,
+              0.9000000953674316,
+              1.2000000476837158
+            ]
+          ],
+          "collision_file": "Parts/Valley_Low_Cliff_2m_Collision.glb",
+          "anchors": {
+            "Valley_Low_Cliff_2m__Connect_End": [
+              1.0,
+              0.0,
+              1.2000000476837158
+            ],
+            "Valley_Low_Cliff_2m__Connect_Start": [
+              -1.0,
+              0.0,
+              1.2000000476837158
+            ]
+          },
+          "swap_group": null,
+          "walkable_file": "Parts/Valley_Low_Cliff_2m_Walkable.glb",
+          "connector_spec": {
+            "module_name": "Valley_Low_Cliff_2m",
+            "variant": "common",
+            "kind": "terrain",
+            "length_m": 2,
+            "connection_axis": "X",
+            "connection_height_m": 1.2
+          }
+        },
+        {
+          "name": "Valley_Stream_Bed_2m",
+          "file": "Parts/Valley_Stream_Bed_2m.glb",
+          "origin": "module local reference at zero; ground z=0, water/bed negative z, see bounds",
+          "forward": "Blender -Y",
+          "example_position": [
+            5.0,
+            2.4000000953674316,
+            0.0
+          ],
+          "dimensions": [
+            2.0,
+            2.460210919380188,
+            0.20499999076128006
+          ],
+          "bounds_local": [
+            [
+              -1.0,
+              -1.2301055192947388,
+              -0.16499999165534973
+            ],
+            [
+              1.0,
+              1.2301054000854492,
+              0.03999999910593033
+            ]
+          ],
+          "collision_file": null,
+          "anchors": {
+            "Valley_Stream_Bed_2m__Connect_End": [
+              1.0,
+              0.0,
+              -0.1599999964237213
+            ],
+            "Valley_Stream_Bed_2m__Connect_Start": [
+              -1.0,
+              0.0,
+              -0.1599999964237213
+            ],
+            "Valley_Stream_Bed_2m__Flow_End": [
+              1.0,
+              0.0,
+              -0.05999999865889549
+            ],
+            "Valley_Stream_Bed_2m__Flow_Start": [
+              -1.0,
+              0.0,
+              -0.05999999865889549
+            ]
+          },
+          "swap_group": null,
+          "walkable_file": "Parts/Valley_Stream_Bed_2m_Walkable.glb",
+          "connector_spec": {
+            "module_name": "Valley_Stream_Bed_2m",
+            "variant": "common",
+            "kind": "stream",
+            "length_m": 2,
+            "connection_axis": "X",
+            "connection_height_m": -0.16
+          },
+          "flow_direction_blender": [
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "Valley_Stream_Water_2m",
+          "file": "Parts/Valley_Stream_Water_2m.glb",
+          "origin": "module local reference at zero; ground z=0, water/bed negative z, see bounds",
+          "forward": "Blender -Y",
+          "example_position": [
+            10.0,
+            2.4000000953674316,
+            0.0
+          ],
+          "dimensions": [
+            2.0,
+            1.5,
+            0.0
+          ],
+          "bounds_local": [
+            [
+              -1.0,
+              -0.75,
+              -0.05999999865889549
+            ],
+            [
+              1.0,
+              0.75,
+              -0.05999999865889549
+            ]
+          ],
+          "collision_file": null,
+          "anchors": {
+            "Valley_Stream_Water_2m__Connect_End": [
+              1.0,
+              0.0,
+              -0.05999999865889549
+            ],
+            "Valley_Stream_Water_2m__Connect_Start": [
+              -1.0,
+              0.0,
+              -0.05999999865889549
+            ],
+            "Valley_Stream_Water_2m__Flow_End": [
+              1.0,
+              0.0,
+              -0.05999999865889549
+            ],
+            "Valley_Stream_Water_2m__Flow_Start": [
+              -1.0,
+              0.0,
+              -0.05999999865889549
+            ]
+          },
+          "swap_group": null,
+          "walkable_file": null,
+          "connector_spec": {
+            "module_name": "Valley_Stream_Water_2m",
+            "variant": "common",
+            "kind": "water",
+            "length_m": 2,
+            "connection_axis": "X",
+            "connection_height_m": -0.06,
+            "flow_direction": "+X"
+          },
+          "flow_direction_blender": [
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "Valley_Wood_Bridge_2m",
+          "file": "Parts/Valley_Wood_Bridge_2m.glb",
+          "origin": "module local reference at zero; ground z=0, water/bed negative z, see bounds",
+          "forward": "Blender -Y",
+          "example_position": [
+            15.0,
+            0.0,
+            0.0
+          ],
+          "dimensions": [
+            1.510000228881836,
+            2.0899999141693115,
+            0.9450001567602158
+          ],
+          "bounds_local": [
+            [
+              -0.755000114440918,
+              -1.0449999570846558,
+              -0.025000140070915222
+            ],
+            [
+              0.755000114440918,
+              1.0449999570846558,
+              0.9200000166893005
+            ]
+          ],
+          "collision_file": "Parts/Valley_Wood_Bridge_2m_Collision.glb",
+          "anchors": {
+            "Valley_Wood_Bridge_2m__Bridge_Entrance": [
+              0.0,
+              -1.0,
+              0.15000000596046448
+            ],
+            "Valley_Wood_Bridge_2m__Bridge_Exit": [
+              0.0,
+              1.0,
+              0.15000000596046448
+            ],
+            "Valley_Wood_Bridge_2m__Connect_End": [
+              0.0,
+              1.0,
+              0.15000000596046448
+            ],
+            "Valley_Wood_Bridge_2m__Connect_Start": [
+              0.0,
+              -1.0,
+              0.15000000596046448
+            ]
+          },
+          "swap_group": null,
+          "walkable_file": "Parts/Valley_Wood_Bridge_2m_Walkable.glb",
+          "connector_spec": {
+            "module_name": "Valley_Wood_Bridge_2m",
+            "variant": "common",
+            "kind": "bridge",
+            "connection_axis": "Y",
+            "length_m": 2
+          }
+        },
+        {
+          "name": "Valley_Stepping_Stones_2m",
+          "file": "Parts/Valley_Stepping_Stones_2m.glb",
+          "origin": "module local reference at zero; ground z=0, water/bed negative z, see bounds",
+          "forward": "Blender -Y",
+          "example_position": [
+            15.0,
+            2.4000000953674316,
+            0.0
+          ],
+          "dimensions": [
+            0.7253046035766602,
+            2.559999942779541,
+            0.3199999928474426
+          ],
+          "bounds_local": [
+            [
+              -0.3573150634765625,
+              -1.2799999713897705,
+              -0.17499999701976776
+            ],
+            [
+              0.36798954010009766,
+              1.2799999713897705,
+              0.14499999582767487
+            ]
+          ],
+          "collision_file": null,
+          "anchors": {
+            "Valley_Stepping_Stones_2m__Crossing_Entrance": [
+              0.0,
+              -1.0,
+              0.14000000059604645
+            ],
+            "Valley_Stepping_Stones_2m__Crossing_Exit": [
+              0.0,
+              1.0,
+              0.14000000059604645
+            ]
+          },
+          "swap_group": null,
+          "walkable_file": "Parts/Valley_Stepping_Stones_2m_Walkable.glb",
+          "connector_spec": {
+            "module_name": "Valley_Stepping_Stones_2m",
+            "variant": "common",
+            "kind": "crossing",
+            "connection_axis": "Y",
+            "length_m": 2
+          }
+        },
+        {
+          "name": "Valley_Retaining_Straight_4m",
+          "file": "Parts/Valley_Retaining_Straight_4m.glb",
+          "origin": "module local reference at zero; ground z=0, water/bed negative z, see bounds",
+          "forward": "Blender -Y",
+          "example_position": [
+            0.0,
+            5.0,
+            0.0
+          ],
+          "dimensions": [
+            3.9880001544952393,
+            0.4200000762939453,
+            0.7899999544024467
+          ],
+          "bounds_local": [
+            [
+              -1.9940000772476196,
+              -0.21000003814697266,
+              0.005000002682209015
+            ],
+            [
+              1.9940000772476196,
+              0.21000003814697266,
+              0.7949999570846558
+            ]
+          ],
+          "collision_file": "Parts/Valley_Retaining_Straight_4m_Collision.glb",
+          "anchors": {
+            "Valley_Retaining_Straight_4m__Connect_End": [
+              2.0,
+              0.0,
+              0.800000011920929
+            ],
+            "Valley_Retaining_Straight_4m__Connect_Start": [
+              -2.0,
+              0.0,
+              0.800000011920929
+            ]
+          },
+          "swap_group": null,
+          "walkable_file": null,
+          "connector_spec": {
+            "module_name": "Valley_Retaining_Straight_4m",
+            "variant": "common",
+            "kind": "terrain",
+            "length_m": 4,
+            "connection_axis": "X",
+            "connection_height_m": 0.8
+          }
+        },
+        {
+          "name": "Valley_Retaining_Curve_4m",
+          "file": "Parts/Valley_Retaining_Curve_4m.glb",
+          "origin": "module local reference at zero; ground z=0, water/bed negative z, see bounds",
+          "forward": "Blender -Y",
+          "example_position": [
+            5.0,
+            5.0,
+            0.0
+          ],
+          "dimensions": [
+            2.7596569061279297,
+            2.7596569061279297,
+            0.7899999544024467
+          ],
+          "bounds_local": [
+            [
+              -0.0024509429931640625,
+              -0.21072721481323242,
+              0.005000002682209015
+            ],
+            [
+              2.7572059631347656,
+              2.5489296913146973,
+              0.7949999570846558
+            ]
+          ],
+          "collision_file": "Parts/Valley_Retaining_Curve_4m_Collision.glb",
+          "anchors": {
+            "Valley_Retaining_Curve_4m__Connect_End": [
+              2.5464789867401123,
+              2.5464789867401123,
+              0.800000011920929
+            ],
+            "Valley_Retaining_Curve_4m__Connect_Start": [
+              0.0,
+              0.0,
+              0.800000011920929
+            ]
+          },
+          "swap_group": null,
+          "walkable_file": null,
+          "connector_spec": {
+            "module_name": "Valley_Retaining_Curve_4m",
+            "variant": "common",
+            "kind": "terrain",
+            "arc_length_m": 4,
+            "turn_degrees": 90
+          }
+        },
+        {
+          "name": "Valley_Retaining_End_4m",
+          "file": "Parts/Valley_Retaining_End_4m.glb",
+          "origin": "module local reference at zero; ground z=0, water/bed negative z, see bounds",
+          "forward": "Blender -Y",
+          "example_position": [
+            10.0,
+            5.0,
+            0.0
+          ],
+          "dimensions": [
+            3.986665725708008,
+            0.4200000762939453,
+            0.7899999544024467
+          ],
+          "bounds_local": [
+            [
+              -1.993332862854004,
+              -0.21000003814697266,
+              0.005000002682209015
+            ],
+            [
+              1.993332862854004,
+              0.21000003814697266,
+              0.7949999570846558
+            ]
+          ],
+          "collision_file": "Parts/Valley_Retaining_End_4m_Collision.glb",
+          "anchors": {
+            "Valley_Retaining_End_4m__Connect_End": [
+              2.0,
+              0.0,
+              0.800000011920929
+            ],
+            "Valley_Retaining_End_4m__Connect_Start": [
+              -2.0,
+              0.0,
+              0.800000011920929
+            ]
+          },
+          "swap_group": null,
+          "walkable_file": null,
+          "connector_spec": {
+            "module_name": "Valley_Retaining_End_4m",
+            "variant": "common",
+            "kind": "terrain",
+            "length_m": 4,
+            "connection_axis": "X",
+            "connection_height_m": 0.8
+          }
+        },
+        {
+          "name": "Valley_Low_Cliff_4m",
+          "file": "Parts/Valley_Low_Cliff_4m.glb",
+          "origin": "module local reference at zero; ground z=0, water/bed negative z, see bounds",
+          "forward": "Blender -Y",
+          "example_position": [
+            0.0,
+            7.400000095367432,
+            0.0
+          ],
+          "dimensions": [
+            4.0,
+            1.5500001907348633,
+            1.2000000476837158
+          ],
+          "bounds_local": [
+            [
+              -2.0,
+              -0.6500000953674316,
+              0.0
+            ],
+            [
+              2.0,
+              0.9000000953674316,
+              1.2000000476837158
+            ]
+          ],
+          "collision_file": "Parts/Valley_Low_Cliff_4m_Collision.glb",
+          "anchors": {
+            "Valley_Low_Cliff_4m__Connect_End": [
+              2.0,
+              0.0,
+              1.2000000476837158
+            ],
+            "Valley_Low_Cliff_4m__Connect_Start": [
+              -2.0,
+              0.0,
+              1.2000000476837158
+            ]
+          },
+          "swap_group": null,
+          "walkable_file": "Parts/Valley_Low_Cliff_4m_Walkable.glb",
+          "connector_spec": {
+            "module_name": "Valley_Low_Cliff_4m",
+            "variant": "common",
+            "kind": "terrain",
+            "length_m": 4,
+            "connection_axis": "X",
+            "connection_height_m": 1.2
+          }
+        },
+        {
+          "name": "Valley_Stream_Bed_4m",
+          "file": "Parts/Valley_Stream_Bed_4m.glb",
+          "origin": "module local reference at zero; ground z=0, water/bed negative z, see bounds",
+          "forward": "Blender -Y",
+          "example_position": [
+            5.0,
+            7.400000095367432,
+            0.0
+          ],
+          "dimensions": [
+            4.0,
+            2.449864387512207,
+            0.20499999076128006
+          ],
+          "bounds_local": [
+            [
+              -2.0,
+              -1.2249321937561035,
+              -0.16499999165534973
+            ],
+            [
+              2.0,
+              1.2249321937561035,
+              0.03999999910593033
+            ]
+          ],
+          "collision_file": null,
+          "anchors": {
+            "Valley_Stream_Bed_4m__Connect_End": [
+              2.0,
+              0.0,
+              -0.1599999964237213
+            ],
+            "Valley_Stream_Bed_4m__Connect_Start": [
+              -2.0,
+              0.0,
+              -0.1599999964237213
+            ],
+            "Valley_Stream_Bed_4m__Flow_End": [
+              2.0,
+              0.0,
+              -0.05999999865889549
+            ],
+            "Valley_Stream_Bed_4m__Flow_Start": [
+              -2.0,
+              0.0,
+              -0.05999999865889549
+            ]
+          },
+          "swap_group": null,
+          "walkable_file": "Parts/Valley_Stream_Bed_4m_Walkable.glb",
+          "connector_spec": {
+            "module_name": "Valley_Stream_Bed_4m",
+            "variant": "common",
+            "kind": "stream",
+            "length_m": 4,
+            "connection_axis": "X",
+            "connection_height_m": -0.16
+          },
+          "flow_direction_blender": [
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "Valley_Stream_Water_4m",
+          "file": "Parts/Valley_Stream_Water_4m.glb",
+          "origin": "module local reference at zero; ground z=0, water/bed negative z, see bounds",
+          "forward": "Blender -Y",
+          "example_position": [
+            10.0,
+            7.400000095367432,
+            0.0
+          ],
+          "dimensions": [
+            4.0,
+            1.4999995231628418,
+            0.0
+          ],
+          "bounds_local": [
+            [
+              -2.0,
+              -0.75,
+              -0.05999999865889549
+            ],
+            [
+              2.0,
+              0.7499995231628418,
+              -0.05999999865889549
+            ]
+          ],
+          "collision_file": null,
+          "anchors": {
+            "Valley_Stream_Water_4m__Connect_End": [
+              2.0,
+              0.0,
+              -0.05999999865889549
+            ],
+            "Valley_Stream_Water_4m__Connect_Start": [
+              -2.0,
+              0.0,
+              -0.05999999865889549
+            ],
+            "Valley_Stream_Water_4m__Flow_End": [
+              2.0,
+              0.0,
+              -0.05999999865889549
+            ],
+            "Valley_Stream_Water_4m__Flow_Start": [
+              -2.0,
+              0.0,
+              -0.05999999865889549
+            ]
+          },
+          "swap_group": null,
+          "walkable_file": null,
+          "connector_spec": {
+            "module_name": "Valley_Stream_Water_4m",
+            "variant": "common",
+            "kind": "water",
+            "length_m": 4,
+            "connection_axis": "X",
+            "connection_height_m": -0.06,
+            "flow_direction": "+X"
+          },
+          "flow_direction_blender": [
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "Valley_Wood_Bridge_4m",
+          "file": "Parts/Valley_Wood_Bridge_4m.glb",
+          "origin": "module local reference at zero; ground z=0, water/bed negative z, see bounds",
+          "forward": "Blender -Y",
+          "example_position": [
+            15.0,
+            5.0,
+            0.0
+          ],
+          "dimensions": [
+            1.510000228881836,
+            4.090000152587891,
+            0.9450002908706665
+          ],
+          "bounds_local": [
+            [
+              -0.755000114440918,
+              -2.0450000762939453,
+              -0.025000274181365967
+            ],
+            [
+              0.755000114440918,
+              2.0450000762939453,
+              0.9200000166893005
+            ]
+          ],
+          "collision_file": "Parts/Valley_Wood_Bridge_4m_Collision.glb",
+          "anchors": {
+            "Valley_Wood_Bridge_4m__Bridge_Entrance": [
+              0.0,
+              -2.0,
+              0.15000000596046448
+            ],
+            "Valley_Wood_Bridge_4m__Bridge_Exit": [
+              0.0,
+              2.0,
+              0.15000000596046448
+            ],
+            "Valley_Wood_Bridge_4m__Connect_End": [
+              0.0,
+              2.0,
+              0.15000000596046448
+            ],
+            "Valley_Wood_Bridge_4m__Connect_Start": [
+              0.0,
+              -2.0,
+              0.15000000596046448
+            ]
+          },
+          "swap_group": null,
+          "walkable_file": "Parts/Valley_Wood_Bridge_4m_Walkable.glb",
+          "connector_spec": {
+            "module_name": "Valley_Wood_Bridge_4m",
+            "variant": "common",
+            "kind": "bridge",
+            "connection_axis": "Y",
+            "length_m": 4
+          }
+        },
+        {
+          "name": "Valley_Stepping_Stones_4m",
+          "file": "Parts/Valley_Stepping_Stones_4m.glb",
+          "origin": "module local reference at zero; ground z=0, water/bed negative z, see bounds",
+          "forward": "Blender -Y",
+          "example_position": [
+            15.0,
+            7.400000095367432,
+            0.0
+          ],
+          "dimensions": [
+            0.7309961318969727,
+            4.559999465942383,
+            0.3199999928474426
+          ],
+          "bounds_local": [
+            [
+              -0.3573150634765625,
+              -2.2800002098083496,
+              -0.17499999701976776
+            ],
+            [
+              0.37368106842041016,
+              2.279999256134033,
+              0.14499999582767487
+            ]
+          ],
+          "collision_file": null,
+          "anchors": {
+            "Valley_Stepping_Stones_4m__Crossing_Entrance": [
+              0.0,
+              -2.0,
+              0.14000000059604645
+            ],
+            "Valley_Stepping_Stones_4m__Crossing_Exit": [
+              0.0,
+              2.0,
+              0.14000000059604645
+            ]
+          },
+          "swap_group": null,
+          "walkable_file": "Parts/Valley_Stepping_Stones_4m_Walkable.glb",
+          "connector_spec": {
+            "module_name": "Valley_Stepping_Stones_4m",
+            "variant": "common",
+            "kind": "crossing",
+            "connection_axis": "Y",
+            "length_m": 4
+          }
+        }
+      ],
+      "anchors": {}
+    },
+    {
+      "set": "Camp_Forest_Trail_Kit",
+      "parts": [
+        {
+          "name": "Camp_Trampled_Grass_Patch",
+          "file": "Parts/Camp_Trampled_Grass_Patch.glb",
+          "origin": "module local reference at zero; ground z=0, water/bed negative z, see bounds",
+          "forward": "Blender -Y",
+          "example_position": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "dimensions": [
+            2.5067994594573975,
+            1.8187347054481506,
+            0.034425109159201384
+          ],
+          "bounds_local": [
+            [
+              -1.2238540649414062,
+              -0.8846426606178284,
+              0.006549068260937929
+            ],
+            [
+              1.2829453945159912,
+              0.9340920448303223,
+              0.04097417742013931
+            ]
+          ],
+          "collision_file": null,
+          "anchors": {},
+          "swap_group": null,
+          "walkable_file": null,
+          "connector_spec": {
+            "module_name": "Camp_Trampled_Grass_Patch",
+            "variant": "common",
+            "kind": "prop"
+          }
+        },
+        {
+          "name": "Camp_Low_Shrub_1",
+          "file": "Parts/Camp_Low_Shrub_1.glb",
+          "origin": "module local reference at zero; ground z=0, water/bed negative z, see bounds",
+          "forward": "Blender -Y",
+          "example_position": [
+            0.0,
+            2.5999999046325684,
+            0.0
+          ],
+          "dimensions": [
+            0.8373323082923889,
+            0.7633590698242188,
+            0.4400000125169754
+          ],
+          "bounds_local": [
+            [
+              -0.3995678424835205,
+              -0.3816795349121094,
+              -0.019999995827674866
+            ],
+            [
+              0.4377644658088684,
+              0.3816795349121094,
+              0.42000001668930054
+            ]
+          ],
+          "collision_file": null,
+          "anchors": {},
+          "swap_group": null,
+          "walkable_file": null,
+          "connector_spec": {
+            "module_name": "Camp_Low_Shrub_1",
+            "variant": "common",
+            "kind": "prop"
+          }
+        },
+        {
+          "name": "Camp_Low_Shrub_2",
+          "file": "Parts/Camp_Low_Shrub_2.glb",
+          "origin": "module local reference at zero; ground z=0, water/bed negative z, see bounds",
+          "forward": "Blender -Y",
+          "example_position": [
+            1.899999976158142,
+            2.5999999046325684,
+            0.0
+          ],
+          "dimensions": [
+            0.8755288124084473,
+            0.7344489097595215,
+            0.4999999701976776
+          ],
+          "bounds_local": [
+            [
+              -0.4377645254135132,
+              -0.36722445487976074,
+              0.02000001072883606
+            ],
+            [
+              0.4377642869949341,
+              0.36722445487976074,
+              0.5199999809265137
+            ]
+          ],
+          "collision_file": null,
+          "anchors": {},
+          "swap_group": null,
+          "walkable_file": null,
+          "connector_spec": {
+            "module_name": "Camp_Low_Shrub_2",
+            "variant": "common",
+            "kind": "prop"
+          }
+        },
+        {
+          "name": "Camp_Low_Shrub_3",
+          "file": "Parts/Camp_Low_Shrub_3.glb",
+          "origin": "module local reference at zero; ground z=0, water/bed negative z, see bounds",
+          "forward": "Blender -Y",
+          "example_position": [
+            3.799999952316284,
+            2.5999999046325684,
+            0.0
+          ],
+          "dimensions": [
+            0.8557224273681641,
+            0.7714753150939941,
+            0.5600000023841858
+          ],
+          "bounds_local": [
+            [
+              -0.41795802116394043,
+              -0.38573765754699707,
+              0.06000000238418579
+            ],
+            [
+              0.43776440620422363,
+              0.38573765754699707,
+              0.6200000047683716
+            ]
+          ],
+          "collision_file": null,
+          "anchors": {},
+          "swap_group": null,
+          "walkable_file": null,
+          "connector_spec": {
+            "module_name": "Camp_Low_Shrub_3",
+            "variant": "common",
+            "kind": "prop"
+          }
+        },
+        {
+          "name": "Camp_Exposed_Roots",
+          "file": "Parts/Camp_Exposed_Roots.glb",
+          "origin": "module local reference at zero; ground z=0, water/bed negative z, see bounds",
+          "forward": "Blender -Y",
+          "example_position": [
+            4.0,
+            0.0,
+            0.0
+          ],
+          "dimensions": [
+            1.545121192932129,
+            1.2461572885513306,
+            0.19610052555799484
+          ],
+          "bounds_local": [
+            [
+              -0.6933484077453613,
+              -0.6230786442756653,
+              0.013131625950336456
+            ],
+            [
+              0.8517727851867676,
+              0.6230786442756653,
+              0.2092321515083313
+            ]
+          ],
+          "collision_file": null,
+          "anchors": {},
+          "swap_group": null,
+          "walkable_file": null,
+          "connector_spec": {
+            "module_name": "Camp_Exposed_Roots",
+            "variant": "common",
+            "kind": "prop"
+          }
+        },
+        {
+          "name": "Camp_Torn_Cloth",
+          "file": "Parts/Camp_Torn_Cloth.glb",
+          "origin": "module local reference at zero; ground z=0, water/bed negative z, see bounds",
+          "forward": "Blender -Y",
+          "example_position": [
+            6.0,
+            0.0,
+            0.0
+          ],
+          "dimensions": [
+            0.8966808319091797,
+            0.6686446368694305,
+            0.0029003648087382317
+          ],
+          "bounds_local": [
+            [
+              -0.4571995735168457,
+              -0.3145109713077545,
+              0.013810568489134312
+            ],
+            [
+              0.439481258392334,
+              0.354133665561676,
+              0.016710933297872543
+            ]
+          ],
+          "collision_file": null,
+          "anchors": {},
+          "swap_group": null,
+          "walkable_file": null,
+          "connector_spec": {
+            "module_name": "Camp_Torn_Cloth",
+            "variant": "common",
+            "kind": "prop"
+          }
+        },
+        {
+          "name": "Camp_Broken_Handcart",
+          "file": "Parts/Camp_Broken_Handcart.glb",
+          "origin": "module local reference at zero; ground z=0, water/bed negative z, see bounds",
+          "forward": "Blender -Y",
+          "example_position": [
+            6.0,
+            2.5999999046325684,
+            0.0
+          ],
+          "dimensions": [
+            1.4212188720703125,
+            1.9282796382904053,
+            0.7672904245555401
+          ],
+          "bounds_local": [
+            [
+              -0.619999885559082,
+              -1.3532795906066895,
+              -0.02729041501879692
+            ],
+            [
+              0.8012189865112305,
+              0.5750000476837158,
+              0.7400000095367432
+            ]
+          ],
+          "collision_file": "Parts/Camp_Broken_Handcart_Collision.glb",
+          "anchors": {
+            "Camp_Broken_Handcart__Inspect_Point": [
+              0.0,
+              -1.7999999523162842,
+              0.0
+            ]
+          },
+          "swap_group": null,
+          "walkable_file": null,
+          "connector_spec": {
+            "module_name": "Camp_Broken_Handcart",
+            "variant": "common",
+            "kind": "prop"
+          }
+        }
+      ],
+      "anchors": {}
+    },
+    {
+      "set": "Market_Road_Edge_Kit",
+      "parts": [
+        {
+          "name": "Market_Wheel_Ruts_Patch",
+          "file": "Parts/Market_Wheel_Ruts_Patch.glb",
+          "origin": "module local reference at zero; ground z=0, water/bed negative z, see bounds",
+          "forward": "Blender -Y",
+          "example_position": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "dimensions": [
+            2.217666745185852,
+            3.5578253269195557,
+            0.024000000208616257
+          ],
+          "bounds_local": [
+            [
+              -1.1433171033859253,
+              -1.7519217729568481,
+              0.0
+            ],
+            [
+              1.0743496417999268,
+              1.8059035539627075,
+              0.024000000208616257
+            ]
+          ],
+          "collision_file": null,
+          "anchors": {},
+          "swap_group": null,
+          "walkable_file": null,
+          "connector_spec": {
+            "module_name": "Market_Wheel_Ruts_Patch",
+            "variant": "common",
+            "kind": "prop"
+          }
+        },
+        {
+          "name": "Market_Road_Kerbs_2m",
+          "file": "Parts/Market_Road_Kerbs_2m.glb",
+          "origin": "module local reference at zero; ground z=0, water/bed negative z, see bounds",
+          "forward": "Blender -Y",
+          "example_position": [
+            3.4000000953674316,
+            0.0,
+            0.0
+          ],
+          "dimensions": [
+            1.9866666793823242,
+            0.2199999988079071,
+            0.20000000298023224
+          ],
+          "bounds_local": [
+            [
+              -0.9933333396911621,
+              -0.10999999940395355,
+              0.0
+            ],
+            [
+              0.9933333396911621,
+              0.10999999940395355,
+              0.20000000298023224
+            ]
+          ],
+          "collision_file": "Parts/Market_Road_Kerbs_2m_Collision.glb",
+          "anchors": {
+            "Market_Road_Kerbs_2m__Connect_End": [
+              1.0,
+              0.0,
+              0.20000000298023224
+            ],
+            "Market_Road_Kerbs_2m__Connect_Start": [
+              -1.0,
+              0.0,
+              0.20000000298023224
+            ]
+          },
+          "swap_group": null,
+          "walkable_file": null,
+          "connector_spec": {
+            "module_name": "Market_Road_Kerbs_2m",
+            "variant": "common",
+            "kind": "prop",
+            "length_m": 2,
+            "connection_axis": "X",
+            "connection_height_m": 0.2
+          }
+        },
+        {
+          "name": "Market_Dirt_Ramp_2m",
+          "file": "Parts/Market_Dirt_Ramp_2m.glb",
+          "origin": "module local reference at zero; ground z=0, water/bed negative z, see bounds",
+          "forward": "Blender -Y",
+          "example_position": [
+            3.4000000953674316,
+            3.0,
+            0.0
+          ],
+          "dimensions": [
+            2.0,
+            1.5999999046325684,
+            0.4000000059604645
+          ],
+          "bounds_local": [
+            [
+              -1.0,
+              -0.7999999523162842,
+              0.0
+            ],
+            [
+              1.0,
+              0.7999999523162842,
+              0.4000000059604645
+            ]
+          ],
+          "collision_file": null,
+          "anchors": {
+            "Market_Dirt_Ramp_2m__Connect_End": [
+              1.0,
+              0.0,
+              0.4
+            ],
+            "Market_Dirt_Ramp_2m__Connect_Start": [
+              -1.0,
+              0.0,
+              0.0
+            ],
+            "Market_Dirt_Ramp_2m__Ramp_End": [
+              1.0,
+              0.0,
+              0.4000000059604645
+            ],
+            "Market_Dirt_Ramp_2m__Ramp_Start": [
+              -1.0,
+              0.0,
+              0.0
+            ]
+          },
+          "swap_group": null,
+          "walkable_file": "Parts/Market_Dirt_Ramp_2m_Walkable.glb",
+          "connector_spec": {
+            "module_name": "Market_Dirt_Ramp_2m",
+            "variant": "common",
+            "kind": "ramp",
+            "length_m": 2,
+            "connection_axis": "X",
+            "connection_height_m": 0,
+            "start_height_m": 0,
+            "end_height_m": 0.4
+          }
+        },
+        {
+          "name": "Market_Road_Kerbs_4m",
+          "file": "Parts/Market_Road_Kerbs_4m.glb",
+          "origin": "module local reference at zero; ground z=0, water/bed negative z, see bounds",
+          "forward": "Blender -Y",
+          "example_position": [
+            6.800000190734863,
+            0.0,
+            0.0
+          ],
+          "dimensions": [
+            3.986666202545166,
+            0.2199999988079071,
+            0.20000000298023224
+          ],
+          "bounds_local": [
+            [
+              -1.993333339691162,
+              -0.10999999940395355,
+              0.0
+            ],
+            [
+              1.993332862854004,
+              0.10999999940395355,
+              0.20000000298023224
+            ]
+          ],
+          "collision_file": "Parts/Market_Road_Kerbs_4m_Collision.glb",
+          "anchors": {
+            "Market_Road_Kerbs_4m__Connect_End": [
+              2.0,
+              0.0,
+              0.20000000298023224
+            ],
+            "Market_Road_Kerbs_4m__Connect_Start": [
+              -2.0,
+              0.0,
+              0.20000000298023224
+            ]
+          },
+          "swap_group": null,
+          "walkable_file": null,
+          "connector_spec": {
+            "module_name": "Market_Road_Kerbs_4m",
+            "variant": "common",
+            "kind": "prop",
+            "length_m": 4,
+            "connection_axis": "X",
+            "connection_height_m": 0.2
+          }
+        },
+        {
+          "name": "Market_Dirt_Ramp_4m",
+          "file": "Parts/Market_Dirt_Ramp_4m.glb",
+          "origin": "module local reference at zero; ground z=0, water/bed negative z, see bounds",
+          "forward": "Blender -Y",
+          "example_position": [
+            6.800000190734863,
+            3.0,
+            0.0
+          ],
+          "dimensions": [
+            4.0,
+            1.5999999046325684,
+            0.4000000059604645
+          ],
+          "bounds_local": [
+            [
+              -2.0,
+              -0.7999999523162842,
+              0.0
+            ],
+            [
+              2.0,
+              0.7999999523162842,
+              0.4000000059604645
+            ]
+          ],
+          "collision_file": null,
+          "anchors": {
+            "Market_Dirt_Ramp_4m__Connect_End": [
+              2.0,
+              0.0,
+              0.4
+            ],
+            "Market_Dirt_Ramp_4m__Connect_Start": [
+              -2.0,
+              0.0,
+              0.0
+            ],
+            "Market_Dirt_Ramp_4m__Ramp_End": [
+              2.0,
+              0.0,
+              0.4000000059604645
+            ],
+            "Market_Dirt_Ramp_4m__Ramp_Start": [
+              -2.0,
+              0.0,
+              0.0
+            ]
+          },
+          "swap_group": null,
+          "walkable_file": "Parts/Market_Dirt_Ramp_4m_Walkable.glb",
+          "connector_spec": {
+            "module_name": "Market_Dirt_Ramp_4m",
+            "variant": "common",
+            "kind": "ramp",
+            "length_m": 4,
+            "connection_axis": "X",
+            "connection_height_m": 0,
+            "start_height_m": 0,
+            "end_height_m": 0.4
+          }
+        }
+      ],
+      "anchors": {}
+    },
+    {
+      "set": "Settlement_Field_Terrain_Kit",
+      "parts": [
+        {
+          "name": "Settlement_Low_Mound_2m",
+          "file": "Parts/Settlement_Low_Mound_2m.glb",
+          "origin": "module local reference at zero; ground z=0, water/bed negative z, see bounds",
+          "forward": "Blender -Y",
+          "example_position": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "dimensions": [
+            2.0,
+            1.7000000476837158,
+            0.5
+          ],
+          "bounds_local": [
+            [
+              -1.0,
+              -0.8500000238418579,
+              0.0
+            ],
+            [
+              1.0,
+              0.8500000238418579,
+              0.5
+            ]
+          ],
+          "collision_file": null,
+          "anchors": {
+            "Settlement_Low_Mound_2m__Connect_End": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "Settlement_Low_Mound_2m__Connect_Start": [
+              -1.0,
+              0.0,
+              0.0
+            ]
+          },
+          "swap_group": null,
+          "walkable_file": "Parts/Settlement_Low_Mound_2m_Walkable.glb",
+          "connector_spec": {
+            "module_name": "Settlement_Low_Mound_2m",
+            "variant": "common",
+            "kind": "terrain",
+            "length_m": 2,
+            "connection_axis": "X",
+            "connection_height_m": 0
+          }
+        },
+        {
+          "name": "Settlement_Field_Ridge_2m",
+          "file": "Parts/Settlement_Field_Ridge_2m.glb",
+          "origin": "module local reference at zero; ground z=0, water/bed negative z, see bounds",
+          "forward": "Blender -Y",
+          "example_position": [
+            5.0,
+            0.0,
+            0.0
+          ],
+          "dimensions": [
+            2.073359489440918,
+            0.47999995946884155,
+            0.24000000208616257
+          ],
+          "bounds_local": [
+            [
+              -1.036679744720459,
+              -0.23999997973442078,
+              -0.0299999937415123
+            ],
+            [
+              1.036679744720459,
+              0.23999997973442078,
+              0.21000000834465027
+            ]
+          ],
+          "collision_file": null,
+          "anchors": {
+            "Settlement_Field_Ridge_2m__Connect_End": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "Settlement_Field_Ridge_2m__Connect_Start": [
+              -1.0,
+              0.0,
+              0.0
+            ]
+          },
+          "swap_group": null,
+          "walkable_file": null,
+          "connector_spec": {
+            "module_name": "Settlement_Field_Ridge_2m",
+            "variant": "common",
+            "kind": "prop",
+            "length_m": 2,
+            "connection_axis": "X",
+            "connection_height_m": 0
+          }
+        },
+        {
+          "name": "Settlement_Rubble_Boundary_2m",
+          "file": "Parts/Settlement_Rubble_Boundary_2m.glb",
+          "origin": "module local reference at zero; ground z=0, water/bed negative z, see bounds",
+          "forward": "Blender -Y",
+          "example_position": [
+            10.0,
+            0.0,
+            0.0
+          ],
+          "dimensions": [
+            2.0733604431152344,
+            0.47472885251045227,
+            0.3399999961256981
+          ],
+          "bounds_local": [
+            [
+              -1.0366802215576172,
+              -0.23835696280002594,
+              -0.05000000447034836
+            ],
+            [
+              1.0366802215576172,
+              0.23637188971042633,
+              0.28999999165534973
+            ]
+          ],
+          "collision_file": "Parts/Settlement_Rubble_Boundary_2m_Collision.glb",
+          "anchors": {
+            "Settlement_Rubble_Boundary_2m__Connect_End": [
+              1.0,
+              0.0,
+              0.25999999046325684
+            ],
+            "Settlement_Rubble_Boundary_2m__Connect_Start": [
+              -1.0,
+              0.0,
+              0.25999999046325684
+            ]
+          },
+          "swap_group": null,
+          "walkable_file": null,
+          "connector_spec": {
+            "module_name": "Settlement_Rubble_Boundary_2m",
+            "variant": "common",
+            "kind": "prop",
+            "length_m": 2,
+            "connection_axis": "X",
+            "connection_height_m": 0.26
+          }
+        },
+        {
+          "name": "Settlement_Small_Drain_2m",
+          "file": "Parts/Settlement_Small_Drain_2m.glb",
+          "origin": "module local reference at zero; ground z=0, water/bed negative z, see bounds",
+          "forward": "Blender -Y",
+          "example_position": [
+            15.0,
+            0.0,
+            0.0
+          ],
+          "dimensions": [
+            2.0,
+            0.6000000238418579,
+            0.10000000149011612
+          ],
+          "bounds_local": [
+            [
+              -1.0,
+              -0.30000001192092896,
+              -0.10000000149011612
+            ],
+            [
+              1.0,
+              0.30000001192092896,
+              0.0
+            ]
+          ],
+          "collision_file": null,
+          "anchors": {
+            "Settlement_Small_Drain_2m__Connect_End": [
+              1.0,
+              0.0,
+              -0.10000000149011612
+            ],
+            "Settlement_Small_Drain_2m__Connect_Start": [
+              -1.0,
+              0.0,
+              -0.10000000149011612
+            ],
+            "Settlement_Small_Drain_2m__Flow_End": [
+              1.0,
+              0.0,
+              -0.10000000149011612
+            ],
+            "Settlement_Small_Drain_2m__Flow_Start": [
+              -1.0,
+              0.0,
+              -0.10000000149011612
+            ]
+          },
+          "swap_group": null,
+          "walkable_file": null,
+          "connector_spec": {
+            "module_name": "Settlement_Small_Drain_2m",
+            "variant": "common",
+            "kind": "drain",
+            "length_m": 2,
+            "connection_axis": "X",
+            "connection_height_m": -0.1
+          },
+          "flow_direction_blender": [
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "Settlement_Low_Mound_4m",
+          "file": "Parts/Settlement_Low_Mound_4m.glb",
+          "origin": "module local reference at zero; ground z=0, water/bed negative z, see bounds",
+          "forward": "Blender -Y",
+          "example_position": [
+            0.0,
+            3.0,
+            0.0
+          ],
+          "dimensions": [
+            4.0,
+            1.6999998092651367,
+            0.5
+          ],
+          "bounds_local": [
+            [
+              -2.0,
+              -0.8499999046325684,
+              0.0
+            ],
+            [
+              2.0,
+              0.8499999046325684,
+              0.5
+            ]
+          ],
+          "collision_file": null,
+          "anchors": {
+            "Settlement_Low_Mound_4m__Connect_End": [
+              2.0,
+              0.0,
+              0.0
+            ],
+            "Settlement_Low_Mound_4m__Connect_Start": [
+              -2.0,
+              0.0,
+              0.0
+            ]
+          },
+          "swap_group": null,
+          "walkable_file": "Parts/Settlement_Low_Mound_4m_Walkable.glb",
+          "connector_spec": {
+            "module_name": "Settlement_Low_Mound_4m",
+            "variant": "common",
+            "kind": "terrain",
+            "length_m": 4,
+            "connection_axis": "X",
+            "connection_height_m": 0
+          }
+        },
+        {
+          "name": "Settlement_Field_Ridge_4m",
+          "file": "Parts/Settlement_Field_Ridge_4m.glb",
+          "origin": "module local reference at zero; ground z=0, water/bed negative z, see bounds",
+          "forward": "Blender -Y",
+          "example_position": [
+            5.0,
+            3.0,
+            0.0
+          ],
+          "dimensions": [
+            4.073359489440918,
+            0.48000001907348633,
+            0.24000000208616257
+          ],
+          "bounds_local": [
+            [
+              -2.036679744720459,
+              -0.24000000953674316,
+              -0.0299999937415123
+            ],
+            [
+              2.036679744720459,
+              0.24000000953674316,
+              0.21000000834465027
+            ]
+          ],
+          "collision_file": null,
+          "anchors": {
+            "Settlement_Field_Ridge_4m__Connect_End": [
+              2.0,
+              0.0,
+              0.0
+            ],
+            "Settlement_Field_Ridge_4m__Connect_Start": [
+              -2.0,
+              0.0,
+              0.0
+            ]
+          },
+          "swap_group": null,
+          "walkable_file": null,
+          "connector_spec": {
+            "module_name": "Settlement_Field_Ridge_4m",
+            "variant": "common",
+            "kind": "prop",
+            "length_m": 4,
+            "connection_axis": "X",
+            "connection_height_m": 0
+          }
+        },
+        {
+          "name": "Settlement_Rubble_Boundary_4m",
+          "file": "Parts/Settlement_Rubble_Boundary_4m.glb",
+          "origin": "module local reference at zero; ground z=0, water/bed negative z, see bounds",
+          "forward": "Blender -Y",
+          "example_position": [
+            10.0,
+            3.0,
+            0.0
+          ],
+          "dimensions": [
+            4.073359966278076,
+            0.47962403297424316,
+            0.3399999961256981
+          ],
+          "bounds_local": [
+            [
+              -2.036679744720459,
+              -0.23999977111816406,
+              -0.05000000447034836
+            ],
+            [
+              2.036680221557617,
+              0.2396242618560791,
+              0.28999999165534973
+            ]
+          ],
+          "collision_file": "Parts/Settlement_Rubble_Boundary_4m_Collision.glb",
+          "anchors": {
+            "Settlement_Rubble_Boundary_4m__Connect_End": [
+              2.0,
+              0.0,
+              0.25999999046325684
+            ],
+            "Settlement_Rubble_Boundary_4m__Connect_Start": [
+              -2.0,
+              0.0,
+              0.25999999046325684
+            ]
+          },
+          "swap_group": null,
+          "walkable_file": null,
+          "connector_spec": {
+            "module_name": "Settlement_Rubble_Boundary_4m",
+            "variant": "common",
+            "kind": "prop",
+            "length_m": 4,
+            "connection_axis": "X",
+            "connection_height_m": 0.26
+          }
+        },
+        {
+          "name": "Settlement_Small_Drain_4m",
+          "file": "Parts/Settlement_Small_Drain_4m.glb",
+          "origin": "module local reference at zero; ground z=0, water/bed negative z, see bounds",
+          "forward": "Blender -Y",
+          "example_position": [
+            15.0,
+            3.0,
+            0.0
+          ],
+          "dimensions": [
+            4.0,
+            0.5999999046325684,
+            0.10000000149011612
+          ],
+          "bounds_local": [
+            [
+              -2.0,
+              -0.2999999523162842,
+              -0.10000000149011612
+            ],
+            [
+              2.0,
+              0.2999999523162842,
+              0.0
+            ]
+          ],
+          "collision_file": null,
+          "anchors": {
+            "Settlement_Small_Drain_4m__Connect_End": [
+              2.0,
+              0.0,
+              -0.10000000149011612
+            ],
+            "Settlement_Small_Drain_4m__Connect_Start": [
+              -2.0,
+              0.0,
+              -0.10000000149011612
+            ],
+            "Settlement_Small_Drain_4m__Flow_End": [
+              2.0,
+              0.0,
+              -0.10000000149011612
+            ],
+            "Settlement_Small_Drain_4m__Flow_Start": [
+              -2.0,
+              0.0,
+              -0.10000000149011612
+            ]
+          },
+          "swap_group": null,
+          "walkable_file": null,
+          "connector_spec": {
+            "module_name": "Settlement_Small_Drain_4m",
+            "variant": "common",
+            "kind": "drain",
+            "length_m": 4,
+            "connection_axis": "X",
+            "connection_height_m": -0.1
+          },
+          "flow_direction_blender": [
+            1,
+            0,
+            0
+          ]
+        }
+      ],
+      "anchors": {}
+    }
+  ]
+}

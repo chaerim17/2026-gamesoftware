@@ -1,4 +1,4 @@
-﻿#include "stdafx.h"
+#include "stdafx.h"
 #include "LevelOne.h"
 #include "StoryTrailSettings.h"
 #include <algorithm>
@@ -146,14 +146,22 @@ Point LevelOne::Project(Point p, float height) const
 {
     float x = p.x - camera.x;
     float y = p.y - camera.y;
-    return {640 + (x - y) * GroundScreenX, 420 + (x + y) * GroundScreenY - height};
+    return {640 + (x - y) * GroundScreenX,
+        420 + (x + y) * GroundScreenY - height - (bearCave.inside ? 0.f : map.WalkHeightAt(p) * 40.f)};
 }
 
 Point LevelOne::World(Point p) const
 {
     float x = (p.x - 640) / GroundScreenX;
     float y = (p.y - 420) / GroundScreenY;
-    return {camera.x + (x + y) * .5f, camera.y + (y - x) * .5f};
+    Point result = {camera.x + (x + y) * .5f, camera.y + (y - x) * .5f};
+    if (!bearCave.inside)
+        for (int step = 0; step < 4; ++step)
+        {
+            float raised = (p.y - 420 + map.WalkHeightAt(result) * 40.f) / GroundScreenY;
+            result = {camera.x + (x + raised) * .5f, camera.y + (raised - x) * .5f};
+        }
+    return result;
 }
 
 bool LevelOne::Visible(Point p, float margin) const

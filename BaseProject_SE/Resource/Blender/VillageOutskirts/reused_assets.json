@@ -1,0 +1,37 @@
+[
+  {
+    "region": "camp",
+    "file_relative_to_Resource_Blender": "StoryProps/Story_Abandoned_Baggage.glb",
+    "purpose": "abandoned everyday bundles",
+    "sha256": "dab1bd93aac9547c8b74f303f7cc294ca8beb2c4f6fb9cd3aeeb2cd2e3cb6149",
+    "policy": "reference existing resource; do not place full loading scene and its duplicated individual props together"
+  },
+  {
+    "region": "camp",
+    "file_relative_to_Resource_Blender": "Villages/LifeSets/Camp_Refugee_Belongings.glb",
+    "purpose": "blankets, baskets and family belongings",
+    "sha256": "a371918ef1d66a35ea0abe52fd09dae7fb04a5250705378100b176204cf962e6",
+    "policy": "reference existing resource; do not place full loading scene and its duplicated individual props together"
+  },
+  {
+    "region": "market",
+    "file_relative_to_Resource_Blender": "TradeRoute/Parts/Rest_Stop_Cargo_Trestle.glb",
+    "purpose": "small unloading trestle",
+    "sha256": "090ec9a696babfc919edc1d41c8401b953f68bfa97e8eace54147db35f868b01",
+    "policy": "reference existing resource; do not place full loading scene and its duplicated individual props together"
+  },
+  {
+    "region": "market",
+    "file_relative_to_Resource_Blender": "TradeRoute/Parts/Cargo_Set_Down_Parcel.glb",
+    "purpose": "unloaded transport parcel",
+    "sha256": "af9936632b8c49357d38ff08b934b9e8a8352b3844e18e4c57f5d65b47b0ca86",
+    "policy": "reference existing resource; do not place full loading scene and its duplicated individual props together"
+  },
+  {
+    "region": "market",
+    "file_relative_to_Resource_Blender": "Villages/LifeSets/Market_Caravan_Loading.glb",
+    "purpose": "optional existing full unloading scene",
+    "sha256": "c2225033e576720afcc07a84aa86b74db614a8f712d0b877dbd8012b427df65d",
+    "policy": "reference existing resource; do not place full loading scene and its duplicated individual props together"
+  }
+]

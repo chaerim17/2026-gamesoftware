@@ -1,7 +1,8 @@
-﻿#include "stdafx.h"
+#include "stdafx.h"
 #include "NpcWalking.h"
 #include "Renderer.h"
 #include "../Resource/Baked/TradeRouteLayout.h"
+#include "../Resource/Baked/OutskirtsLayout.h"
 #include "../Resource/Baked/AnimationLayout.h"
 #include "../Resource/Baked/PlayerDiagonals/PlayerDiagonalLayout.h"
 #include "../Resource/Baked/CheckpointLayout.h"
@@ -903,4 +904,20 @@ void Renderer::TradeScout(Point feet, int direction, int diagonal, float gait, b
             true,
             1.f / TradeRouteResources::ScoutScales[view],
             {1, 1, 1}});
+}
+
+void Renderer::OutskirtsProp(Point feet, int asset, int facing)
+{
+    if (asset < 0)
+    {
+        TradeRouteProp(feet, -asset - 1);
+        return;
+    }
+    if (asset >= OutskirtsResources::AssetCount)
+        return;
+    int direction = (facing % 4 + 4) % 4;
+    ResourceQuad(OutskirtsResources::First[asset][direction],
+        feet,
+        1.f / OutskirtsResources::Scales[asset][direction],
+        {1, 1, 1});
 }

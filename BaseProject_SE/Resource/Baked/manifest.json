@@ -20390,6 +20390,5110 @@
         0.0,
         0.0
       ]
+    },
+    "Outskirts0Direction0": {
+      "first": 3004,
+      "count": 1,
+      "source": "VillageOutskirts\\Parts\\Home_Stump_1.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.40328849852085114,
+          0.003824107348918915,
+          -0.35472627729177475
+        ],
+        [
+          0.40328849852085114,
+          0.29200001060962677,
+          0.35472626239061356
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Outskirts0Direction1": {
+      "first": 3005,
+      "count": 1,
+      "source": "VillageOutskirts\\Parts\\Home_Stump_1.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.40328849852085114,
+          0.003824107348918915,
+          -0.35472627729177475
+        ],
+        [
+          0.40328849852085114,
+          0.29200001060962677,
+          0.35472626239061356
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Outskirts0Direction2": {
+      "first": 3006,
+      "count": 1,
+      "source": "VillageOutskirts\\Parts\\Home_Stump_1.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.40328849852085114,
+          0.003824107348918915,
+          -0.35472627729177475
+        ],
+        [
+          0.40328849852085114,
+          0.29200001060962677,
+          0.35472626239061356
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Outskirts0Direction3": {
+      "first": 3007,
+      "count": 1,
+      "source": "VillageOutskirts\\Parts\\Home_Stump_1.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.40328849852085114,
+          0.003824107348918915,
+          -0.35472627729177475
+        ],
+        [
+          0.40328849852085114,
+          0.29200001060962677,
+          0.35472626239061356
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Outskirts1Direction0": {
+      "first": 3008,
+      "count": 1,
+      "source": "VillageOutskirts\\Parts\\Home_Stump_2.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.5650870352983475,
+          0.0021252334117889404,
+          -0.4956599473953247
+        ],
+        [
+          0.5650870352983475,
+          0.482000008225441,
+          0.4956599175930023
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Outskirts1Direction1": {
+      "first": 3009,
+      "count": 1,
+      "source": "VillageOutskirts\\Parts\\Home_Stump_2.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.5650870352983475,
+          0.0021252334117889404,
+          -0.4956599473953247
+        ],
+        [
+          0.5650870352983475,
+          0.482000008225441,
+          0.4956599175930023
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Outskirts1Direction2": {
+      "first": 3010,
+      "count": 1,
+      "source": "VillageOutskirts\\Parts\\Home_Stump_2.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.5650870352983475,
+          0.0021252334117889404,
+          -0.4956599473953247
+        ],
+        [
+          0.5650870352983475,
+          0.482000008225441,
+          0.4956599175930023
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Outskirts1Direction3": {
+      "first": 3011,
+      "count": 1,
+      "source": "VillageOutskirts\\Parts\\Home_Stump_2.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.5650870352983475,
+          0.0021252334117889404,
+          -0.4956599473953247
+        ],
+        [
+          0.5650870352983475,
+          0.482000008225441,
+          0.4956599175930023
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Outskirts2Direction0": {
+      "first": 3012,
+      "count": 1,
+      "source": "VillageOutskirts\\Parts\\Home_Stump_3.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.344892181456089,
+          0.004919573664665222,
+          -0.3037467822432518
+        ],
+        [
+          0.344892181456089,
+          0.632000058889389,
+          0.303746797144413
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Outskirts2Direction1": {
+      "first": 3013,
+      "count": 1,
+      "source": "VillageOutskirts\\Parts\\Home_Stump_3.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.344892181456089,
+          0.004919573664665222,
+          -0.3037467822432518
+        ],
+        [
+          0.344892181456089,
+          0.632000058889389,
+          0.303746797144413
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Outskirts2Direction2": {
+      "first": 3014,
+      "count": 1,
+      "source": "VillageOutskirts\\Parts\\Home_Stump_3.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.344892181456089,
+          0.004919573664665222,
+          -0.3037467822432518
+        ],
+        [
+          0.344892181456089,
+          0.632000058889389,
+          0.303746797144413
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Outskirts2Direction3": {
+      "first": 3015,
+      "count": 1,
+      "source": "VillageOutskirts\\Parts\\Home_Stump_3.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.344892181456089,
+          0.004919573664665222,
+          -0.3037467822432518
+        ],
+        [
+          0.344892181456089,
+          0.632000058889389,
+          0.303746797144413
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Outskirts3Direction0": {
+      "first": 3016,
+      "count": 1,
+      "source": "VillageOutskirts\\Parts\\Home_Felled_Tree.glb",
+      "render_scale": 0.8108108003614939,
+      "bounds": [
+        [
+          -2.0129999918863177,
+          0.0010003205388784409,
+          -0.49209289252758026
+        ],
+        [
+          2.0129999918863177,
+          0.4789997488260269,
+          0.49209292232990265
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Outskirts3Direction1": {
+      "first": 3017,
+      "count": 1,
+      "source": "VillageOutskirts\\Parts\\Home_Felled_Tree.glb",
+      "render_scale": 0.8449514033500438,
+      "bounds": [
+        [
+          -2.0129999918863177,
+          0.0010003205388784409,
+          -0.49209289252758026
+        ],
+        [
+          2.0129999918863177,
+          0.4789997488260269,
+          0.49209292232990265
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Outskirts3Direction2": {
+      "first": 3018,
+      "count": 1,
+      "source": "VillageOutskirts\\Parts\\Home_Felled_Tree.glb",
+      "render_scale": 0.8449514033500435,
+      "bounds": [
+        [
+          -2.0129999918863177,
+          0.0010003205388784409,
+          -0.49209289252758026
+        ],
+        [
+          2.0129999918863177,
+          0.4789997488260269,
+          0.49209292232990265
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Outskirts3Direction3": {
+      "first": 3019,
+      "count": 1,
+      "source": "VillageOutskirts\\Parts\\Home_Felled_Tree.glb",
+      "render_scale": 0.8108108003614944,
+      "bounds": [
+        [
+          -2.0129999918863177,
+          0.0010003205388784409,
+          -0.49209289252758026
+        ],
+        [
+          2.0129999918863177,
+          0.4789997488260269,
+          0.49209292232990265
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Outskirts4Direction0": {
+      "first": 3020,
+      "count": 1,
+      "source": "VillageOutskirts\\Parts\\Home_Stacked_Logs.glb",
+      "render_scale": 0.9338520885309828,
+      "bounds": [
+        [
+          -1.2130000395700336,
+          0.0,
+          -0.7289993911981583
+        ],
+        [
+          1.2130000395700336,
+          0.998999547213316,
+          0.7289995774626732
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Outskirts4Direction1": {
+      "first": 3021,
+      "count": 1,
+      "source": "VillageOutskirts\\Parts\\Home_Stacked_Logs.glb",
+      "render_scale": 0.9691487224035942,
+      "bounds": [
+        [
+          -1.2130000395700336,
+          0.0,
+          -0.7289993911981583
+        ],
+        [
+          1.2130000395700336,
+          0.998999547213316,
+          0.7289995774626732
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Outskirts4Direction2": {
+      "first": 3022,
+      "count": 1,
+      "source": "VillageOutskirts\\Parts\\Home_Stacked_Logs.glb",
+      "render_scale": 0.9691487224035941,
+      "bounds": [
+        [
+          -1.2130000395700336,
+          0.0,
+          -0.7289993911981583
+        ],
+        [
+          1.2130000395700336,
+          0.998999547213316,
+          0.7289995774626732
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Outskirts4Direction3": {
+      "first": 3023,
+      "count": 1,
+      "source": "VillageOutskirts\\Parts\\Home_Stacked_Logs.glb",
+      "render_scale": 0.9338520885309828,
+      "bounds": [
+        [
+          -1.2130000395700336,
+          0.0,
+          -0.7289993911981583
+        ],
+        [
+          1.2130000395700336,
+          0.998999547213316,
+          0.7289995774626732
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Outskirts5Direction0": {
+      "first": 3024,
+      "count": 1,
+      "source": "VillageOutskirts\\Parts\\Home_Sawing_Trestle.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -1.012999991653487,
+          -0.02671036124229431,
+          -0.42807862162590027
+        ],
+        [
+          1.012999991653487,
+          1.1399999558925629,
+          0.4280787408351898
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Outskirts5Direction1": {
+      "first": 3025,
+      "count": 1,
+      "source": "VillageOutskirts\\Parts\\Home_Sawing_Trestle.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -1.012999991653487,
+          -0.02671036124229431,
+          -0.42807862162590027
+        ],
+        [
+          1.012999991653487,
+          1.1399999558925629,
+          0.4280787408351898
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Outskirts5Direction2": {
+      "first": 3026,
+      "count": 1,
+      "source": "VillageOutskirts\\Parts\\Home_Sawing_Trestle.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -1.012999991653487,
+          -0.02671036124229431,
+          -0.42807862162590027
+        ],
+        [
+          1.012999991653487,
+          1.1399999558925629,
+          0.4280787408351898
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Outskirts5Direction3": {
+      "first": 3027,
+      "count": 1,
+      "source": "VillageOutskirts\\Parts\\Home_Sawing_Trestle.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -1.012999991653487,
+          -0.02671036124229431,
+          -0.42807862162590027
+        ],
+        [
+          1.012999991653487,
+          1.1399999558925629,
+          0.4280787408351898
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Outskirts6Direction0": {
+      "first": 3028,
+      "count": 1,
+      "source": "VillageOutskirts\\Parts\\Home_Rebuild_Foundation.glb",
+      "render_scale": 0.5426437377548373,
+      "bounds": [
+        [
+          -1.6902115792036057,
+          -0.01000000536441803,
+          -1.699999988079071
+        ],
+        [
+          1.6902115792036057,
+          0.26999999582767487,
+          1.699999988079071
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Outskirts6Direction1": {
+      "first": 3029,
+      "count": 1,
+      "source": "VillageOutskirts\\Parts\\Home_Rebuild_Foundation.glb",
+      "render_scale": 0.540813247912563,
+      "bounds": [
+        [
+          -1.6902115792036057,
+          -0.01000000536441803,
+          -1.699999988079071
+        ],
+        [
+          1.6902115792036057,
+          0.26999999582767487,
+          1.699999988079071
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Outskirts6Direction2": {
+      "first": 3030,
+      "count": 1,
+      "source": "VillageOutskirts\\Parts\\Home_Rebuild_Foundation.glb",
+      "render_scale": 0.540813247912563,
+      "bounds": [
+        [
+          -1.6902115792036057,
+          -0.01000000536441803,
+          -1.699999988079071
+        ],
+        [
+          1.6902115792036057,
+          0.26999999582767487,
+          1.699999988079071
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Outskirts6Direction3": {
+      "first": 3031,
+      "count": 1,
+      "source": "VillageOutskirts\\Parts\\Home_Rebuild_Foundation.glb",
+      "render_scale": 0.5426437377548373,
+      "bounds": [
+        [
+          -1.6902115792036057,
+          -0.01000000536441803,
+          -1.699999988079071
+        ],
+        [
+          1.6902115792036057,
+          0.26999999582767487,
+          1.699999988079071
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Outskirts7Direction0": {
+      "first": 3032,
+      "count": 1,
+      "source": "VillageOutskirts\\Parts\\Home_Rebuild_Timber_Frame.glb",
+      "render_scale": 0.5127863021445527,
+      "bounds": [
+        [
+          -1.629068911075592,
+          0.0,
+          -1.6999998092651367
+        ],
+        [
+          1.629068911075592,
+          3.0700000524520874,
+          1.6999998092651367
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Outskirts7Direction1": {
+      "first": 3033,
+      "count": 1,
+      "source": "VillageOutskirts\\Parts\\Home_Rebuild_Timber_Frame.glb",
+      "render_scale": 0.5127863021445527,
+      "bounds": [
+        [
+          -1.629068911075592,
+          0.0,
+          -1.6999998092651367
+        ],
+        [
+          1.629068911075592,
+          3.0700000524520874,
+          1.6999998092651367
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Outskirts7Direction2": {
+      "first": 3034,
+      "count": 1,
+      "source": "VillageOutskirts\\Parts\\Home_Rebuild_Timber_Frame.glb",
+      "render_scale": 0.5127863021445527,
+      "bounds": [
+        [
+          -1.629068911075592,
+          0.0,
+          -1.6999998092651367
+        ],
+        [
+          1.629068911075592,
+          3.0700000524520874,
+          1.6999998092651367
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Outskirts7Direction3": {
+      "first": 3035,
+      "count": 1,
+      "source": "VillageOutskirts\\Parts\\Home_Rebuild_Timber_Frame.glb",
+      "render_scale": 0.5127863021445527,
+      "bounds": [
+        [
+          -1.629068911075592,
+          0.0,
+          -1.6999998092651367
+        ],
+        [
+          1.629068911075592,
+          3.0700000524520874,
+          1.6999998092651367
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Outskirts8Direction0": {
+      "first": 3036,
+      "count": 1,
+      "source": "VillageOutskirts\\Parts\\Valley_Retaining_Straight_2m.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.9939999729394913,
+          0.005000002682209015,
+          -0.20999999344348907
+        ],
+        [
+          0.9939999729394913,
+          0.7949999868869781,
+          0.20999999344348907
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Outskirts8Direction1": {
+      "first": 3037,
+      "count": 1,
+      "source": "VillageOutskirts\\Parts\\Valley_Retaining_Straight_2m.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.9939999729394913,
+          0.005000002682209015,
+          -0.20999999344348907
+        ],
+        [
+          0.9939999729394913,
+          0.7949999868869781,
+          0.20999999344348907
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Outskirts8Direction2": {
+      "first": 3038,
+      "count": 1,
+      "source": "VillageOutskirts\\Parts\\Valley_Retaining_Straight_2m.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.9939999729394913,
+          0.005000002682209015,
+          -0.20999999344348907
+        ],
+        [
+          0.9939999729394913,
+          0.7949999868869781,
+          0.20999999344348907
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Outskirts8Direction3": {
+      "first": 3039,
+      "count": 1,
+      "source": "VillageOutskirts\\Parts\\Valley_Retaining_Straight_2m.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.9939999729394913,
+          0.005000002682209015,
+          -0.20999999344348907
+        ],
+        [
+          0.9939999729394913,
+          0.7949999868869781,
+          0.20999999344348907
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Outskirts9Direction0": {
+      "first": 3040,
+      "count": 1,
+      "source": "VillageOutskirts\\Parts\\Valley_Retaining_Curve_2m.glb",
+      "render_scale": 0.7327463372094188,
+      "bounds": [
+        [
+          -0.008839446220814867,
+          0.005000002682209015,
+          -1.2820790121480388
+        ],
+        [
+          1.4844675921115782,
+          0.7949999868869781,
+          0.21122807461039625
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Outskirts9Direction1": {
+      "first": 3041,
+      "count": 1,
+      "source": "VillageOutskirts\\Parts\\Valley_Retaining_Curve_2m.glb",
+      "render_scale": 0.5918549587643623,
+      "bounds": [
+        [
+          -0.008839446220814867,
+          0.005000002682209015,
+          -1.2820790121480388
+        ],
+        [
+          1.4844675921115782,
+          0.7949999868869781,
+          0.21122807461039625
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Outskirts9Direction2": {
+      "first": 3042,
+      "count": 1,
+      "source": "VillageOutskirts\\Parts\\Valley_Retaining_Curve_2m.glb",
+      "render_scale": 0.7327463372094191,
+      "bounds": [
+        [
+          -0.008839446220814867,
+          0.005000002682209015,
+          -1.2820790121480388
+        ],
+        [
+          1.4844675921115782,
+          0.7949999868869781,
+          0.21122807461039625
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Outskirts9Direction3": {
+      "first": 3043,
+      "count": 1,
+      "source": "VillageOutskirts\\Parts\\Valley_Retaining_Curve_2m.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.008839446220814867,
+          0.005000002682209015,
+          -1.2820790121480388
+        ],
+        [
+          1.4844675921115782,
+          0.7949999868869781,
+          0.21122807461039625
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Outskirts10Direction0": {
+      "first": 3044,
+      "count": 1,
+      "source": "VillageOutskirts\\Parts\\Valley_Retaining_End_2m.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.9933333098888397,
+          0.005000002682209015,
+          -0.20999999344348907
+        ],
+        [
+          0.9933333098888397,
+          0.7949999868869781,
+          0.20999999344348907
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Outskirts10Direction1": {
+      "first": 3045,
+      "count": 1,
+      "source": "VillageOutskirts\\Parts\\Valley_Retaining_End_2m.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.9933333098888397,
+          0.005000002682209015,
+          -0.20999999344348907
+        ],
+        [
+          0.9933333098888397,
+          0.7949999868869781,
+          0.20999999344348907
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Outskirts10Direction2": {
+      "first": 3046,
+      "count": 1,
+      "source": "VillageOutskirts\\Parts\\Valley_Retaining_End_2m.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.9933333098888397,
+          0.005000002682209015,
+          -0.20999999344348907
+        ],
+        [
+          0.9933333098888397,
+          0.7949999868869781,
+          0.20999999344348907
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Outskirts10Direction3": {
+      "first": 3047,
+      "count": 1,
+      "source": "VillageOutskirts\\Parts\\Valley_Retaining_End_2m.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.9933333098888397,
+          0.005000002682209015,
+          -0.20999999344348907
+        ],
+        [
+          0.9933333098888397,
+          0.7949999868869781,
+          0.20999999344348907
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Outskirts11Direction0": {
+      "first": 3048,
+      "count": 1,
+      "source": "VillageOutskirts\\Parts\\Valley_Low_Cliff_2m.glb",
+      "render_scale": 0.8421052737249233,
+      "bounds": [
+        [
+          -1.0,
+          0.0,
+          -0.8999999761581421
+        ],
+        [
+          1.0,
+          1.2000000476837158,
+          0.6499999761581421
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Outskirts11Direction1": {
+      "first": 3049,
+      "count": 1,
+      "source": "VillageOutskirts\\Parts\\Valley_Low_Cliff_2m.glb",
+      "render_scale": 0.8421052737249233,
+      "bounds": [
+        [
+          -1.0,
+          0.0,
+          -0.8999999761581421
+        ],
+        [
+          1.0,
+          1.2000000476837158,
+          0.6499999761581421
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Outskirts11Direction2": {
+      "first": 3050,
+      "count": 1,
+      "source": "VillageOutskirts\\Parts\\Valley_Low_Cliff_2m.glb",
+      "render_scale": 0.9696969837087137,
+      "bounds": [
+        [
+          -1.0,
+          0.0,
+          -0.8999999761581421
+        ],
+        [
+          1.0,
+          1.2000000476837158,
+          0.6499999761581421
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Outskirts11Direction3": {
+      "first": 3051,
+      "count": 1,
+      "source": "VillageOutskirts\\Parts\\Valley_Low_Cliff_2m.glb",
+      "render_scale": 0.9696969837087137,
+      "bounds": [
+        [
+          -1.0,
+          0.0,
+          -0.8999999761581421
+        ],
+        [
+          1.0,
+          1.2000000476837158,
+          0.6499999761581421
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Outskirts12Direction0": {
+      "first": 3052,
+      "count": 1,
+      "source": "VillageOutskirts\\Parts\\Valley_Stream_Bed_2m.glb",
+      "render_scale": 0.7350689159311624,
+      "bounds": [
+        [
+          -1.0,
+          -0.16499999538064003,
+          -1.2301055192947388
+        ],
+        [
+          1.0,
+          0.03999999910593033,
+          1.2301055192947388
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Outskirts12Direction1": {
+      "first": 3053,
+      "count": 1,
+      "source": "VillageOutskirts\\Parts\\Valley_Stream_Bed_2m.glb",
+      "render_scale": 0.7350689159311624,
+      "bounds": [
+        [
+          -1.0,
+          -0.16499999538064003,
+          -1.2301055192947388
+        ],
+        [
+          1.0,
+          0.03999999910593033,
+          1.2301055192947388
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Outskirts12Direction2": {
+      "first": 3054,
+      "count": 1,
+      "source": "VillageOutskirts\\Parts\\Valley_Stream_Bed_2m.glb",
+      "render_scale": 0.7350689159311624,
+      "bounds": [
+        [
+          -1.0,
+          -0.16499999538064003,
+          -1.2301055192947388
+        ],
+        [
+          1.0,
+          0.03999999910593033,
+          1.2301055192947388
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Outskirts12Direction3": {
+      "first": 3055,
+      "count": 1,
+      "source": "VillageOutskirts\\Parts\\Valley_Stream_Bed_2m.glb",
+      "render_scale": 0.7350689159311624,
+      "bounds": [
+        [
+          -1.0,
+          -0.16499999538064003,
+          -1.2301055192947388
+        ],
+        [
+          1.0,
+          0.03999999910593033,
+          1.2301055192947388
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Outskirts13Direction0": {
+      "first": 3056,
+      "count": 1,
+      "source": "VillageOutskirts\\Parts\\Valley_Stream_Water_2m.glb",
+      "render_scale": 0.8376963366470344,
+      "bounds": [
+        [
+          -1.0,
+          -0.05999999865889549,
+          -0.75
+        ],
+        [
+          1.0,
+          -0.05999999865889549,
+          0.75
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Outskirts13Direction1": {
+      "first": 3057,
+      "count": 1,
+      "source": "VillageOutskirts\\Parts\\Valley_Stream_Water_2m.glb",
+      "render_scale": 0.8376963366470344,
+      "bounds": [
+        [
+          -1.0,
+          -0.05999999865889549,
+          -0.75
+        ],
+        [
+          1.0,
+          -0.05999999865889549,
+          0.75
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Outskirts13Direction2": {
+      "first": 3058,
+      "count": 1,
+      "source": "VillageOutskirts\\Parts\\Valley_Stream_Water_2m.glb",
+      "render_scale": 0.8376963366470344,
+      "bounds": [
+        [
+          -1.0,
+          -0.05999999865889549,
+          -0.75
+        ],
+        [
+          1.0,
+          -0.05999999865889549,
+          0.75
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Outskirts13Direction3": {
+      "first": 3059,
+      "count": 1,
+      "source": "VillageOutskirts\\Parts\\Valley_Stream_Water_2m.glb",
+      "render_scale": 0.8376963366470344,
+      "bounds": [
+        [
+          -1.0,
+          -0.05999999865889549,
+          -0.75
+        ],
+        [
+          1.0,
+          -0.05999999865889549,
+          0.75
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Outskirts14Direction0": {
+      "first": 3060,
+      "count": 1,
+      "source": "VillageOutskirts\\Parts\\Valley_Wood_Bridge_2m.glb",
+      "render_scale": 0.9447109867992494,
+      "bounds": [
+        [
+          -0.7549999803304672,
+          -0.025000140070915222,
+          -1.0450000017881393
+        ],
+        [
+          0.7549999803304672,
+          0.9200000166893005,
+          1.0450000017881393
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Outskirts14Direction1": {
+      "first": 3061,
+      "count": 1,
+      "source": "VillageOutskirts\\Parts\\Valley_Wood_Bridge_2m.glb",
+      "render_scale": 0.9447109867992494,
+      "bounds": [
+        [
+          -0.7549999803304672,
+          -0.025000140070915222,
+          -1.0450000017881393
+        ],
+        [
+          0.7549999803304672,
+          0.9200000166893005,
+          1.0450000017881393
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Outskirts14Direction2": {
+      "first": 3062,
+      "count": 1,
+      "source": "VillageOutskirts\\Parts\\Valley_Wood_Bridge_2m.glb",
+      "render_scale": 0.9447109867992494,
+      "bounds": [
+        [
+          -0.7549999803304672,
+          -0.025000140070915222,
+          -1.0450000017881393
+        ],
+        [
+          0.7549999803304672,
+          0.9200000166893005,
+          1.0450000017881393
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Outskirts14Direction3": {
+      "first": 3063,
+      "count": 1,
+      "source": "VillageOutskirts\\Parts\\Valley_Wood_Bridge_2m.glb",
+      "render_scale": 0.9447109867992494,
+      "bounds": [
+        [
+          -0.7549999803304672,
+          -0.025000140070915222,
+          -1.0450000017881393
+        ],
+        [
+          0.7549999803304672,
+          0.9200000166893005,
+          1.0450000017881393
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Outskirts15Direction0": {
+      "first": 3064,
+      "count": 1,
+      "source": "VillageOutskirts\\Parts\\Valley_Stepping_Stones_2m.glb",
+      "render_scale": 0.9848979172862139,
+      "bounds": [
+        [
+          -0.35731469094753265,
+          -0.1749999960884452,
+          -1.2799999713897705
+        ],
+        [
+          0.36798933148384094,
+          0.14499999675899744,
+          1.2799999713897705
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Outskirts15Direction1": {
+      "first": 3065,
+      "count": 1,
+      "source": "VillageOutskirts\\Parts\\Valley_Stepping_Stones_2m.glb",
+      "render_scale": 0.9842687755213153,
+      "bounds": [
+        [
+          -0.35731469094753265,
+          -0.1749999960884452,
+          -1.2799999713897705
+        ],
+        [
+          0.36798933148384094,
+          0.14499999675899744,
+          1.2799999713897705
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Outskirts15Direction2": {
+      "first": 3066,
+      "count": 1,
+      "source": "VillageOutskirts\\Parts\\Valley_Stepping_Stones_2m.glb",
+      "render_scale": 0.9842687755213156,
+      "bounds": [
+        [
+          -0.35731469094753265,
+          -0.1749999960884452,
+          -1.2799999713897705
+        ],
+        [
+          0.36798933148384094,
+          0.14499999675899744,
+          1.2799999713897705
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Outskirts15Direction3": {
+      "first": 3067,
+      "count": 1,
+      "source": "VillageOutskirts\\Parts\\Valley_Stepping_Stones_2m.glb",
+      "render_scale": 0.9848979172862135,
+      "bounds": [
+        [
+          -0.35731469094753265,
+          -0.1749999960884452,
+          -1.2799999713897705
+        ],
+        [
+          0.36798933148384094,
+          0.14499999675899744,
+          1.2799999713897705
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Outskirts16Direction0": {
+      "first": 3068,
+      "count": 1,
+      "source": "VillageOutskirts\\Parts\\Valley_Retaining_Straight_4m.glb",
+      "render_scale": 0.7384615283040605,
+      "bounds": [
+        [
+          -1.994000032544136,
+          0.005000002682209015,
+          -0.20999999344348907
+        ],
+        [
+          1.994000032544136,
+          0.7949999868869781,
+          0.20999999344348907
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Outskirts16Direction1": {
+      "first": 3069,
+      "count": 1,
+      "source": "VillageOutskirts\\Parts\\Valley_Retaining_Straight_4m.glb",
+      "render_scale": 0.7384615283040609,
+      "bounds": [
+        [
+          -1.994000032544136,
+          0.005000002682209015,
+          -0.20999999344348907
+        ],
+        [
+          1.994000032544136,
+          0.7949999868869781,
+          0.20999999344348907
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Outskirts16Direction2": {
+      "first": 3070,
+      "count": 1,
+      "source": "VillageOutskirts\\Parts\\Valley_Retaining_Straight_4m.glb",
+      "render_scale": 0.7384615283040605,
+      "bounds": [
+        [
+          -1.994000032544136,
+          0.005000002682209015,
+          -0.20999999344348907
+        ],
+        [
+          1.994000032544136,
+          0.7949999868869781,
+          0.20999999344348907
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Outskirts16Direction3": {
+      "first": 3071,
+      "count": 1,
+      "source": "VillageOutskirts\\Parts\\Valley_Retaining_Straight_4m.glb",
+      "render_scale": 0.7384615283040609,
+      "bounds": [
+        [
+          -1.994000032544136,
+          0.005000002682209015,
+          -0.20999999344348907
+        ],
+        [
+          1.994000032544136,
+          0.7949999868869781,
+          0.20999999344348907
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Outskirts17Direction0": {
+      "first": 3072,
+      "count": 1,
+      "source": "VillageOutskirts\\Parts\\Valley_Retaining_Curve_4m.glb",
+      "render_scale": 0.37867467854187487,
+      "bounds": [
+        [
+          -0.0024507820520015683,
+          0.005000002682209015,
+          -2.548929760088297
+        ],
+        [
+          2.757206348695077,
+          0.7949999868869781,
+          0.21072722545350014
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Outskirts17Direction1": {
+      "first": 3073,
+      "count": 1,
+      "source": "VillageOutskirts\\Parts\\Valley_Retaining_Curve_4m.glb",
+      "render_scale": 0.3044221785558164,
+      "bounds": [
+        [
+          -0.0024507820520015683,
+          0.005000002682209015,
+          -2.548929760088297
+        ],
+        [
+          2.757206348695077,
+          0.7949999868869781,
+          0.21072722545350014
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Outskirts17Direction2": {
+      "first": 3074,
+      "count": 1,
+      "source": "VillageOutskirts\\Parts\\Valley_Retaining_Curve_4m.glb",
+      "render_scale": 0.37867467854187487,
+      "bounds": [
+        [
+          -0.0024507820520015683,
+          0.005000002682209015,
+          -2.548929760088297
+        ],
+        [
+          2.757206348695077,
+          0.7949999868869781,
+          0.21072722545350014
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Outskirts17Direction3": {
+      "first": 3075,
+      "count": 1,
+      "source": "VillageOutskirts\\Parts\\Valley_Retaining_Curve_4m.glb",
+      "render_scale": 0.7939523761976199,
+      "bounds": [
+        [
+          -0.0024507820520015683,
+          0.005000002682209015,
+          -2.548929760088297
+        ],
+        [
+          2.757206348695077,
+          0.7949999868869781,
+          0.21072722545350014
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Outskirts18Direction0": {
+      "first": 3076,
+      "count": 1,
+      "source": "VillageOutskirts\\Parts\\Valley_Retaining_End_4m.glb",
+      "render_scale": 0.7386888159345556,
+      "bounds": [
+        [
+          -1.9933333694934845,
+          0.005000002682209015,
+          -0.20999999344348907
+        ],
+        [
+          1.9933333694934845,
+          0.7949999868869781,
+          0.20999999344348907
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Outskirts18Direction1": {
+      "first": 3077,
+      "count": 1,
+      "source": "VillageOutskirts\\Parts\\Valley_Retaining_End_4m.glb",
+      "render_scale": 0.7386888159345559,
+      "bounds": [
+        [
+          -1.9933333694934845,
+          0.005000002682209015,
+          -0.20999999344348907
+        ],
+        [
+          1.9933333694934845,
+          0.7949999868869781,
+          0.20999999344348907
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Outskirts18Direction2": {
+      "first": 3078,
+      "count": 1,
+      "source": "VillageOutskirts\\Parts\\Valley_Retaining_End_4m.glb",
+      "render_scale": 0.7386888159345556,
+      "bounds": [
+        [
+          -1.9933333694934845,
+          0.005000002682209015,
+          -0.20999999344348907
+        ],
+        [
+          1.9933333694934845,
+          0.7949999868869781,
+          0.20999999344348907
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Outskirts18Direction3": {
+      "first": 3079,
+      "count": 1,
+      "source": "VillageOutskirts\\Parts\\Valley_Retaining_End_4m.glb",
+      "render_scale": 0.7386888159345559,
+      "bounds": [
+        [
+          -1.9933333694934845,
+          0.005000002682209015,
+          -0.20999999344348907
+        ],
+        [
+          1.9933333694934845,
+          0.7949999868869781,
+          0.20999999344348907
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Outskirts19Direction0": {
+      "first": 3080,
+      "count": 1,
+      "source": "VillageOutskirts\\Parts\\Valley_Low_Cliff_4m.glb",
+      "render_scale": 0.5517241424669409,
+      "bounds": [
+        [
+          -2.0,
+          0.0,
+          -0.8999999761581421
+        ],
+        [
+          2.0,
+          1.2000000476837158,
+          0.6499999761581421
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Outskirts19Direction1": {
+      "first": 3081,
+      "count": 1,
+      "source": "VillageOutskirts\\Parts\\Valley_Low_Cliff_4m.glb",
+      "render_scale": 0.551724142466941,
+      "bounds": [
+        [
+          -2.0,
+          0.0,
+          -0.8999999761581421
+        ],
+        [
+          2.0,
+          1.2000000476837158,
+          0.6499999761581421
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Outskirts19Direction2": {
+      "first": 3082,
+      "count": 1,
+      "source": "VillageOutskirts\\Parts\\Valley_Low_Cliff_4m.glb",
+      "render_scale": 0.6037735903377676,
+      "bounds": [
+        [
+          -2.0,
+          0.0,
+          -0.8999999761581421
+        ],
+        [
+          2.0,
+          1.2000000476837158,
+          0.6499999761581421
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Outskirts19Direction3": {
+      "first": 3083,
+      "count": 1,
+      "source": "VillageOutskirts\\Parts\\Valley_Low_Cliff_4m.glb",
+      "render_scale": 0.6037735903377678,
+      "bounds": [
+        [
+          -2.0,
+          0.0,
+          -0.8999999761581421
+        ],
+        [
+          2.0,
+          1.2000000476837158,
+          0.6499999761581421
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Outskirts20Direction0": {
+      "first": 3084,
+      "count": 1,
+      "source": "VillageOutskirts\\Parts\\Valley_Stream_Bed_4m.glb",
+      "render_scale": 0.5036726143137659,
+      "bounds": [
+        [
+          -2.0,
+          -0.16499999538064003,
+          -1.224932074546814
+        ],
+        [
+          2.0,
+          0.03999999910593033,
+          1.224932074546814
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Outskirts20Direction1": {
+      "first": 3085,
+      "count": 1,
+      "source": "VillageOutskirts\\Parts\\Valley_Stream_Bed_4m.glb",
+      "render_scale": 0.503672614313766,
+      "bounds": [
+        [
+          -2.0,
+          -0.16499999538064003,
+          -1.224932074546814
+        ],
+        [
+          2.0,
+          0.03999999910593033,
+          1.224932074546814
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Outskirts20Direction2": {
+      "first": 3086,
+      "count": 1,
+      "source": "VillageOutskirts\\Parts\\Valley_Stream_Bed_4m.glb",
+      "render_scale": 0.5036726143137659,
+      "bounds": [
+        [
+          -2.0,
+          -0.16499999538064003,
+          -1.224932074546814
+        ],
+        [
+          2.0,
+          0.03999999910593033,
+          1.224932074546814
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Outskirts20Direction3": {
+      "first": 3087,
+      "count": 1,
+      "source": "VillageOutskirts\\Parts\\Valley_Stream_Bed_4m.glb",
+      "render_scale": 0.5036726143137659,
+      "bounds": [
+        [
+          -2.0,
+          -0.16499999538064003,
+          -1.224932074546814
+        ],
+        [
+          2.0,
+          0.03999999910593033,
+          1.224932074546814
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Outskirts21Direction0": {
+      "first": 3088,
+      "count": 1,
+      "source": "VillageOutskirts\\Parts\\Valley_Stream_Water_4m.glb",
+      "render_scale": 0.5498281793698758,
+      "bounds": [
+        [
+          -2.0,
+          -0.05999999865889549,
+          -0.75
+        ],
+        [
+          2.0,
+          -0.05999999865889549,
+          0.75
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Outskirts21Direction1": {
+      "first": 3089,
+      "count": 1,
+      "source": "VillageOutskirts\\Parts\\Valley_Stream_Water_4m.glb",
+      "render_scale": 0.5498281793698759,
+      "bounds": [
+        [
+          -2.0,
+          -0.05999999865889549,
+          -0.75
+        ],
+        [
+          2.0,
+          -0.05999999865889549,
+          0.75
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Outskirts21Direction2": {
+      "first": 3090,
+      "count": 1,
+      "source": "VillageOutskirts\\Parts\\Valley_Stream_Water_4m.glb",
+      "render_scale": 0.5498281793698758,
+      "bounds": [
+        [
+          -2.0,
+          -0.05999999865889549,
+          -0.75
+        ],
+        [
+          2.0,
+          -0.05999999865889549,
+          0.75
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Outskirts21Direction3": {
+      "first": 3091,
+      "count": 1,
+      "source": "VillageOutskirts\\Parts\\Valley_Stream_Water_4m.glb",
+      "render_scale": 0.5498281793698758,
+      "bounds": [
+        [
+          -2.0,
+          -0.05999999865889549,
+          -0.75
+        ],
+        [
+          2.0,
+          -0.05999999865889549,
+          0.75
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Outskirts22Direction0": {
+      "first": 3092,
+      "count": 1,
+      "source": "VillageOutskirts\\Parts\\Valley_Wood_Bridge_4m.glb",
+      "render_scale": 0.5939918469012542,
+      "bounds": [
+        [
+          -0.7549999803304672,
+          -0.025000274181365967,
+          -2.0450000017881393
+        ],
+        [
+          0.7549999803304672,
+          0.9200000166893005,
+          2.0450000017881393
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Outskirts22Direction1": {
+      "first": 3093,
+      "count": 1,
+      "source": "VillageOutskirts\\Parts\\Valley_Wood_Bridge_4m.glb",
+      "render_scale": 0.5939918469012541,
+      "bounds": [
+        [
+          -0.7549999803304672,
+          -0.025000274181365967,
+          -2.0450000017881393
+        ],
+        [
+          0.7549999803304672,
+          0.9200000166893005,
+          2.0450000017881393
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Outskirts22Direction2": {
+      "first": 3094,
+      "count": 1,
+      "source": "VillageOutskirts\\Parts\\Valley_Wood_Bridge_4m.glb",
+      "render_scale": 0.5939918469012542,
+      "bounds": [
+        [
+          -0.7549999803304672,
+          -0.025000274181365967,
+          -2.0450000017881393
+        ],
+        [
+          0.7549999803304672,
+          0.9200000166893005,
+          2.0450000017881393
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Outskirts22Direction3": {
+      "first": 3095,
+      "count": 1,
+      "source": "VillageOutskirts\\Parts\\Valley_Wood_Bridge_4m.glb",
+      "render_scale": 0.5939918469012542,
+      "bounds": [
+        [
+          -0.7549999803304672,
+          -0.025000274181365967,
+          -2.0450000017881393
+        ],
+        [
+          0.7549999803304672,
+          0.9200000166893005,
+          2.0450000017881393
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Outskirts23Direction0": {
+      "first": 3096,
+      "count": 1,
+      "source": "VillageOutskirts\\Parts\\Valley_Stepping_Stones_4m.glb",
+      "render_scale": 0.6096320698468253,
+      "bounds": [
+        [
+          -0.35731469094753265,
+          -0.1749999960884452,
+          -2.2799999713897705
+        ],
+        [
+          0.37368103116750717,
+          0.14499999675899744,
+          2.2799999713897705
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Outskirts23Direction1": {
+      "first": 3097,
+      "count": 1,
+      "source": "VillageOutskirts\\Parts\\Valley_Stepping_Stones_4m.glb",
+      "render_scale": 0.6093909641873143,
+      "bounds": [
+        [
+          -0.35731469094753265,
+          -0.1749999960884452,
+          -2.2799999713897705
+        ],
+        [
+          0.37368103116750717,
+          0.14499999675899744,
+          2.2799999713897705
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Outskirts23Direction2": {
+      "first": 3098,
+      "count": 1,
+      "source": "VillageOutskirts\\Parts\\Valley_Stepping_Stones_4m.glb",
+      "render_scale": 0.6093909641873145,
+      "bounds": [
+        [
+          -0.35731469094753265,
+          -0.1749999960884452,
+          -2.2799999713897705
+        ],
+        [
+          0.37368103116750717,
+          0.14499999675899744,
+          2.2799999713897705
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Outskirts23Direction3": {
+      "first": 3099,
+      "count": 1,
+      "source": "VillageOutskirts\\Parts\\Valley_Stepping_Stones_4m.glb",
+      "render_scale": 0.6096320698468249,
+      "bounds": [
+        [
+          -0.35731469094753265,
+          -0.1749999960884452,
+          -2.2799999713897705
+        ],
+        [
+          0.37368103116750717,
+          0.14499999675899744,
+          2.2799999713897705
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Outskirts24Direction0": {
+      "first": 3100,
+      "count": 1,
+      "source": "VillageOutskirts\\Parts\\Camp_Trampled_Grass_Patch.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -1.2238540649414062,
+          0.006549068260937929,
+          -0.9340920448303223
+        ],
+        [
+          1.2829453945159912,
+          0.040974175557494164,
+          0.8846426606178284
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Outskirts24Direction1": {
+      "first": 3101,
+      "count": 1,
+      "source": "VillageOutskirts\\Parts\\Camp_Trampled_Grass_Patch.glb",
+      "render_scale": 0.9938618967432182,
+      "bounds": [
+        [
+          -1.2238540649414062,
+          0.006549068260937929,
+          -0.9340920448303223
+        ],
+        [
+          1.2829453945159912,
+          0.040974175557494164,
+          0.8846426606178284
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Outskirts24Direction2": {
+      "first": 3102,
+      "count": 1,
+      "source": "VillageOutskirts\\Parts\\Camp_Trampled_Grass_Patch.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -1.2238540649414062,
+          0.006549068260937929,
+          -0.9340920448303223
+        ],
+        [
+          1.2829453945159912,
+          0.040974175557494164,
+          0.8846426606178284
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Outskirts24Direction3": {
+      "first": 3103,
+      "count": 1,
+      "source": "VillageOutskirts\\Parts\\Camp_Trampled_Grass_Patch.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -1.2238540649414062,
+          0.006549068260937929,
+          -0.9340920448303223
+        ],
+        [
+          1.2829453945159912,
+          0.040974175557494164,
+          0.8846426606178284
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Outskirts25Direction0": {
+      "first": 3104,
+      "count": 1,
+      "source": "VillageOutskirts\\Parts\\Camp_Low_Shrub_1.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.3995678573846817,
+          -0.019999995827674866,
+          -0.38167959451675415
+        ],
+        [
+          0.4377644658088684,
+          0.42000000178813934,
+          0.38167959451675415
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Outskirts25Direction1": {
+      "first": 3105,
+      "count": 1,
+      "source": "VillageOutskirts\\Parts\\Camp_Low_Shrub_1.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.3995678573846817,
+          -0.019999995827674866,
+          -0.38167959451675415
+        ],
+        [
+          0.4377644658088684,
+          0.42000000178813934,
+          0.38167959451675415
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Outskirts25Direction2": {
+      "first": 3106,
+      "count": 1,
+      "source": "VillageOutskirts\\Parts\\Camp_Low_Shrub_1.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.3995678573846817,
+          -0.019999995827674866,
+          -0.38167959451675415
+        ],
+        [
+          0.4377644658088684,
+          0.42000000178813934,
+          0.38167959451675415
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Outskirts25Direction3": {
+      "first": 3107,
+      "count": 1,
+      "source": "VillageOutskirts\\Parts\\Camp_Low_Shrub_1.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.3995678573846817,
+          -0.019999995827674866,
+          -0.38167959451675415
+        ],
+        [
+          0.4377644658088684,
+          0.42000000178813934,
+          0.38167959451675415
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Outskirts26Direction0": {
+      "first": 3108,
+      "count": 1,
+      "source": "VillageOutskirts\\Parts\\Camp_Low_Shrub_2.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.4377644658088684,
+          0.02000001072883606,
+          -0.3672243058681488
+        ],
+        [
+          0.4377644658088684,
+          0.5200000107288361,
+          0.3672243058681488
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Outskirts26Direction1": {
+      "first": 3109,
+      "count": 1,
+      "source": "VillageOutskirts\\Parts\\Camp_Low_Shrub_2.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.4377644658088684,
+          0.02000001072883606,
+          -0.3672243058681488
+        ],
+        [
+          0.4377644658088684,
+          0.5200000107288361,
+          0.3672243058681488
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Outskirts26Direction2": {
+      "first": 3110,
+      "count": 1,
+      "source": "VillageOutskirts\\Parts\\Camp_Low_Shrub_2.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.4377644658088684,
+          0.02000001072883606,
+          -0.3672243058681488
+        ],
+        [
+          0.4377644658088684,
+          0.5200000107288361,
+          0.3672243058681488
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Outskirts26Direction3": {
+      "first": 3111,
+      "count": 1,
+      "source": "VillageOutskirts\\Parts\\Camp_Low_Shrub_2.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.4377644658088684,
+          0.02000001072883606,
+          -0.3672243058681488
+        ],
+        [
+          0.4377644658088684,
+          0.5200000107288361,
+          0.3672243058681488
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Outskirts27Direction0": {
+      "first": 3112,
+      "count": 1,
+      "source": "VillageOutskirts\\Parts\\Camp_Low_Shrub_3.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.41795822978019714,
+          0.06000000238418579,
+          -0.38573773205280304
+        ],
+        [
+          0.4377644658088684,
+          0.6200000047683716,
+          0.38573773205280304
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Outskirts27Direction1": {
+      "first": 3113,
+      "count": 1,
+      "source": "VillageOutskirts\\Parts\\Camp_Low_Shrub_3.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.41795822978019714,
+          0.06000000238418579,
+          -0.38573773205280304
+        ],
+        [
+          0.4377644658088684,
+          0.6200000047683716,
+          0.38573773205280304
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Outskirts27Direction2": {
+      "first": 3114,
+      "count": 1,
+      "source": "VillageOutskirts\\Parts\\Camp_Low_Shrub_3.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.41795822978019714,
+          0.06000000238418579,
+          -0.38573773205280304
+        ],
+        [
+          0.4377644658088684,
+          0.6200000047683716,
+          0.38573773205280304
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Outskirts27Direction3": {
+      "first": 3115,
+      "count": 1,
+      "source": "VillageOutskirts\\Parts\\Camp_Low_Shrub_3.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.41795822978019714,
+          0.06000000238418579,
+          -0.38573773205280304
+        ],
+        [
+          0.4377644658088684,
+          0.6200000047683716,
+          0.38573773205280304
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Outskirts28Direction0": {
+      "first": 3116,
+      "count": 1,
+      "source": "VillageOutskirts\\Parts\\Camp_Exposed_Roots.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.6933484673500061,
+          0.013131625950336456,
+          -0.6230786442756653
+        ],
+        [
+          0.8517725467681885,
+          0.2092321440577507,
+          0.6230786442756653
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Outskirts28Direction1": {
+      "first": 3117,
+      "count": 1,
+      "source": "VillageOutskirts\\Parts\\Camp_Exposed_Roots.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.6933484673500061,
+          0.013131625950336456,
+          -0.6230786442756653
+        ],
+        [
+          0.8517725467681885,
+          0.2092321440577507,
+          0.6230786442756653
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Outskirts28Direction2": {
+      "first": 3118,
+      "count": 1,
+      "source": "VillageOutskirts\\Parts\\Camp_Exposed_Roots.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.6933484673500061,
+          0.013131625950336456,
+          -0.6230786442756653
+        ],
+        [
+          0.8517725467681885,
+          0.2092321440577507,
+          0.6230786442756653
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Outskirts28Direction3": {
+      "first": 3119,
+      "count": 1,
+      "source": "VillageOutskirts\\Parts\\Camp_Exposed_Roots.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.6933484673500061,
+          0.013131625950336456,
+          -0.6230786442756653
+        ],
+        [
+          0.8517725467681885,
+          0.2092321440577507,
+          0.6230786442756653
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Outskirts29Direction0": {
+      "first": 3120,
+      "count": 1,
+      "source": "VillageOutskirts\\Parts\\Camp_Torn_Cloth.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.4571995437145233,
+          0.013810568489134312,
+          -0.354133665561676
+        ],
+        [
+          0.439481258392334,
+          0.016710933297872543,
+          0.3145109713077545
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Outskirts29Direction1": {
+      "first": 3121,
+      "count": 1,
+      "source": "VillageOutskirts\\Parts\\Camp_Torn_Cloth.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.4571995437145233,
+          0.013810568489134312,
+          -0.354133665561676
+        ],
+        [
+          0.439481258392334,
+          0.016710933297872543,
+          0.3145109713077545
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Outskirts29Direction2": {
+      "first": 3122,
+      "count": 1,
+      "source": "VillageOutskirts\\Parts\\Camp_Torn_Cloth.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.4571995437145233,
+          0.013810568489134312,
+          -0.354133665561676
+        ],
+        [
+          0.439481258392334,
+          0.016710933297872543,
+          0.3145109713077545
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Outskirts29Direction3": {
+      "first": 3123,
+      "count": 1,
+      "source": "VillageOutskirts\\Parts\\Camp_Torn_Cloth.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.4571995437145233,
+          0.013810568489134312,
+          -0.354133665561676
+        ],
+        [
+          0.439481258392334,
+          0.016710933297872543,
+          0.3145109713077545
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Outskirts30Direction0": {
+      "first": 3124,
+      "count": 1,
+      "source": "VillageOutskirts\\Parts\\Camp_Broken_Handcart.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.6200000047683716,
+          -0.027290415950119495,
+          -0.574999988079071
+        ],
+        [
+          0.8012189157506006,
+          0.7400000058114529,
+          1.3532796502113342
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Outskirts30Direction1": {
+      "first": 3125,
+      "count": 1,
+      "source": "VillageOutskirts\\Parts\\Camp_Broken_Handcart.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.6200000047683716,
+          -0.027290415950119495,
+          -0.574999988079071
+        ],
+        [
+          0.8012189157506006,
+          0.7400000058114529,
+          1.3532796502113342
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Outskirts30Direction2": {
+      "first": 3126,
+      "count": 1,
+      "source": "VillageOutskirts\\Parts\\Camp_Broken_Handcart.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.6200000047683716,
+          -0.027290415950119495,
+          -0.574999988079071
+        ],
+        [
+          0.8012189157506006,
+          0.7400000058114529,
+          1.3532796502113342
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Outskirts30Direction3": {
+      "first": 3127,
+      "count": 1,
+      "source": "VillageOutskirts\\Parts\\Camp_Broken_Handcart.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.6200000047683716,
+          -0.027290415950119495,
+          -0.574999988079071
+        ],
+        [
+          0.8012189157506006,
+          0.7400000058114529,
+          1.3532796502113342
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Outskirts31Direction0": {
+      "first": 3128,
+      "count": 1,
+      "source": "VillageOutskirts\\Parts\\Market_Wheel_Ruts_Patch.glb",
+      "render_scale": 0.7494551161999352,
+      "bounds": [
+        [
+          -1.1433171033859253,
+          0.0,
+          -1.8059035539627075
+        ],
+        [
+          1.0743496417999268,
+          0.024000000208616257,
+          1.7519217729568481
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Outskirts31Direction1": {
+      "first": 3129,
+      "count": 1,
+      "source": "VillageOutskirts\\Parts\\Market_Wheel_Ruts_Patch.glb",
+      "render_scale": 0.7235882667309795,
+      "bounds": [
+        [
+          -1.1433171033859253,
+          0.0,
+          -1.8059035539627075
+        ],
+        [
+          1.0743496417999268,
+          0.024000000208616257,
+          1.7519217729568481
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Outskirts31Direction2": {
+      "first": 3130,
+      "count": 1,
+      "source": "VillageOutskirts\\Parts\\Market_Wheel_Ruts_Patch.glb",
+      "render_scale": 0.7551738830996522,
+      "bounds": [
+        [
+          -1.1433171033859253,
+          0.0,
+          -1.8059035539627075
+        ],
+        [
+          1.0743496417999268,
+          0.024000000208616257,
+          1.7519217729568481
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Outskirts31Direction3": {
+      "first": 3131,
+      "count": 1,
+      "source": "VillageOutskirts\\Parts\\Market_Wheel_Ruts_Patch.glb",
+      "render_scale": 0.7459608227754172,
+      "bounds": [
+        [
+          -1.1433171033859253,
+          0.0,
+          -1.8059035539627075
+        ],
+        [
+          1.0743496417999268,
+          0.024000000208616257,
+          1.7519217729568481
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Outskirts32Direction0": {
+      "first": 3132,
+      "count": 1,
+      "source": "VillageOutskirts\\Parts\\Market_Road_Kerbs_2m.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.9933333098888397,
+          0.0,
+          -0.10999999940395355
+        ],
+        [
+          0.9933333098888397,
+          0.20000000298023224,
+          0.10999999940395355
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Outskirts32Direction1": {
+      "first": 3133,
+      "count": 1,
+      "source": "VillageOutskirts\\Parts\\Market_Road_Kerbs_2m.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.9933333098888397,
+          0.0,
+          -0.10999999940395355
+        ],
+        [
+          0.9933333098888397,
+          0.20000000298023224,
+          0.10999999940395355
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Outskirts32Direction2": {
+      "first": 3134,
+      "count": 1,
+      "source": "VillageOutskirts\\Parts\\Market_Road_Kerbs_2m.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.9933333098888397,
+          0.0,
+          -0.10999999940395355
+        ],
+        [
+          0.9933333098888397,
+          0.20000000298023224,
+          0.10999999940395355
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Outskirts32Direction3": {
+      "first": 3135,
+      "count": 1,
+      "source": "VillageOutskirts\\Parts\\Market_Road_Kerbs_2m.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -0.9933333098888397,
+          0.0,
+          -0.10999999940395355
+        ],
+        [
+          0.9933333098888397,
+          0.20000000298023224,
+          0.10999999940395355
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Outskirts33Direction0": {
+      "first": 3136,
+      "count": 1,
+      "source": "VillageOutskirts\\Parts\\Market_Dirt_Ramp_2m.glb",
+      "render_scale": 0.8888888830020104,
+      "bounds": [
+        [
+          -1.0,
+          0.0,
+          -0.800000011920929
+        ],
+        [
+          1.0,
+          0.4000000059604645,
+          0.800000011920929
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Outskirts33Direction1": {
+      "first": 3137,
+      "count": 1,
+      "source": "VillageOutskirts\\Parts\\Market_Dirt_Ramp_2m.glb",
+      "render_scale": 0.8888888830020104,
+      "bounds": [
+        [
+          -1.0,
+          0.0,
+          -0.800000011920929
+        ],
+        [
+          1.0,
+          0.4000000059604645,
+          0.800000011920929
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Outskirts33Direction2": {
+      "first": 3138,
+      "count": 1,
+      "source": "VillageOutskirts\\Parts\\Market_Dirt_Ramp_2m.glb",
+      "render_scale": 0.8888888830020104,
+      "bounds": [
+        [
+          -1.0,
+          0.0,
+          -0.800000011920929
+        ],
+        [
+          1.0,
+          0.4000000059604645,
+          0.800000011920929
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Outskirts33Direction3": {
+      "first": 3139,
+      "count": 1,
+      "source": "VillageOutskirts\\Parts\\Market_Dirt_Ramp_2m.glb",
+      "render_scale": 0.8888888830020104,
+      "bounds": [
+        [
+          -1.0,
+          0.0,
+          -0.800000011920929
+        ],
+        [
+          1.0,
+          0.4000000059604645,
+          0.800000011920929
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Outskirts34Direction0": {
+      "first": 3140,
+      "count": 1,
+      "source": "VillageOutskirts\\Parts\\Market_Road_Kerbs_4m.glb",
+      "render_scale": 0.769477382139255,
+      "bounds": [
+        [
+          -1.9933333694934845,
+          0.0,
+          -0.10999999940395355
+        ],
+        [
+          1.9933333694934845,
+          0.20000000298023224,
+          0.10999999940395355
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Outskirts34Direction1": {
+      "first": 3141,
+      "count": 1,
+      "source": "VillageOutskirts\\Parts\\Market_Road_Kerbs_4m.glb",
+      "render_scale": 0.7694773821392554,
+      "bounds": [
+        [
+          -1.9933333694934845,
+          0.0,
+          -0.10999999940395355
+        ],
+        [
+          1.9933333694934845,
+          0.20000000298023224,
+          0.10999999940395355
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Outskirts34Direction2": {
+      "first": 3142,
+      "count": 1,
+      "source": "VillageOutskirts\\Parts\\Market_Road_Kerbs_4m.glb",
+      "render_scale": 0.769477382139255,
+      "bounds": [
+        [
+          -1.9933333694934845,
+          0.0,
+          -0.10999999940395355
+        ],
+        [
+          1.9933333694934845,
+          0.20000000298023224,
+          0.10999999940395355
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Outskirts34Direction3": {
+      "first": 3143,
+      "count": 1,
+      "source": "VillageOutskirts\\Parts\\Market_Road_Kerbs_4m.glb",
+      "render_scale": 0.7694773821392554,
+      "bounds": [
+        [
+          -1.9933333694934845,
+          0.0,
+          -0.10999999940395355
+        ],
+        [
+          1.9933333694934845,
+          0.20000000298023224,
+          0.10999999940395355
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Outskirts35Direction0": {
+      "first": 3144,
+      "count": 1,
+      "source": "VillageOutskirts\\Parts\\Market_Dirt_Ramp_4m.glb",
+      "render_scale": 0.5714285689957288,
+      "bounds": [
+        [
+          -2.0,
+          0.0,
+          -0.800000011920929
+        ],
+        [
+          2.0,
+          0.4000000059604645,
+          0.800000011920929
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Outskirts35Direction1": {
+      "first": 3145,
+      "count": 1,
+      "source": "VillageOutskirts\\Parts\\Market_Dirt_Ramp_4m.glb",
+      "render_scale": 0.5714285689957289,
+      "bounds": [
+        [
+          -2.0,
+          0.0,
+          -0.800000011920929
+        ],
+        [
+          2.0,
+          0.4000000059604645,
+          0.800000011920929
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Outskirts35Direction2": {
+      "first": 3146,
+      "count": 1,
+      "source": "VillageOutskirts\\Parts\\Market_Dirt_Ramp_4m.glb",
+      "render_scale": 0.5714285689957288,
+      "bounds": [
+        [
+          -2.0,
+          0.0,
+          -0.800000011920929
+        ],
+        [
+          2.0,
+          0.4000000059604645,
+          0.800000011920929
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Outskirts35Direction3": {
+      "first": 3147,
+      "count": 1,
+      "source": "VillageOutskirts\\Parts\\Market_Dirt_Ramp_4m.glb",
+      "render_scale": 0.5714285689957288,
+      "bounds": [
+        [
+          -2.0,
+          0.0,
+          -0.800000011920929
+        ],
+        [
+          2.0,
+          0.4000000059604645,
+          0.800000011920929
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Outskirts36Direction0": {
+      "first": 3148,
+      "count": 1,
+      "source": "VillageOutskirts\\Parts\\Settlement_Low_Mound_2m.glb",
+      "render_scale": 0.8648648537189271,
+      "bounds": [
+        [
+          -1.0,
+          0.0,
+          -0.8500000238418579
+        ],
+        [
+          1.0,
+          0.5,
+          0.8500000238418579
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Outskirts36Direction1": {
+      "first": 3149,
+      "count": 1,
+      "source": "VillageOutskirts\\Parts\\Settlement_Low_Mound_2m.glb",
+      "render_scale": 0.8648648537189271,
+      "bounds": [
+        [
+          -1.0,
+          0.0,
+          -0.8500000238418579
+        ],
+        [
+          1.0,
+          0.5,
+          0.8500000238418579
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Outskirts36Direction2": {
+      "first": 3150,
+      "count": 1,
+      "source": "VillageOutskirts\\Parts\\Settlement_Low_Mound_2m.glb",
+      "render_scale": 0.8648648537189271,
+      "bounds": [
+        [
+          -1.0,
+          0.0,
+          -0.8500000238418579
+        ],
+        [
+          1.0,
+          0.5,
+          0.8500000238418579
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Outskirts36Direction3": {
+      "first": 3151,
+      "count": 1,
+      "source": "VillageOutskirts\\Parts\\Settlement_Low_Mound_2m.glb",
+      "render_scale": 0.8648648537189271,
+      "bounds": [
+        [
+          -1.0,
+          0.0,
+          -0.8500000238418579
+        ],
+        [
+          1.0,
+          0.5,
+          0.8500000238418579
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Outskirts37Direction0": {
+      "first": 3152,
+      "count": 1,
+      "source": "VillageOutskirts\\Parts\\Settlement_Field_Ridge_2m.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -1.0366798341274261,
+          -0.0299999937415123,
+          -0.23999997973442078
+        ],
+        [
+          1.0366798341274261,
+          0.21000000089406967,
+          0.23999997973442078
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Outskirts37Direction1": {
+      "first": 3153,
+      "count": 1,
+      "source": "VillageOutskirts\\Parts\\Settlement_Field_Ridge_2m.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -1.0366798341274261,
+          -0.0299999937415123,
+          -0.23999997973442078
+        ],
+        [
+          1.0366798341274261,
+          0.21000000089406967,
+          0.23999997973442078
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Outskirts37Direction2": {
+      "first": 3154,
+      "count": 1,
+      "source": "VillageOutskirts\\Parts\\Settlement_Field_Ridge_2m.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -1.0366798341274261,
+          -0.0299999937415123,
+          -0.23999997973442078
+        ],
+        [
+          1.0366798341274261,
+          0.21000000089406967,
+          0.23999997973442078
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Outskirts37Direction3": {
+      "first": 3155,
+      "count": 1,
+      "source": "VillageOutskirts\\Parts\\Settlement_Field_Ridge_2m.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -1.0366798341274261,
+          -0.0299999937415123,
+          -0.23999997973442078
+        ],
+        [
+          1.0366798341274261,
+          0.21000000089406967,
+          0.23999997973442078
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Outskirts38Direction0": {
+      "first": 3156,
+      "count": 1,
+      "source": "VillageOutskirts\\Parts\\Settlement_Rubble_Boundary_2m.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -1.0366798341274261,
+          -0.05000000447034836,
+          -0.23637188598513603
+        ],
+        [
+          1.0366798341274261,
+          0.28999999910593033,
+          0.23835695907473564
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Outskirts38Direction1": {
+      "first": 3157,
+      "count": 1,
+      "source": "VillageOutskirts\\Parts\\Settlement_Rubble_Boundary_2m.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -1.0366798341274261,
+          -0.05000000447034836,
+          -0.23637188598513603
+        ],
+        [
+          1.0366798341274261,
+          0.28999999910593033,
+          0.23835695907473564
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Outskirts38Direction2": {
+      "first": 3158,
+      "count": 1,
+      "source": "VillageOutskirts\\Parts\\Settlement_Rubble_Boundary_2m.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -1.0366798341274261,
+          -0.05000000447034836,
+          -0.23637188598513603
+        ],
+        [
+          1.0366798341274261,
+          0.28999999910593033,
+          0.23835695907473564
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Outskirts38Direction3": {
+      "first": 3159,
+      "count": 1,
+      "source": "VillageOutskirts\\Parts\\Settlement_Rubble_Boundary_2m.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -1.0366798341274261,
+          -0.05000000447034836,
+          -0.23637188598513603
+        ],
+        [
+          1.0366798341274261,
+          0.28999999910593033,
+          0.23835695907473564
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Outskirts39Direction0": {
+      "first": 3160,
+      "count": 1,
+      "source": "VillageOutskirts\\Parts\\Settlement_Small_Drain_2m.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -1.0,
+          -0.10000000149011612,
+          -0.30000001192092896
+        ],
+        [
+          1.0,
+          0.0,
+          0.30000001192092896
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Outskirts39Direction1": {
+      "first": 3161,
+      "count": 1,
+      "source": "VillageOutskirts\\Parts\\Settlement_Small_Drain_2m.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -1.0,
+          -0.10000000149011612,
+          -0.30000001192092896
+        ],
+        [
+          1.0,
+          0.0,
+          0.30000001192092896
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Outskirts39Direction2": {
+      "first": 3162,
+      "count": 1,
+      "source": "VillageOutskirts\\Parts\\Settlement_Small_Drain_2m.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -1.0,
+          -0.10000000149011612,
+          -0.30000001192092896
+        ],
+        [
+          1.0,
+          0.0,
+          0.30000001192092896
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Outskirts39Direction3": {
+      "first": 3163,
+      "count": 1,
+      "source": "VillageOutskirts\\Parts\\Settlement_Small_Drain_2m.glb",
+      "render_scale": 1.0,
+      "bounds": [
+        [
+          -1.0,
+          -0.10000000149011612,
+          -0.30000001192092896
+        ],
+        [
+          1.0,
+          0.0,
+          0.30000001192092896
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Outskirts40Direction0": {
+      "first": 3164,
+      "count": 1,
+      "source": "VillageOutskirts\\Parts\\Settlement_Low_Mound_4m.glb",
+      "render_scale": 0.5614035040754728,
+      "bounds": [
+        [
+          -2.0,
+          0.0,
+          -0.8500000238418579
+        ],
+        [
+          2.0,
+          0.5,
+          0.8500000238418579
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Outskirts40Direction1": {
+      "first": 3165,
+      "count": 1,
+      "source": "VillageOutskirts\\Parts\\Settlement_Low_Mound_4m.glb",
+      "render_scale": 0.5614035040754729,
+      "bounds": [
+        [
+          -2.0,
+          0.0,
+          -0.8500000238418579
+        ],
+        [
+          2.0,
+          0.5,
+          0.8500000238418579
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Outskirts40Direction2": {
+      "first": 3166,
+      "count": 1,
+      "source": "VillageOutskirts\\Parts\\Settlement_Low_Mound_4m.glb",
+      "render_scale": 0.5614035040754728,
+      "bounds": [
+        [
+          -2.0,
+          0.0,
+          -0.8500000238418579
+        ],
+        [
+          2.0,
+          0.5,
+          0.8500000238418579
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Outskirts40Direction3": {
+      "first": 3167,
+      "count": 1,
+      "source": "VillageOutskirts\\Parts\\Settlement_Low_Mound_4m.glb",
+      "render_scale": 0.5614035040754728,
+      "bounds": [
+        [
+          -2.0,
+          0.0,
+          -0.8500000238418579
+        ],
+        [
+          2.0,
+          0.5,
+          0.8500000238418579
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Outskirts41Direction0": {
+      "first": 3168,
+      "count": 1,
+      "source": "VillageOutskirts\\Parts\\Settlement_Field_Ridge_4m.glb",
+      "render_scale": 0.7786548517532439,
+      "bounds": [
+        [
+          -2.036679834127426,
+          -0.0299999937415123,
+          -0.23999997973442078
+        ],
+        [
+          2.036679834127426,
+          0.21000000089406967,
+          0.23999997973442078
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Outskirts41Direction1": {
+      "first": 3169,
+      "count": 1,
+      "source": "VillageOutskirts\\Parts\\Settlement_Field_Ridge_4m.glb",
+      "render_scale": 0.7790904156978523,
+      "bounds": [
+        [
+          -2.036679834127426,
+          -0.0299999937415123,
+          -0.23999997973442078
+        ],
+        [
+          2.036679834127426,
+          0.21000000089406967,
+          0.23999997973442078
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Outskirts41Direction2": {
+      "first": 3170,
+      "count": 1,
+      "source": "VillageOutskirts\\Parts\\Settlement_Field_Ridge_4m.glb",
+      "render_scale": 0.779090415697852,
+      "bounds": [
+        [
+          -2.036679834127426,
+          -0.0299999937415123,
+          -0.23999997973442078
+        ],
+        [
+          2.036679834127426,
+          0.21000000089406967,
+          0.23999997973442078
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Outskirts41Direction3": {
+      "first": 3171,
+      "count": 1,
+      "source": "VillageOutskirts\\Parts\\Settlement_Field_Ridge_4m.glb",
+      "render_scale": 0.7786548517532442,
+      "bounds": [
+        [
+          -2.036679834127426,
+          -0.0299999937415123,
+          -0.23999997973442078
+        ],
+        [
+          2.036679834127426,
+          0.21000000089406967,
+          0.23999997973442078
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Outskirts42Direction0": {
+      "first": 3172,
+      "count": 1,
+      "source": "VillageOutskirts\\Parts\\Settlement_Rubble_Boundary_4m.glb",
+      "render_scale": 0.7736021722518143,
+      "bounds": [
+        [
+          -2.036679834127426,
+          -0.05000000447034836,
+          -0.2396242804825306
+        ],
+        [
+          2.036679834127426,
+          0.28999999910593033,
+          0.23999959602952003
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Outskirts42Direction1": {
+      "first": 3173,
+      "count": 1,
+      "source": "VillageOutskirts\\Parts\\Settlement_Rubble_Boundary_4m.glb",
+      "render_scale": 0.7616332751816138,
+      "bounds": [
+        [
+          -2.036679834127426,
+          -0.05000000447034836,
+          -0.2396242804825306
+        ],
+        [
+          2.036679834127426,
+          0.28999999910593033,
+          0.23999959602952003
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Outskirts42Direction2": {
+      "first": 3174,
+      "count": 1,
+      "source": "VillageOutskirts\\Parts\\Settlement_Rubble_Boundary_4m.glb",
+      "render_scale": 0.7809733322205907,
+      "bounds": [
+        [
+          -2.036679834127426,
+          -0.05000000447034836,
+          -0.2396242804825306
+        ],
+        [
+          2.036679834127426,
+          0.28999999910593033,
+          0.23999959602952003
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Outskirts42Direction3": {
+      "first": 3175,
+      "count": 1,
+      "source": "VillageOutskirts\\Parts\\Settlement_Rubble_Boundary_4m.glb",
+      "render_scale": 0.7736021722518146,
+      "bounds": [
+        [
+          -2.036679834127426,
+          -0.05000000447034836,
+          -0.2396242804825306
+        ],
+        [
+          2.036679834127426,
+          0.28999999910593033,
+          0.23999959602952003
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Outskirts43Direction0": {
+      "first": 3176,
+      "count": 1,
+      "source": "VillageOutskirts\\Parts\\Settlement_Small_Drain_4m.glb",
+      "render_scale": 0.6703910610897628,
+      "bounds": [
+        [
+          -2.0,
+          -0.10000000149011612,
+          -0.30000001192092896
+        ],
+        [
+          2.0,
+          0.0,
+          0.30000001192092896
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Outskirts43Direction1": {
+      "first": 3177,
+      "count": 1,
+      "source": "VillageOutskirts\\Parts\\Settlement_Small_Drain_4m.glb",
+      "render_scale": 0.6703910610897631,
+      "bounds": [
+        [
+          -2.0,
+          -0.10000000149011612,
+          -0.30000001192092896
+        ],
+        [
+          2.0,
+          0.0,
+          0.30000001192092896
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Outskirts43Direction2": {
+      "first": 3178,
+      "count": 1,
+      "source": "VillageOutskirts\\Parts\\Settlement_Small_Drain_4m.glb",
+      "render_scale": 0.6703910610897628,
+      "bounds": [
+        [
+          -2.0,
+          -0.10000000149011612,
+          -0.30000001192092896
+        ],
+        [
+          2.0,
+          0.0,
+          0.30000001192092896
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Outskirts43Direction3": {
+      "first": 3179,
+      "count": 1,
+      "source": "VillageOutskirts\\Parts\\Settlement_Small_Drain_4m.glb",
+      "render_scale": 0.6703910610897631,
+      "bounds": [
+        [
+          -2.0,
+          -0.10000000149011612,
+          -0.30000001192092896
+        ],
+        [
+          2.0,
+          0.0,
+          0.30000001192092896
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
     }
   },
   "checkpoint": {
@@ -21950,7 +27054,7 @@
       2.0
     ]
   },
-  "fingerprint": "bd10e64785348bd8bcff14556b3f67e9160f0851f71fdb0a5c117b79b24d08eb",
+  "fingerprint": "5a818560b96922cd102b546e79d0270aa59406b659f249449f7a05a5fed3feb7",
   "sha256": {
     "BanditCamp\\Bandit_Camp_Boundary.glb": "ae705db2aee874bd789ae79fd15fc2ce7109afc41b28ab854a1b3e845e1d71c6",
     "BanditCamp\\Bandit_Camp_Boundary_Collision.glb": "67b347353a07aa0189c862ddbae073cf8b917a29407fbf4a81ddf72296e26659",
@@ -22476,7 +27580,97 @@
     "TradeRoute\\Parts\\Scout_Report_Satchel.glb": "46ba89453c061c8d6f7a7704f9b8a9a0336162f882283f176ca283dd0cfa3e4c",
     "TradeRoute\\Parts\\Scout_Scroll_Map.glb": "66b3e19bcd789bd8e0b621a11377afcc9db6acfc99d15a36f732e454f907613e",
     "TradeRoute\\Parts\\Scout_Short_Cloak.glb": "63c27167c8ca8cc10ae3dbcfce6830b56aef1fc227de27a6cbe3f015cc3c0a58",
-    "TradeRoute\\Parts\\Scout_Small_Backpack.glb": "b1de138363208fedd2f61cc137acd852de508fa0b92eeca1813af693496851b0"
+    "TradeRoute\\Parts\\Scout_Small_Backpack.glb": "b1de138363208fedd2f61cc137acd852de508fa0b92eeca1813af693496851b0",
+    "VillageOutskirts\\Camp_Forest_Trail_Kit.glb": "4e511a82fef84a48a4b4c397814ce91b5bd53e52b213facd6a1f0f8f7ef43783",
+    "VillageOutskirts\\Home_Logging_Layout_Example.glb": "e65700e4234e026b1e706ec5eb57b51830aff284dbc75893434614b6ff287008",
+    "VillageOutskirts\\Home_Logging_Rebuild_Kit.glb": "2bea4a2352dd8e243ce186716c4e779f8ab5f3ed93b28b03683f2efd92620972",
+    "VillageOutskirts\\layout_examples.json": "c3b81382f4d178c712dab350b99cdc9269e0f8619afe91be50054ee4d2e2d5c7",
+    "VillageOutskirts\\Market_Road_Edge_Kit.glb": "8c047be9fc02e6d404ea91e3b2fcd2a8b172795a5e5317a4eff86fceac042811",
+    "VillageOutskirts\\parts_catalog.json": "12665a486c5addd617b1745c11cb89539c0cd67366fbd8e10fc139af0588578f",
+    "VillageOutskirts\\reused_assets.json": "c05c3854aa52083d778a3c87fb00e06e92736b0d43726b17cd1bcb83bf103d5e",
+    "VillageOutskirts\\Settlement_Field_Terrain_Kit.glb": "27066389ca383c4d9dab90a9219ce11e4c47dc1f329e8784417bf5dda3839b02",
+    "VillageOutskirts\\validation_report.json": "c228a848b4a2865b59aa78caeaada2b31dd701338bd8ecfb35ee66767b4cf5ea",
+    "VillageOutskirts\\Valley_Crossing_Layout_Example.glb": "7c87ce1b121a86f912375472d90d5a8443fd6b54e8c75d8f55e3fee287c4c9e6",
+    "VillageOutskirts\\Valley_Water_Terrain_Kit.glb": "26a927b2deb5e33867e472e706b9058d279b5662f956836ec56742b3a8854b65",
+    "VillageOutskirts\\Parts\\Camp_Broken_Handcart.glb": "bb4dadd9cd8cef016baa6d02702e2dccc4f1eddbd259d52ac62d0f66e0355d9c",
+    "VillageOutskirts\\Parts\\Camp_Broken_Handcart_Collision.glb": "41c796a2acc53329de2bc62e51895ed4b741cb8bb80e30f1aed4882e38769b8a",
+    "VillageOutskirts\\Parts\\Camp_Exposed_Roots.glb": "08d86b96a0bc960b917a5542d50ef6f372aa46f8867c0ad13c3642d9586c3289",
+    "VillageOutskirts\\Parts\\Camp_Low_Shrub_1.glb": "b0d5ff884aad188f5ba93ad4093a7e4e8fe656a0f471117a21eda51f3cdf6479",
+    "VillageOutskirts\\Parts\\Camp_Low_Shrub_2.glb": "6554305d6ac2f3ccaa1ba488be4cbe94b1e232c6e4c4d4834dfc11c24586bec4",
+    "VillageOutskirts\\Parts\\Camp_Low_Shrub_3.glb": "e651031ff265050614aea198e38364092aebe12d54eef9925ec4514cc0193c42",
+    "VillageOutskirts\\Parts\\Camp_Torn_Cloth.glb": "2367e80606fd4da57eda8025478dbd57234da5c3967b38b9163b651e9d2dd61d",
+    "VillageOutskirts\\Parts\\Camp_Trampled_Grass_Patch.glb": "f65ef39d1b45ab163d6c46fe244f18c47d2a08eee6e0078708502210dd624ab0",
+    "VillageOutskirts\\Parts\\Home_Felled_Tree.glb": "e16bf8f6acb1989e28cafc416f9d51920d4f1666d1c9b4528f45d46c047067de",
+    "VillageOutskirts\\Parts\\Home_Felled_Tree_Collision.glb": "5a77259f9caaf29b4e5c7f9059017eb1aa2288afed3665d836441fb0fae86c35",
+    "VillageOutskirts\\Parts\\Home_Rebuild_Foundation.glb": "6b495bc093332b9b8374cb0aa9859b86c81cd9039c55a99efc4a50c28a2d8328",
+    "VillageOutskirts\\Parts\\Home_Rebuild_Foundation_Collision.glb": "1bfe04cb1a092bd60ad6020a688959c264fe680d041b404732373d8427f6cafd",
+    "VillageOutskirts\\Parts\\Home_Rebuild_Timber_Frame.glb": "7d683b935b64d8f24cdb378d0abeeb9a511ca889a7a49c71989003a5c5bf4b2f",
+    "VillageOutskirts\\Parts\\Home_Rebuild_Timber_Frame_Collision.glb": "8eddfd6c8202a2d57c473d5a5af89e6ca522d284b3a7209a11ed5f14d9516ea1",
+    "VillageOutskirts\\Parts\\Home_Sawing_Trestle.glb": "31647881e54374a4ab27bb224bba2a8feafb960e76ab2debaa2c6f2fde2571bc",
+    "VillageOutskirts\\Parts\\Home_Sawing_Trestle_Collision.glb": "8f9ac83ce1f6d9cf7085b7226497e48261f731167c7bbfddf5277a66cbfe0ac1",
+    "VillageOutskirts\\Parts\\Home_Stacked_Logs.glb": "c9fd8b441df6f040f9bf1ed356d9b49fa3c98f0d79f601ae5e1993e359bc2f7c",
+    "VillageOutskirts\\Parts\\Home_Stacked_Logs_Collision.glb": "9d356a4a74c4a974296f366429a456ffb9b783611ce75916e53923889e6471f7",
+    "VillageOutskirts\\Parts\\Home_Stump_1.glb": "12b5c09b74cd17c6d2a4c237f91d16ba36a6ebe98a17a0839b61e605765d0a61",
+    "VillageOutskirts\\Parts\\Home_Stump_1_Collision.glb": "a1eb83c91dd7cfcf7f428394c7c4171c6fc3a19d3fd5888b72b458cb1c00546a",
+    "VillageOutskirts\\Parts\\Home_Stump_2.glb": "ad65d39b458c405a03cafcb3543c1200d96a85486ff7454ba33e1aa52df7bfbd",
+    "VillageOutskirts\\Parts\\Home_Stump_2_Collision.glb": "cddce858a611983668b0ed980e1031bb5634ef00c6d933d3f00e6d2bb669d149",
+    "VillageOutskirts\\Parts\\Home_Stump_3.glb": "cb8463f9b1e7e502e1bbf588f3adb9a0412331d3fbf2dff50f6b511151186ec0",
+    "VillageOutskirts\\Parts\\Home_Stump_3_Collision.glb": "9641ca51b5c64b58b339c75b09c8898b8f3fc9e0d781e2687d614e053275e38e",
+    "VillageOutskirts\\Parts\\Market_Dirt_Ramp_2m.glb": "5f23d05ed152dc0878bb28a9df37ce7108e82867f697db91252b271d24b63a19",
+    "VillageOutskirts\\Parts\\Market_Dirt_Ramp_2m_Walkable.glb": "91aaed4701f69502770a373dc5927a9b48d55903e6cb5ddb458701a611f17cf3",
+    "VillageOutskirts\\Parts\\Market_Dirt_Ramp_4m.glb": "c36aaddfff3e097fb708295324a53fd98482dbf69448644038c41b4ca97cb21a",
+    "VillageOutskirts\\Parts\\Market_Dirt_Ramp_4m_Walkable.glb": "cbdc5dced579ef77bbd305f57d172804a0fe7fbfc12dfd0ad2c50e50010809ce",
+    "VillageOutskirts\\Parts\\Market_Road_Kerbs_2m.glb": "e95868b55bae735f90ff642b90977b157cb021e1af8444971d4bc5f7eddb02a8",
+    "VillageOutskirts\\Parts\\Market_Road_Kerbs_2m_Collision.glb": "4f24c8413c30b8c8f0d6db5b029141d750d480726c7a21d86f49a6bd662e5dd7",
+    "VillageOutskirts\\Parts\\Market_Road_Kerbs_4m.glb": "6300a29debb09c0389e72ccd9a6e3df719396082a52c8377af383c143ea41e3a",
+    "VillageOutskirts\\Parts\\Market_Road_Kerbs_4m_Collision.glb": "6d2c7e190a10aea7a139a7cf83672d73fb888e30c7ad0691ce445cc7b629aa4d",
+    "VillageOutskirts\\Parts\\Market_Wheel_Ruts_Patch.glb": "b6b57a53a1cdcac40084013918ec8c4b20245f24050c460d3cd4c3b42f1f383a",
+    "VillageOutskirts\\Parts\\Settlement_Field_Ridge_2m.glb": "2b0686f9b82fbf0de4f01214ca812c992e4f69dcf786d1fbec133d23b52ede49",
+    "VillageOutskirts\\Parts\\Settlement_Field_Ridge_4m.glb": "8ab73008672c0ef3707c2ca31868200975ecd81dbab1513b98715aa1d729f42d",
+    "VillageOutskirts\\Parts\\Settlement_Low_Mound_2m.glb": "8bfa42531936cc2ccd4d34ccdf81838ddf55002b3d826e20151b461a99c99ba0",
+    "VillageOutskirts\\Parts\\Settlement_Low_Mound_2m_Walkable.glb": "59ae740ee0ca0dc1b4baf8ad157b17c5dcd6c89e472d14de2705354cc905dd7e",
+    "VillageOutskirts\\Parts\\Settlement_Low_Mound_4m.glb": "a4da628daae9a1517f64ce82f3d6c67d600c9a8badb5c491dd351f7216c5b4a8",
+    "VillageOutskirts\\Parts\\Settlement_Low_Mound_4m_Walkable.glb": "42406567645bf01f138dafc8e4c7e80555f89efd4085a1180f1f3db9b82aa3c8",
+    "VillageOutskirts\\Parts\\Settlement_Rubble_Boundary_2m.glb": "340023e871d7b9f248f4ee9a1bfaba1a7a9bf68ae9629e7791fcff4f8dcf7330",
+    "VillageOutskirts\\Parts\\Settlement_Rubble_Boundary_2m_Collision.glb": "22d422ff3dc051cef21defc08dce522bd99ec529392b4ac864316f641b47e491",
+    "VillageOutskirts\\Parts\\Settlement_Rubble_Boundary_4m.glb": "37ba1aab49f5c8a15a4ee4ae36c0f74e56bfe78a749c57f28ffaeadc36d774b4",
+    "VillageOutskirts\\Parts\\Settlement_Rubble_Boundary_4m_Collision.glb": "3515b3d81a15702bf1cb4a1160a8dfa85fc0c0443fc6bc831c194092a0be14fc",
+    "VillageOutskirts\\Parts\\Settlement_Small_Drain_2m.glb": "bb182a35f443e759f7cd83ae3bd4601ae87ba3423588c553d3f031dcb33126a5",
+    "VillageOutskirts\\Parts\\Settlement_Small_Drain_4m.glb": "0232e80a7402db3be35c2df3eb4befb1025c563dfd8280d8e08004440376446a",
+    "VillageOutskirts\\Parts\\Valley_Low_Cliff_2m.glb": "66a0d2fc1db8415551389610388f63d089e9b7b8a09066123e054e00d5b3aa7e",
+    "VillageOutskirts\\Parts\\Valley_Low_Cliff_2m_Collision.glb": "ccef065962f2b5b609eb5079d5e7a64f3cf3c76b4ef78951044d99a0e5e7f509",
+    "VillageOutskirts\\Parts\\Valley_Low_Cliff_2m_Walkable.glb": "82cce37f1cc1273d60aa4e0308f9a7a8be731d0fdee88fa53a8ae1cadd144772",
+    "VillageOutskirts\\Parts\\Valley_Low_Cliff_4m.glb": "63a1e8e7518bf975e184f99465f695aaf48764fafba01af834c429374107e4f0",
+    "VillageOutskirts\\Parts\\Valley_Low_Cliff_4m_Collision.glb": "8c2c2c8f8d8fdd280b1a13d96dc7468631fd151ec9664be99ea229e189beda11",
+    "VillageOutskirts\\Parts\\Valley_Low_Cliff_4m_Walkable.glb": "958f9d08d03924b8870eb37fda076b7d9db147b3dc908ce7b666c95fb0d2267c",
+    "VillageOutskirts\\Parts\\Valley_Retaining_Curve_2m.glb": "6b04d941801f31bf477403da2a21752e7041a10a27090c69d41bc7da9a50b6ee",
+    "VillageOutskirts\\Parts\\Valley_Retaining_Curve_2m_Collision.glb": "169a60c015927fec255c327ed8094294f075399312553ba8f22490c5714e8318",
+    "VillageOutskirts\\Parts\\Valley_Retaining_Curve_4m.glb": "9d8d550ab2e9f378e322aaf78a4dd8ecb70b8c91e0b1806a78819c504b6202b8",
+    "VillageOutskirts\\Parts\\Valley_Retaining_Curve_4m_Collision.glb": "7b47079ffb544db6d043b50bd851837e90bd0b0629777181a6b1b2329e08ab80",
+    "VillageOutskirts\\Parts\\Valley_Retaining_End_2m.glb": "e81a218cb18d6844e557bcb83f5c63ab1d49e7048a55bdd6bce79d84d314c677",
+    "VillageOutskirts\\Parts\\Valley_Retaining_End_2m_Collision.glb": "75a297a250ed8a44aa9c1cb68922462585603e461fc4b756af381a9d68ec1051",
+    "VillageOutskirts\\Parts\\Valley_Retaining_End_4m.glb": "6a8e99cbc482d54182e2ad338cb9246aa8e3d3b542a9a3a82ddae3d681149bdc",
+    "VillageOutskirts\\Parts\\Valley_Retaining_End_4m_Collision.glb": "19b4d13371e3632a1b872ff601e47e3b9f81ca1040dfc5c760c9ce739d7c231b",
+    "VillageOutskirts\\Parts\\Valley_Retaining_Straight_2m.glb": "d087c8c2fa0429f8476997d3be5870fa074b9fba8303789a64a55acc4b758e23",
+    "VillageOutskirts\\Parts\\Valley_Retaining_Straight_2m_Collision.glb": "e6e66ee47fd7fe206d8281223e16ee83985273724260f505e2fa568e5d67d4d8",
+    "VillageOutskirts\\Parts\\Valley_Retaining_Straight_4m.glb": "5751e86d9cc8e9cb1ae212a51130f7558c31b100a94c78864138ccc98f6fcc03",
+    "VillageOutskirts\\Parts\\Valley_Retaining_Straight_4m_Collision.glb": "4044892c62b1aaf19f9f21a94a4d7d55f27aa2468d601d2b8e5929f66249e2ee",
+    "VillageOutskirts\\Parts\\Valley_Stepping_Stones_2m.glb": "fb98db1cd855499e934f0487b3ec0235e34447f7d4f239d7f8d1bf09faef8ced",
+    "VillageOutskirts\\Parts\\Valley_Stepping_Stones_2m_Walkable.glb": "af737ecfdb5c14cc344726ddbb09bc17d78bd9201720013e286563bdd5a59937",
+    "VillageOutskirts\\Parts\\Valley_Stepping_Stones_4m.glb": "d5325cbfbafbb418c20792ff4ae4548810503fcd40e6aeef164fc31c14cc0011",
+    "VillageOutskirts\\Parts\\Valley_Stepping_Stones_4m_Walkable.glb": "2b38604ae34e7548d6f8af2396dd95f2a7bd22553f06c23db5eb28739c703fe8",
+    "VillageOutskirts\\Parts\\Valley_Stream_Bed_2m.glb": "c0f780ce4b6dcb3ff12837027bb0c3f1efe5a81138acb971929f809d6a6b5411",
+    "VillageOutskirts\\Parts\\Valley_Stream_Bed_2m_Walkable.glb": "3aabea829b4e02276712e048b21ae3fc55fb5ec068b911ec99ec580cbf0c90eb",
+    "VillageOutskirts\\Parts\\Valley_Stream_Bed_4m.glb": "a8bf5e3e00310c5a81ba9dc897dcf80b70ecede94d917f156725222c616fba82",
+    "VillageOutskirts\\Parts\\Valley_Stream_Bed_4m_Walkable.glb": "a8c787c3184952e8eb3b8cff6c0a8dd81796c7614fec42d7a6783993dda9ec43",
+    "VillageOutskirts\\Parts\\Valley_Stream_Water_2m.glb": "6760d686dac59fa996217e5cc7b45ea132a128ad59e02846039ef7c0f3eaab2a",
+    "VillageOutskirts\\Parts\\Valley_Stream_Water_4m.glb": "497576cf9bdf2b92ab7d7463d596f4f6786c3ea9ba270d7f463181f17bd187b8",
+    "VillageOutskirts\\Parts\\Valley_Wood_Bridge_2m.glb": "d1500697a1416b3aaafc3a962fc378e049d27e0f0fd65faf4e29e628fea89c49",
+    "VillageOutskirts\\Parts\\Valley_Wood_Bridge_2m_Collision.glb": "667c10b604f851062caf13ac8f4590adf0e7b2d50fe87435f3ce9ba4152cf40a",
+    "VillageOutskirts\\Parts\\Valley_Wood_Bridge_2m_Walkable.glb": "d00803d9704cd6ad946aa8a036ba581657dde4101504bbdc58dde492e8bdb09e",
+    "VillageOutskirts\\Parts\\Valley_Wood_Bridge_4m.glb": "af3c651a6d3954e270fca8ebc794fe75946fce877f937b80c6f0148891fc9dd9",
+    "VillageOutskirts\\Parts\\Valley_Wood_Bridge_4m_Collision.glb": "02a88a9819a1b0f15e3c8ebeb1b6a76392d7cde4e43fb6def9816ecb186b2c42",
+    "VillageOutskirts\\Parts\\Valley_Wood_Bridge_4m_Walkable.glb": "541236fb462f68d0e2fb0fb6077dd715bf25e4e08c1612433b618afdde5c83df"
   },
   "trade_route": {
     "first": 2912,
@@ -22625,5 +27819,1245 @@
       ]
     ]
   },
-  "trade_route_base_fingerprint": "d1b9419242ffa696c7b7e597577228ccf1e9b9bc167828ab3da541fe0a47e610"
+  "trade_route_base_fingerprint": "d1b9419242ffa696c7b7e597577228ccf1e9b9bc167828ab3da541fe0a47e610",
+  "outskirts": {
+    "first": 3004,
+    "assets": [
+      "Outskirts0Direction0",
+      "Outskirts0Direction1",
+      "Outskirts0Direction2",
+      "Outskirts0Direction3",
+      "Outskirts1Direction0",
+      "Outskirts1Direction1",
+      "Outskirts1Direction2",
+      "Outskirts1Direction3",
+      "Outskirts2Direction0",
+      "Outskirts2Direction1",
+      "Outskirts2Direction2",
+      "Outskirts2Direction3",
+      "Outskirts3Direction0",
+      "Outskirts3Direction1",
+      "Outskirts3Direction2",
+      "Outskirts3Direction3",
+      "Outskirts4Direction0",
+      "Outskirts4Direction1",
+      "Outskirts4Direction2",
+      "Outskirts4Direction3",
+      "Outskirts5Direction0",
+      "Outskirts5Direction1",
+      "Outskirts5Direction2",
+      "Outskirts5Direction3",
+      "Outskirts6Direction0",
+      "Outskirts6Direction1",
+      "Outskirts6Direction2",
+      "Outskirts6Direction3",
+      "Outskirts7Direction0",
+      "Outskirts7Direction1",
+      "Outskirts7Direction2",
+      "Outskirts7Direction3",
+      "Outskirts8Direction0",
+      "Outskirts8Direction1",
+      "Outskirts8Direction2",
+      "Outskirts8Direction3",
+      "Outskirts9Direction0",
+      "Outskirts9Direction1",
+      "Outskirts9Direction2",
+      "Outskirts9Direction3",
+      "Outskirts10Direction0",
+      "Outskirts10Direction1",
+      "Outskirts10Direction2",
+      "Outskirts10Direction3",
+      "Outskirts11Direction0",
+      "Outskirts11Direction1",
+      "Outskirts11Direction2",
+      "Outskirts11Direction3",
+      "Outskirts12Direction0",
+      "Outskirts12Direction1",
+      "Outskirts12Direction2",
+      "Outskirts12Direction3",
+      "Outskirts13Direction0",
+      "Outskirts13Direction1",
+      "Outskirts13Direction2",
+      "Outskirts13Direction3",
+      "Outskirts14Direction0",
+      "Outskirts14Direction1",
+      "Outskirts14Direction2",
+      "Outskirts14Direction3",
+      "Outskirts15Direction0",
+      "Outskirts15Direction1",
+      "Outskirts15Direction2",
+      "Outskirts15Direction3",
+      "Outskirts16Direction0",
+      "Outskirts16Direction1",
+      "Outskirts16Direction2",
+      "Outskirts16Direction3",
+      "Outskirts17Direction0",
+      "Outskirts17Direction1",
+      "Outskirts17Direction2",
+      "Outskirts17Direction3",
+      "Outskirts18Direction0",
+      "Outskirts18Direction1",
+      "Outskirts18Direction2",
+      "Outskirts18Direction3",
+      "Outskirts19Direction0",
+      "Outskirts19Direction1",
+      "Outskirts19Direction2",
+      "Outskirts19Direction3",
+      "Outskirts20Direction0",
+      "Outskirts20Direction1",
+      "Outskirts20Direction2",
+      "Outskirts20Direction3",
+      "Outskirts21Direction0",
+      "Outskirts21Direction1",
+      "Outskirts21Direction2",
+      "Outskirts21Direction3",
+      "Outskirts22Direction0",
+      "Outskirts22Direction1",
+      "Outskirts22Direction2",
+      "Outskirts22Direction3",
+      "Outskirts23Direction0",
+      "Outskirts23Direction1",
+      "Outskirts23Direction2",
+      "Outskirts23Direction3",
+      "Outskirts24Direction0",
+      "Outskirts24Direction1",
+      "Outskirts24Direction2",
+      "Outskirts24Direction3",
+      "Outskirts25Direction0",
+      "Outskirts25Direction1",
+      "Outskirts25Direction2",
+      "Outskirts25Direction3",
+      "Outskirts26Direction0",
+      "Outskirts26Direction1",
+      "Outskirts26Direction2",
+      "Outskirts26Direction3",
+      "Outskirts27Direction0",
+      "Outskirts27Direction1",
+      "Outskirts27Direction2",
+      "Outskirts27Direction3",
+      "Outskirts28Direction0",
+      "Outskirts28Direction1",
+      "Outskirts28Direction2",
+      "Outskirts28Direction3",
+      "Outskirts29Direction0",
+      "Outskirts29Direction1",
+      "Outskirts29Direction2",
+      "Outskirts29Direction3",
+      "Outskirts30Direction0",
+      "Outskirts30Direction1",
+      "Outskirts30Direction2",
+      "Outskirts30Direction3",
+      "Outskirts31Direction0",
+      "Outskirts31Direction1",
+      "Outskirts31Direction2",
+      "Outskirts31Direction3",
+      "Outskirts32Direction0",
+      "Outskirts32Direction1",
+      "Outskirts32Direction2",
+      "Outskirts32Direction3",
+      "Outskirts33Direction0",
+      "Outskirts33Direction1",
+      "Outskirts33Direction2",
+      "Outskirts33Direction3",
+      "Outskirts34Direction0",
+      "Outskirts34Direction1",
+      "Outskirts34Direction2",
+      "Outskirts34Direction3",
+      "Outskirts35Direction0",
+      "Outskirts35Direction1",
+      "Outskirts35Direction2",
+      "Outskirts35Direction3",
+      "Outskirts36Direction0",
+      "Outskirts36Direction1",
+      "Outskirts36Direction2",
+      "Outskirts36Direction3",
+      "Outskirts37Direction0",
+      "Outskirts37Direction1",
+      "Outskirts37Direction2",
+      "Outskirts37Direction3",
+      "Outskirts38Direction0",
+      "Outskirts38Direction1",
+      "Outskirts38Direction2",
+      "Outskirts38Direction3",
+      "Outskirts39Direction0",
+      "Outskirts39Direction1",
+      "Outskirts39Direction2",
+      "Outskirts39Direction3",
+      "Outskirts40Direction0",
+      "Outskirts40Direction1",
+      "Outskirts40Direction2",
+      "Outskirts40Direction3",
+      "Outskirts41Direction0",
+      "Outskirts41Direction1",
+      "Outskirts41Direction2",
+      "Outskirts41Direction3",
+      "Outskirts42Direction0",
+      "Outskirts42Direction1",
+      "Outskirts42Direction2",
+      "Outskirts42Direction3",
+      "Outskirts43Direction0",
+      "Outskirts43Direction1",
+      "Outskirts43Direction2",
+      "Outskirts43Direction3"
+    ],
+    "tiles": [
+      [
+        3584,
+        2176,
+        128,
+        128
+      ],
+      [
+        3968,
+        2176,
+        128,
+        128
+      ],
+      [
+        128,
+        2304,
+        128,
+        128
+      ],
+      [
+        512,
+        2304,
+        128,
+        128
+      ],
+      [
+        896,
+        2304,
+        128,
+        128
+      ],
+      [
+        1280,
+        2304,
+        128,
+        128
+      ],
+      [
+        1664,
+        2304,
+        128,
+        128
+      ],
+      [
+        2048,
+        2304,
+        128,
+        128
+      ],
+      [
+        3200,
+        2304,
+        128,
+        128
+      ],
+      [
+        3584,
+        2304,
+        128,
+        128
+      ],
+      [
+        3968,
+        2304,
+        128,
+        128
+      ],
+      [
+        128,
+        2432,
+        128,
+        128
+      ],
+      [
+        896,
+        2432,
+        128,
+        128
+      ],
+      [
+        1280,
+        2432,
+        128,
+        128
+      ],
+      [
+        1664,
+        2432,
+        128,
+        128
+      ],
+      [
+        2048,
+        2432,
+        128,
+        128
+      ],
+      [
+        3200,
+        2432,
+        128,
+        128
+      ],
+      [
+        3584,
+        2432,
+        128,
+        128
+      ],
+      [
+        3968,
+        2432,
+        128,
+        128
+      ],
+      [
+        128,
+        2560,
+        128,
+        128
+      ],
+      [
+        896,
+        2560,
+        128,
+        128
+      ],
+      [
+        1280,
+        2560,
+        128,
+        128
+      ],
+      [
+        1664,
+        2560,
+        128,
+        128
+      ],
+      [
+        2048,
+        2560,
+        128,
+        128
+      ],
+      [
+        2432,
+        2560,
+        128,
+        128
+      ],
+      [
+        2816,
+        2560,
+        128,
+        128
+      ],
+      [
+        3200,
+        2560,
+        128,
+        128
+      ],
+      [
+        3584,
+        2560,
+        128,
+        128
+      ],
+      [
+        3968,
+        2560,
+        128,
+        128
+      ],
+      [
+        128,
+        2688,
+        128,
+        128
+      ],
+      [
+        512,
+        2688,
+        128,
+        128
+      ],
+      [
+        3968,
+        2688,
+        128,
+        128
+      ],
+      [
+        128,
+        2816,
+        128,
+        128
+      ],
+      [
+        512,
+        2816,
+        128,
+        128
+      ],
+      [
+        3968,
+        2816,
+        128,
+        128
+      ],
+      [
+        8064,
+        2816,
+        128,
+        128
+      ],
+      [
+        896,
+        2944,
+        128,
+        128
+      ],
+      [
+        1280,
+        3072,
+        128,
+        128
+      ],
+      [
+        1664,
+        3072,
+        128,
+        128
+      ],
+      [
+        2048,
+        3072,
+        128,
+        128
+      ],
+      [
+        2432,
+        3072,
+        128,
+        128
+      ],
+      [
+        2816,
+        3072,
+        128,
+        128
+      ],
+      [
+        3200,
+        3072,
+        128,
+        128
+      ],
+      [
+        3584,
+        3072,
+        128,
+        128
+      ],
+      [
+        3968,
+        3072,
+        128,
+        128
+      ],
+      [
+        1664,
+        3200,
+        128,
+        128
+      ],
+      [
+        2432,
+        3200,
+        128,
+        128
+      ],
+      [
+        2816,
+        3200,
+        128,
+        128
+      ],
+      [
+        3200,
+        3200,
+        128,
+        128
+      ],
+      [
+        128,
+        3328,
+        128,
+        128
+      ],
+      [
+        512,
+        3328,
+        128,
+        128
+      ],
+      [
+        896,
+        3328,
+        128,
+        128
+      ],
+      [
+        2432,
+        3328,
+        128,
+        128
+      ],
+      [
+        2816,
+        3328,
+        128,
+        128
+      ],
+      [
+        3200,
+        3328,
+        128,
+        128
+      ],
+      [
+        1664,
+        3712,
+        128,
+        128
+      ],
+      [
+        2816,
+        3712,
+        128,
+        128
+      ],
+      [
+        1280,
+        3840,
+        128,
+        128
+      ],
+      [
+        2432,
+        3840,
+        128,
+        128
+      ],
+      [
+        2432,
+        3968,
+        128,
+        128
+      ],
+      [
+        7040,
+        3968,
+        128,
+        128
+      ],
+      [
+        1664,
+        4224,
+        128,
+        128
+      ],
+      [
+        3200,
+        4224,
+        128,
+        128
+      ],
+      [
+        3968,
+        4224,
+        128,
+        128
+      ],
+      [
+        1664,
+        4352,
+        128,
+        128
+      ],
+      [
+        3200,
+        4352,
+        128,
+        128
+      ],
+      [
+        3968,
+        4352,
+        128,
+        128
+      ],
+      [
+        7040,
+        4352,
+        128,
+        128
+      ],
+      [
+        2048,
+        4480,
+        128,
+        128
+      ],
+      [
+        2816,
+        4480,
+        128,
+        128
+      ],
+      [
+        3200,
+        4480,
+        128,
+        128
+      ],
+      [
+        3584,
+        4480,
+        128,
+        128
+      ],
+      [
+        3968,
+        4480,
+        128,
+        128
+      ],
+      [
+        128,
+        4608,
+        128,
+        128
+      ],
+      [
+        512,
+        4608,
+        128,
+        128
+      ],
+      [
+        896,
+        4608,
+        128,
+        128
+      ],
+      [
+        1280,
+        4608,
+        128,
+        128
+      ],
+      [
+        1664,
+        4608,
+        128,
+        128
+      ],
+      [
+        2048,
+        4608,
+        128,
+        128
+      ],
+      [
+        2432,
+        4608,
+        128,
+        128
+      ],
+      [
+        2816,
+        4608,
+        128,
+        128
+      ],
+      [
+        3200,
+        4608,
+        128,
+        128
+      ],
+      [
+        128,
+        4736,
+        128,
+        128
+      ],
+      [
+        512,
+        4736,
+        128,
+        128
+      ],
+      [
+        896,
+        4736,
+        128,
+        128
+      ],
+      [
+        1280,
+        4736,
+        128,
+        128
+      ],
+      [
+        1664,
+        4736,
+        128,
+        128
+      ],
+      [
+        2048,
+        4736,
+        128,
+        128
+      ],
+      [
+        2432,
+        4736,
+        128,
+        128
+      ],
+      [
+        2816,
+        4736,
+        128,
+        128
+      ],
+      [
+        3200,
+        4736,
+        128,
+        128
+      ],
+      [
+        5504,
+        4736,
+        128,
+        128
+      ],
+      [
+        3968,
+        4992,
+        128,
+        128
+      ],
+      [
+        7040,
+        4992,
+        128,
+        128
+      ],
+      [
+        3968,
+        5120,
+        128,
+        128
+      ],
+      [
+        128,
+        5248,
+        128,
+        128
+      ],
+      [
+        512,
+        5248,
+        128,
+        128
+      ],
+      [
+        896,
+        5248,
+        128,
+        128
+      ],
+      [
+        1280,
+        5248,
+        128,
+        128
+      ],
+      [
+        1664,
+        5248,
+        128,
+        128
+      ],
+      [
+        2048,
+        5248,
+        128,
+        128
+      ],
+      [
+        2432,
+        5248,
+        128,
+        128
+      ],
+      [
+        2816,
+        5248,
+        128,
+        128
+      ],
+      [
+        3200,
+        5248,
+        128,
+        128
+      ],
+      [
+        3584,
+        5248,
+        128,
+        128
+      ],
+      [
+        3968,
+        5248,
+        128,
+        128
+      ],
+      [
+        6016,
+        5376,
+        128,
+        128
+      ],
+      [
+        4480,
+        5504,
+        128,
+        128
+      ],
+      [
+        6016,
+        5504,
+        128,
+        128
+      ],
+      [
+        6016,
+        5632,
+        128,
+        128
+      ],
+      [
+        4480,
+        5760,
+        128,
+        128
+      ],
+      [
+        3200,
+        6016,
+        128,
+        128
+      ],
+      [
+        4480,
+        6016,
+        128,
+        128
+      ],
+      [
+        896,
+        6144,
+        128,
+        128
+      ],
+      [
+        1280,
+        6144,
+        128,
+        128
+      ],
+      [
+        2816,
+        6144,
+        128,
+        128
+      ],
+      [
+        3200,
+        6144,
+        128,
+        128
+      ],
+      [
+        3584,
+        6144,
+        128,
+        128
+      ],
+      [
+        4480,
+        6144,
+        128,
+        128
+      ],
+      [
+        384,
+        6272,
+        128,
+        128
+      ],
+      [
+        512,
+        6272,
+        128,
+        128
+      ],
+      [
+        896,
+        6272,
+        128,
+        128
+      ],
+      [
+        1280,
+        6272,
+        128,
+        128
+      ],
+      [
+        2048,
+        6272,
+        128,
+        128
+      ],
+      [
+        2816,
+        6272,
+        128,
+        128
+      ],
+      [
+        3200,
+        6272,
+        128,
+        128
+      ],
+      [
+        3584,
+        6272,
+        128,
+        128
+      ],
+      [
+        4352,
+        6272,
+        128,
+        128
+      ],
+      [
+        4480,
+        6272,
+        128,
+        128
+      ],
+      [
+        5888,
+        6272,
+        128,
+        128
+      ],
+      [
+        6016,
+        6272,
+        128,
+        128
+      ],
+      [
+        1664,
+        6400,
+        128,
+        128
+      ],
+      [
+        2048,
+        6400,
+        128,
+        128
+      ],
+      [
+        2432,
+        6400,
+        128,
+        128
+      ],
+      [
+        3200,
+        6400,
+        128,
+        128
+      ],
+      [
+        3584,
+        6400,
+        128,
+        128
+      ],
+      [
+        4480,
+        6400,
+        128,
+        128
+      ],
+      [
+        5888,
+        6400,
+        128,
+        128
+      ],
+      [
+        6016,
+        6400,
+        128,
+        128
+      ],
+      [
+        128,
+        6528,
+        128,
+        128
+      ],
+      [
+        512,
+        6528,
+        128,
+        128
+      ],
+      [
+        896,
+        6528,
+        128,
+        128
+      ],
+      [
+        2816,
+        6528,
+        128,
+        128
+      ],
+      [
+        3200,
+        6528,
+        128,
+        128
+      ],
+      [
+        3584,
+        6528,
+        128,
+        128
+      ],
+      [
+        4352,
+        6528,
+        128,
+        128
+      ],
+      [
+        4480,
+        6528,
+        128,
+        128
+      ],
+      [
+        6016,
+        6528,
+        128,
+        128
+      ],
+      [
+        128,
+        6656,
+        128,
+        128
+      ],
+      [
+        512,
+        6656,
+        128,
+        128
+      ],
+      [
+        896,
+        6656,
+        128,
+        128
+      ],
+      [
+        1792,
+        6656,
+        128,
+        128
+      ],
+      [
+        2176,
+        6656,
+        128,
+        128
+      ],
+      [
+        2432,
+        6656,
+        128,
+        128
+      ],
+      [
+        2560,
+        6656,
+        128,
+        128
+      ],
+      [
+        2816,
+        6656,
+        128,
+        128
+      ],
+      [
+        3200,
+        6656,
+        128,
+        128
+      ],
+      [
+        3584,
+        6656,
+        128,
+        128
+      ],
+      [
+        128,
+        6784,
+        128,
+        128
+      ],
+      [
+        512,
+        6784,
+        128,
+        128
+      ],
+      [
+        896,
+        6784,
+        128,
+        128
+      ],
+      [
+        1664,
+        6784,
+        128,
+        128
+      ],
+      [
+        2048,
+        6784,
+        128,
+        128
+      ],
+      [
+        2432,
+        6784,
+        128,
+        128
+      ],
+      [
+        2816,
+        6784,
+        128,
+        128
+      ],
+      [
+        4352,
+        6784,
+        128,
+        128
+      ],
+      [
+        4480,
+        6784,
+        128,
+        128
+      ],
+      [
+        512,
+        6912,
+        128,
+        128
+      ],
+      [
+        640,
+        6912,
+        128,
+        128
+      ],
+      [
+        896,
+        6912,
+        128,
+        128
+      ],
+      [
+        2432,
+        6912,
+        128,
+        128
+      ],
+      [
+        3584,
+        6912,
+        128,
+        128
+      ],
+      [
+        4352,
+        6912,
+        128,
+        128
+      ],
+      [
+        4480,
+        6912,
+        128,
+        128
+      ],
+      [
+        256,
+        7040,
+        128,
+        128
+      ],
+      [
+        2432,
+        7040,
+        128,
+        128
+      ]
+    ]
+  },
+  "outskirts_base_fingerprint": "bd10e64785348bd8bcff14556b3f67e9160f0851f71fdb0a5c117b79b24d08eb"
 }

@@ -1,4 +1,4 @@
-﻿#pragma once
+#pragma once
 #include <array>
 #include <vector>
 #include <string>
@@ -475,6 +475,7 @@ class Renderer
     void SurveyResident(Point feet, int facing, int clip, float age, float gait, int diagonal = -1);
     void SurvivorCharacter(
         Point feet, int direction, float steps, bool walking, bool recovered, int diagonal = -1);
+    void OutskirtsProp(Point feet, int asset, int facing);
     void TradeRouteProp(Point feet, int asset);
     void TradeScout(Point feet, int direction, int diagonal, float gait, bool walking);
     void EquipmentIcon(int weapon, Point topLeft, float size);

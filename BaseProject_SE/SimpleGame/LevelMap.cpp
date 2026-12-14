@@ -1,4 +1,4 @@
-﻿#include "stdafx.h"
+#include "stdafx.h"
 #include "LevelMap.h"
 #include <random>
 #include <queue>
@@ -141,7 +141,7 @@ bool LevelMap::CanOccupy(Point p) const
             if (outsideX * outsideX + outsideY * outsideY < bodyRadius * bodyRadius)
                 return false;
         }
-    return true;
+    return TerrainFooting(p);
 }
 
 bool LevelMap::ClearLine(Point from, Point to) const
@@ -331,6 +331,10 @@ bool LevelMap::IsConnected() const
 
 void LevelMap::LoadFixedWorld()
 {
+    walkSurfaces.clear();
+    surfaceCells.clear();
+    channels.clear();
+    outskirtsProps.clear();
     encounterBlocked.assign(Count, false);
     mutableBlocked.assign(Count, 0);
     mutableObstacles.clear();
@@ -547,6 +551,7 @@ void LevelMap::LoadFixedWorld()
 
     assert(std::count(cells.begin(), cells.end(), Tile::Water) == waterCount);
     assert(IsConnected());
+    BuildVillageOutskirts();
     openCells.clear();
 
     for (int i = 0; i < Count; ++i)

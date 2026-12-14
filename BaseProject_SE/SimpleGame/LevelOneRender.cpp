@@ -1,4 +1,4 @@
-﻿#include "stdafx.h"
+#include "stdafx.h"
 #include "LevelOne.h"
 #include "StoryTrailSettings.h"
 #include "Ui.h"
@@ -50,6 +50,10 @@ void LevelOne::DrawWorld(Renderer& r)
     };
 
     std::vector<DrawItem> items;
+    auto groundProject = [&](Point p)
+    {
+        return Project(p, (map.GroundHeightAt(p) - map.WalkHeightAt(p)) * 40.f);
+    };
 
     for (int y = std::max(0, static_cast<int>(camera.y) + LevelMap::Height / 2 - 38);
         y < std::min(LevelMap::Height, static_cast<int>(camera.y) + LevelMap::Height / 2 + 39);
@@ -84,7 +88,16 @@ void LevelOne::DrawWorld(Renderer& r)
             {
                 color = RegionGroundColor(center, color);
             }
-            r.SurfaceQuad(Project(a), Project(b), Project(c), Project(d), a, b, c, d, material, color);
+            r.SurfaceQuad(groundProject(a),
+                groundProject(b),
+                groundProject(c),
+                groundProject(d),
+                a,
+                b,
+                c,
+                d,
+                material,
+                color);
 
             if (tile == LevelMap::Tile::Grass && ground == LevelMap::Tile::Grass && i % 37 == 0)
                 items.push_back({center.x + center.y, 8, i});
@@ -96,6 +109,18 @@ void LevelOne::DrawWorld(Renderer& r)
                     items.push_back({center.x + center.y, tile == LevelMap::Tile::Tree ? 0 : 1, i});
             }
         }
+
+    for (int i = 0; i < static_cast<int>(map.OutskirtsProps().size()); ++i)
+    {
+        const auto& prop = map.OutskirtsProps()[i];
+        if (!Visible(prop.position, 220))
+            continue;
+        if (prop.ground)
+            r.OutskirtsProp(
+                Project(prop.position, -map.WalkHeightAt(prop.position) * 40.f), prop.asset, prop.facing);
+        else
+            items.push_back({prop.position.x + prop.position.y, 47, i});
+    }
 
     for (const auto& enemy : enemies)
     {
@@ -491,13 +516,13 @@ void LevelOne::DrawWorld(Renderer& r)
         {
             Point p = northwestTrade.props[i].position;
             if (Visible(p, 220))
-                items.push_back({p.x + p.y, 45, i});
+                items.push_back({p.x + p.y, 46, i});
         }
         if (northwestTrade.phase == 10 && northwestTrade.cargo > 0)
         {
             Point p = npcs[northwestTrade.merchant].position;
             if (Visible(p))
-                items.push_back({p.x + p.y, 45, -1});
+                items.push_back({p.x + p.y, 46, -1});
         }
     }
     if (roadsideParcel.placed)
@@ -783,7 +808,13 @@ void LevelOne::DrawWorld(Renderer& r)
                 r.Text(p.x - 65.f, p.y - 42.f, labels[item.index], Gold, 1.f);
             }
         }
-        else if (item.type == 45)
+        else if (item.type == 47)
+        {
+            const auto& prop = map.OutskirtsProps()[item.index];
+            r.OutskirtsProp(
+                Project(prop.position, -map.WalkHeightAt(prop.position) * 40.f), prop.asset, prop.facing);
+        }
+        else if (item.type == 46)
         {
             if (item.index >= 0)
                 DrawTradeProp(r, item.index);

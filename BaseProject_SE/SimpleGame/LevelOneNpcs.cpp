@@ -1,4 +1,4 @@
-﻿#include "stdafx.h"
+#include "stdafx.h"
 #include "LevelOne.h"
 #include <algorithm>
 #include <cmath>
@@ -1367,6 +1367,11 @@ void LevelOne::InitializeNpcDaily()
                     }
                 }
             }
+            float workLimit = n.service == 3 ? 85.f : 43.f * LevelMap::SettlementScale[n.village];
+            if (stop == 1 && map.VillageAt(desired) < 0 && (n.service == 5 || n.service == 8))
+                workLimit = std::max(workLimit,
+                    std::min(Distance(desired, center) + 3.f,
+                        static_cast<float>(map.Villages()[n.village].radius) + 60.f));
             Point best = n.home;
             float bestScore = 1000000;
             for (int y = -9; y <= 9; ++y)
@@ -1376,9 +1381,7 @@ void LevelOne::InitializeNpcDaily()
                     if (cell < 0 || cell >= LevelMap::Count || !map.Open(cell))
                         continue;
                     Point point = map.Center(cell);
-                    if (!map.CanOccupy(point) ||
-                        Distance(point, center) >
-                            (n.service == 3 ? 85.f : 43.f * LevelMap::SettlementScale[n.village]))
+                    if (!map.CanOccupy(point) || Distance(point, center) > workLimit)
                         continue;
                     bool crowded = false;
                     for (Point other : reserved)

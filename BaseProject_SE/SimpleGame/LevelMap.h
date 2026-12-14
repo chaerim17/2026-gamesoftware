@@ -4,6 +4,7 @@
 #include <array>
 #include <vector>
 #include <cstdint>
+#include <unordered_map>
 
 class LevelMap
 {
@@ -90,6 +91,22 @@ class LevelMap
         return densityProps;
     }
 
+    struct OutskirtsProp
+    {
+        Point position;
+        int asset, facing, village;
+        bool ground;
+    };
+
+    const std::vector<OutskirtsProp>& OutskirtsProps() const
+    {
+        return outskirtsProps;
+    }
+
+    float WalkHeightAt(Point point) const;
+    float GroundHeightAt(Point point) const;
+    bool TerrainFooting(Point point) const;
+
     struct LifeSpot
     {
         Point position;
@@ -166,6 +183,26 @@ class LevelMap
     void BuildVillageLayouts();
     void ConnectVillagePaths();
     void BuildVillageDensity();
+    void BuildVillageOutskirts();
+
+    struct SurfaceTriangle
+    {
+        Point a, b, c;
+        float za, zb, zc;
+        bool stepping = false;
+    };
+
+    struct Channel
+    {
+        Point center;
+        float halfX, halfY;
+    };
+
+    std::vector<OutskirtsProp> outskirtsProps;
+    std::vector<SurfaceTriangle> walkSurfaces;
+    std::unordered_map<int, std::vector<int>> surfaceCells;
+    std::vector<Channel> channels;
+    float SurfaceHeightAt(Point point, bool& found) const;
     std::vector<DensityProp> densityProps;
     std::vector<bool> structures;
     std::vector<bool> encounterBlocked;

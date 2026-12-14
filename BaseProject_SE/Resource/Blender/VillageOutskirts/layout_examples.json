@@ -1,0 +1,472 @@
+{
+  "units": "meters",
+  "axes": "Blender +Z up, -Y front",
+  "layouts": [
+    {
+      "name": "Home_Logging_Layout_Example",
+      "placements": [
+        {
+          "file": "Parts/Home_Stump_1.glb",
+          "position_m": [
+            -3,
+            -1,
+            0
+          ],
+          "rotation_degrees": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "collision_file": "Parts/Home_Stump_1_Collision.glb",
+          "walkable_file": null
+        },
+        {
+          "file": "Parts/Home_Stump_2.glb",
+          "position_m": [
+            -4,
+            -2,
+            0
+          ],
+          "rotation_degrees": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "collision_file": "Parts/Home_Stump_2_Collision.glb",
+          "walkable_file": null
+        },
+        {
+          "file": "Parts/Home_Stump_3.glb",
+          "position_m": [
+            3,
+            -1,
+            0
+          ],
+          "rotation_degrees": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "collision_file": "Parts/Home_Stump_3_Collision.glb",
+          "walkable_file": null
+        },
+        {
+          "file": "Parts/Home_Felled_Tree.glb",
+          "position_m": [
+            5,
+            2,
+            0
+          ],
+          "rotation_degrees": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "collision_file": "Parts/Home_Felled_Tree_Collision.glb",
+          "walkable_file": null
+        },
+        {
+          "file": "Parts/Home_Stacked_Logs.glb",
+          "position_m": [
+            4,
+            5,
+            0
+          ],
+          "rotation_degrees": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "collision_file": "Parts/Home_Stacked_Logs_Collision.glb",
+          "walkable_file": null
+        },
+        {
+          "file": "Parts/Home_Sawing_Trestle.glb",
+          "position_m": [
+            -4,
+            1,
+            0
+          ],
+          "rotation_degrees": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "collision_file": "Parts/Home_Sawing_Trestle_Collision.glb",
+          "walkable_file": null
+        },
+        {
+          "file": "Parts/Home_Rebuild_Foundation.glb",
+          "position_m": [
+            -4,
+            5,
+            0
+          ],
+          "rotation_degrees": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "collision_file": "Parts/Home_Rebuild_Foundation_Collision.glb",
+          "walkable_file": null
+        },
+        {
+          "file": "Parts/Home_Rebuild_Timber_Frame.glb",
+          "position_m": [
+            -4,
+            5,
+            0
+          ],
+          "rotation_degrees": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "collision_file": "Parts/Home_Rebuild_Timber_Frame_Collision.glb",
+          "walkable_file": null
+        }
+      ],
+      "route_markers": {
+        "Path_Entrance": [
+          0,
+          -4,
+          0
+        ],
+        "Path_Exit": [
+          0,
+          8,
+          0
+        ],
+        "Logging_Work_Entrance": [
+          -2,
+          1,
+          0
+        ],
+        "Rebuild_Entrance": [
+          -4,
+          3.1,
+          0
+        ]
+      },
+      "policy": "Use assembly OR individual placements. Collision and walkable files follow their corresponding individual model transforms. No whole-scene collider."
+    },
+    {
+      "name": "Valley_Crossing_Layout_Example",
+      "placements": [
+        {
+          "file": "Parts/Valley_Stream_Bed_4m.glb",
+          "position_m": [
+            -4,
+            0,
+            0
+          ],
+          "rotation_degrees": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "collision_file": null,
+          "walkable_file": "Parts/Valley_Stream_Bed_4m_Walkable.glb"
+        },
+        {
+          "file": "Parts/Valley_Stream_Bed_4m.glb",
+          "position_m": [
+            0,
+            0,
+            0
+          ],
+          "rotation_degrees": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "collision_file": null,
+          "walkable_file": "Parts/Valley_Stream_Bed_4m_Walkable.glb"
+        },
+        {
+          "file": "Parts/Valley_Stream_Bed_4m.glb",
+          "position_m": [
+            4,
+            0,
+            0
+          ],
+          "rotation_degrees": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "collision_file": null,
+          "walkable_file": "Parts/Valley_Stream_Bed_4m_Walkable.glb"
+        },
+        {
+          "file": "Parts/Valley_Stream_Water_4m.glb",
+          "position_m": [
+            -4,
+            0,
+            0
+          ],
+          "rotation_degrees": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "collision_file": null,
+          "walkable_file": null
+        },
+        {
+          "file": "Parts/Valley_Stream_Water_4m.glb",
+          "position_m": [
+            0,
+            0,
+            0
+          ],
+          "rotation_degrees": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "collision_file": null,
+          "walkable_file": null
+        },
+        {
+          "file": "Parts/Valley_Stream_Water_4m.glb",
+          "position_m": [
+            4,
+            0,
+            0
+          ],
+          "rotation_degrees": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "collision_file": null,
+          "walkable_file": null
+        },
+        {
+          "file": "Parts/Valley_Wood_Bridge_2m.glb",
+          "position_m": [
+            -2,
+            0,
+            0
+          ],
+          "rotation_degrees": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "collision_file": "Parts/Valley_Wood_Bridge_2m_Collision.glb",
+          "walkable_file": "Parts/Valley_Wood_Bridge_2m_Walkable.glb"
+        },
+        {
+          "file": "Parts/Valley_Stepping_Stones_2m.glb",
+          "position_m": [
+            3,
+            0,
+            0
+          ],
+          "rotation_degrees": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "collision_file": null,
+          "walkable_file": "Parts/Valley_Stepping_Stones_2m_Walkable.glb"
+        },
+        {
+          "file": "Parts/Valley_Retaining_Straight_4m.glb",
+          "position_m": [
+            -3,
+            2.4,
+            0
+          ],
+          "rotation_degrees": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "collision_file": "Parts/Valley_Retaining_Straight_4m_Collision.glb",
+          "walkable_file": null
+        },
+        {
+          "file": "Parts/Valley_Retaining_Curve_2m.glb",
+          "position_m": [
+            -1,
+            2.4,
+            0
+          ],
+          "rotation_degrees": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "collision_file": "Parts/Valley_Retaining_Curve_2m_Collision.glb",
+          "walkable_file": null
+        },
+        {
+          "file": "Parts/Valley_Low_Cliff_4m.glb",
+          "position_m": [
+            3,
+            4,
+            0
+          ],
+          "rotation_degrees": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "collision_file": "Parts/Valley_Low_Cliff_4m_Collision.glb",
+          "walkable_file": "Parts/Valley_Low_Cliff_4m_Walkable.glb"
+        },
+        {
+          "file": "Parts/Valley_Retaining_End_2m.glb",
+          "position_m": [
+            -6,
+            2.4,
+            0
+          ],
+          "rotation_degrees": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "collision_file": "Parts/Valley_Retaining_End_2m_Collision.glb",
+          "walkable_file": null
+        }
+      ],
+      "route_markers": {
+        "Approach": [
+          0,
+          -2,
+          0
+        ],
+        "Bridge_Approach": [
+          -2,
+          -1.6,
+          0
+        ],
+        "Bridge_Far_Side": [
+          -2,
+          1.6,
+          0
+        ],
+        "Stones_Approach": [
+          3,
+          -1.6,
+          0
+        ],
+        "Stones_Far_Side": [
+          3,
+          1.6,
+          0
+        ],
+        "Waterside_Detour": [
+          0,
+          1.6,
+          0
+        ]
+      },
+      "policy": "Use assembly OR individual placements. Collision and walkable files follow their corresponding individual model transforms. No whole-scene collider."
+    }
+  ]
+}
