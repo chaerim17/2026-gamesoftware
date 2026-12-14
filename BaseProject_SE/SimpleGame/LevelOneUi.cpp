@@ -1,5 +1,6 @@
 ﻿#include "stdafx.h"
 #include "LevelOne.h"
+#include "StoryTrailSettings.h"
 #include <algorithm>
 #include <cmath>
 #include <sstream>
@@ -238,7 +239,7 @@ std::vector<LevelOne::UiQuest> LevelOne::UiQuests(bool details) const
         "불씨를 따라",
         JourneyObjective(),
         details ? JoinLines(journal) : "",
-        JourneyTarget(),
+        JourneyDestination(),
         journeyStage == JourneyStage::JourneyComplete,
         true});
     for (int i = 0; i < 5; ++i)
@@ -247,7 +248,7 @@ std::vector<LevelOne::UiQuest> LevelOne::UiQuests(bool details) const
                 VillageTitle(i),
                 VillageQuestStatus(i),
                 details ? VillageDescription(i) : "",
-                map.Villages()[i].center,
+                villageActivities[i].placed ? villageActivities[i].facility : map.Villages()[i].center,
                 progress.townStates[i] == 3,
                 true});
     if (lakeEncounter.found || lakeEncounter.completed)
@@ -257,7 +258,7 @@ std::vector<LevelOne::UiQuest> LevelOne::UiQuests(bool details) const
             : lakeEncounter.following ? "생존자와 고향 치료사에게 돌아가기"
                                       : "생존자가 기다리는 곳으로 돌아가기",
             details ? lakeEncounter.memory : "",
-            lakeEncounter.completed ? lakeEncounter.destination : lakeEncounter.survivor,
+            lakeEncounter.completed || lakeEncounter.following ? lakeEncounter.destination : lakeEncounter.survivor,
             lakeEncounter.completed,
             true});
     if (NorthwestKnown(0) || NorthwestKnown(1) || NorthwestKnown(2) || banditCamp.patrolSeen ||
@@ -316,9 +317,6 @@ bool LevelOne::UiTrackedTarget(Point& target) const
     for (const auto& q : UiQuests(false))
         if (q.id == uiTrackedQuest && !q.complete && q.hasTarget)
         {
-            if (q.id == 0 && routeChoice == 1 &&
-                (journeyStage == JourneyStage::Camp || journeyStage == JourneyStage::Arrival))
-                return false;
             target = q.target;
             return true;
         }
@@ -1143,12 +1141,71 @@ void LevelOne::DrawHud(Renderer& r)
             auto text = Ui::LayoutText(r, q.objective, 282, 1.5f);
             int shown = std::max(1, std::min(3, static_cast<int>(text.lines.size())));
             float bodyHeight = 18.f * text.scale + (shown - 1) * text.LineHeight();
-            float height = bodyHeight + 82;
+            float height = bodyHeight + 132;
             uiTrackerBounds = {920, top, 336, height};
             Ui::Panel(r, uiTrackerBounds, true);
             r.Quad({938, top + 21}, {943, top + 16}, {948, top + 21}, {943, top + 26}, Gold);
             Ui::Label(r, 957, top + 10, q.title, Gold, 1.6f, 270, true);
             text.Draw(r, {940, top + 47, 282, bodyHeight});
+            float guideY = top + 52 + bodyHeight;
+            if (!q.hasTarget)
+            {
+                Ui::Label(r, 940, guideY, "목적지 미확인", Muted, 1.25f);
+            }
+            else
+            {
+                float direct = Distance(player, q.target);
+                bool nearby = direct <= StoryTrailSettings::DestinationDistance &&
+                              map.ClearLine(player, q.target);
+                Point next = q.target;
+                std::string status = nearby ? "목적지 근처" : "목적지 방향";
+                std::string distanceLabel = "직선 거리 ";
+                float remaining = direct;
+                int active = q.id == 0 ? ActiveJourneyTrail() : -1;
+                if (!nearby && active >= 0)
+                {
+                    const auto& path = journeyTrails[active].path;
+                    if (!path.empty() && Distance(path.back(), q.target) <= StoryTrailSettings::DestinationDistance)
+                    {
+                        float nearest = StoryTrailSettings::RejoinDistance;
+                        size_t join = path.size();
+                        for (size_t i = 0; i < path.size(); ++i)
+                        {
+                            float gap = Distance(player, path[i]);
+                            if (gap <= nearest && map.CanOccupy(path[i]) && map.ClearLine(player, path[i]))
+                            {
+                                nearest = gap;
+                                join = i;
+                            }
+                        }
+                        next = JourneyTarget();
+                        if (join < path.size())
+                        {
+                            status = "경로 위 · 다음 지점";
+                            distanceLabel = "경로 거리 약 ";
+                            remaining = nearest + Distance(path.back(), q.target);
+                            for (size_t i = join + 1; i < path.size(); ++i)
+                                remaining += Distance(path[i - 1], path[i]);
+                        }
+                        else
+                            status = "발자국 경로에 합류";
+                    }
+                }
+                Point here = Project(player), there = Project(next);
+                Point arrow = Normalize({there.x - here.x, there.y - here.y});
+                if (!nearby && Distance(here, there) > 1)
+                {
+                    Point center = {950, guideY + 12};
+                    r.Triangle({center.x + arrow.x * 10, center.y + arrow.y * 10},
+                        {center.x - arrow.x * 6 - arrow.y * 6, center.y - arrow.y * 6 + arrow.x * 6},
+                        {center.x - arrow.x * 6 + arrow.y * 6, center.y - arrow.y * 6 - arrow.x * 6},
+                        Gold);
+                }
+                Ui::Label(r, 970, guideY, status, nearby ? Cream : Gold, 1.25f, 260);
+                Ui::Label(r, 970, guideY + 23,
+                    distanceLabel + std::to_string(static_cast<int>(std::ceil(remaining))) + "칸",
+                    Cream, 1.2f, 260);
+            }
             Ui::Label(r, 940, top + height - 26, "J  여정 보기", Muted, 1.2f);
             break;
         }
