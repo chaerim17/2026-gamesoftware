@@ -132,20 +132,24 @@ void Tutorial::Reset()
             "벌목꾼 로크",
             "숲이 넓어도 길의 표식을 기억하면 돌아올 수 있어.",
             {.42f, .46f, .29f}}};
-    animals = {{{-8, -13}, {-8, -13}, 0, 0, 0, 1},
-        {{-10, -15}, {-10, -15}, 0, 0, 1, 1},
-        {{-18, 13}, {-18, 13}, 0, 0, 2, 1},
-        {{-22, 16}, {-22, 16}, 0, 0, 3, 1},
-        {{25, 7}, {25, 7}, 0, 0, 4, 1},
-        {{27, 10}, {27, 10}, 0, 0, 5, 1},
-        {{-16, -5}, {-16, -5}, 1, 0, 6, 1},
-        {{-21, -7}, {-21, -7}, 1, 0, 7, 1},
-        {{-20, 23}, {-20, 23}, 1, 0, 8, 1},
-        {{26, -19}, {26, -19}, 1, 0, 9, 1},
-        {{-19, -23}, {-19, -23}, 2, 0, 10, 1},
-        {{-23, -24}, {-23, -24}, 2, 0, 11, 1},
-        {{-25, -20}, {-25, -20}, 2, 0, 12, 1},
-        {{-20, -28}, {-20, -28}, 2, 0, 13, 1}};
+    animals.clear();
+    if (villageTest)
+    {
+        animals = {{{-8, -13}, {-8, -13}, 0, 0, 0, 1},
+            {{-10, -15}, {-10, -15}, 0, 0, 1, 1},
+            {{-18, 13}, {-18, 13}, 0, 0, 2, 1},
+            {{-22, 16}, {-22, 16}, 0, 0, 3, 1},
+            {{25, 7}, {25, 7}, 0, 0, 4, 1},
+            {{27, 10}, {27, 10}, 0, 0, 5, 1},
+            {{-16, -5}, {-16, -5}, 1, 0, 6, 1},
+            {{-21, -7}, {-21, -7}, 1, 0, 7, 1},
+            {{-20, 23}, {-20, 23}, 1, 0, 8, 1},
+            {{26, -19}, {26, -19}, 1, 0, 9, 1},
+            {{-19, -23}, {-19, -23}, 2, 0, 10, 1},
+            {{-23, -24}, {-23, -24}, 2, 0, 11, 1},
+            {{-25, -20}, {-25, -20}, 2, 0, 12, 1},
+            {{-20, -28}, {-20, -28}, 2, 0, 13, 1}};
+    }
     trees.clear();
     if (villageTest)
     {
@@ -286,6 +290,9 @@ std::string Tutorial::Objective() const
 
 int Tutorial::Nearest() const
 {
+    if (quest == Quest::Leave && Distance(player, gate) <= 2.3f)
+        return 101;
+
     // Quest target wins over optional chatter inside the same interaction radius.
     if (Distance(player, Target()) < 1.85f)
     {
@@ -298,8 +305,6 @@ int Tutorial::Nearest() const
         if (quest == Quest::Tracks)
             return 100;
 
-        if (quest == Quest::Leave)
-            return 101;
     }
 
     int result = -1;
@@ -540,6 +545,8 @@ void Tutorial::Update(float dt)
     dt = Clamp(dt, 0, .05f);
     animation += dt;
     moving = false;
+    walkDiagonal = -1;
+    const Vec previous = player;
 
     if (dialogue.empty())
     {
@@ -547,18 +554,21 @@ void Tutorial::Update(float dt)
         float sy = (keys['s'] ? 1.f : 0.f) - (keys['w'] ? 1.f : 0.f);
         // Inverse isometric projection: WASD follows screen directions.
         Vec direction = {sx / 28.f + sy / 15.f, sy / 15.f - sx / 28.f};
-        float length = Distance(direction, {0, 0});
+        const float inputLength = std::hypot(sx, sy);
 
-        if (length > 0)
+        if (inputLength > 0)
         {
             facing = std::fabs(sx) > std::fabs(sy) ? (sx < 0 ? 1 : 2) : (sy < 0 ? 3 : 0);
-            float amount = 2.7f * dt / length;
+            if (sx != 0 && sy != 0)
+                walkDiagonal = sy > 0 ? (sx < 0 ? 0 : 1) : (sx > 0 ? 2 : 3);
+            constexpr float PlayerScreenSpeed = 140.f;
+            // 역투영 결과의 화면 길이는 입력 길이의 두 배임.
+            float amount = PlayerScreenSpeed * dt / (2.f * inputLength);
             Vec next = {player.x + direction.x * amount, player.y};
 
             if (Walkable(next))
             {
                 player = next;
-                moving = true;
             }
 
             next = {player.x, player.y + direction.y * amount};
@@ -566,13 +576,15 @@ void Tutorial::Update(float dt)
             if (Walkable(next))
             {
                 player = next;
-                moving = true;
             }
         }
     }
 
+    const float dx = player.x - previous.x, dy = player.y - previous.y;
+    const float travelledPixels = std::hypot((dx - dy) * 28.f, (dx + dy) * 15.f);
+    moving = travelledPixels > .001f;
     if (moving)
-        steps += dt * 2.7f;
+        steps = std::fmod(steps + travelledPixels / 128.f, 1.f);
     UpdateAnimals(dt);
     float smooth = 1 - std::exp(-dt * 5);
     camera.x += (player.x - camera.x) * smooth;
@@ -684,7 +696,7 @@ void Tutorial::Hud(Renderer& r)
             else if (near == 100)
                 label = "[E] 흔적 조사";
             else if (near == 101)
-                label = "[E] 북쪽 고개";
+                label = quest == Quest::Leave ? "[E] 북쪽 고개 통과" : "[E] 북쪽 고개 살펴보기";
             else
                 label = "[E] " + std::string(npcs[near].name) + " 대화";
             float w = r.TextWidth(label, 1.65f) + 36;

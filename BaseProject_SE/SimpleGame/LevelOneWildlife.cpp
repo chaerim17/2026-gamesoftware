@@ -162,6 +162,7 @@ void LevelOne::BeginWildlife()
                           ? Point{northwestRegion.center.x - 75, northwestRegion.center.y + 5}
                           : Point{-315.f, -175.f};
         BearCave cave;
+        cave.slot = slot;
         float best = WildlifeSettings::CaveSearchRadius;
         WildlifeResources::Bounds bounds = {CaveEntranceResources::MinX,
             CaveEntranceResources::MinY,

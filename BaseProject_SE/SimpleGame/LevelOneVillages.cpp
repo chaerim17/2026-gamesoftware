@@ -344,6 +344,7 @@ void LevelOne::VillageBoardAction(int action)
         state = 1;
         journal.push_back(std::string(request.title) + " 의뢰를 받았다.");
         Notice(std::string("의뢰 수락 · ") + request.title);
+        Save();
         return;
     }
     if (state != 1 || progress.herbs < request.herbs || progress.hides < request.hides ||
@@ -360,6 +361,7 @@ void LevelOne::VillageBoardAction(int action)
     if (uiTrackedQuest == 60 + village * 2 + slot)
         uiTrackedQuest = -1;
     Notice(std::string("물품 인계 완료 · ") + request.title + " · 경험치 25");
+    Save();
 }
 
 bool LevelOne::InteractVillageFacility()

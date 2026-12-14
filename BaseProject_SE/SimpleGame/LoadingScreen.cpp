@@ -129,7 +129,7 @@ namespace
     }
 }
 
-void LoadingScreen::Draw(Renderer& r, float elapsedSeconds, float progress, bool ready)
+void LoadingScreen::Draw(Renderer& r, float elapsedSeconds, float progress, const char* stage, bool ready)
 {
     float time = std::max(0.f, elapsedSeconds);
     r.Begin(time, false);
@@ -157,7 +157,7 @@ void LoadingScreen::Draw(Renderer& r, float elapsedSeconds, float progress, bool
     Ui::LayoutText(r, tips[tip], 690, 1.4f)
         .Draw(r, {88, 716, 690, 58}, 0, {Ivory.r, Ivory.g, Ivory.b, opacity});
 
-    std::string status = ready ? "여정 준비 완료" : "여정을 준비하는 중";
+    std::string status = stage;
     float scale = 1.4f;
     Ui::Label(r, 1165 - r.TextWidth(status, scale), 714, status, Ivory, scale);
     EmberMark(r, {1201, 724}, time);

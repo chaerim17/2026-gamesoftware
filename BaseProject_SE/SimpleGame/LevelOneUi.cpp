@@ -1086,11 +1086,21 @@ void LevelOne::DrawPanels(Renderer& r)
                                   : "첫 여정 완료",
             Gold,
             2.2f);
-        std::string text =
-            panel == Panel::Pause ? "Esc 계속하기\nN 여정 다시 시작 · 성장과 아이템 유지\nQ 종료"
-            : health <= 0 ? "경험치와 아이템은 잃지 않습니다.\nR 거점으로 돌아가기\nEsc 일시정지 / 종료"
-                          : "Esc 계속 탐험하기\nN 같은 월드에서 다시 시작\nQ 종료";
+        std::string text = panel == Panel::Pause ? "Esc 계속하기\nN 처음부터 다시 시작\nQ 종료"
+                           : health <= 0
+                               ? "경험치와 아이템은 잃지 않습니다.\nR 거점으로 돌아가기\nEsc 일시정지 / 종료"
+                               : "Esc 계속 탐험하기\nN 처음부터 다시 시작\nQ 종료";
+        if (confirmFullRestart)
+            text = "진행과 아이템을 초기화하고 튜토리얼부터 시작할까요?\nEsc 취소\nN 초기화 확인";
         Ui::LayoutText(r, text, 660, 1.65f).Draw(r, {310, 315, 660, 225});
+        if (health > 0)
+        {
+            const char* label = confirmFullRestart ? "진행 초기화 확인" : "처음부터 다시 시작";
+            Ui::Bounds restart{310, 490, 300, 48};
+            Ui::Selection(r, restart, restart.Contains(uiPointer));
+            Ui::Label(r, restart.x + 15, restart.y + 9, label, Gold, 1.3f);
+            uiHits.push_back({restart, 900 + 'n'});
+        }
         uiHits.push_back({{310, 315, 660, 40},
             900 + static_cast<int>(panel == Panel::Pause ? 27
                                    : health <= 0         ? 'r'

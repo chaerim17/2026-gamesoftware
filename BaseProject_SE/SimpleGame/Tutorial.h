@@ -179,6 +179,7 @@ class Tutorial
     std::vector<Tree> trees;
     std::vector<Animal> animals;
     int facing = 0;
+    int walkDiagonal = -1;
     bool villageTest = false;
     bool postEffects = true;
     std::array<bool, 256> keys{};

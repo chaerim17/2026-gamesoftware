@@ -1,5 +1,6 @@
 ﻿#include "stdafx.h"
 #include "Tutorial.h"
+#include "../Resource/Baked/AnimationLayout.h"
 #include <cmath>
 #include <algorithm>
 
@@ -238,14 +239,15 @@ void Tutorial::DrawPerson(Renderer& r, Vec p, Color, bool isPlayer, float phase,
     if (!Visible(p))
         return;
 
-    int direction = isPlayer ? facing : npcs[appearance].direction;
-    float frame = isPlayer ? steps : npcs[appearance].gait;
+    if (isPlayer)
+    {
+        r.ArmedCharacter(Project(p), 0, facing,
+            steps * ResourceAnimation::CombatWalkStride[0], 0.f, moving ? 1 : 0, walkDiagonal);
+        return;
+    }
+    const auto& npc = npcs[appearance];
     r.Character(Project(p),
-        isPlayer ? 0 : 1 + appearance % 5,
-        direction,
-        frame,
-        (isPlayer ? moving : npcs[appearance].walking) ? 1 : 0,
-        isPlayer ? -1 : npcs[appearance].walkDiagonal, !isPlayer);
+        1 + appearance % 5, npc.direction, npc.gait, npc.walking ? 1 : 0, npc.walkDiagonal, true);
 }
 
 void Tutorial::DrawFire(Renderer& r)

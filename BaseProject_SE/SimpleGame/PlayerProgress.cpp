@@ -1,4 +1,4 @@
-﻿#include "stdafx.h"
+#include "stdafx.h"
 #include "PlayerProgress.h"
 #include "RewardSettings.h"
 #include "GameStorage.h"
@@ -9,8 +9,9 @@
 
 namespace
 {
-    // 확장 월드의 탐험 격자는 이전 월드 저장과 섞지 않음. 파일 저장 자체는 계속 비활성화됨.
-    constexpr unsigned WorldSaveVersion = 8;
+    constexpr unsigned WorldSaveVersion = 9;
+    constexpr unsigned LegacyWorldSaveVersion = 8;
+    constexpr size_t WorldStateLimit = 2 * 1024 * 1024;
     constexpr size_t ExplorationOffset = 37 * sizeof(uint32_t);
     constexpr size_t StoryOffset =
         ExplorationOffset + PlayerProgress::MapColumns * PlayerProgress::MapRows / 8;
@@ -226,7 +227,16 @@ bool PlayerProgress::Save() const
         bytes.data() + sizeof(values) + exploredMap.size(), npcStoryData.data(), sizeof(npcStoryData));
     std::memcpy(bytes.data() + CommunityOffset, communityData.data(), sizeof(communityData));
     std::memcpy(bytes.data() + HometownOffset, hometownData.data(), sizeof(hometownData));
+    if (worldState.size() > WorldStateLimit)
+        return false;
+    bytes.insert(bytes.end(), worldState.begin(), worldState.end());
     return GameStorage::Write(L"progress.save", WorldSaveVersion, bytes);
+}
+
+bool PlayerProgress::ResetSave()
+{
+    // 빈 최신 버전은 명시적으로 초기화한 상태임. 이전 저장으로 되돌리지 않음.
+    return GameStorage::Write(L"progress.save", WorldSaveVersion, {});
 }
 
 bool PlayerProgress::Load()
@@ -237,11 +247,12 @@ bool PlayerProgress::Load()
     }
 
     std::vector<unsigned char> bytes;
-    if (!GameStorage::Read(L"progress.save", WorldSaveVersion, WorldSaveBytes, bytes) ||
-        bytes.size() != WorldSaveBytes)
-    {
+    const bool current =
+        GameStorage::Read(L"progress.save", WorldSaveVersion, WorldSaveBytes + WorldStateLimit, bytes);
+    if (!current && !GameStorage::Read(L"progress.save", LegacyWorldSaveVersion, WorldSaveBytes, bytes))
         return false;
-    }
+    if (bytes.size() < WorldSaveBytes || (!current && bytes.size() != WorldSaveBytes))
+        return false;
     uint32_t values[37] = {};
     std::memcpy(values, bytes.data(), std::min(bytes.size(), sizeof(values)));
     if (values[0] > 10000000 || values[1] > 147 || values[2] > 147 || values[3] > 147 || values[4] > 999 ||
@@ -316,7 +327,8 @@ bool PlayerProgress::Load()
     {
         return false;
     }
-    *this = candidate;
+    candidate.worldState.assign(bytes.begin() + WorldSaveBytes, bytes.end());
+    *this = std::move(candidate);
     return true;
 }
 
@@ -374,7 +386,8 @@ float PlayerProgress::AttackAnimationAge(float age) const
     }
     if (age < recover)
         return followClip + (recoverClip - followClip) * SmoothMotion((age - follow) / (recover - follow));
-    return recoverClip + (clipEnd - recoverClip) * SmoothMotion((age - recover) / (motion.duration - recover));
+    return recoverClip +
+           (clipEnd - recoverClip) * SmoothMotion((age - recover) / (motion.duration - recover));
 }
 
 float PlayerProgress::AttackVisualOffset(float age) const

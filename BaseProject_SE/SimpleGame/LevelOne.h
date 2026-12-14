@@ -34,6 +34,16 @@ class LevelOne
 
     bool WantsQuit() const;
 
+    bool WantsFullRestart() const
+    {
+        return fullRestartRequested;
+    }
+
+    void SaveCheckpoint()
+    {
+        Save();
+    }
+
   private:
     struct Npc
     {
@@ -763,6 +773,7 @@ class LevelOne
 
     struct BearCave
     {
+        int slot = 0;
         bool placed = false, inside = false, cleared = false, claimed = false, discovered = false;
         float elapsed = 0;
         Point position = {}, inspect = {}, returnPoint = {};
@@ -1223,6 +1234,10 @@ class LevelOne
     void OpenStory(const std::string& title, const std::string& text);
     void RestartWorld(const std::function<void(const char*, float)>& loading = {});
     void RestoreJourney();
+    template <class Archive> void ArchiveJourney(Archive& archive);
+    bool RestoreWorldState();
+    void CaptureWorldState();
+    bool fullRestartRequested = false, confirmFullRestart = false;
     void StartAttack();
     void EquipWeapon(int slot);
     bool WeaponHits(Point target) const;

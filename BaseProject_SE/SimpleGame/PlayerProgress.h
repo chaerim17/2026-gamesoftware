@@ -1,13 +1,14 @@
-﻿#pragma once
+#pragma once
 #include <array>
 #include <cstdint>
+#include <vector>
 #include "WorldSettings.h"
 
 class PlayerProgress
 {
   public:
-    // 개발 중에는 이전 실행의 진행을 읽거나 파일로 기록하지 않음.
-    static constexpr bool PersistenceEnabled = false;
+    static constexpr bool PersistenceEnabled = true;
+    std::vector<unsigned char> worldState;
     enum class Weapon
     {
         Sword,
@@ -28,7 +29,12 @@ class PlayerProgress
     std::array<int, 2> weaponUpgrades{};
     int fieldPouches = 0;
     bool ownsSkinningKit = false;
-    int EquippedUpgrade() const { return weaponUpgrades[equippedWeapon == Weapon::Spear ? 1 : 0]; }
+
+    int EquippedUpgrade() const
+    {
+        return weaponUpgrades[equippedWeapon == Weapon::Spear ? 1 : 0];
+    }
+
     static constexpr int MapColumns = WorldSettings::Width / WorldSettings::ExplorationCellSize;
     static constexpr int MapRows = WorldSettings::Height / WorldSettings::ExplorationCellSize;
     std::array<unsigned char, MapColumns * MapRows / 8> exploredMap{};
@@ -48,6 +54,7 @@ class PlayerProgress
     float AttackHitTime() const;
     float AttackAnimationAge(float age) const;
     float AttackVisualOffset(float age) const;
+    static bool ResetSave();
     bool Load();
     bool Save() const;
     int AddExperience(int amount);

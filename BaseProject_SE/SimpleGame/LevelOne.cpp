@@ -5,9 +5,161 @@
 #include <cmath>
 #include <cctype>
 #include <utility>
+#include <cstring>
+#include <type_traits>
 
 namespace
 {
+    class JourneyArchive
+    {
+      public:
+        enum class Mode
+        {
+            Write,
+            Validate,
+            Read
+        };
+
+        JourneyArchive(std::vector<unsigned char>& data, Mode mode) : data(data), mode(mode)
+        {
+        }
+
+        template <class... T> void operator()(T&... values)
+        {
+            (Value(values), ...);
+        }
+
+        bool Complete() const
+        {
+            return valid && (mode == Mode::Write || offset == data.size());
+        }
+
+        bool Applying() const
+        {
+            return mode == Mode::Read;
+        }
+
+        bool Count(uint32_t& count, uint32_t limit)
+        {
+            Number(count);
+            if (count > limit)
+                valid = false;
+            return valid;
+        }
+
+      private:
+        template <class T> void Value(T& value)
+        {
+            static_assert(std::is_arithmetic_v<T> || std::is_enum_v<T>);
+            using Scalar = std::conditional_t<std::is_floating_point_v<T>, float, uint32_t>;
+            Scalar encoded{};
+            if (mode == Mode::Write)
+            {
+                if constexpr (std::is_same_v<T, int>)
+                    std::memcpy(&encoded, &value, sizeof(encoded));
+                else
+                    encoded = static_cast<Scalar>(value);
+                auto bytes = reinterpret_cast<const unsigned char*>(&encoded);
+                data.insert(data.end(), bytes, bytes + sizeof(encoded));
+                return;
+            }
+            if (!Take(&encoded, sizeof(encoded)))
+                return;
+            if constexpr (std::is_same_v<T, bool>)
+            {
+                if (encoded > 1)
+                    valid = false;
+            }
+            if constexpr (std::is_floating_point_v<T>)
+            {
+                if (!std::isfinite(encoded))
+                    valid = false;
+            }
+            if (mode == Mode::Read && valid)
+            {
+                if constexpr (std::is_same_v<T, int>)
+                    std::memcpy(&value, &encoded, sizeof(encoded));
+                else
+                    value = static_cast<T>(encoded);
+            }
+        }
+
+        template <class T, size_t N> void Value(std::array<T, N>& values)
+        {
+            for (auto& value : values)
+                Value(value);
+        }
+
+        void Value(Point& point)
+        {
+            (*this)(point.x, point.y);
+        }
+
+        void Value(std::string& value)
+        {
+            uint32_t length = mode == Mode::Write ? static_cast<uint32_t>(value.size()) : 0;
+            Number(length);
+            if (mode == Mode::Write)
+                data.insert(data.end(), value.begin(), value.end());
+            else if (valid && length <= 65536 && length <= data.size() - offset)
+            {
+                if (mode == Mode::Read)
+                    value.assign(data.begin() + offset, data.begin() + offset + length);
+                offset += length;
+            }
+            else
+                valid = false;
+        }
+
+        void Value(std::vector<std::string>& values)
+        {
+            uint32_t count =
+                mode == Mode::Write ? static_cast<uint32_t>(std::min<size_t>(values.size(), 1024)) : 0;
+            Number(count);
+            if (!valid || count > 1024)
+            {
+                valid = false;
+                return;
+            }
+            if (mode == Mode::Write)
+            {
+                for (size_t i = values.size() - count; i < values.size(); ++i)
+                    Value(values[i]);
+                return;
+            }
+            if (mode == Mode::Read)
+                values.resize(count);
+            std::string ignored;
+            for (uint32_t i = 0; i < count && valid; ++i)
+                Value(mode == Mode::Read ? values[i] : ignored);
+        }
+
+        void Number(uint32_t& value)
+        {
+            if (mode == Mode::Write)
+                Value(value);
+            else
+                Take(&value, sizeof(value));
+        }
+
+        bool Take(void* value, size_t size)
+        {
+            if (!valid || size > data.size() - offset)
+            {
+                valid = false;
+                return false;
+            }
+            std::memcpy(value, data.data() + offset, size);
+            offset += size;
+            return true;
+        }
+
+        std::vector<unsigned char>& data;
+        Mode mode;
+        size_t offset = 0;
+        bool valid = true;
+    };
+
     // Wolves acquire targets within 10 units; leave room for short obstacle detours.
     constexpr int EnemyPathRadius = 24;
 
@@ -78,7 +230,8 @@ LevelOne::LevelOne(const std::function<void(const char*, float)>& loading)
 
 LevelOne::~LevelOne()
 {
-    Save();
+    if (!fullRestartRequested)
+        Save();
 }
 
 bool LevelOne::WantsQuit() const
@@ -88,6 +241,8 @@ bool LevelOne::WantsQuit() const
 
 void LevelOne::Save()
 {
+    if (fullRestartRequested)
+        return;
     progress.savedJourneyStage = static_cast<int>(journeyStage);
     progress.savedRouteChoice = routeChoice;
     progress.savedClueMask = 0;
@@ -104,6 +259,7 @@ void LevelOne::Save()
     SnapshotNpcStory();
     SnapshotCommunity();
     SnapshotHometown();
+    CaptureWorldState();
     saveFailed = !progress.Save();
     if (!saveFailed)
     {
@@ -604,6 +760,7 @@ void LevelOne::KeyDown(unsigned char raw)
 
     if (key == 27)
     {
+        confirmFullRestart = false;
         panel = panel == Panel::None ? Panel::Pause : Panel::None;
         ClearInput();
         Save();
@@ -631,9 +788,19 @@ void LevelOne::KeyDown(unsigned char raw)
         }
         else if (key == 'n' && health > 0)
         {
-            Save();
-            RestartWorld();
-            Save();
+            if (!confirmFullRestart)
+            {
+                confirmFullRestart = true;
+                return;
+            }
+            if (PlayerProgress::ResetSave())
+                fullRestartRequested = true;
+            else
+            {
+                confirmFullRestart = false;
+                panel = Panel::None;
+                Notice("진행 초기화에 실패했습니다. 기존 기록을 유지합니다.");
+            }
         }
 
         return;
@@ -2254,6 +2421,306 @@ bool LevelOne::WeaponHitsPerson(Point target) const
     return false;
 }
 
+template <class Archive> void LevelOne::ArchiveJourney(Archive& ar)
+{
+    int repairsRemaining = map.HometownRepairSteps();
+    ar(progress.weaponUpgrades, progress.fieldPouches, progress.ownsSkinningKit, repairsRemaining);
+    if (ar.Applying() && repairsRemaining >= 0)
+        while (map.HometownRepairSteps() > repairsRemaining && map.RepairHometownHouse())
+        {
+        }
+    ar(caravan.stage, caravan.discovered, caravan.helped, caravan.cart, caravan.site);
+    ar(clock, marketRecordRead, marketEvidence, journeyAidReports, journal);
+    ar(checkpoint.discovered,
+        checkpoint.hostile,
+        checkpoint.introduction,
+        checkpoint.approached,
+        checkpoint.flankSeen,
+        checkpoint.resolution,
+        checkpoint.allowAge,
+        checkpoint.guards,
+        checkpoint.health);
+    ar(communityScene.discovered,
+        communityScene.contacted,
+        communityScene.heardStories,
+        communityScene.surveyFirst,
+        communityScene.storySources,
+        communityScene.positions,
+        communityScene.health,
+        communityScene.recognized,
+        communityScene.afraid);
+    for (auto& guide : settlementSurvey.guides)
+        ar(guide.health, guide.afraid);
+    ar(settlementSurvey.observed,
+        settlementSurvey.notes,
+        settlementSurvey.termsSources,
+        settlementSurvey.directTerms,
+        settlementSurvey.reportedDirect,
+        settlementSurvey.reportKnown);
+    ar(departurePreparation.ready,
+        departurePreparation.routeChecked,
+        departurePreparation.sources,
+        departurePreparation.reportedDirect,
+        departurePreparation.reportKnown);
+    ar(settlementCouncil.heard,
+        settlementCouncil.unavailable,
+        settlementCouncil.candidate,
+        settlementCouncil.terms,
+        settlementCouncil.directTerms,
+        settlementCouncil.accepted,
+        settlementCouncil.sources,
+        settlementCouncil.reportedDirect,
+        settlementCouncil.reportKnown);
+    ar(convoyJourney.answered,
+        convoyJourney.participants,
+        convoyJourney.hostMask,
+        convoyJourney.candidate,
+        convoyJourney.hostRegion,
+        convoyJourney.hostSpeaker,
+        convoyJourney.leg,
+        convoyJourney.resumeStage,
+        convoyJourney.transport,
+        convoyJourney.pickup,
+        convoyJourney.plannedRest,
+        convoyJourney.arrivalHost,
+        convoyJourney.arrived,
+        convoyJourney.restAge,
+        convoyJourney.pickupOrigin,
+        convoyJourney.hostSource,
+        convoyJourney.pauseReason);
+    ar(settlementFinale.answered,
+        settlementFinale.settlers,
+        settlementFinale.hostTerms,
+        settlementFinale.hostSpeaker,
+        settlementFinale.emberSource,
+        settlementFinale.performer,
+        settlementFinale.fire,
+        settlementFinale.age,
+        settlementFinale.toolsReady,
+        settlementFinale.lifeReady,
+        settlementFinale.acting,
+        settlementFinale.paused,
+        settlementFinale.hostSource,
+        settlementFinale.ending);
+    ar(settledLife.seen,
+        settledLife.ready,
+        settledLife.campSeen,
+        settledLife.knownDeaths,
+        settledLife.seenLiving,
+        settledLife.memorialActive,
+        settledLife.completed);
+
+    ar(northwestRegion.discovered,
+        northwestRegion.inspected,
+        banditCamp.discovered,
+        banditCamp.patrolSeen,
+        banditCamp.bypassSeen,
+        fortress.discovered,
+        banditLeader.encountered,
+        banditLeader.defeated,
+        banditLeader.killRewarded,
+        fortressRewards.claimed,
+        fortressRewards.recordRead,
+        fortressRewards.completed);
+    // 굴과 야영지는 고정 슬롯 순서대로 상태를 정리함.
+    std::array<int, 4> caveFlags{};
+    for (size_t i = 0; i < bearCaves.size() && i < caveFlags.size(); ++i)
+    {
+        auto& cave = static_cast<int>(i) == activeBearCave ? bearCave : bearCaves[i];
+        caveFlags[cave.slot] = (cave.discovered ? 1 : 0) | (cave.cleared ? 2 : 0) | (cave.claimed ? 4 : 0);
+    }
+    ar(caveFlags);
+    for (size_t i = 0; ar.Applying() && i < bearCaves.size() && i < caveFlags.size(); ++i)
+    {
+        auto& cave = bearCaves[i];
+        cave.discovered = (caveFlags[cave.slot] & 1) != 0;
+        cave.cleared = (caveFlags[cave.slot] & 2) != 0;
+        cave.claimed = (caveFlags[cave.slot] & 4) != 0;
+    }
+    std::array<int, 12> banditHealth{};
+    for (size_t i = 0; i < banditHealth.size() && i < banditCamp.actors.size(); ++i)
+        banditHealth[i] = banditCamp.actors[i].health;
+    ar(banditHealth);
+    for (size_t i = 0; ar.Applying() && i < banditHealth.size() && i < banditCamp.actors.size(); ++i)
+        banditCamp.actors[i].health = banditHealth[i];
+
+    ar(northwestTrade.reportedSafe,
+        northwestTrade.sampled,
+        northwestTrade.known,
+        northwestTrade.phase,
+        northwestTrade.stop,
+        northwestTrade.depotStock,
+        northwestTrade.cargo,
+        northwestTrade.carried,
+        northwestTrade.delivered,
+        northwestTrade.report);
+    ar(boardRequestStates,
+        campStory.flags,
+        campStory.priority,
+        campStory.promised,
+        campStory.ellaBriefed,
+        campStory.seonBriefed,
+        campGarden.stage,
+        campGarden.readyAt);
+    for (auto& work : villageWork)
+        ar(work.accepted, work.finished);
+    ar(marketStory.priority,
+        marketStory.metal,
+        marketStory.leather,
+        marketStory.clinic,
+        marketStory.guard,
+        marketStory.bought,
+        marketStory.helped,
+        marketStory.rewarded,
+        marketStory.promised,
+        marketStory.adelBriefed,
+        marketStory.directlySupported);
+    ar(settlementStory.priority,
+        settlementStory.materials,
+        settlementStory.aided,
+        settlementStory.returned,
+        settlementStory.reunited,
+        settlementStory.unloaded,
+        settlementStory.repaired,
+        settlementStory.reported,
+        settlementStory.helped,
+        settlementStory.rewarded,
+        settlementStory.promised,
+        settlementStory.tarenAdvice,
+        settlementStory.agreement);
+    ar(valleyStory.priority,
+        valleyStory.materials,
+        valleyStory.reserve,
+        valleyStory.seeds,
+        valleyStory.harvest,
+        valleyStory.water,
+        valleyStory.shelter,
+        valleyStory.reserveGiven,
+        valleyStory.loan,
+        valleyStory.repaid,
+        valleyStory.rested,
+        valleyStory.welcomed,
+        valleyStory.hadanBriefed,
+        valleyStory.helped,
+        valleyStory.promised,
+        valleyStory.rewarded);
+    ar(lakeEncounter.health,
+        lakeEncounter.discovered,
+        lakeEncounter.found,
+        lakeEncounter.following,
+        lakeEncounter.completed,
+        lakeEncounter.treated,
+        lakeEncounter.trust,
+        lakeEncounter.survivor,
+        lakeEncounter.memory);
+    ar(roadsideParcel.inspected,
+        roadsideParcel.metOwner,
+        roadsideParcel.reported,
+        roadsideParcel.delivered,
+        roadsideParcel.ownerHealth);
+    ar(villageLinksHelped, villageLinksRewarded, playerVillageCargo);
+    for (auto& link : villageLinks)
+        ar(link.stage,
+            link.cargo,
+            link.waitUntil,
+            link.escorted,
+            link.previous,
+            link.playerResponsible,
+            link.known,
+            link.promised);
+    uint32_t npcCount = static_cast<uint32_t>(npcs.size());
+    if (!ar.Count(npcCount, 2048))
+        return;
+    for (uint32_t index = 0; index < npcCount; ++index)
+    {
+        Npc* npc = index < npcs.size() ? &npcs[index] : nullptr;
+        std::string name = npc ? npc->name : "";
+        int trust = 0;
+        if (npc)
+        {
+            auto relation = npc->relations.find(-1);
+            if (relation != npc->relations.end())
+                trust = relation->second;
+        }
+        int hp = npc ? npc->health : 0, supplies = npc ? npc->supplies : 0, coins = npc ? npc->coins : 0;
+        Point position = npc ? npc->position : Point{};
+        ar(name, trust, hp, supplies, coins, position);
+        if (!ar.Applying() || !npc || name != npc->name)
+            continue;
+        npc->health = std::max(0, hp);
+        npc->supplies = std::max(0, supplies);
+        npc->coins = std::max(0, coins);
+        if (trust != 0)
+            npc->relations[-1] = trust;
+        else
+            npc->relations.erase(-1);
+        if (map.CanOccupy(position))
+            npc->position = position;
+        npc->route.clear();
+        npc->routeIndex = 0;
+        npc->timer = static_cast<float>(index % 20) * .05f;
+    }
+}
+
+void LevelOne::CaptureWorldState()
+{
+    progress.worldState.clear();
+    JourneyArchive archive(progress.worldState, JourneyArchive::Mode::Write);
+    ArchiveJourney(archive);
+}
+
+bool LevelOne::RestoreWorldState()
+{
+    if (progress.worldState.empty())
+        return false;
+    JourneyArchive validator(progress.worldState, JourneyArchive::Mode::Validate);
+    ArchiveJourney(validator);
+    if (!validator.Complete())
+        return false;
+    JourneyArchive archive(progress.worldState, JourneyArchive::Mode::Read);
+    ArchiveJourney(archive);
+
+    for (auto& cave : bearCaves)
+        if (cave.cleared)
+        {
+            cave.boss.health = 0;
+            cave.boss.clip = 5;
+            cave.boss.state = WildState::Death;
+            cave.boss.age = 10.f;
+        }
+    if (banditLeader.defeated)
+    {
+        banditLeader.actor.health = 0;
+        banditLeader.actor.state = BanditState::Dead;
+        banditLeader.actor.clip = 5;
+        banditLeader.actor.age = 10.f;
+    }
+    for (auto& bandit : banditCamp.actors)
+        if (bandit.health <= 0)
+        {
+            bandit.state = BanditState::Dead;
+            bandit.clip = 8;
+            bandit.age = 10.f;
+            bandit.respawn = 45.f;
+        }
+    if (northwestTrade.reportedSafe && northwestTrade.placed)
+    {
+        const bool barrier = SetTradeProp(2, 5);
+        const bool sign = SetTradeProp(3, 7);
+        northwestTrade.opened = barrier && sign;
+    }
+    // 중간 이동 경로는 저장된 발 위치에서 다시 계산함.
+    if ((journeyStage == JourneyStage::ConvoyGathering || journeyStage == JourneyStage::ConvoyTravel) &&
+        !PlanConvoyLeg(convoyJourney.leg))
+        PauseConvoyJourney("저장 지점에서 이어갈 행렬 경로를 다시 확인해야 한다.", false);
+    if (settlementFinale.acting)
+    {
+        settlementFinale.acting = false;
+        settlementFinale.paused = true;
+    }
+    return true;
+}
+
 void LevelOne::RestoreJourney()
 {
     if (!progress.hasWorldSnapshot)
@@ -2261,39 +2728,43 @@ void LevelOne::RestoreJourney()
         return;
     }
     journeyStage = static_cast<JourneyStage>(progress.savedJourneyStage);
-    marketRecordRead = journeyStage >= JourneyStage::MarketInquiry;
-    marketEvidence = journeyStage >= JourneyStage::RouteLead ? 3u : 0u;
-    if (journeyStage >= JourneyStage::PassageReady && checkpoint.placed)
+    const bool restored = RestoreWorldState();
+    if (!restored)
     {
-        // 기존 단계에서는 통행 가능 여부만 복원함. 전투·지불·소개 상태의 별도 저장은 추후 연결.
-        checkpoint.resolution = 6;
-        checkpoint.allowAge = 1.5f;
-    }
-    if (journeyStage >= JourneyStage::CaravanReunion)
-    {
-        communityScene.contacted = true;
-    }
-    if (journeyStage >= JourneyStage::CommunityCouncil)
-    {
-        communityScene.heardStories = 7u;
-        communityScene.storySources.fill("이전 여정의 확인 기록");
-    }
-    if (journeyStage >= JourneyStage::SurveyReturn)
-    {
-        settlementSurvey.observed.fill(15u);
-        settlementSurvey.termsSources.fill("이전 여정의 조사 기록");
-    }
-    if (journeyStage >= JourneyStage::DepartureReady)
-    {
-        departurePreparation.ready = 7u;
-        departurePreparation.routeChecked = 63u;
-        departurePreparation.sources.fill("이전 여정의 이동 준비 완료 기록 · 세부 경위 미확인");
-    }
-    if (journeyStage >= JourneyStage::SettlementNegotiation)
-    {
-        journeyStage = JourneyStage::DepartureReady;
-        journal.push_back(
-            "이전 협의 단계 기록 · 후보와 조건별 출처가 없어 본대에서 협의안을 다시 대조해야 한다.");
+        marketRecordRead = journeyStage >= JourneyStage::MarketInquiry;
+        marketEvidence = journeyStage >= JourneyStage::RouteLead ? 3u : 0u;
+        if (journeyStage >= JourneyStage::PassageReady && checkpoint.placed)
+        {
+            // 기존 단계에서는 통행 가능 여부만 복원함. 전투·지불·소개 상태의 별도 저장은 추후 연결.
+            checkpoint.resolution = 6;
+            checkpoint.allowAge = 1.5f;
+        }
+        if (journeyStage >= JourneyStage::CaravanReunion)
+        {
+            communityScene.contacted = true;
+        }
+        if (journeyStage >= JourneyStage::CommunityCouncil)
+        {
+            communityScene.heardStories = 7u;
+            communityScene.storySources.fill("이전 여정의 확인 기록");
+        }
+        if (journeyStage >= JourneyStage::SurveyReturn)
+        {
+            settlementSurvey.observed.fill(15u);
+            settlementSurvey.termsSources.fill("이전 여정의 조사 기록");
+        }
+        if (journeyStage >= JourneyStage::DepartureReady)
+        {
+            departurePreparation.ready = 7u;
+            departurePreparation.routeChecked = 63u;
+            departurePreparation.sources.fill("이전 여정의 이동 준비 완료 기록 · 세부 경위 미확인");
+        }
+        if (journeyStage >= JourneyStage::SettlementNegotiation)
+        {
+            journeyStage = JourneyStage::DepartureReady;
+            journal.push_back(
+                "이전 협의 단계 기록 · 후보와 조건별 출처가 없어 본대에서 협의안을 다시 대조해야 한다.");
+        }
     }
     routeChoice = progress.savedRouteChoice;
     routeInvestigated = progress.savedRouteInvestigated;
@@ -2314,12 +2785,19 @@ void LevelOne::RestoreJourney()
     }
     Point saved = {progress.savedX, progress.savedY};
     if (CanMoveActor(saved))
-    {
         player = camera = saved;
-        health = progress.savedHealth;
-    }
+    else
+        for (int cell : map.NearbyOpenCells(saved, 8.f))
+            if (CanMoveActor(map.Center(cell)))
+            {
+                player = camera = map.Center(cell);
+                break;
+            }
+    health = progress.savedHealth;
     flowTarget = -1;
     pathTimer = 0;
+    if (restored)
+        return;
     const char* restoredClues[] = {"꺼진 화덕: 불씨를 옮긴 흔적을 확인했다.",
         "버려진 짐: 피난을 준비한 흔적을 확인했다.",
         "피난 전언: 사람들은 불씨 피난민 캠프로 향했다."};

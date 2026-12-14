@@ -1,4 +1,4 @@
-﻿/*
+/*
 Copyright 2022 Lee Taek Hee (Tech University of Korea)
 This program is free software: you can redistribute it and/or modify
 it under the terms of the What The Hell License. Do it plz.
@@ -58,12 +58,18 @@ namespace
             mapped = '\t';
         else if (key == GLFW_KEY_ENTER)
             mapped = '\r';
-        else if (key == GLFW_KEY_UP) mapped = 128;
-        else if (key == GLFW_KEY_DOWN) mapped = 129;
-        else if (key == GLFW_KEY_LEFT) mapped = 130;
-        else if (key == GLFW_KEY_RIGHT) mapped = 131;
-        else if (key == GLFW_KEY_PAGE_UP) mapped = 132;
-        else if (key == GLFW_KEY_PAGE_DOWN) mapped = 133;
+        else if (key == GLFW_KEY_UP)
+            mapped = 128;
+        else if (key == GLFW_KEY_DOWN)
+            mapped = 129;
+        else if (key == GLFW_KEY_LEFT)
+            mapped = 130;
+        else if (key == GLFW_KEY_RIGHT)
+            mapped = 131;
+        else if (key == GLFW_KEY_PAGE_UP)
+            mapped = 132;
+        else if (key == GLFW_KEY_PAGE_DOWN)
+            mapped = 133;
         if (!mapped)
             return;
         if (action == GLFW_PRESS)
@@ -99,9 +105,11 @@ namespace
         {
             if (level)
             {
-                if (!level->UiClick(canvas)) level->AttackAt(canvas);
+                if (!level->UiClick(canvas))
+                    level->AttackAt(canvas);
             }
-            else if (tutorial) tutorial->UiClick(canvas);
+            else if (tutorial)
+                tutorial->UiClick(canvas);
         }
     }
 
@@ -109,6 +117,69 @@ namespace
     {
         if (renderer && width > 0 && height > 0)
             renderer->Resize(width, height);
+    }
+
+    std::unique_ptr<LevelOne> LoadWorld()
+    {
+        const auto loadingStarted = std::chrono::steady_clock::now();
+        std::atomic<bool> cancelLoading{false};
+        std::string lastLoadingStage;
+        auto showLoading = [&](const char* stage, float progress, bool ready = false)
+        {
+            glfwPollEvents();
+            if (glfwWindowShouldClose(window))
+            {
+                cancelLoading.store(true);
+                throw LoadingCancelled{};
+            }
+            int w = 0, h = 0;
+            glfwGetFramebufferSize(window, &w, &h);
+            if (w <= 0 || h <= 0)
+                return;
+            renderer->Resize(w, h);
+            if (lastLoadingStage != stage)
+            {
+                lastLoadingStage = stage;
+                std::cout << "[loading] " << lastLoadingStage << '\n';
+            }
+            float elapsed =
+                std::chrono::duration<float>(std::chrono::steady_clock::now() - loadingStarted).count();
+            LoadingScreen::Draw(*renderer, elapsed, progress, stage, ready);
+            glfwSwapBuffers(window);
+        };
+        showLoading("월드 준비 시작", 0.f);
+        std::mutex stageMutex;
+        std::string stage = "월드 준비 시작";
+        float stageProgress = 0.f;
+        // 월드 준비는 CPU 작업만 수행함. GLFW와 렌더러는 메인 스레드에 둠.
+        auto pending = std::async(std::launch::async,
+            [&]()
+            {
+                return std::make_unique<LevelOne>(
+                    [&](const char* nextStage, float progress)
+                    {
+                        if (cancelLoading.load())
+                            throw LoadingCancelled{};
+                        std::lock_guard<std::mutex> lock(stageMutex);
+                        stage = nextStage;
+                        stageProgress = std::max(stageProgress, progress);
+                    });
+            });
+        while (pending.wait_for(std::chrono::milliseconds(0)) != std::future_status::ready)
+        {
+            std::string currentStage;
+            float currentProgress = 0.f;
+            {
+                std::lock_guard<std::mutex> lock(stageMutex);
+                currentStage = stage;
+                currentProgress = stageProgress;
+            }
+            showLoading(currentStage.c_str(), currentProgress);
+            glfwWaitEventsTimeout(.016);
+        }
+        auto prepared = pending.get();
+        showLoading("준비 완료", 1.f, true);
+        return prepared;
     }
 
     bool Tick(float dt, bool focused)
@@ -122,11 +193,34 @@ namespace
             tutorial->Update(dt);
         if ((level && level->WantsQuit()) || (tutorial && tutorial->WantsQuit()))
             glfwSetWindowShouldClose(window, GLFW_TRUE);
+        if (level && level->WantsFullRestart())
+        {
+            ClearInput();
+            level.reset();
+            tutorial = std::make_unique<Tutorial>();
+            glfwSetWindowTitle(window, "재와 갈대 - 튜토리얼");
+            changed = true;
+        }
         if (tutorial && tutorial->Completed())
         {
             ClearInput();
-            level = std::make_unique<LevelOne>();
             tutorial.reset();
+            glfwSetWindowTitle(window, "재와 갈대 - 월드 준비");
+            try
+            {
+                level = LoadWorld();
+            }
+            catch (const LoadingCancelled&)
+            {
+                return true;
+            }
+            catch (const std::exception& error)
+            {
+                std::cerr << "월드 준비 실패: " << error.what() << "\n";
+                glfwSetWindowShouldClose(window, GLFW_TRUE);
+                return true;
+            }
+            level->SaveCheckpoint();
             ClearInput();
             glfwSetWindowTitle(window, "재와 갈대 - 첫 사냥터");
             Monitor::Publish(level->MonitorJson(), focused);
@@ -200,69 +294,16 @@ int main(int argc, char** argv)
         Close();
         return 1;
     }
-    const auto loadingStarted = std::chrono::steady_clock::now();
-    std::atomic<bool> cancelLoading{false};
-    std::string lastLoadingStage;
-    auto showLoading = [&](const char* stage, float progress, bool ready = false)
-    {
-        glfwPollEvents();
-        if (glfwWindowShouldClose(window))
-        {
-            cancelLoading.store(true);
-            throw LoadingCancelled{};
-        }
-        int w = 0, h = 0;
-        glfwGetFramebufferSize(window, &w, &h);
-        if (w <= 0 || h <= 0)
-            return;
-        renderer->Resize(w, h);
-        if (lastLoadingStage != stage)
-        {
-            lastLoadingStage = stage;
-            std::cout << "[loading] " << lastLoadingStage << '\n';
-        }
-        float elapsed = std::chrono::duration<float>(
-            std::chrono::steady_clock::now() - loadingStarted).count();
-        LoadingScreen::Draw(*renderer, elapsed, progress, ready);
-        glfwSwapBuffers(window);
-    };
-    // TODO: 게임 완성 단계에서 튜토리얼 시작 분기와 옵션 복구.
-    // bool tutorialMode=false, villageTest=false;
-    // if(tutorialMode) tutorial=std::make_unique<Tutorial>(villageTest); else
+    PlayerProgress savedProgress;
     try
     {
-        showLoading("월드 준비 시작", 0.f);
-        std::mutex stageMutex;
-        std::string stage = "월드 준비 시작";
-        float stageProgress = 0.f;
-        // 월드 준비는 CPU 작업만 수행함. GLFW와 렌더러는 메인 스레드에 둠.
-        auto pending = std::async(std::launch::async,
-            [&]()
-            {
-                return std::make_unique<LevelOne>(
-                    [&](const char* nextStage, float progress)
-                    {
-                        if (cancelLoading.load())
-                            throw LoadingCancelled{};
-                        std::lock_guard<std::mutex> lock(stageMutex);
-                        stage = nextStage;
-                        stageProgress = std::max(stageProgress, progress);
-                    });
-            });
-        while (pending.wait_for(std::chrono::milliseconds(0)) != std::future_status::ready)
+        if (!savedProgress.Load() || !savedProgress.hasWorldSnapshot)
         {
-            std::string currentStage;
-            float currentProgress = 0.f;
-            {
-                std::lock_guard<std::mutex> lock(stageMutex);
-                currentStage = stage;
-                currentProgress = stageProgress;
-            }
-            showLoading(currentStage.c_str(), currentProgress);
-            glfwWaitEventsTimeout(.016);
+            tutorial = std::make_unique<Tutorial>();
+            glfwSetWindowTitle(window, "재와 갈대 - 튜토리얼");
         }
-        level = pending.get();
-        showLoading("준비 완료", 1.f, true);
+        else
+            level = LoadWorld();
     }
     catch (const LoadingCancelled&)
     {
@@ -278,19 +319,25 @@ int main(int argc, char** argv)
     Monitor::StartServer();
     glfwSetKeyCallback(window, Key);
     glfwSetMouseButtonCallback(window, Mouse);
-    glfwSetScrollCallback(window, [](GLFWwindow*, double, double y)
+    glfwSetScrollCallback(window,
+        [](GLFWwindow*, double, double y)
         {
-            if (level && y != 0) level->UiScroll(y > 0 ? -1 : 1);
-            else if (tutorial && y != 0) tutorial->UiScroll(y > 0 ? -1 : 1);
+            if (level && y != 0)
+                level->UiScroll(y > 0 ? -1 : 1);
+            else if (tutorial && y != 0)
+                tutorial->UiScroll(y > 0 ? -1 : 1);
         });
-    glfwSetCursorPosCallback(window, [](GLFWwindow* target, double x, double y)
+    glfwSetCursorPosCallback(window,
+        [](GLFWwindow* target, double x, double y)
         {
-            if (!level || !renderer) return;
-            int w=0,h=0,fw=0,fh=0;
-            glfwGetWindowSize(target,&w,&h); glfwGetFramebufferSize(target,&fw,&fh);
-            Point p={-1,-1};
-            if (w>0 && h>0)
-                renderer->ToCanvas(static_cast<int>(x*fw/w),static_cast<int>(y*fh/h),p);
+            if (!level || !renderer)
+                return;
+            int w = 0, h = 0, fw = 0, fh = 0;
+            glfwGetWindowSize(target, &w, &h);
+            glfwGetFramebufferSize(target, &fw, &fh);
+            Point p = {-1, -1};
+            if (w > 0 && h > 0)
+                renderer->ToCanvas(static_cast<int>(x * fw / w), static_cast<int>(y * fh / h), p);
             level->UiPointer(p);
         });
     glfwSetFramebufferSizeCallback(window, Resize);
