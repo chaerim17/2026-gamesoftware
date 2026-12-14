@@ -497,7 +497,7 @@ void LevelOne::KeyDown(unsigned char raw)
 
     if (panel == Panel::Village)
     {
-        if (key == '1' || key == '2')
+        if (key == '1' || key == '2' || key == '3')
         {
             VillageAction(key - '0');
         }
@@ -1094,6 +1094,22 @@ void LevelOne::Interact()
 
         Notice("캠프에서 회복했습니다. J에서 현재 여정과 단서를 확인하세요.");
     }
+}
+
+void LevelOne::UseFieldPouch()
+{
+    if (panel != Panel::Inventory || health <= 0 || progress.fieldPouches <= 0)
+        return;
+    if (health >= progress.MaxHealth())
+    {
+        Notice("이미 생명력이 가득합니다.");
+        return;
+    }
+    int recovered = std::min(RewardSettings::FieldPouchHealing, progress.MaxHealth() - health);
+    --progress.fieldPouches;
+    health += recovered;
+    Notice("야전 응급주머니 · 생명력 +" + std::to_string(recovered));
+    Save();
 }
 
 void LevelOne::Heal()

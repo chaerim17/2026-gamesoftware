@@ -1,5 +1,6 @@
 ﻿#include "stdafx.h"
 #include "PlayerProgress.h"
+#include "RewardSettings.h"
 #include "GameStorage.h"
 #include "../Resource/Baked/AnimationLayout.h"
 #include <cstring>
@@ -122,7 +123,7 @@ int PlayerProgress::MaxHealth() const
 int PlayerProgress::Attack() const
 {
     return 18 + (Level() - 1) * 4 + strength * 2 + (equippedWeapon == Weapon::Spear ? 4 : 0) +
-           (townStates[2] == 3 ? 3 : 0);
+           (townStates[2] == 3 ? 3 : 0) + EquippedUpgrade() * RewardSettings::WeaponUpgradeAttack;
 }
 
 int PlayerProgress::Defense() const

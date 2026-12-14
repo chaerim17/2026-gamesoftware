@@ -1066,6 +1066,8 @@ class LevelOne
     void Defeat(Enemy& enemy);
     void Interact();
     void Heal();
+    void UseFieldPouch();
+    std::vector<int> InventoryItems() const;
     void Save();
     void Respawn();
     void Notice(const std::string& text);

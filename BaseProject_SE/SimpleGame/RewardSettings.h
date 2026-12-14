@@ -14,4 +14,8 @@ namespace RewardSettings
     constexpr Items SupplyConvoy{4, 6, 4}, Caravan{5, 4, 3}, Reunion{4, 4, 2};
     constexpr int LegacyHides[] = {3, 3};
     constexpr int LegacyHerbs = 2;
+    constexpr int WeaponUpgradeLimit = 3, WeaponUpgradeAttack = 2;
+    constexpr int WeaponUpgradeHides = 2, WeaponUpgradeSalvage = 3;
+    constexpr int FieldPouchHides = 3, FieldPouchHerbs = 2;
+    constexpr int FieldPouchHealing = 80, FieldPouchLimit = 9;
 }

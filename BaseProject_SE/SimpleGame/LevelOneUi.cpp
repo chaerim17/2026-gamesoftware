@@ -125,6 +125,23 @@ LevelOne::UiConversation LevelOne::UiDialogue() const
                 selectedVillage == 2   ? need(progress.hides, 1)
                 : selectedVillage == 3 ? need(progress.hides, 3)
                                        : "");
+            if (selectedVillage == 2)
+            {
+                int rank = progress.EquippedUpgrade();
+                int cost = RewardSettings::WeaponUpgradeSalvage + rank;
+                add(3, std::string(progress.WeaponName()) + " 보강 +" + std::to_string(rank) +
+                        " · 가죽 " + std::to_string(RewardSettings::WeaponUpgradeHides) +
+                        " · 고철 " + std::to_string(cost),
+                    rank >= RewardSettings::WeaponUpgradeLimit ? "최대 보강 단계" :
+                    progress.hides < RewardSettings::WeaponUpgradeHides || progress.salvage < cost
+                        ? "재료 부족" : "");
+            }
+            else if (selectedVillage == 3)
+                add(3, "야전 응급주머니 제작 · 가죽 " + std::to_string(RewardSettings::FieldPouchHides) +
+                        " · 약초 " + std::to_string(RewardSettings::FieldPouchHerbs),
+                    progress.fieldPouches >= RewardSettings::FieldPouchLimit ? "보유 한도 도달" :
+                    progress.hides < RewardSettings::FieldPouchHides || progress.herbs < RewardSettings::FieldPouchHerbs
+                        ? "재료 부족" : "");
             break;
         case Panel::NpcPlan:
             if (selectedStoryActor < 0 || selectedStoryActor >= 3)
@@ -487,6 +504,20 @@ void LevelOne::DrawUiJournal(Renderer& r)
     uiHits.push_back({{386, 675, 810, 43}, 402});
 }
 
+std::vector<int> LevelOne::InventoryItems() const
+{
+    const int counts[] = {progress.herbs, progress.hides, progress.salvage, progress.fieldPouches};
+    std::vector<int> items;
+    for (int item = 0; item < 4; ++item)
+    {
+        bool usable = item == 0 || item == 3;
+        if (counts[item] > 0 && (uiCategory == 0 || (uiCategory == 1 && usable) ||
+                                                   (uiCategory == 2 && !usable)))
+            items.push_back(item);
+    }
+    return items;
+}
+
 void LevelOne::DrawUiInventory(Renderer& r)
 {
     DrawUiChrome(r, "여행 가방");
@@ -517,13 +548,9 @@ void LevelOne::DrawUiInventory(Renderer& r)
         Ui::Label(r, b.x + 12, b.y + 10, categories[i], uiCategory == i ? Gold : Cream, 1.1f);
         uiHits.push_back({b, 610 + i});
     }
-    // Existing inventory has three stackable resource types. Records stay in the Records menu.
-    const char* names[] = {"약초", "가죽", "고철"};
-    int counts[] = {progress.herbs, progress.hides, progress.salvage};
-    std::vector<int> items;
-    for (int i = 0; i < 3; ++i)
-        if (counts[i] > 0 && (uiCategory == 0 || (uiCategory == 1 && i == 0) || (uiCategory == 2 && i > 0)))
-            items.push_back(i);
+    const char* names[] = {"약초", "가죽", "고철", "응급주머니"};
+    int counts[] = {progress.herbs, progress.hides, progress.salvage, progress.fieldPouches};
+    auto items = InventoryItems();
     uiItemList.Normalize(static_cast<int>(items.size()), 12);
     Ui::Panel(r, {284, 188, 560, 541});
     Ui::Panel(r, {860, 135, 376, 594});
@@ -550,6 +577,12 @@ void LevelOne::DrawUiInventory(Renderer& r)
                 {b.x + 77, b.y + 72},
                 {b.x + 23, b.y + 62},
                 {.53f, .36f, .22f});
+        else if (item == 3)
+        {
+            r.Rect(b.x + 32, b.y + 26, 54, 46, {.53f, .36f, .22f});
+            r.Rect(b.x + 55, b.y + 35, 8, 28, Cream);
+            r.Rect(b.x + 45, b.y + 45, 28, 8, Cream);
+        }
         else
             r.Quad({b.x + 24, b.y + 44},
                 {b.x + 58, b.y + 22},
@@ -577,11 +610,14 @@ void LevelOne::DrawUiInventory(Renderer& r)
     std::string description =
         item == 0   ? "상처를 다스리는 약초.\n\n생명력 " + std::to_string(progress.HerbHealing()) + " 회복"
         : item == 1 ? "사냥으로 얻은 가죽.\n마을 거래와 의뢰의 재료로 쓰입니다."
+        : item == 3 ? "가죽으로 감싼 야전 응급주머니.\n\n생명력 " + std::to_string(RewardSettings::FieldPouchHealing) + " 회복"
                     : "수거한 금속 자재.\n마을 의뢰와 장비 보강에 쓰입니다.";
     Ui::LayoutText(r, description, 322, 1.6f).Draw(r, {882, 270, 322, 240});
-    Ui::Label(r, 882, 654, item == 0 ? "F 또는 Enter 사용" : "제출과 거래는 현장에서", Gold, 1.1f, 322);
+    Ui::Label(r, 882, 654, item == 3 ? "Enter 사용" : item == 0 ? "F 또는 Enter 사용" : "제출과 거래는 현장에서", Gold, 1.1f, 322);
     if (item == 0)
         uiHits.push_back({{876, 640, 344, 50}, 620});
+    else if (item == 3)
+        uiHits.push_back({{876, 640, 344, 50}, 621});
     Ui::Label(r, 300, 680, "방향키 선택 · Tab 분류 변경", Muted, 1.05f);
     if (noticeTimer > 0)
         Ui::LayoutText(r, notice, 322, 1.1f).Draw(r, {882, 530, 322, 90}, 0, Gold);
@@ -845,6 +881,11 @@ void LevelOne::UiCommand(int command)
         Heal();
         return;
     }
+    if (command == 621)
+    {
+        UseFieldPouch();
+        return;
+    }
     if (command >= 630 && command < 642)
     {
         uiItemList.selected = command - 630;
@@ -1085,18 +1126,21 @@ bool LevelOne::HandleUiKey(unsigned char& key)
         }
         if (key == Up || key == Down || key == Left || key == Right)
         {
-            int count = 0;
-            if (progress.herbs > 0 && (uiCategory == 0 || uiCategory == 1))
-                ++count;
-            if (uiCategory == 0 || uiCategory == 2)
-                count += (progress.hides > 0) + (progress.salvage > 0);
+            int count = static_cast<int>(InventoryItems().size());
             uiItemList.Move(key == Left ? -1 : key == Right ? 1 : key == Up ? -4 : 4, count, 12);
             return true;
         }
         if (key == '\r')
         {
-            if (progress.herbs > 0 && (uiCategory == 0 || uiCategory == 1) && uiItemList.selected == 0)
-                Heal();
+            auto items = InventoryItems();
+            if (uiItemList.selected >= 0 && uiItemList.selected < static_cast<int>(items.size()))
+            {
+                int item = items[uiItemList.selected];
+                if (item == 0)
+                    Heal();
+                else if (item == 3)
+                    UseFieldPouch();
+            }
             return true;
         }
     }

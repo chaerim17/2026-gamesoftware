@@ -25,6 +25,9 @@ class PlayerProgress
     std::array<int, 5> townStates{};
     std::array<int, 5> townKills{};
     int salvage = 0;
+    std::array<int, 2> weaponUpgrades{};
+    int fieldPouches = 0;
+    int EquippedUpgrade() const { return weaponUpgrades[equippedWeapon == Weapon::Spear ? 1 : 0]; }
     static constexpr int MapColumns = WorldSettings::Width / WorldSettings::ExplorationCellSize;
     static constexpr int MapRows = WorldSettings::Height / WorldSettings::ExplorationCellSize;
     std::array<unsigned char, MapColumns * MapRows / 8> exploredMap{};

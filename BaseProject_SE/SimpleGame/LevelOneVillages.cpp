@@ -258,6 +258,47 @@ void LevelOne::VillageAction(int action)
     {
         return;
     }
+    if (action == 3)
+    {
+        if (NearbyVillageFacility() != village)
+            return;
+        if (village == 2)
+        {
+            int slot = progress.equippedWeapon == PlayerProgress::Weapon::Spear ? 1 : 0;
+            int& rank = progress.weaponUpgrades[slot];
+            int cost = RewardSettings::WeaponUpgradeSalvage + rank;
+            if (!progress.OwnsWeapon(progress.equippedWeapon) || rank >= RewardSettings::WeaponUpgradeLimit)
+                Notice("더 보강할 수 있는 장착 무기가 없습니다.");
+            else if (progress.hides < RewardSettings::WeaponUpgradeHides || progress.salvage < cost)
+                Notice("무기 보강에 필요한 가죽과 고철이 부족합니다.");
+            else
+            {
+                progress.hides -= RewardSettings::WeaponUpgradeHides;
+                progress.salvage -= cost;
+                ++rank;
+                Notice(std::string(progress.WeaponName()) + " +" + std::to_string(rank) + " 보강 완료");
+                Save();
+            }
+        }
+        else if (village == 3)
+        {
+            if (progress.fieldPouches >= RewardSettings::FieldPouchLimit)
+                Notice("야전 응급주머니를 더 들 수 없습니다.");
+            else if (progress.hides < RewardSettings::FieldPouchHides || progress.herbs < RewardSettings::FieldPouchHerbs)
+                Notice("응급주머니 제작에 필요한 가죽과 약초가 부족합니다.");
+            else
+            {
+                progress.hides -= RewardSettings::FieldPouchHides;
+                progress.herbs -= RewardSettings::FieldPouchHerbs;
+                ++progress.fieldPouches;
+                Notice("야전 응급주머니 제작 완료 · 가방에서 사용");
+                Save();
+            }
+        }
+        return;
+    }
+    if (action != 1 && action != 2)
+        return;
     if (action == 2)
     {
         if (village == 0)
