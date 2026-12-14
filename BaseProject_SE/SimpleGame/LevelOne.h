@@ -846,6 +846,22 @@ class LevelOne
     std::array<bool, 3> clues{};
     std::array<Point, 2> crossingSites{};
     std::vector<Point> journeyRoute;
+
+    struct JourneyTrail
+    {
+        std::vector<Point> path, points, directions;
+    };
+
+    std::array<JourneyTrail, 8> journeyTrails;
+    Point journeyTrailDestination = {};
+    int journeyTrailStage = -1;
+    float journeyTrailRefresh = 0;
+    void BuildJourneyTrails();
+    void PrepareJourneyTrail(JourneyTrail& trail);
+    void UpdateJourneyTrails(float dt);
+    int ActiveJourneyTrail() const;
+    Point JourneyDestination() const;
+    void DrawJourneyTrail(Renderer& renderer, int index);
     std::vector<Point> bypassTrail, bypassTrailDirections;
     std::vector<std::vector<Point>> bypassRoutes;
     std::vector<bool> bypassTrailSeen;

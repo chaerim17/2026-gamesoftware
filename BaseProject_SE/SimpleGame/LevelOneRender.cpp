@@ -1,5 +1,6 @@
 ﻿#include "stdafx.h"
 #include "LevelOne.h"
+#include "StoryTrailSettings.h"
 #include "Ui.h"
 #include "../Resource/Baked/AnimationLayout.h"
 #include <algorithm>
@@ -172,6 +173,14 @@ void LevelOne::DrawWorld(Renderer& r)
                 items.push_back(
                     {lakeEncounter.traces[i].x + lakeEncounter.traces[i].y, 24, static_cast<int>(i)});
     }
+    int activeTrail = ActiveJourneyTrail();
+    if (activeTrail >= 0)
+    {
+        const auto& points = journeyTrails[activeTrail].points;
+        for (size_t i = 0; i < points.size(); ++i)
+            if (Visible(points[i]))
+                items.push_back({points[i].x + points[i].y, 43, static_cast<int>(i)});
+    }
     if (caravan.stage != CaravanStage::Absent && Visible(caravan.cart))
     {
         r.SoftShadow(Project(caravan.cart), 25, 9, 25, .7f);
@@ -250,6 +259,14 @@ void LevelOne::DrawWorld(Renderer& r)
         {
             items.push_back({bypassTrail[i].x + bypassTrail[i].y, 12, static_cast<int>(i)});
         }
+    }
+    int activeTrail = ActiveJourneyTrail();
+    if (activeTrail >= 0)
+    {
+        const auto& points = journeyTrails[activeTrail].points;
+        for (size_t i = 0; i < points.size(); ++i)
+            if (Visible(points[i]))
+                items.push_back({points[i].x + points[i].y, 43, static_cast<int>(i)});
     }
     if (caravan.stage != CaravanStage::Absent && Visible(caravan.cart))
     {
@@ -681,6 +698,10 @@ void LevelOne::DrawWorld(Renderer& r)
         {
             r.Model(ModelKind::GroundSword, Project(warriorCamp.breadcrumbs[item.index]), .45f);
         }
+        else if (item.type == 43)
+        {
+            DrawJourneyTrail(r, item.index);
+        }
         else if (item.type == 12)
         {
             int index = item.index;
@@ -931,11 +952,27 @@ void LevelOne::DrawWorld(Renderer& r)
         r.Text(p.x - r.TextWidth(speech, 1.1f) * .5f, p.y, speech, Cream, 1.1f);
     }
 
+    // 다음 흔적의 작은 윤곽만 전경 위에 표시해 나무에 안내가 완전히 가려지지 않게 함.
+    int guideTrail = ActiveJourneyTrail();
+    if (guideTrail >= 0 && !journeyTrails[guideTrail].path.empty() &&
+        Distance(player, JourneyDestination()) > StoryTrailSettings::DestinationDistance)
+    {
+        Point next = JourneyTarget();
+        if (Visible(next))
+        {
+            Point screen = Project(next);
+            r.Line({screen.x-8,screen.y-9},{screen.x,screen.y-3},2,Gold);
+            r.Line({screen.x,screen.y-3},{screen.x+8,screen.y-9},2,Gold);
+        }
+    }
+
     // Hollow outlines and labels remain readable without covering the trail props.
     for (size_t i = 0; i < bypassTrail.size(); ++i)
     {
         Point trace = bypassTrail[i];
-        if (routeChoice != 1 || Distance(player, trace) > 14 || !Visible(trace))
+        if (routeChoice != 1 ||
+            (journeyStage != JourneyStage::Camp && journeyStage != JourneyStage::Arrival) ||
+            Distance(player, trace) > 14 || !Visible(trace))
         {
             continue;
         }

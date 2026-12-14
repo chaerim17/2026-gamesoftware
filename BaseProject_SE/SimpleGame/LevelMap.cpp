@@ -586,7 +586,7 @@ std::vector<int> LevelMap::AdjacentVillages(int village) const
     return adjacent;
 }
 
-std::vector<Point> LevelMap::FindPath(Point from, Point target) const
+std::vector<Point> LevelMap::FindPath(Point from, Point target, bool preferRoad) const
 {
     int first = Index(from), last = Index(target);
     if (!Open(first) || !Open(last))
@@ -632,9 +632,10 @@ std::vector<Point> LevelMap::FindPath(Point from, Point target) const
                 if (next < 0 || next >= count ||
                     std::abs(next % width - cell % width) + std::abs(next / width - cell / width) != 1)
                     continue;
-                if (!Open(global(next)) || cost[next] <= cost[cell] + 1)
+                int stepCost = preferRoad && GroundAt(global(next)) != Tile::Dirt ? 3 : 1;
+                if (!Open(global(next)) || cost[next] <= cost[cell] + stepCost)
                     continue;
-                cost[next] = cost[cell] + 1;
+                cost[next] = cost[cell] + stepCost;
                 parent[next] = cell;
                 queue.push({cost[next] + heuristic(next), next});
             }

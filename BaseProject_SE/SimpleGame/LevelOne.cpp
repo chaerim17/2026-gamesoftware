@@ -1,5 +1,6 @@
 ﻿#include "stdafx.h"
 #include "LevelOne.h"
+#include "StoryTrailSettings.h"
 #include <algorithm>
 #include <cmath>
 #include <cctype>
@@ -328,6 +329,7 @@ void LevelOne::RestartWorld(const std::function<void(const char*, float)>& loadi
     BeginBanditLeader();
     report(LoadingStep::Wildlife, "야생 동물과 곰의 굴 배치");
     BeginWildlife();
+    BuildJourneyTrails();
     dodgeTime = dodgeCooldown = 0;
 }
 
@@ -1275,6 +1277,7 @@ void LevelOne::Update(float dt)
     UpdateFortress();
     UpdateLakeEncounter(dt);
     UpdateBypassTrail();
+    UpdateJourneyTrails(dt);
     float blend = 1 - std::exp(-dt * 6);
     camera.x += (player.x - camera.x) * blend;
     camera.y += (player.y - camera.y) * blend;
@@ -1450,12 +1453,13 @@ void LevelOne::BeginJourney()
     storySites[0] = nearest({home.x - 3, home.y + 2});
     storySites[1] = nearest({home.x + 3, home.y + 2});
     storySites[2] = nearest({home.x, home.y - 3});
-    auto path = map.FindPath(player, map.Camp());
+    auto path = map.FindPath(player, map.Camp(),true);
     storySites[3] = path.empty() ? storySites[2] : path[path.size() / 4];
     Point middle = path.empty() ? map.Camp() : path[path.size() / 2];
     Point direction = Normalize({map.Camp().x - home.x, map.Camp().y - home.y});
     crossingSites[0] = middle;
-    crossingSites[1] = nearest({middle.x - direction.y * 24, middle.y + direction.x * 24});
+    crossingSites[1] = nearest({middle.x - direction.y * StoryTrailSettings::BypassWidth,
+        middle.y + direction.x * StoryTrailSettings::BypassWidth});
     storySites[4] = crossingSites[0];
     storySites[5] = nearest({map.Camp().x, map.Camp().y + 2});
     Point market = map.Villages()[2].center;
@@ -1540,7 +1544,7 @@ int LevelOne::NearbyStorySite() const
     return best;
 }
 
-Point LevelOne::JourneyTarget() const
+Point LevelOne::JourneyDestination() const
 {
     if (journeyStage == JourneyStage::JourneyComplete)
     {
@@ -1619,10 +1623,6 @@ Point LevelOne::JourneyTarget() const
                 return storySites[i];
             }
         }
-    }
-    if (journeyStage == JourneyStage::Camp && routeChoice == 1 && !bypassTrail.empty())
-    {
-        return bypassTrail.front();
     }
     return storySites[journeyStage == JourneyStage::Crossing ? 3
                       : journeyStage == JourneyStage::Camp   ? 4
@@ -1956,13 +1956,14 @@ void LevelOne::BuildBypassTrail()
     Point side = {-forward.y, forward.x};
     float length = Distance(start, finish);
     const auto reachable = map.Distances(map.Index(start));
+    auto spine = map.FindPath(start, finish);
     std::vector<Point> nodes = {start};
     auto reserveNode = [&](float along, float across)
     {
         Point desired = {start.x + forward.x * length * along + side.x * across,
             start.y + forward.y * length * along + side.y * across};
-        Point best = start;
-        float bestScore = 1000000;
+        Point best = spine.empty() ? start : spine[static_cast<size_t>((spine.size() - 1) * along)];
+        float bestScore = StoryTrailSettings::PlacementSearchRadius;
         for (int cell : map.OpenCells())
         {
             Point candidate = map.Center(cell);
@@ -1990,11 +1991,11 @@ void LevelOne::BuildBypassTrail()
         nodes.push_back(best);
     };
     reserveNode(.16f, 12);
-    reserveNode(.32f, 46);
-    reserveNode(.34f, -36);
+    reserveNode(.32f, StoryTrailSettings::BypassWidth);
+    reserveNode(.34f, -StoryTrailSettings::BypassWidth);
     reserveNode(.51f, 2);
-    reserveNode(.67f, 40);
-    reserveNode(.69f, -42);
+    reserveNode(.67f, StoryTrailSettings::BypassWidth);
+    reserveNode(.69f, -StoryTrailSettings::BypassWidth);
     reserveNode(.86f, -8);
     nodes.push_back(finish);
 
@@ -2015,7 +2016,7 @@ void LevelOne::BuildBypassTrail()
         for (size_t i = 1; i < path.size(); ++i)
         {
             walked += Distance(path[i - 1], path[i]);
-            if (walked < 9)
+            if (walked < 3)
             {
                 continue;
             }
@@ -2036,7 +2037,7 @@ void LevelOne::BuildBypassTrail()
             bool distinct = Distance(point, start) > 4 && Distance(point, finish) > 4;
             for (Point previous : bypassTrail)
             {
-                distinct = distinct && Distance(point, previous) >= 5;
+                distinct = distinct && Distance(point, previous) >= 2;
             }
             if (distinct)
             {
@@ -2064,7 +2065,8 @@ void LevelOne::BuildBypassTrail()
 
 void LevelOne::UpdateBypassTrail()
 {
-    if (routeChoice != 1 || health <= 0)
+    if (routeChoice != 1 || health <= 0 ||
+        (journeyStage != JourneyStage::Camp && journeyStage != JourneyStage::Arrival))
     {
         return;
     }
