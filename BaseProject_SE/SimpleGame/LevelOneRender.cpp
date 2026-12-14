@@ -494,6 +494,12 @@ void LevelOne::DrawWorld(Renderer& r)
                     items.push_back({point.x + point.y, 44, static_cast<int>(i) + 3});
             }
     }
+    for (int job = 0; job < static_cast<int>(villageWork.size()); ++job)
+    {
+        const auto& work = villageWork[job];
+        if (work.accepted && Visible(work.site))
+            items.push_back({work.site.x + work.site.y, 45, job});
+    }
     std::stable_sort(items.begin(),
         items.end(),
         [](const DrawItem& a, const DrawItem& b)
@@ -728,6 +734,20 @@ void LevelOne::DrawWorld(Renderer& r)
         else if (item.type == 16)
         {
             r.Model(ModelKind::GroundSword, Project(warriorCamp.breadcrumbs[item.index]), .45f);
+        }
+        else if (item.type == 45)
+        {
+            const auto& work = villageWork[item.index];
+            Point p = Project(work.site);
+            if (item.index == 2 && work.finished)
+                r.ConvoyProp(p, 5);
+            else
+                r.Model(work.finished ? ModelKind::StoryBaggage : ModelKind::StorySupplies, p, .5f);
+            if (!work.finished && Distance(player, work.site) < 5.f && map.ClearLine(player, work.site))
+            {
+                const char* labels[] = {"[E] 집 수리", "[E] 주문품 마무리", "[E] 들것 가죽끈 정비"};
+                r.Text(p.x - 65.f, p.y - 42.f, labels[item.index], Gold, 1.f);
+            }
         }
         else if (item.type == 44)
         {

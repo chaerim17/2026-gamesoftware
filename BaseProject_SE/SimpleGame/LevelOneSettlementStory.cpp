@@ -391,7 +391,10 @@ std::string LevelOne::SettlementStoryDescription() const
 {
     if (settlementStory.selected < 0 || settlementStory.selected >= static_cast<int>(npcs.size()))
         return "";
-    return NpcConversationText(settlementStory.selected);
+    std::string speech = NpcConversationText(settlementStory.selected);
+    if (villageWork[2].finished && settlementStory.selected == VillageWorkNpc(2))
+        speech += std::string("\n\n") + VillageWorkResult(2);
+    return speech;
 }
 
 void LevelOne::SettlementStoryAction(int action)

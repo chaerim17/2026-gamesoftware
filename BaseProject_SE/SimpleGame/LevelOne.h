@@ -175,6 +175,18 @@ class LevelOne
     bool InteractCampGarden();
     void CampMealAction();
     const char* CampGardenPrompt() const;
+    struct VillageWork
+    {
+        Point site{};
+        bool placed = false, accepted = false, finished = false;
+    };
+    std::array<VillageWork, 3> villageWork{};
+    void BeginVillageWork();
+    bool InteractVillageWork();
+    void AcceptVillageWork(int job);
+    int VillageWorkNpc(int job) const;
+    const char* VillageWorkResult(int job) const;
+
     void BeginCampStory();
     bool IsCampActor(int npc) const;
     bool PlanCampNpc(int npc);

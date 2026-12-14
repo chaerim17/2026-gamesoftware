@@ -333,6 +333,7 @@ void LevelOne::RestartWorld(const std::function<void(const char*, float)>& loadi
     BeginRoadsideParcel();
     BeginWildlife();
     BuildJourneyTrails();
+    BeginVillageWork();
     questApproachPath.clear();
     questApproachId = -1;
     questApproachRefresh = 0;
@@ -437,7 +438,9 @@ void LevelOne::KeyDown(unsigned char raw)
     }
     if (panel == Panel::SettlementStory)
     {
-        if (key >= '1' && key <= '6')
+        if (key == '7')
+            AcceptVillageWork(2);
+        else if (key >= '1' && key <= '6')
             SettlementStoryAction(key - '0');
         else if (key == 27 || key == 'e')
         {
@@ -448,7 +451,9 @@ void LevelOne::KeyDown(unsigned char raw)
     }
     if (panel == Panel::MarketStory)
     {
-        if (key >= '1' && key <= '6')
+        if (key == '7')
+            AcceptVillageWork(1);
+        else if (key >= '1' && key <= '6')
             MarketStoryAction(key - '0');
         else if (key == 27 || key == 'e')
         {
@@ -472,7 +477,9 @@ void LevelOne::KeyDown(unsigned char raw)
     }
     if (panel == Panel::Hometown)
     {
-        if (key >= '1' && key <= '6')
+        if (key == '7')
+            AcceptVillageWork(0);
+        else if (key >= '1' && key <= '6')
         {
             HometownAction(key - '0');
         }
@@ -960,6 +967,8 @@ void LevelOne::Interact()
         return;
     }
 
+    if (InteractVillageWork())
+        return;
     if (InteractCampGarden())
         return;
     if (InteractRoadsideParcel())

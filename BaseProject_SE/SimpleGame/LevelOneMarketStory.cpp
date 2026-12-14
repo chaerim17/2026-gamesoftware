@@ -290,7 +290,10 @@ std::string LevelOne::MarketStoryDescription() const
 {
     if (marketStory.selected < 0 || marketStory.selected >= static_cast<int>(npcs.size()))
         return "";
-    return NpcConversationText(marketStory.selected);
+    std::string speech = NpcConversationText(marketStory.selected);
+    if (villageWork[1].finished && marketStory.selected == VillageWorkNpc(1))
+        speech += std::string("\n\n") + VillageWorkResult(1);
+    return speech;
 }
 
 void LevelOne::MarketStoryAction(int action)

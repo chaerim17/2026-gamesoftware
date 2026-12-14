@@ -170,6 +170,9 @@ LevelOne::UiConversation LevelOne::UiDialogue() const
             add(4, "무크에게 고철 2개 지원", need(progress.salvage, 2));
             add(5, "가죽 2개를 공동 식량으로 교환", need(progress.hides, 2));
             add(6, "사정 기록 · 공동 저녁 확인");
+            if (hometown.selected == VillageWorkNpc(0) && villageWork[0].placed &&
+                !villageWork[0].finished)
+                add(7, villageWork[0].accepted ? "작업 위치 다시 확인" : "집 수리 돕기");
             break;
         case Panel::CampStory:
             d.title = "한 솥의 몫";
@@ -198,6 +201,9 @@ LevelOne::UiConversation LevelOne::UiDialogue() const
             add(4, "리바에게 가죽 2개 지원", need(progress.hides, 2));
             add(5, "네도와 운송 동행 약속");
             add(6, "사정 기록 · 두 납품 결과 확인");
+            if (marketStory.selected == VillageWorkNpc(1) && villageWork[1].placed &&
+                !villageWork[1].finished)
+                add(7, villageWork[1].accepted ? "작업 위치 다시 확인" : "주문품 마무리 맡기");
             break;
         case Panel::SettlementStory:
             d.title = "돌아올 사람의 자리";
@@ -208,6 +214,9 @@ LevelOne::UiConversation LevelOne::UiDialogue() const
             add(4, "코단에게 가죽 2개 지원", need(progress.hides, 2));
             add(5, "시아의 귀환 동행 약속");
             add(6, "사정 기록 · 귀환과 보수 결과 확인");
+            if (settlementStory.selected == VillageWorkNpc(2) && villageWork[2].placed &&
+                !villageWork[2].finished)
+                add(7, villageWork[2].accepted ? "작업 위치 다시 확인" : "들것 가죽끈 정비 맡기");
             break;
         case Panel::ValleyStory:
             d.title = "같은 물을 나누는 약속";
@@ -344,6 +353,17 @@ std::vector<LevelOne::UiQuest> LevelOne::UiQuests(bool details) const
                               : "옆길의 쉼터 조사 또는 교역마을 접수처에 제보",
             "", parcel.metOwner ? parcel.delivery : parcel.shelter,
             parcel.delivered || (parcel.reported && !parcel.metOwner), true});
+    const char* workTitles[] = {"고향의 집 수리", "교역마을 주문품 마무리", "갈림길 들것 정비"};
+    const char* workObjectives[] = {"고철 2개를 가져가 집 앞에서 E로 수리",
+        "고철 2개와 가죽 1개를 가져가 작업대에서 E로 마무리",
+        "가죽 2개를 가져가 공방 옆에서 E로 들것 정비"};
+    for (int job = 0; job < static_cast<int>(villageWork.size()); ++job)
+    {
+        const auto& work = villageWork[job];
+        if (work.accepted)
+            result.push_back({20 + job, workTitles[job],
+                work.finished ? "작업을 마쳤다." : workObjectives[job], "", work.site, work.finished, true});
+    }
     return result;
 }
 

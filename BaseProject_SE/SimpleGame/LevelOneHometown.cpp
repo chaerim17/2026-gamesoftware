@@ -551,7 +551,10 @@ std::string LevelOne::HometownDescription() const
 {
     if (hometown.selected < 0 || hometown.selected >= static_cast<int>(npcs.size()))
         return "";
-    return NpcConversationText(hometown.selected);
+    std::string speech = NpcConversationText(hometown.selected);
+    if (villageWork[0].finished && hometown.selected == VillageWorkNpc(0))
+        speech += std::string("\n\n") + VillageWorkResult(0);
+    return speech;
 }
 
 void LevelOne::HometownAction(int action)
