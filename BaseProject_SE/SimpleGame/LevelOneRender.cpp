@@ -682,15 +682,19 @@ void LevelOne::DrawWorld(Renderer& r)
                 {1.f, .67f, .34f},
                 {.63f, .8f, 1.f},
                 {.97f, .85f, .58f}};
-            r.Model(models[village], p, village == 3 ? .65f : .85f);
-            if (village == 2)
+            if (villageActivities[village].building < 0)
+                r.Model(models[village], p, village == 3 ? .65f : .85f);
+            if (village == 2 && villageActivities[village].building < 0)
             {
                 r.Model(ModelKind::GroundSword, {p.x + 6, p.y - 16}, .65f);
             }
             r.Text(p.x - 60, p.y - 90, VillageTitle(village), colors[village], 1.1f);
             if (Distance(player, villageActivities[village].facility) < 2.1f)
             {
-                r.Text(p.x - 50, p.y - 114, "[E] 의뢰·전용 서비스", Cream, 1.1f);
+                const char* actions[] = {"[E] 약초소 이용", "[E] 사냥 의뢰",
+                    "[E] 무기 보강·거래", "[E] 가죽공방 이용", "[E] 수호 제단 의뢰"};
+                r.Text(p.x - r.TextWidth(actions[village], 1.1f) * .5f, p.y - 114,
+                    actions[village], Cream, 1.1f);
             }
         }
         else if (item.type == 13)
@@ -910,6 +914,38 @@ void LevelOne::DrawWorld(Renderer& r)
                 coversHero ? .45f : 1.f,
                 0,
                 building.facing);
+            if (building.village >= 0 && building.village < 5 &&
+                villageActivities[building.village].placed &&
+                villageActivities[building.village].building == item.index)
+            {
+                const ModelKind displays[][2] = {
+                    {ModelKind::VillageHerbBench, ModelKind::VillagePartCampTriageStationBandageShelf},
+                    {ModelKind::VillagePartHomeHuntersYardHideDryingFrame, ModelKind::VillageWoodpile},
+                    {ModelKind::VillagePartMarketSmithCourtyardSmithAnvil, ModelKind::VillagePartMarketSmithCourtyardMetalBlanks},
+                    {ModelKind::VillagePartSettlementLeatherYardHideDryingFrame, ModelKind::VillagePartSettlementLeatherYardTanningVat},
+                    {ModelKind::VillagePartValleyFirstFireShrineOfferingShelf, ModelKind::StoryBrazier}};
+                float front = building.facing == 0 ? 1.f : -1.f;
+                for (int side = 0; side < 2; ++side)
+                {
+                    Point display = {building.position.x + (side ? 1.f : -1.f) * building.halfSize.x * .72f,
+                        building.position.y + front * (building.halfSize.y + .25f)};
+                    if (map.CanOccupy(display) &&
+                        Distance(display, villageActivities[building.village].facility) >= 1.2f)
+                        r.Model(displays[building.village][side], Project(display), .58f, 1, 0, building.facing);
+                }
+                if (Distance(player, building.position) < 17.f)
+                {
+                    const char* signs[] = {"약초소", "목공 작업장", "대장간", "가죽공방", "수호 제단"};
+                    const char* sign = signs[building.village];
+                    Point frontPoint = {building.position.x,
+                        building.position.y + front * building.halfSize.y};
+                    Point board = Project(frontPoint, 56.f);
+                    float half = r.TextWidth(sign, 1.f) * .5f;
+                    r.Rect(board.x - half - 6.f, board.y - 4.f, half * 2.f + 12.f, 22.f,
+                        {.21f, .13f, .08f, .92f});
+                    r.Text(board.x - half, board.y, sign, Gold, 1.f);
+                }
+            }
         }
         else if (item.type == 6)
         {

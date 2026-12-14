@@ -90,6 +90,21 @@ void LevelOne::BeginVillageActivities()
         auto& activity = villageActivities[village];
         Point center = map.Villages()[village].center;
         Point desired = map.Workplace(village);
+        const ModelKind facilityBuildings[] = {ModelKind::VillageClinic, ModelKind::VillageCarpenter,
+            ModelKind::VillageForge, ModelKind::VillageLeather, ModelKind::VillageGranary};
+        float buildingDistance = 1000000.f;
+        for (size_t i = 0; i < map.Buildings().size(); ++i)
+        {
+            const auto& building = map.Buildings()[i];
+            if (building.village != village || building.kind != facilityBuildings[village] || building.ruined)
+                continue;
+            float distance = Distance(building.position, desired);
+            if (distance < buildingDistance)
+            {
+                activity.building = static_cast<int>(i);
+                buildingDistance = distance;
+            }
+        }
         float best = 1000000;
         for (int cell : map.OpenCells())
         {

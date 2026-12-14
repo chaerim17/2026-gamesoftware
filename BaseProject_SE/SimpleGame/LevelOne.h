@@ -931,6 +931,7 @@ class LevelOne
     struct VillageActivity
     {
         Point facility = {};
+        int building = -1;
         std::array<Point, 3> spawns{};
         bool placed = false;
     };
