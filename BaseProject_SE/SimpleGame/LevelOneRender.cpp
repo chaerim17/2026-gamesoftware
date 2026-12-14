@@ -829,25 +829,11 @@ void LevelOne::DrawWorld(Renderer& r)
         {
             int index = item.index;
             Point position = bypassTrail[index];
-            Point direction = bypassTrailDirections[index];
             if (index % 3 == 0)
             {
                 const ModelKind props[] = {
                     ModelKind::StoryCampsite, ModelKind::StoryBaggage, ModelKind::StoryMarker};
                 r.Model(props[(index / 3) % 3], Project(position), .8f);
-            }
-            // Low footprints point onward without adding another interaction beacon.
-            for (int footprint = 0; footprint < 3; ++footprint)
-            {
-                float side = footprint % 2 == 0 ? .18f : -.18f;
-                Point ground = {position.x + direction.x * footprint * .42f - direction.y * side,
-                    position.y + direction.y * footprint * .42f + direction.x * side};
-                if (!map.CanOccupy(ground) || !map.ClearLine(position, ground))
-                {
-                    continue;
-                }
-                Point p = Project(ground);
-                r.Ellipse(p.x, p.y, 3, 1.8f, {.18f, .14f, .10f, .5f}, 8);
             }
         }
         else if (item.type == 11)
@@ -1142,7 +1128,7 @@ void LevelOne::DrawWorld(Renderer& r)
         r.Text(p.x - r.TextWidth(approachLabel, 1.f) * .5f, p.y - 37, approachLabel, Gold, 1.f);
     }
 
-    // 발자국마다 테두리를 반복하지 않고 가까운 주요 소품 하나만 강조함.
+    // 가까운 주요 피난 소품 하나만 강조함.
     int highlightedTrace = -1;
     float nearestTrace = 7.f;
     if (routeChoice == 1 && (journeyStage == JourneyStage::Camp || journeyStage == JourneyStage::Arrival))

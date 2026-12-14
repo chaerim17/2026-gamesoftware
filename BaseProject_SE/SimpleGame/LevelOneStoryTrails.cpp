@@ -1,4 +1,4 @@
-﻿#include "stdafx.h"
+#include "stdafx.h"
 #include "LevelOne.h"
 #include "StoryTrailSettings.h"
 #include <algorithm>
@@ -178,16 +178,6 @@ void LevelOne::DrawJourneyTrail(Renderer& r, int index)
     if (index < 0 || index >= static_cast<int>(trail.points.size()))
         return;
     Point position = trail.points[index], direction = trail.directions[index];
-    for (int foot = 0; foot < 4; ++foot)
-    {
-        float side = foot % 2 ? -.15f : .15f;
-        Point ground = {position.x + direction.x * foot * .28f - direction.y * side,
-            position.y + direction.y * foot * .28f + direction.x * side};
-        if (!map.CanOccupy(ground) || !map.ClearLine(position, ground))
-            continue;
-        Point screen = Project(ground);
-        r.Ellipse(screen.x, screen.y, 3.5f, 2.f, {.42f, .30f, .16f, .9f}, 8);
-    }
     if (index % StoryTrailSettings::LandmarkEvery != 0 || map.VillageAt(position) >= 0)
         return;
     Point side = {position.x - direction.y * 1.6f, position.y + direction.x * 1.6f};
@@ -208,10 +198,10 @@ void LevelOne::UpdateQuestApproach(float dt)
         return;
     questApproachRefresh = StoryTrailSettings::RefreshSeconds;
     Point goal{};
-    bool needsApproach = health > 0 && !bearCave.inside && UiTrackedTarget(goal) &&
-                         !map.ClearLine(player, goal);
-    if (needsApproach && questApproachId == uiTrackedQuest &&
-        Distance(goal, questApproachGoal) < 1 && Distance(player, questApproachOrigin) < 3)
+    bool needsApproach =
+        health > 0 && !bearCave.inside && UiTrackedTarget(goal) && !map.ClearLine(player, goal);
+    if (needsApproach && questApproachId == uiTrackedQuest && Distance(goal, questApproachGoal) < 1 &&
+        Distance(player, questApproachOrigin) < 3)
         return;
     questApproachId = uiTrackedQuest;
     questApproachGoal = goal;
@@ -226,8 +216,9 @@ bool LevelOne::QuestApproach(Point goal, Point& next, const char*& label) const
     bool followParcel = uiTrackedQuest == 16 && roadsideParcel.inspected && !roadsideParcel.metOwner &&
                         Distance(goal, roadsideParcel.shelter) < 1.f;
     const auto& path = followParcel ? roadsideParcel.trail : questApproachPath;
-    if (path.empty() || (!followParcel && (questApproachId != uiTrackedQuest ||
-        Distance(goal, questApproachGoal) >= 1 || map.ClearLine(player, goal))))
+    if (path.empty() ||
+        (!followParcel && (questApproachId != uiTrackedQuest || Distance(goal, questApproachGoal) >= 1 ||
+                              map.ClearLine(player, goal))))
         return false;
     size_t nearest = 0;
     float best = StoryTrailSettings::RejoinDistance;
