@@ -245,6 +245,8 @@ void main()
             c *= 1. - dot(v, v) * .30;
         }
 
+        float luminance = dot(c, vec3(.299, .587, .114));
+        c = mix(vec3(luminance), c, .88);
         pixel = vec4(clamp(c, 0., 1.), 1);
     }
 }
