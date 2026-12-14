@@ -1,0 +1,131 @@
+{
+  "units": "meters",
+  "up": "Blender +Z",
+  "forward": "Blender -Y",
+  "assets": [
+    {
+      "name": "Guide_Trail_Cloth",
+      "blend": "Guide_Trail_Cloth.blend",
+      "glb": "Guide_Trail_Cloth.glb",
+      "dimensions_m": [
+        0.5527511835098267,
+        0.08888056129217148,
+        0.6169276833534241
+      ],
+      "bounds_m": [
+        [
+          -0.2717635929584503,
+          -0.04999999701976776,
+          -0.47459676861763
+        ],
+        [
+          0.28098762035369873,
+          0.03888056427240372,
+          0.14233092963695526
+        ]
+      ],
+      "origin": "branch tie center; cloth hangs below origin",
+      "collision": false,
+      "anchors": {
+        "Branch_Attach_Point": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "name": "Guide_Stone_Cairn",
+      "blend": "Guide_Stone_Cairn.blend",
+      "glb": "Guide_Stone_Cairn.glb",
+      "dimensions_m": [
+        0.6023808717727661,
+        0.4299999475479126,
+        0.4750000238418579
+      ],
+      "bounds_m": [
+        [
+          -0.31021156907081604,
+          -0.23999997973442078,
+          0.0
+        ],
+        [
+          0.2921692728996277,
+          0.18999998271465302,
+          0.4750000238418579
+        ]
+      ],
+      "origin": "ground center",
+      "collision": false,
+      "anchors": {
+        "Ground_Center": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "name": "Sealed_Introduction_Letter",
+      "blend": "Sealed_Introduction_Letter.blend",
+      "glb": "Sealed_Introduction_Letter.glb",
+      "dimensions_m": [
+        0.2199999988079071,
+        0.14800000190734863,
+        0.032499998807907104
+      ],
+      "bounds_m": [
+        [
+          -0.10999999940395355,
+          -0.07400000095367432,
+          0.0
+        ],
+        [
+          0.10999999940395355,
+          0.07400000095367432,
+          0.032499998807907104
+        ]
+      ],
+      "origin": "document bottom center; lying flat, blank body",
+      "collision": false,
+      "anchors": {
+        "Pickup_Point": [
+          0.0,
+          0.0,
+          0.012000000104308128
+        ]
+      }
+    },
+    {
+      "name": "Passage_Token",
+      "blend": "Passage_Token.blend",
+      "glb": "Passage_Token.glb",
+      "dimensions_m": [
+        0.09399999678134918,
+        0.02900000289082527,
+        0.19096305966377258
+      ],
+      "bounds_m": [
+        [
+          -0.04699999839067459,
+          -0.026000000536441803,
+          0.004999999888241291
+        ],
+        [
+          0.04699999839067459,
+          0.0030000016558915377,
+          0.195963054895401
+        ]
+      ],
+      "origin": "bottom center; decorated face points -Y",
+      "collision": false,
+      "anchors": {
+        "Grip_Point": [
+          0.0,
+          0.0,
+          0.17000000178813934
+        ]
+      }
+    }
+  ]
+}

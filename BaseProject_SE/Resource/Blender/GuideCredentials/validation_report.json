@@ -1,0 +1,29 @@
+{
+  "status": "passed",
+  "assets": [
+    {
+      "asset": "Guide_Trail_Cloth",
+      "unit_scale": true,
+      "no_collision": true,
+      "no_preview_geometry": true
+    },
+    {
+      "asset": "Guide_Stone_Cairn",
+      "unit_scale": true,
+      "no_collision": true,
+      "no_preview_geometry": true
+    },
+    {
+      "asset": "Sealed_Introduction_Letter",
+      "unit_scale": true,
+      "no_collision": true,
+      "no_preview_geometry": true
+    },
+    {
+      "asset": "Passage_Token",
+      "unit_scale": true,
+      "no_collision": true,
+      "no_preview_geometry": true
+    }
+  ]
+}

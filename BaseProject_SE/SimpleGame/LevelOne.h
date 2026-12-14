@@ -1,4 +1,4 @@
-﻿#pragma once
+#pragma once
 #include "LevelMap.h"
 #include "PlayerProgress.h"
 #include "Ui.h"
@@ -723,6 +723,7 @@ class LevelOne
     {
         Point home = {}, position = {}, target = {}, attackAim = {0, 1};
         int species = 0, health = 0, clip = 0, facing = 0, attackKind = 0, sequence = 0;
+        int denCave = -1;
         WildState state = WildState::Idle;
         float age = 0, gait = 0, cooldown = 0, flash = 0, repath = 0, respawn = 0;
         bool provoked = false, hit = false;

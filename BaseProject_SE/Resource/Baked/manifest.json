@@ -25494,6 +25494,35 @@
         0.0,
         0.0
       ]
+    },
+    "CaveEntranceDetail": {
+      "first": 3180,
+      "count": 1,
+      "source": "WildlifeCave\\Bear_Cave_Entrance.glb",
+      "render_scale": 0.7320261346651696,
+      "bounds": [
+        [
+          -5.108399391174316,
+          -0.2999999523162842,
+          -1.5499999523162842
+        ],
+        [
+          5.108399391174316,
+          4.2200000286102295,
+          1.2499998807907104
+        ]
+      ],
+      "frames": [
+        {
+          "clip": null,
+          "phase": 0
+        }
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
     }
   },
   "checkpoint": {
@@ -27054,7 +27083,7 @@
       2.0
     ]
   },
-  "fingerprint": "5a818560b96922cd102b546e79d0270aa59406b659f249449f7a05a5fed3feb7",
+  "fingerprint": "f146834e517831f134fdfbbec3e1fbe9fffd40c70e47f3eedeb6e900067da2ea",
   "sha256": {
     "BanditCamp\\Bandit_Camp_Boundary.glb": "ae705db2aee874bd789ae79fd15fc2ce7109afc41b28ab854a1b3e845e1d71c6",
     "BanditCamp\\Bandit_Camp_Boundary_Collision.glb": "67b347353a07aa0189c862ddbae073cf8b917a29407fbf4a81ddf72296e26659",
@@ -29059,5 +29088,20 @@
       ]
     ]
   },
-  "outskirts_base_fingerprint": "bd10e64785348bd8bcff14556b3f67e9160f0851f71fdb0a5c117b79b24d08eb"
+  "outskirts_base_fingerprint": "bd10e64785348bd8bcff14556b3f67e9160f0851f71fdb0a5c117b79b24d08eb",
+  "cave_entrance": {
+    "first": 3180,
+    "assets": [
+      "CaveEntranceDetail"
+    ],
+    "tiles": [
+      [
+        7680,
+        7424,
+        256,
+        256
+      ]
+    ]
+  },
+  "cave_entrance_base_fingerprint": "5a818560b96922cd102b546e79d0270aa59406b659f249449f7a05a5fed3feb7"
 }

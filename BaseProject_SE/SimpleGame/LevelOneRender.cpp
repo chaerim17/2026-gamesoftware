@@ -199,14 +199,6 @@ void LevelOne::DrawWorld(Renderer& r)
                 items.push_back(
                     {lakeEncounter.traces[i].x + lakeEncounter.traces[i].y, 24, static_cast<int>(i)});
     }
-    int activeTrail = ActiveJourneyTrail();
-    if (activeTrail >= 0)
-    {
-        const auto& points = journeyTrails[activeTrail].points;
-        for (size_t i = 0; i < points.size(); ++i)
-            if (Visible(points[i]))
-                items.push_back({points[i].x + points[i].y, 43, static_cast<int>(i)});
-    }
     if (caravan.stage != CaravanStage::Absent && Visible(caravan.cart))
     {
         r.SoftShadow(Project(caravan.cart), 25, 9, 25, .7f);
@@ -845,7 +837,7 @@ void LevelOne::DrawWorld(Renderer& r)
                 r.Model(props[(index / 3) % 3], Project(position), .8f);
             }
             // Low footprints point onward without adding another interaction beacon.
-            for (int footprint = 0; footprint < 5; ++footprint)
+            for (int footprint = 0; footprint < 3; ++footprint)
             {
                 float side = footprint % 2 == 0 ? .18f : -.18f;
                 Point ground = {position.x + direction.x * footprint * .42f - direction.y * side,
@@ -855,7 +847,7 @@ void LevelOne::DrawWorld(Renderer& r)
                     continue;
                 }
                 Point p = Project(ground);
-                r.Ellipse(p.x, p.y, 3, 1.8f, {.18f, .14f, .10f, .7f}, 8);
+                r.Ellipse(p.x, p.y, 3, 1.8f, {.18f, .14f, .10f, .5f}, 8);
             }
         }
         else if (item.type == 11)
@@ -1150,30 +1142,31 @@ void LevelOne::DrawWorld(Renderer& r)
         r.Text(p.x - r.TextWidth(approachLabel, 1.f) * .5f, p.y - 37, approachLabel, Gold, 1.f);
     }
 
-    // Hollow outlines and labels remain readable without covering the trail props.
-    for (size_t i = 0; i < bypassTrail.size(); ++i)
-    {
-        Point trace = bypassTrail[i];
-        if (routeChoice != 1 ||
-            (journeyStage != JourneyStage::Camp && journeyStage != JourneyStage::Arrival) ||
-            Distance(player, trace) > 14 || !Visible(trace))
+    // 발자국마다 테두리를 반복하지 않고 가까운 주요 소품 하나만 강조함.
+    int highlightedTrace = -1;
+    float nearestTrace = 7.f;
+    if (routeChoice == 1 && (journeyStage == JourneyStage::Camp || journeyStage == JourneyStage::Arrival))
+        for (size_t i = 0; i < bypassTrail.size(); i += 3)
         {
-            continue;
+            float distance = Distance(player, bypassTrail[i]);
+            if (distance < nearestTrace && Visible(bypassTrail[i]))
+            {
+                nearestTrace = distance;
+                highlightedTrace = static_cast<int>(i);
+            }
         }
-        Point p = Project(trace);
-        Color color = Gold;
+    if (highlightedTrace >= 0)
+    {
+        Point p = Project(bypassTrail[highlightedTrace]);
+        Color color = {.94f, .74f, .36f, .65f};
         for (int side : {-1, 1})
         {
-            float x = p.x + side * 23;
-            r.Line({x, p.y - 9}, {x, p.y + 9}, 2, color);
-            r.Line({x, p.y - 9}, {x - side * 7, p.y - 9}, 2, color);
-            r.Line({x, p.y + 9}, {x - side * 7, p.y + 9}, 2, color);
+            float x = p.x + side * 18;
+            r.Line({x, p.y - 6}, {x, p.y + 6}, 1.5f, color);
+            r.Line({x, p.y - 6}, {x - side * 5, p.y - 6}, 1.5f, color);
+            r.Line({x, p.y + 6}, {x - side * 5, p.y + 6}, 1.5f, color);
         }
-        if (i % 3 == 0)
-        {
-            r.Line({p.x, p.y - 19}, {p.x, p.y - 43}, 1, color);
-            r.Text(p.x - 30, p.y - 65, "피난 흔적", Cream, 1.f);
-        }
+        r.Text(p.x - r.TextWidth("피난 흔적", .85f) * .5f, p.y - 40, "피난 흔적", Cream, .85f);
     }
 
     // Draw navigation beacons after scenery so trees and roofs cannot hide them.

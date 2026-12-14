@@ -1,4 +1,4 @@
-﻿#include "stdafx.h"
+#include "stdafx.h"
 #include "LevelOne.h"
 #include "WildlifeSettings.h"
 #include "../Resource/Baked/WildlifeLayout.h"
@@ -22,8 +22,8 @@ namespace
 
 bool LevelOne::WildlifeHomeFits(Point point, int species) const
 {
-    if (roadsideParcel.placed && (Distance(point, roadsideParcel.clue) < 16 ||
-                                    Distance(point, roadsideParcel.shelter) < 20))
+    if (roadsideParcel.placed &&
+        (Distance(point, roadsideParcel.clue) < 16 || Distance(point, roadsideParcel.shelter) < 20))
         return false;
     if (NorthwestReserved(point, 8.f))
         return false;
@@ -133,7 +133,10 @@ void LevelOne::BeginWildlife()
         for (unsigned i = 0; i < span.count; ++i)
         {
             auto box = WildlifeResources::Collisions[span.first + i];
-            map.PlaceStaticObstacle({point.x + box.x, point.y + box.y}, {box.hx, box.hy}, box.angle);
+            float scale = asset == 0 ? WildlifeSettings::CaveEntranceScale : 1.f;
+            map.PlaceStaticObstacle({point.x + box.x * scale, point.y + box.y * scale},
+                {box.hx * scale, box.hy * scale},
+                box.angle);
         }
     };
     // 첫 굴은 교역마을과 계곡 사이, 나머지는 다른 마을 사이 야외로 분산함.
@@ -153,6 +156,10 @@ void LevelOne::BeginWildlife()
         BearCave cave;
         float best = WildlifeSettings::CaveSearchRadius;
         auto bounds = WildlifeResources::PropBounds[0];
+        bounds.left *= WildlifeSettings::CaveEntranceScale;
+        bounds.right *= WildlifeSettings::CaveEntranceScale;
+        bounds.top *= WildlifeSettings::CaveEntranceScale;
+        bounds.bottom *= WildlifeSettings::CaveEntranceScale;
         std::vector<int> reachable;
         for (int cell : map.NearbyOpenCells(desired, WildlifeSettings::CaveSearchRadius))
         {
@@ -188,7 +195,7 @@ void LevelOne::BeginWildlife()
             }
             if (free)
             {
-                Point inspect = {point.x, point.y + 2};
+                Point inspect = {point.x, point.y + 2 * WildlifeSettings::CaveEntranceScale};
                 if (!map.CanOccupy(inspect) || !map.PlacementReachable(map.Camp(), inspect, reachable))
                     continue;
                 best = distance;
@@ -209,7 +216,7 @@ void LevelOne::BeginWildlife()
             }
             map.ClearTrailScenery(clearing);
             placeProp(cave.position, 0);
-            cave.inspect = {cave.position.x, cave.position.y + 2};
+            cave.inspect = {cave.position.x, cave.position.y + 2 * WildlifeSettings::CaveEntranceScale};
             if (!map.CanOccupy(cave.inspect) || map.FindPath(map.Camp(), cave.inspect).empty())
             {
                 cave.placed = false;
@@ -330,6 +337,45 @@ void LevelOne::BeginWildlife()
                     continue;
                 }
             }
+        }
+    }
+    // 기존 야외 곰을 굴 앞 영역으로 옮김. 내부 보스나 보상을 복제하지 않음.
+    for (size_t caveIndex = 0; caveIndex < bearCaves.size(); ++caveIndex)
+    {
+        const auto& cave = bearCaves[caveIndex];
+        int chosen = -1;
+        float nearest = 1e9f;
+        for (int i = 0; i < static_cast<int>(wildlife.size()); ++i)
+            if (wildlife[i].species == 2 && wildlife[i].denCave < 0)
+            {
+                float distance = Distance(wildlife[i].position, cave.inspect);
+                if (distance < nearest)
+                {
+                    nearest = distance;
+                    chosen = i;
+                }
+            }
+        if (chosen < 0)
+            continue;
+        Point desired = {cave.inspect.x, cave.inspect.y + 7};
+        for (int cell : map.NearbyOpenCells(desired, 5))
+        {
+            Point point = map.Center(cell);
+            if (!map.CanOccupy(point) || map.VillageAt(point) >= 0 || map.IsStructure(cell) ||
+                Distance(point, cave.inspect) < 4 || !map.ClearLine(cave.inspect, point))
+                continue;
+            bool free = true;
+            for (int i = 0; i < static_cast<int>(wildlife.size()); ++i)
+                if (i != chosen && wildlife[i].health > 0 && Distance(point, wildlife[i].position) < 3)
+                    free = false;
+            if (!free || map.FindPath(cave.inspect, point).empty())
+                continue;
+            auto& animal = wildlife[chosen];
+            animal.home = animal.position = animal.target = point;
+            animal.denCave = static_cast<int>(caveIndex);
+            animal.cooldown = 3;
+            map.ClearTrailScenery({point});
+            break;
         }
     }
 }
@@ -497,7 +543,9 @@ void LevelOne::TickWildAnimal(WildAnimal& animal, float dt)
     {
         bool room = kind != 3 || (std::fabs(player.x) < 5.8f && std::fabs(player.y) < 5.8f);
         bool territory = kind == 3 || (map.VillageAt(player) < 0 && !PlayerOnLookout() &&
-                                          Distance(player, animal.home) < WildlifeSettings::Territory[kind]);
+                                          Distance(player, animal.home) <
+                                              (animal.denCave >= 0 ? WildlifeSettings::DenBearTerritory
+                                                                   : WildlifeSettings::Territory[kind]));
         if (!room || !territory)
         {
             if (Distance(animal.position, animal.home) > .6f)
@@ -665,8 +713,9 @@ void LevelOne::TickWildAnimal(WildAnimal& animal, float dt)
     }
     else if (animal.cooldown == 0)
     {
-        Point target = {animal.home.x + static_cast<int>(random() % 17) - 8.f,
-            animal.home.y + static_cast<int>(random() % 17) - 8.f};
+        float wander = animal.denCave >= 0 ? WildlifeSettings::DenBearWander : 8.f;
+        Point target = {animal.home.x + (static_cast<int>(random() % 17) - 8) * wander / 8.f,
+            animal.home.y + (static_cast<int>(random() % 17) - 8) * wander / 8.f};
         if (map.CanOccupy(target) && map.VillageAt(target) < 0)
         {
             SetWildState(animal, WildState::Walk, 1);
@@ -703,6 +752,8 @@ void LevelOne::UpdateWildlife(float dt)
         if (animal.health <= 0)
         {
             animal.age += dt;
+            if (animal.denCave >= 0)
+                continue;
             animal.respawn -= dt;
             if (animal.respawn <= 0 && Distance(player, animal.home) > 28 &&
                 WildlifeHomeFits(animal.home, 0) && WildlifeCanOccupy(animal.home, false))
@@ -846,7 +897,8 @@ void LevelOne::DrawWildlifeProp(Renderer& r, int index)
         return;
     }
     const auto& prop = wildlifeProps[index];
-    r.WildProp(Project(prop.position), prop.asset);
+    r.WildProp(
+        Project(prop.position), prop.asset, prop.asset == 0 ? WildlifeSettings::CaveEntranceScale : 1.f);
     if (prop.asset == 0)
         for (size_t i = 0; i < bearCaves.size(); ++i)
         {
@@ -856,7 +908,10 @@ void LevelOne::DrawWildlifeProp(Renderer& r, int index)
             Point p = Project(cave.inspect);
             r.Text(p.x - 70,
                 p.y - 30,
-                "[E] 곰의 굴 " + std::to_string(i + 1) + " · 선택 탐험",
+                (Distance(player, cave.inspect) < 2.2f && map.ClearLine(player, cave.inspect)
+                        ? "[E] 굴 안으로 진입 "
+                        : "곰의 굴 ") +
+                    std::to_string(i + 1) + (cave.cleared ? " · 곰 처치" : " · 내부에 곰 서식"),
                 {.94f, .69f, .34f},
                 1.f);
         }

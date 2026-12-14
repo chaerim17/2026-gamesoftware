@@ -438,7 +438,7 @@ class Renderer
         Point feet, int asset, int direction, int clip, float age, float gait, int diagonal = -1);
     void CommunityProp(Point feet, int asset, int direction = 0);
     void WildAnimal(Point feet, int species, int clip, int facing, float age, float gait, float flash);
-    void WildProp(Point feet, int asset);
+    void WildProp(Point feet, int asset, float scale = 1.f);
     void WildCave(Point feet);
     void BorderPostProp(Point feet, int asset);
     void BanditProp(Point feet, int asset);

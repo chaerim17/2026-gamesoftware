@@ -14,6 +14,7 @@
 #include "../Resource/Baked/FinaleLayout.h"
 #include "../Resource/Baked/SettledLayout.h"
 #include "../Resource/Baked/WildlifeLayout.h"
+#include "../Resource/Baked/CaveEntranceLayout.h"
 #include "../Resource/Baked/BorderPostLayout.h"
 #include "../Resource/Baked/BanditCampLayout.h"
 #include "../Resource/Baked/PatrolRouteLayout.h"
@@ -116,12 +117,18 @@ void Renderer::WildAnimal(Point feet, int species, int clip, int facing, float a
         flash > 0);
 }
 
-void Renderer::WildProp(Point feet, int asset)
+void Renderer::WildProp(Point feet, int asset, float scale)
 {
     if (asset < 0 || asset > 6)
         return;
-    ResourceQuad(
-        WildlifeResources::PropFirst[asset], feet, 1.f / WildlifeResources::PropScales[asset], {1, 1, 1});
+    if (asset == 0)
+        ResourceQuad(
+            CaveEntranceResources::First, feet, scale / CaveEntranceResources::Scale, {.88f, .91f, .9f});
+    else
+        ResourceQuad(WildlifeResources::PropFirst[asset],
+            feet,
+            scale / WildlifeResources::PropScales[asset],
+            {1, 1, 1});
 }
 
 void Renderer::WildCave(Point feet)

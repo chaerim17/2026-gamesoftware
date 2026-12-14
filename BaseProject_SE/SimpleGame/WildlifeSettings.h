@@ -1,4 +1,4 @@
-﻿#pragma once
+#pragma once
 
 namespace WildlifeSettings
 {
@@ -16,5 +16,6 @@ namespace WildlifeSettings
     constexpr float ChargeSeconds = 1.2f, SwipeReach = 2.3f, SlamReach = 2.8f;
     constexpr int CacheHerbs = 6, CacheSalvage = 10;
     constexpr int CaveCount = 4;
+    constexpr float CaveEntranceScale = .75f, DenBearTerritory = 9.f, DenBearWander = 3.f;
     constexpr float CaveSpacing = 100.f, CaveSearchRadius = 85.f;
 }
