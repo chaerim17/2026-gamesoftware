@@ -1121,6 +1121,12 @@ class LevelOne
     void UiAddRecord(const std::string& title, const std::string& text);
     void OpenDialogue(const std::string& speaker, const std::string& text);
     bool UiTrackedTarget(Point& target) const;
+    std::vector<Point> questApproachPath;
+    Point questApproachGoal{}, questApproachOrigin{};
+    int questApproachId = -1;
+    float questApproachRefresh = 0;
+    void UpdateQuestApproach(float dt);
+    bool QuestApproach(Point goal, Point& next, const char*& label) const;
 
     LevelMap map;
     PlayerProgress progress;

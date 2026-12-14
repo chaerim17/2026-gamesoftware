@@ -340,7 +340,7 @@ void LevelOne::DrawWorld(Renderer& r)
                 r.Ellipse(feet.x + 3, feet.y - 3, 2, 1, {.25f, .19f, .12f, .8f}, 6);
                 if (Distance(player, point) < 5)
                 {
-                    r.Text(feet.x - 24, feet.y - 22, "옆길 흔적", Gold, .8f);
+                    r.Text(feet.x - 24, feet.y - 22, "옆길 진입로", Gold, .8f);
                 }
             }
         }
@@ -953,8 +953,11 @@ void LevelOne::DrawWorld(Renderer& r)
     }
 
     // 다음 흔적의 작은 윤곽만 전경 위에 표시해 나무에 안내가 완전히 가려지지 않게 함.
+    Point goal{}, approachPoint{};
+    const char* approachLabel = nullptr;
+    bool hasApproach = UiTrackedTarget(goal) && QuestApproach(goal, approachPoint, approachLabel);
     int guideTrail = ActiveJourneyTrail();
-    if (guideTrail >= 0 && !journeyTrails[guideTrail].path.empty() &&
+    if (!hasApproach && guideTrail >= 0 && !journeyTrails[guideTrail].path.empty() &&
         Distance(player, JourneyDestination()) > StoryTrailSettings::DestinationDistance)
     {
         Point next = JourneyTarget();
@@ -964,6 +967,13 @@ void LevelOne::DrawWorld(Renderer& r)
             r.Line({screen.x-8,screen.y-9},{screen.x,screen.y-3},2,Gold);
             r.Line({screen.x,screen.y-3},{screen.x+8,screen.y-9},2,Gold);
         }
+    }
+
+    if (hasApproach && Visible(approachPoint))
+    {
+        Point p = Project(approachPoint);
+        r.Quad({p.x - 6, p.y - 9}, {p.x, p.y - 15}, {p.x + 6, p.y - 9}, {p.x, p.y - 3}, Gold);
+        r.Text(p.x - r.TextWidth(approachLabel, 1.f) * .5f, p.y - 37, approachLabel, Gold, 1.f);
     }
 
     // Hollow outlines and labels remain readable without covering the trail props.

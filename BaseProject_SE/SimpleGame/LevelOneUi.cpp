@@ -1192,6 +1192,9 @@ void LevelOne::DrawHud(Renderer& r)
                             status = "발자국 경로에 합류";
                     }
                 }
+                const char* approach = nullptr;
+                if (!nearby && QuestApproach(q.target, next, approach))
+                    status = approach;
                 Point here = Project(player), there = Project(next);
                 Point arrow = Normalize({there.x - here.x, there.y - here.y});
                 if (!nearby && Distance(here, there) > 1)

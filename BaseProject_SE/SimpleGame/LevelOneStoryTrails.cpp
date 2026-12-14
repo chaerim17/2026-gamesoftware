@@ -200,3 +200,65 @@ void LevelOne::DrawJourneyTrail(Renderer& r, int index)
             Project(side),
             .4f);
 }
+
+void LevelOne::UpdateQuestApproach(float dt)
+{
+    questApproachRefresh = std::max(0.f, questApproachRefresh - dt);
+    if (questApproachRefresh > 0 && questApproachId == uiTrackedQuest)
+        return;
+    questApproachRefresh = StoryTrailSettings::RefreshSeconds;
+    Point goal{};
+    bool needsApproach = health > 0 && !bearCave.inside && UiTrackedTarget(goal) &&
+                         !map.ClearLine(player, goal);
+    if (needsApproach && questApproachId == uiTrackedQuest &&
+        Distance(goal, questApproachGoal) < 1 && Distance(player, questApproachOrigin) < 3)
+        return;
+    questApproachId = uiTrackedQuest;
+    questApproachGoal = goal;
+    questApproachOrigin = player;
+    questApproachPath.clear();
+    if (needsApproach)
+        questApproachPath = map.FindPath(player, goal, true);
+}
+
+bool LevelOne::QuestApproach(Point goal, Point& next, const char*& label) const
+{
+    if (questApproachId != uiTrackedQuest || Distance(goal, questApproachGoal) >= 1 ||
+        questApproachPath.empty() || map.ClearLine(player, goal))
+        return false;
+    size_t nearest = 0;
+    float best = StoryTrailSettings::RejoinDistance;
+    for (size_t i = 0; i < questApproachPath.size(); ++i)
+    {
+        float distance = Distance(player, questApproachPath[i]);
+        if (distance <= best && map.ClearLine(player, questApproachPath[i]))
+        {
+            nearest = i;
+            best = distance;
+        }
+    }
+    next = questApproachPath[nearest];
+    if (!map.ClearLine(player, next))
+        return false;
+    for (size_t i = nearest + 1; i < questApproachPath.size(); ++i)
+    {
+        Point candidate = questApproachPath[i];
+        if (!map.CanOccupy(candidate) || !map.ClearLine(player, candidate))
+            break;
+        next = candidate;
+        if (Distance(player, next) >= 3.f)
+            break;
+    }
+    if (Distance(player, next) < .15f)
+        return false;
+    label = "진입로 방향";
+    for (const auto& gate : map.Gates())
+        if (Distance(gate.position, next) < 2.f)
+        {
+            label = "마을 성문";
+            break;
+        }
+    if (checkpoint.placed && Distance(next, checkpoint.entrance) < 2.f)
+        label = "잔병 길목 입구";
+    return true;
+}

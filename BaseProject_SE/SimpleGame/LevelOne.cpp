@@ -330,6 +330,9 @@ void LevelOne::RestartWorld(const std::function<void(const char*, float)>& loadi
     report(LoadingStep::Wildlife, "야생 동물과 곰의 굴 배치");
     BeginWildlife();
     BuildJourneyTrails();
+    questApproachPath.clear();
+    questApproachId = -1;
+    questApproachRefresh = 0;
     dodgeTime = dodgeCooldown = 0;
 }
 
@@ -1278,6 +1281,7 @@ void LevelOne::Update(float dt)
     UpdateLakeEncounter(dt);
     UpdateBypassTrail();
     UpdateJourneyTrails(dt);
+    UpdateQuestApproach(dt);
     float blend = 1 - std::exp(-dt * 6);
     camera.x += (player.x - camera.x) * blend;
     camera.y += (player.y - camera.y) * blend;
